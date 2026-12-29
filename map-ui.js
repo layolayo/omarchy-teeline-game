@@ -24,9 +24,7 @@ export const WORLD_NODES = [
     stageIdx: 0, // Cumulative Course (starts with Beat 1)
     x: 84, y: 158,
     isUnlocked: () => true,
-    isComplete: (getSkill, progress) =>
-      SIGN_ORDER.slice(0, 6).filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 5
-      || progress.completedStages.includes(1),
+    isComplete: (getSkill, progress) => getWorldProgress('w1', getSkill, progress).isComplete,
   },
   {
     id: 'w2',
@@ -37,13 +35,8 @@ export const WORLD_NODES = [
     signs: SIGN_ORDER.slice(6, 13),
     stageIdx: 2,
     x: 222, y: 92,
-    isUnlocked: (getSkill, progress) =>
-      progress.unlockedCount >= 6
-      || SIGN_ORDER.slice(0, 6).filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 4
-      || progress.completedStages.includes(1),
-    isComplete: (getSkill, progress) =>
-      SIGN_ORDER.slice(6, 13).filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 5
-      || progress.completedStages.includes(2),
+    isUnlocked: (getSkill, progress) => getWorldProgress('w1', getSkill, progress).isComplete,
+    isComplete: (getSkill, progress) => getWorldProgress('w2', getSkill, progress).isComplete,
   },
   {
     id: 'w3',
@@ -54,13 +47,8 @@ export const WORLD_NODES = [
     signs: SIGN_ORDER.slice(13, 21),
     stageIdx: 3,
     x: 372, y: 162,
-    isUnlocked: (getSkill, progress) =>
-      progress.unlockedCount >= 13
-      || SIGN_ORDER.slice(6, 13).filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 4
-      || progress.completedStages.includes(2),
-    isComplete: (getSkill, progress) =>
-      SIGN_ORDER.slice(13, 21).filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 5
-      || progress.completedStages.includes(3),
+    isUnlocked: (getSkill, progress) => getWorldProgress('w2', getSkill, progress).isComplete,
+    isComplete: (getSkill, progress) => getWorldProgress('w3', getSkill, progress).isComplete,
   },
   {
     id: 'w4',
@@ -71,27 +59,20 @@ export const WORLD_NODES = [
     signs: SIGN_ORDER.slice(21, 30),
     stageIdx: 0,
     x: 516, y: 94,
-    isUnlocked: (getSkill, progress) =>
-      progress.unlockedCount >= 21
-      || SIGN_ORDER.slice(13, 21).filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 4
-      || progress.completedStages.includes(3),
-    isComplete: (getSkill) =>
-      SIGN_ORDER.slice(21, 30).filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 6,
+    isUnlocked: (getSkill, progress) => getWorldProgress('w3', getSkill, progress).isComplete,
+    isComplete: (getSkill, progress) => getWorldProgress('w4', getSkill, progress).isComplete,
   },
   {
     id: 'w5',
     num: 5,
     name: 'Fleet Street Press Room',
     shortName: 'Press Room',
-    sub: 'Blends, Suffixes/Prefixes & NCTJ Special Outlines across 4,057 words',
+    sub: 'Blends, Suffixes/Prefixes & NCTJ Special Outlines across 12,000+ words',
     signs: SIGN_ORDER,
     stageIdx: 0,
     x: 642, y: 156,
-    isUnlocked: (getSkill, progress) =>
-      progress.unlockedCount >= 26
-      || SIGN_ORDER.filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 20,
-    isComplete: (getSkill) =>
-      SIGN_ORDER.filter(s => getSkill(s).reps >= MASTER_REPS).length >= 24,
+    isUnlocked: (getSkill, progress) => getWorldProgress('w4', getSkill, progress).isComplete,
+    isComplete: (getSkill, progress) => getWorldProgress('w5', getSkill, progress).isComplete,
   },
 ];
 
@@ -175,12 +156,12 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqReps, reps: getSkill(s).reps }));
   const doneSigns = signStates.filter(s => s.done).length;
 
-  // Core words belonging to this World's tier (#38)
+  // Core words belonging to this World's tier (#38, #40: strict World gate requires BOTH signs AND core words!)
   const tierWords = CURRICULUM.words.filter(word => word.tier === w.num);
   const coreWordTarget = Math.min(tierWords.length, w.num === 1 ? 12 : w.num === 2 ? 18 : w.num === 3 ? 20 : 24);
   const doneWords = tierWords.filter(word => getSkill(word.id).reps >= 2).length;
 
-  const complete = (doneSigns >= needed && doneWords >= coreWordTarget) || w.isComplete(getSkill, progress);
+  const complete = doneSigns >= needed && doneWords >= coreWordTarget;
   const signPct = Math.min(1, doneSigns / Math.max(1, needed));
   const wordPct = Math.min(1, doneWords / Math.max(1, coreWordTarget));
   const pct = complete ? 100 : Math.min(99, Math.round((signPct * 0.5 + wordPct * 0.5) * 100));
@@ -197,6 +178,115 @@ export function getWorldProgress(worldId, getSkill, progress) {
     nextWorldName: nextW ? `World ${nextW.num}: ${nextW.shortName}` : 'Full Mastery',
     isComplete: complete,
   };
+}
+
+// World Sub-Map: 4-stage internal gradient learning path for each World (#40)
+const WORLD_MECHANICS = {
+  1: { title: 'R/T & R/D Disjoins', examples: ['PART', 'HARD', 'REPORT', 'THIRD'], target: 3 },
+  2: { title: 'Curves & Newsroom', examples: ['NEWS', 'CLASS', 'LOCAL', 'PRESS', 'STORY'], target: 4 },
+  3: { title: 'Loops & H-Digraphs', examples: ['JUDGE', 'QUITE', 'CHECK', 'WHAT', 'ZERO'], target: 4 },
+  4: { title: 'Vowels & Rare Joins', examples: ['VERY', 'EXTRA', 'BOX', 'RAY', 'WORK'], target: 4 },
+  5: { title: 'Blends & NCTJ Specials', examples: ['PUBLIC', 'WORKING', 'NATION', 'STREET', 'PRICE', 'GENERAL'], target: 6 },
+};
+
+export function getWorldSubMap(worldId, getSkill, progress) {
+  const wp = getWorldProgress(worldId, getSkill, progress);
+  const w = WORLD_NODES.find(n => n.id === worldId) || WORLD_NODES[0];
+  const tierWords = CURRICULUM.sortWords(CURRICULUM.words.filter(word => word.tier === w.num).map(word => word.id));
+  const sampleWords = tierWords.slice(0, 5).join(' · ');
+
+  const mech = WORLD_MECHANICS[w.num] || WORLD_MECHANICS[1];
+  const mechDone = mech.examples.filter(id => getSkill(id).reps >= 2).length;
+  const mechTarget = Math.min(mech.target, mech.examples.length);
+
+  const rs = progress?.readStats || { singles: 0, pairs: 0, statements: 0, sentences: 0 };
+  const ws = progress?.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
+  const fluency = w.num === 1
+    ? { title: '2-Word Pairs', done: (rs.pairs || 0) + (ws.pairs || 0), target: 4, sub: 'Red hat · Her hat · Hard path' }
+    : w.num === 2
+      ? { title: '3-Word Statements', done: (rs.statements || 0) + (ws.clauses || 0), target: 4, sub: 'Read the news · Call the press' }
+      : w.num === 3
+        ? { title: '3-Word Clauses', done: (rs.statements || 0) + (ws.clauses || 0), target: 8, sub: 'In the city court · Write the report' }
+        : w.num === 4
+          ? { title: '4+ Word Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 3, sub: 'Full sentences + / full stop' }
+          : { title: 'Press Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 6, sub: 'Full newsroom copy at speed' };
+
+  const step1Done = wp.doneSigns >= wp.neededSigns;
+  const step2Done = wp.doneWords >= wp.neededWords;
+  const step3Done = mechDone >= mechTarget;
+  const step4Done = fluency.done >= fluency.target;
+
+  const steps = [
+    {
+      num: 1,
+      title: 'Base Signs',
+      done: wp.doneSigns,
+      target: wp.neededSigns,
+      sub: w.signs.slice(0, 7).join(' · ') + (w.signs.length > 7 ? ' …' : ''),
+      status: step1Done ? 'done' : 'active',
+      required: true,
+    },
+    {
+      num: 2,
+      title: 'Core Words',
+      done: wp.doneWords,
+      target: wp.neededWords,
+      sub: sampleWords || 'Tier vocabulary',
+      status: step2Done ? 'done' : (wp.doneSigns >= 2 ? 'active' : 'locked'),
+      required: true,
+    },
+    {
+      num: 3,
+      title: mech.title,
+      done: Math.min(mechDone, mechTarget),
+      target: mechTarget,
+      sub: mech.examples.slice(0, 4).join(' · '),
+      status: step3Done ? 'done' : (wp.doneWords >= 3 ? 'active' : 'locked'),
+      required: false,
+    },
+    {
+      num: 4,
+      title: fluency.title,
+      done: Math.min(fluency.done, fluency.target),
+      target: fluency.target,
+      sub: fluency.sub,
+      status: step4Done ? 'done' : (wp.doneWords >= Math.ceil(wp.neededWords / 2) ? 'active' : 'locked'),
+      required: false,
+    },
+  ];
+  return { wp, steps };
+}
+
+export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) {
+  if (!containerEl) return;
+  const { wp, steps } = getWorldSubMap(worldId, getSkill, progress);
+  const cards = steps.map((s, idx) => {
+    const pct = Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
+    const badge = s.status === 'done' ? '✓' : s.status === 'active' ? `${s.num}` : '🔒';
+    const conn = idx < steps.length - 1
+      ? `<div class="submap-conn ${s.status === 'done' ? 'done' : s.status === 'active' ? 'active' : ''}"></div>`
+      : '';
+    return `
+      <div class="submap-step ${s.status}">
+        <div class="submap-head">
+          <span class="submap-dot">${badge}</span>
+          <span class="submap-title">${s.title}</span>
+          <span class="submap-count">${s.done}/${s.target}</span>
+        </div>
+        <div class="submap-bar"><i style="width:${pct}%"></i></div>
+        <div class="submap-sub">${s.sub}</div>
+      </div>${conn}`;
+  }).join('');
+
+  const gateMsg = wp.isComplete
+    ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> is unlocked!`
+    : `World Gate: pass <strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} core words</strong> to unlock <strong>${wp.nextWorldName}</strong>`;
+
+  containerEl.innerHTML = `
+    <div class="submap-label">WORLD ${wp.worldNum} GRADIENT PATH · ${wp.pct}%</div>
+    <div class="submap-track">${cards}</div>
+    <div class="submap-gate ${wp.isComplete ? 'done' : ''}">${gateMsg}</div>
+  `;
 }
 
 export function isNodeUnlocked(node, getSkill, progress) {
@@ -283,7 +373,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
     const selected = selectedNodeId === w.id;
     const isFrontier = i === activeWorldIdx && !complete;
     const cls = `map-world ${complete ? 'done' : unlocked ? 'unlocked' : 'locked'}${selected ? ' selected' : ''}${isFrontier ? ' frontier' : ''}`;
-    const grooved = w.signs.filter(s => getSkill(s).reps >= WORD_READY_REPS).length;
+    const wp = getWorldProgress(w.id, getSkill, progress);
     const earnedStars = progress.worldMedals?.[w.id] || 0;
     const starText = earnedStars > 0 ? '★'.repeat(earnedStars) : '';
     const badgeText = complete ? '✓' : unlocked ? `${w.num}` : '🔒';
@@ -293,7 +383,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
         <circle class="node-ring" cx="${w.x}" cy="${w.y}" r="21" />
         <text class="node-num" x="${w.x}" y="${w.y + 5}" text-anchor="middle">${badgeText}</text>
         <text class="node-lbl" x="${w.x}" y="${w.y + 36}" text-anchor="middle">${w.shortName}</text>
-        <text class="node-sub" x="${w.x}" y="${w.y + 49}" text-anchor="middle">${grooved}/${w.signs.length} signs</text>
+        <text class="node-sub" x="${w.x}" y="${w.y + 49}" text-anchor="middle">${wp.doneSigns}S · ${wp.doneWords}W</text>
         ${starText ? `<text class="node-stars" x="${w.x}" y="${w.y - 26}" text-anchor="middle">${starText}</text>` : ''}
       </g>
     `);

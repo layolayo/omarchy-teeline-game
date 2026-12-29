@@ -6,6 +6,7 @@
 
 import assert from 'node:assert/strict';
 import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE } from '../curriculum.js';
+import { WORLD_NODES, getWorldProgress, getWorldSubMap } from '../map-ui.js';
 import {
   gradeAttempt,
   computeTargetReps,
@@ -200,6 +201,26 @@ test('Lower-tier unfinished words always sort ahead of higher-tier words (#38)',
   const firstTier2Idx = sorted.findIndex(w => CURRICULUM.get(w).tier === 2);
   const lastTier1Idx = sorted.reduce((acc, w, i) => (CURRICULUM.get(w).tier === 1 ? i : acc), -1);
   assert.ok(lastTier1Idx < firstTier2Idx, `Expected all Tier 1 words before Tier 2: ${sorted.join(', ')}`);
+});
+
+test('World 2 stays locked until World 1 signs AND core words are passed, and Sub-Map tracks 4 gradient milestones (#40)', () => {
+  const signsOnly = makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 });
+  const dummyProg = { unlockedCount: 6, completedStages: [1], readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 }, writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 } };
+  const w2 = WORLD_NODES.find(w => w.id === 'w2');
+  assert.equal(getWorldProgress('w1', signsOnly, dummyProg).isComplete, false, 'World 1 must not pass on signs alone');
+  assert.equal(w2.isUnlocked(signsOnly, dummyProg), false, 'World 2 must stay locked until World 1 core words are passed');
+
+  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 12);
+  const passedMap = { T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 };
+  for (const w of tier1Words) passedMap[w.id] = 2;
+  const bothPassed = makeSkillMap(passedMap);
+  assert.equal(getWorldProgress('w1', bothPassed, dummyProg).isComplete, true, 'World 1 passes once signs + core words are done');
+  assert.equal(w2.isUnlocked(bothPassed, dummyProg), true, 'World 2 unlocks once World 1 is genuinely passed');
+
+  const sub = getWorldSubMap('w1', bothPassed, dummyProg);
+  assert.equal(sub.steps.length, 4, 'Sub-map should expose 4 gradient milestones');
+  assert.equal(sub.steps[0].status, 'done');
+  assert.equal(sub.steps[1].status, 'done');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

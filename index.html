@@ -464,6 +464,29 @@
   .primary-btn:hover { filter: brightness(1.08); }
 
   #help table { margin: 12px auto; border-spacing: 18px 6px; font-size: 15px; text-align: left; }
+  #intro-submap { width: min(680px, 92vw); margin: 12px auto 8px; text-align: left; }
+  .submap-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--dim); margin-bottom: 8px; text-align: center; }
+  .submap-track { display: flex; align-items: center; gap: 6px; }
+  .submap-step { flex: 1; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .submap-step.done { border-color: rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.10); }
+  .submap-step.active { border-color: rgba(251, 191, 36, 0.65); background: rgba(251, 191, 36, 0.10); }
+  .submap-step.locked { opacity: 0.52; }
+  .submap-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .submap-dot { width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; background: rgba(148, 163, 184, 0.2); color: #e2e8f0; flex-shrink: 0; }
+  .submap-step.done .submap-dot { background: rgba(52, 211, 153, 0.25); color: #34d399; }
+  .submap-step.active .submap-dot { background: rgba(251, 191, 36, 0.25); color: #fbbf24; }
+  .submap-title { font-size: 11px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .submap-count { margin-left: auto; font-size: 10px; font-weight: 800; color: #94a3b8; font-variant-numeric: tabular-nums; }
+  .submap-bar { height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; margin-bottom: 5px; }
+  .submap-bar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; }
+  .submap-step.active .submap-bar i { background: linear-gradient(90deg, #fbbf24, #38bdf8); }
+  .submap-sub { font-size: 10px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .submap-conn { width: 14px; height: 2px; background: rgba(148, 163, 184, 0.25); flex-shrink: 0; border-radius: 2px; }
+  .submap-conn.done { background: #34d399; }
+  .submap-conn.active { background: #fbbf24; }
+  .submap-gate { margin-top: 8px; font-size: 11.5px; color: #cbd5e1; text-align: center; padding: 6px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.18); }
+  .submap-gate.done { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+  @media (max-width: 640px) { .submap-track { flex-direction: column; align-items: stretch; } .submap-conn { width: 2px; height: 10px; margin: 0 auto; } }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -592,6 +615,7 @@
   <span id="intro-badge" class="badge">WORLD 1 OF 5</span>
   <h1 id="intro-title" style="margin-top:8px">THE CORE DESK</h1>
   <p id="intro-sub"></p>
+  <div id="intro-submap"></div>
   <p id="intro-meta" class="dim" style="font-size:13px; margin:10px 0 16px"></p>
   <div class="title-actions">
     <button id="btn-intro-go" class="primary-btn" type="button">Begin Shift (Space)</button>
@@ -687,6 +711,7 @@ import {
   getWorldProgress,
   isNodeUnlocked,
   renderInkTrailMap,
+  renderWorldSubMap,
   buildSideQuestQueue,
 } from './map-ui.js';
 
@@ -4592,6 +4617,14 @@ function openModuleLauncher() {
   $('intro-badge').className = isSide ? 'badge gold' : 'badge';
   $('intro-title').textContent = node.name.toUpperCase();
   $('intro-sub').textContent = node.sub;
+  const submapEl = $('intro-submap');
+  if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
+    submapEl.style.display = 'block';
+    renderWorldSubMap(submapEl, node.id, { getSkill, progress });
+  } else {
+    submapEl.style.display = 'none';
+    submapEl.innerHTML = '';
+  }
   const paceLine = isEndlessMode
     ? 'Endless 100 WPM Timed Wire'
     : (!isSide && tierObj.stars > 0)
