@@ -664,7 +664,6 @@
       <div id="edition-bar"><div id="edition-fill"></div></div>
       <span id="headline-ticker">WIRE READY</span>
     </div>
-    <button id="btn-pace-live" class="tool-btn" type="button" title="Toggle Studio (Untimed) vs Press Wire (Timed)">Studio: Untimed</button>
     <button id="btn-director" class="tool-btn" type="button">Director (<span class="key">I</span>)</button>
     <button id="btn-demo" class="tool-btn" type="button">Peek Guide (<span class="key">H</span>)</button>
     <button id="btn-clear" class="tool-btn" type="button">Clear (<span class="key">R</span>)</button>
@@ -697,17 +696,7 @@
   <div id="mastery-strip" class="mastery-strip"></div>
 
   <div class="launch-actions">
-    <div class="setting-strip">
-      <button id="btn-pace" class="setting-card" type="button">
-        <span class="setting-head"><span class="setting-kicker">Conveyor Pace</span><span id="pace-val" class="setting-val">Studio (Untimed)</span></span>
-        <span id="pace-desc" class="setting-desc">Cards wait ahead of the bell while you practise form.</span>
-      </button>
-      <button id="btn-intuition" class="setting-card" type="button">
-        <span class="setting-head"><span class="setting-kicker">New-Outline Guide</span><span id="intuition-val" class="setting-val">Trace First</span></span>
-        <span id="intuition-desc" class="setting-desc">Shows a faint guide outline on every new sign &amp; word.</span>
-      </button>
-      <button id="btn-reset-save" class="tool-btn" type="button" style="display:none; align-self:center">Fresh Career</button>
-    </div>
+    <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
   </div>
   <p class="launch-foot">Click any unlocked <span class="key">Floor</span> or <span class="key">Office Room</span> on the building map to begin · <span class="key">Space</span> quick-launch · <span class="key">1–4</span> read-back · <span class="key">?</span> help</p>
 </div></div>
@@ -1869,15 +1858,6 @@ function build() {
 
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
   $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') show('title'); });
-  $('btn-pace').addEventListener('click', () => togglePaceMode(false));
-  $('btn-pace-live').addEventListener('click', () => togglePaceMode(false));
-  $('btn-intuition').addEventListener('click', () => {
-    const order = ['off', 'words', 'all'];
-    progress.intuitionMode = order[(order.indexOf(progress.intuitionMode) + 1) % order.length];
-    saveProgress();
-    renderStageGrid();
-    sound(640, 0.06, 'triangle', 760, 0.08);
-  });
   $('btn-reset-save').addEventListener('click', () => clearProgress());
   $('btn-resume').addEventListener('click', () => { if (state === 'paused') show('playing'); });
   $('btn-pause-map').addEventListener('click', () => { if (state === 'paused') { renderStageGrid(); show('title'); } });
@@ -1952,7 +1932,7 @@ function selectMapNode(node) {
 
 function selectSpeedTier(tierId) {
   progress.selectedSpeedTier = Math.max(0, Math.min(SPEED_TIERS.length - 1, tierId));
-  progress.paceMode = SPEED_TIERS[progress.selectedSpeedTier].timed ? 'wire' : 'studio';
+  progress.paceMode = SPEED_TIERS[progress.selectedSpeedTier].timed ? 'auto' : 'studio';
   saveProgress();
   renderStageGrid();
   sound(580 + tierId * 75, 0.06, 'triangle', 680 + tierId * 75, 0.08);
@@ -4593,7 +4573,7 @@ function reset() {
   score = 0; combo = 0; bestCombo = 0; capturedCount = 0; missedCount = 0;
   totalAccuracy = 0; elapsedShift = 0;
   wireSpeed = isEndlessMode ? 0.80 : 0.56;
-  adaptivePace = 1.0;
+  adaptivePace = (activeBossSpec?.speedTierId > 0 || progress.selectedSpeedTier > 0) ? 0.72 : 1.0;
   hydrateReiterateFromProgress();
   slowWireTimer = 0; bellWobble = 0;
   maxInkBlots = activeBossSpec ? (activeBossSpec.lives || 3) : (isEndlessMode ? 3 : 4);
@@ -4647,7 +4627,7 @@ function update(dt) {
   refillWireBlocks();
   const slowFactor = slowWireTimer > 0 ? 0.42 : 1.0;
 
-  const studioHold = !isEndlessMode && progress.paceMode === 'studio' && activeTierObj.stars === 0;
+  const studioHold = !isEndlessMode && activeTierObj.stars === 0;
   // Let a newly promoted card glide completely out of the right dispenser chute before freezing for Director tips (#35)
   const activeClearingChute = !!(tipOpen && !directorPinned && activeBlock && activeBlock.x > RAIL_START_X - 1.55);
   const directorFrozen = tipOpen && !directorPinned && !activeClearingChute;
@@ -4726,18 +4706,17 @@ function update(dt) {
     if (flashGhostTimer === 0) rebuildGhostGuide();
   }
 
-  // Live HUD readouts
+  // Live HUD readouts — always show live WPM vs target WPM on timed star tiers (#50)
   const wpm = elapsedShift > 2 ? Math.round(capturedCount / (elapsedShift / 60)) : 0;
-  $('wpm-text').textContent = `${wpm} WPM`;
+  const targetWpm = isEndlessMode ? 100 : (activeTierObj.stars === 1 ? 60 : activeTierObj.stars === 2 ? 80 : activeTierObj.stars === 3 ? 100 : 0);
+  $('wpm-text').textContent = targetWpm > 0 ? `${wpm} / ${targetWpm} WPM` : `${wpm} WPM`;
   $('wire-speed-text').textContent = directorFrozen
     ? 'DIRECTOR · PAUSED'
     : studioHold
       ? 'STUDIO · UNTIMED'
       : activeTierObj.stars > 0
-        ? `${activeTierObj.short} · ${(wireSpeed / 0.64).toFixed(1)}×`
-        : progress.paceMode === 'auto'
-          ? `AUTO FLOW · ${(wireSpeed / 0.64).toFixed(1)}×`
-          : `WIRE ${(wireSpeed / 0.64).toFixed(1)}×`;
+        ? `AUTO ${activeTierObj.short} · ${(wireSpeed / 0.64).toFixed(1)}×`
+        : `WIRE ${(wireSpeed / 0.64).toFixed(1)}×`;
   const cb = $('combo-badge');
   if (combo >= 2) { cb.style.display = 'inline-block'; cb.textContent = `STREAK ×${combo}`; }
   else { cb.style.display = 'none'; }
@@ -4976,10 +4955,12 @@ function openModuleLauncher() {
     $('btn-intro-go').textContent = 'Begin Shift (Space)';
   }
   const paceLine = isEndlessMode
-    ? 'Endless 100 WPM Timed Wire'
-    : (!isSide && tierObj.stars > 0)
-      ? `${tierObj.label} Timed Challenge · ${tierObj.speedMult}× wire · Need ${tierObj.minAcc}%+ accuracy`
-      : (progress.paceMode === 'studio' ? 'Studio Mode (Untimed Form Practice)' : 'Press Wire (Timed)');
+    ? 'Endless 100 WPM Press Wire'
+    : activeBossSpec?.speedTierId > 0
+      ? `${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).label} Auto-Flow Challenge · Need ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).minAcc}%+ accuracy`
+      : (!isSide && tierObj.stars > 0)
+        ? `${tierObj.label} Auto-Flow Challenge · Ramps smoothly up to target WPM · Need ${tierObj.minAcc}%+ accuracy`
+        : 'Studio Mode (Untimed Form Practice · Learning Engine guides)';
   const goalLine = isEndlessMode ? 'Survive as long as possible' : `${totalEditionCards} quotes in this shift`;
   $('intro-meta').textContent = `${paceLine} · ${goalLine}`;
 
