@@ -59,20 +59,20 @@
   .badge.warn { background: color-mix(in srgb, var(--red) 24%, var(--background)); color: var(--red); border-color: color-mix(in srgb, var(--red) 55%, transparent); }
   .badge.intuition { background: color-mix(in srgb, var(--magenta) 24%, var(--background)); color: var(--magenta); border-color: color-mix(in srgb, var(--magenta) 58%, transparent); }
 
-  #read-choices { display: none; gap: 8px; flex-wrap: wrap; justify-content: center; pointer-events: auto; max-width: 760px; }
+  #read-choices { display: none; gap: 10px; flex-wrap: wrap; justify-content: center; pointer-events: auto; max-width: 860px; }
   #read-choices.show { display: flex; }
-  #read-choices.passage { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+  #read-choices.passage { display: grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); }
   .choice-btn {
-    cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 10px;
-    color: var(--foreground); background: color-mix(in srgb, var(--background) 88%, transparent);
-    border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    cursor: pointer; font: inherit; font-size: 17px; font-weight: 800; padding: 11px 18px; border-radius: 11px;
+    color: var(--foreground); background: color-mix(in srgb, var(--background) 90%, transparent);
+    border: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
     transition: border-color 0.14s, background 0.14s, transform 0.1s;
-    min-width: 118px;
+    min-width: 152px;
   }
   .choice-btn:hover:not(:disabled) { border-color: var(--green); background: color-mix(in srgb, var(--green) 16%, var(--background)); transform: translateY(-1px); }
   .choice-btn.wrong { border-color: var(--red); color: var(--red); opacity: 0.45; cursor: default; }
-  .choice-btn .ckey { color: var(--accent); margin-right: 6px; font-size: 12px; }
-  .choice-btn .csub { display: block; font-size: 10px; font-weight: 500; color: color-mix(in srgb, var(--foreground) 60%, var(--background)); margin-top: 2px; }
+  .choice-btn .ckey { color: var(--accent); margin-right: 8px; font-size: 14px; font-weight: 900; }
+  .choice-btn .csub { display: block; font-size: 12px; font-weight: 600; color: color-mix(in srgb, var(--foreground) 68%, var(--background)); margin-top: 3px; }
 
   #fade-meter { font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--foreground) 78%, var(--background)); padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--foreground) 9%, var(--background)); white-space: nowrap; }
 
@@ -1533,10 +1533,17 @@ function redrawPaperTexture() {
   }
 }
 
+function isNewOutlineCard(card) {
+  if (!card || card.mode === 'read' || card.blindBoss || card.writePhrase) return false;
+  const reps = card.repsSnapshot ?? getSkill(card.id).reps;
+  return reps === 0;
+}
+
 function getCardAccentHex(card) {
   const reps = card.repsSnapshot ?? getSkill(card.id).reps;
   const target = getTargetReps(card.id);
   if (card.mode === 'read') return PALETTE.green;
+  if (isNewOutlineCard(card)) return PALETTE.magenta; // Electric violet/magenta for brand-new letters & words!
   if (card.writePhrase) return PALETTE.magenta;
   if (card.intuition) return PALETTE.magenta;
   if (card.urgent) return PALETTE.red;
@@ -1568,8 +1575,10 @@ function makeQuoteCardTexture(card) {
   ctx.font = 'bold 16px ui-monospace, monospace';
   ctx.textAlign = 'center';
   const pct = Math.max(0, Math.round((1 - Math.min(target, reps) / target) * 100));
+  const isNew = isNewOutlineCard(card);
   const tag = card.mode === 'read' ? (card.passage ? (card.passage.kind === 'sentence' ? 'SENTENCE' : card.passage.kind === 'pair' ? '2-WORD READ' : 'STATEMENT') : 'READ-BACK')
     : card.writePhrase ? `WRITE ${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
+    : isNew ? (CURRICULUM.isWord(card.id) ? '★ NEW WORD ★' : '★ NEW LETTER ★')
     : card.intuition ? '★ INTUITION 2.5×'
     : card.urgent ? 'URGENT 2×'
     : card.mode === 'brief' ? 'BLIND BRIEF'
@@ -4908,16 +4917,23 @@ function draw(dt) {
     conveyorBeltTex.offset.x += dt * (playing ? wireSpeed * 0.55 : 0.22);
   }
 
-  // Animate active Quote Block bobbing & target laser beam
+  // Animate active Quote Block bobbing & target laser beam (brand-new cards get a lively shimmer-float!)
   const tNow = performance.now() * 0.004;
   for (let i = 0; i < wireBlocks.length; i++) {
     const b = wireBlocks[i];
     const isFront = b === activeBlock;
+    const isNew = isNewOutlineCard(b.card);
     const prox = THREE.MathUtils.clamp((RAIL_START_X - b.x) / (RAIL_START_X - RAIL_BELL_X), 0, 1);
-    b.mesh.position.y = isFront ? 0.76 + Math.sin(tNow * 1.8) * 0.05 : 0.60;
-    b.mesh.scale.setScalar(isFront ? 1.09 : 0.94);
-    // Subtle urgency tremor when close to the Deadline Bell!
-    b.mesh.rotation.z = (!b.card.guided && prox > 0.72) ? Math.sin(tNow * 14) * 0.06 * (prox - 0.72) * 3 : 0;
+    if (isNew) {
+      b.mesh.position.y = (isFront ? 0.84 : 0.68) + Math.sin(tNow * 3.4 + i) * 0.10;
+      b.mesh.scale.setScalar((isFront ? 1.13 : 0.99) + Math.sin(tNow * 3.4 + i) * 0.03);
+      b.mesh.rotation.z = Math.sin(tNow * 2.8 + i) * 0.065;
+    } else {
+      b.mesh.position.y = isFront ? 0.76 + Math.sin(tNow * 1.8) * 0.05 : 0.60;
+      b.mesh.scale.setScalar(isFront ? 1.09 : 0.94);
+      // Subtle urgency tremor when close to the Deadline Bell!
+      b.mesh.rotation.z = (!b.card.guided && prox > 0.72) ? Math.sin(tNow * 14) * 0.06 * (prox - 0.72) * 3 : 0;
+    }
   }
 
   // Deadline Bell proximity glow & clang wobble
