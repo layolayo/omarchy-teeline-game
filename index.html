@@ -14,13 +14,19 @@
   .hud-col.right { align-items: flex-end; text-align: right; }
   .hud-stat { display: flex; align-items: baseline; gap: 8px; }
   #boss-hp-hud {
-    display: none; flex-direction: column; gap: 4px; width: min(360px, 78vw);
+    display: none; align-items: center; gap: 10px; width: min(410px, 84vw);
     margin-bottom: 6px; padding: 7px 12px; border-radius: 11px;
-    background: rgba(15, 23, 42, 0.90); border: 1.5px solid rgba(248, 113, 113, 0.72);
+    background: rgba(15, 23, 42, 0.92); border: 1.5px solid rgba(248, 113, 113, 0.72);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); transition: transform 0.12s ease;
   }
   #boss-hp-hud.show { display: flex; }
   #boss-hp-hud.hit { animation: bossHitShake 0.34s ease; border-color: #fbbf24; }
+  .boss-hp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  #boss-hp-portrait { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .boss-emblem-svg { display: block; flex-shrink: 0; }
+  .boss-emblem-svg.sweating .boss-sweat { animation: sweatDrop 0.9s infinite ease-in; }
+  @keyframes sweatDrop { 0% { opacity: 0.95; transform: translateY(0); } 100% { opacity: 0; transform: translateY(5px); } }
+  .submap-tip-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
   @keyframes bossHitShake {
     0% { transform: translateX(0) scale(1); }
     20% { transform: translateX(-7px) scale(1.03); }
@@ -470,6 +476,26 @@
   .map-sq .sq-icon { fill: var(--foreground); font-size: 11px; font-weight: 900; pointer-events: none; }
   .map-sq .sq-lbl { fill: color-mix(in srgb, var(--foreground) 80%, var(--background)); font-size: 10px; font-weight: 800; pointer-events: none; }
 
+  .bldg-roof { fill: color-mix(in srgb, var(--accent) 18%, var(--background)); stroke: color-mix(in srgb, var(--accent) 55%, transparent); stroke-width: 1.4; }
+  .bldg-sign { fill: var(--accent); font-size: 9.5px; font-weight: 900; letter-spacing: 2.2px; }
+  .bldg-shell { fill: color-mix(in srgb, var(--foreground) 3%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 16%, transparent); stroke-width: 1.4; }
+  .bldg-shaft { fill: color-mix(in srgb, var(--foreground) 5%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 12%, transparent); stroke-width: 1; }
+  .bldg-slab { stroke: color-mix(in srgb, var(--foreground) 10%, transparent); stroke-width: 1; }
+  .bldg-room { fill: color-mix(in srgb, var(--foreground) 4%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 18%, transparent); stroke-width: 1.4; transition: fill 0.15s, stroke 0.15s; }
+  .bldg-floor.unlocked:hover .bldg-room, .bldg-floor.selected .bldg-room { fill: color-mix(in srgb, var(--accent) 14%, var(--background)); stroke: var(--accent); stroke-width: 2; }
+  .bldg-floor.done .bldg-room { border-color: var(--green); stroke: color-mix(in srgb, var(--green) 55%, transparent); }
+  .bldg-floor.locked { opacity: 0.50; cursor: not-allowed; }
+  .bldg-floor-title { fill: var(--foreground); font-size: 11.5px; font-weight: 800; pointer-events: none; }
+  .bldg-floor-sub { fill: color-mix(in srgb, var(--foreground) 65%, var(--background)); font-size: 9.5px; font-weight: 600; pointer-events: none; }
+  .bldg-floor-pct { fill: var(--yellow); font-size: 10.5px; font-weight: 800; pointer-events: none; }
+  .bldg-pip { fill: color-mix(in srgb, var(--foreground) 16%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 30%, transparent); stroke-width: 1; }
+  .bldg-pip.done { fill: var(--green); stroke: var(--green); }
+  .bldg-side-room { fill: color-mix(in srgb, var(--node-col) 12%, var(--background)); stroke: color-mix(in srgb, var(--node-col) 48%, transparent); stroke-width: 1.4; transition: fill 0.15s, stroke 0.15s; }
+  .bldg-side.unlocked:hover .bldg-side-room, .bldg-side.selected .bldg-side-room { fill: color-mix(in srgb, var(--node-col) 26%, var(--background)); stroke: var(--node-col); stroke-width: 2; }
+  .bldg-side.locked { opacity: 0.45; cursor: not-allowed; }
+  .bldg-side-title { fill: var(--foreground); font-size: 10.5px; font-weight: 800; pointer-events: none; }
+  .bldg-plaque { fill: color-mix(in srgb, var(--foreground) 3%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 10%, transparent); stroke-dasharray: 3 3; }
+  .bldg-plaque-txt { fill: color-mix(in srgb, var(--foreground) 35%, var(--background)); font-size: 8.5px; font-weight: 800; letter-spacing: 1.2px; }
   .map-inspector {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     min-height: 54px; box-sizing: border-box;
@@ -554,9 +580,12 @@
 
   <div class="hud-center">
     <div id="boss-hp-hud" aria-label="Boss Health">
-      <div class="boss-hp-head"><span id="boss-hp-name">⚔ FLOOR 1 BOSS</span><span id="boss-hp-val">24 / 24 HP</span></div>
-      <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
-      <div id="boss-hp-quip" class="boss-hp-quip"></div>
+      <div id="boss-hp-portrait"></div>
+      <div class="boss-hp-body">
+        <div class="boss-hp-head"><span id="boss-hp-name">⚔ FLOOR 1 BOSS</span><span id="boss-hp-val">24 / 24 HP</span></div>
+        <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
+        <div id="boss-hp-quip" class="boss-hp-quip"></div>
+      </div>
     </div>
     <div id="prompt-card">
       <span id="prompt-letter">T</span>
@@ -662,27 +691,27 @@
       <button id="btn-reset-save" class="tool-btn" type="button" style="display:none; align-self:center">Fresh Career</button>
     </div>
   </div>
-  <p class="launch-foot">Click any unlocked <span class="key">World</span> or <span class="key">Side-Quest</span> on the map to begin · <span class="key">Space</span> quick-launch · <span class="key">1–4</span> read-back · <span class="key">?</span> help</p>
+  <p class="launch-foot">Click any unlocked <span class="key">Floor</span> or <span class="key">Office Room</span> on the building map to begin · <span class="key">Space</span> quick-launch · <span class="key">1–4</span> read-back · <span class="key">?</span> help</p>
 </div></div>
 
 <div id="intro" class="screen"><div>
-  <span id="intro-badge" class="badge">WORLD 1 OF 5</span>
-  <h1 id="intro-title" style="margin-top:8px">THE CORE DESK</h1>
+  <span id="intro-badge" class="badge">FLOOR 1 OF 5</span>
+  <h1 id="intro-title" style="margin-top:8px">FLOOR 1 · COPY DESK</h1>
   <p id="intro-sub"></p>
   <div id="intro-submap"></div>
   <p id="intro-meta" class="dim" style="font-size:13px; margin:10px 0 16px"></p>
   <div class="title-actions">
     <button id="btn-intro-go" class="primary-btn" type="button">Begin Shift (Space)</button>
-    <button id="btn-intro-map" class="tool-btn" type="button">Back to Map (W)</button>
+    <button id="btn-intro-map" class="tool-btn" type="button">Building Map (W)</button>
   </div>
 </div></div>
 
 <div id="paused" class="screen"><div>
   <h1>PAUSED</h1>
-  <p>Press <span class="key">Esc</span> to resume · <span class="key">W</span> for World Map</p>
+  <p>Press <span class="key">Esc</span> to resume · <span class="key">W</span> for Building Map</p>
   <div class="title-actions" style="margin-top:14px">
     <button id="btn-resume" class="primary-btn" type="button">Resume (Esc)</button>
-    <button id="btn-pause-map" class="tool-btn" type="button">World Map (W)</button>
+    <button id="btn-pause-map" class="tool-btn" type="button">Building Map (W)</button>
   </div>
   <p class="leave" style="margin-top:10px">Press <span class="key">Q</span> to go back to Game Vibes</p>
 </div></div>
@@ -770,6 +799,7 @@ import {
   isNodeUnlocked,
   renderInkTrailMap,
   renderWorldSubMap,
+  renderBossEmblemSvg,
   buildSideQuestQueue,
 } from './map-ui.js';
 import {
@@ -2038,7 +2068,9 @@ function updateEditionBar() {
       $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} HP`;
       $('boss-hp-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
       const hpRatio = bossHp / Math.max(1, bossMaxHp);
-      $('boss-hp-quip').textContent = hpRatio <= 0.35 ? `“${activeBossSpec.lowHpQuip}”` : `“${activeBossSpec.introQuip}”`;
+      const lowHp = hpRatio <= 0.35;
+      $('boss-hp-portrait').innerHTML = renderBossEmblemSvg(activeBossSpec.worldNum, activeBossSpec.stageNum, { lowHp, size: 38 });
+      $('boss-hp-quip').textContent = lowHp ? `“${activeBossSpec.lowHpQuip}”` : `“${activeBossSpec.introQuip}”`;
       if (tookHit) {
         bossHud.classList.remove('hit');
         void bossHud.offsetWidth;
@@ -2057,8 +2089,8 @@ function updateEditionBar() {
       const wp = getWorldProgress(progress.selectedNodeId, getSkill, progress);
       whp.classList.add('show');
       $('whp-label').textContent = wp.isComplete
-        ? `WORLD ${wp.worldNum} COMPLETE ★`
-        : `W${wp.worldNum} · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneWords}/${wp.neededWords}W`;
+        ? `FLOOR ${wp.worldNum} CLEARED ★`
+        : `F${wp.worldNum} · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneConstructs}/${wp.neededConstructs}C`;
       $('whp-pct').textContent = `${wp.pct}%`;
       $('whp-fill').style.width = `${wp.pct}%`;
       $('whp-signs').innerHTML = wp.signStates.length <= 12
@@ -4010,11 +4042,21 @@ function finishShiftWin() {
     renderStageGrid();
     const readiness = checkStageReadiness(selNode.id, getSkill, progress);
     const reviewNote = !passedBoss && readiness.needsReview ? ` · Review: ${readiness.reviewItems.join(', ')}` : '';
+    const nextFloor = WORLD_NODES.find(w => w.num === spec.worldNum + 1);
+    const doorUnlockMsg = spec.isWorldBoss
+      ? (nextFloor
+          ? `Well done! You can now take the lift up to ${nextFloor.name}!`
+          : `Well done! You've earned your Front-Page Byline & Press Pass!`)
+      : spec.stageNum === 1
+        ? `Door opened to Stage 2: Constructs!`
+        : spec.stageNum === 2
+          ? `Door opened to Stage 3: Cold-Read Fluency!`
+          : `Door opened to the Floor ${spec.worldNum} Boss's Office!`;
     sound(passedBoss ? 523 : 240, 0.16, 'triangle', passedBoss ? 1046 : 180, 0.18);
     endRound(passedBoss, {
       title: passedBoss ? `${spec.icon} ${spec.name.toUpperCase()} DEFEATED!` : `${spec.icon} ${spec.name.toUpperCase()} HELD THE DESK (${avgAcc}%)`,
       detail: passedBoss
-        ? `“${spec.defeatQuip}” · ${capturedCount} hits · ${avgAcc}% accuracy · ${wpm} WPM`
+        ? `“${spec.defeatQuip}” · ${doorUnlockMsg} (${capturedCount} hits · ${avgAcc}% · ${wpm} WPM)`
         : `Need ${BLIND_EXAM_MIN_ACC}%+ accuracy to defeat ${spec.name}${reviewNote}`,
     });
     return;
@@ -4847,7 +4889,7 @@ function openModuleLauncher() {
   const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
 
   reset();
-  $('intro-badge').textContent = isSide ? node.badge : `WORLD ${node.num} OF 5`;
+  $('intro-badge').textContent = isSide ? node.badge : `FLOOR ${node.num} OF 5`;
   $('intro-badge').className = isSide ? 'badge gold' : 'badge';
   $('intro-title').textContent = node.name.toUpperCase();
   $('intro-sub').textContent = node.sub;

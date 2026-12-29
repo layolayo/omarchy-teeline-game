@@ -406,6 +406,72 @@ export function recordSubLevelSpeedClear(progress, worldId, speedTierId, subLeve
   return { clearedCount: existing.length, allCleared, newWorldMedal };
 }
 
+// =============================================================================
+// EVOLVING PER-FLOOR BOSS & MINI-BOSS SVG EMBLEMS (#47)
+// Distinct editorial silhouette + floor palette per Floor (1-5) x Stage (1-4)
+// =============================================================================
+const FLOOR_COLOURS = {
+  1: { rim: '#f87171', fill: '#1e293b', accent: '#34d399' }, // Basement: Red-Pen & Green Eyeshade
+  2: { rim: '#fbbf24', fill: '#1e293b', accent: '#38bdf8' }, // Bullpen: Brass & Wire Cyan
+  3: { rim: '#c084fc', fill: '#1e1b2e', accent: '#f43f5e' }, // Courts: Legal Crimson & Violet
+  4: { rim: '#60a5fa', fill: '#172554', accent: '#fbbf24' }, // Westminster: Royal Blue & Gold
+  5: { rim: '#facc15', fill: '#1c1917', accent: '#fef08a' }, // Penthouse: Pure Gold & Ink
+};
+
+export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false, size = 34 } = {}) {
+  const c = FLOOR_COLOURS[worldNum] || FLOOR_COLOURS[1];
+  let glyph = '';
+  if (stageNum === 1) {
+    // Stage 1: The Typesetter (lead block -> brass gear -> wax nib -> crown nib -> gold stamp)
+    glyph = worldNum === 1
+      ? `<rect x="11" y="10" width="14" height="16" rx="2" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M14 15h8M18 15v8" stroke="${c.accent}" stroke-width="2.2" stroke-linecap="round"/>`
+      : worldNum === 2
+        ? `<circle cx="18" cy="18" r="6" fill="none" stroke="${c.rim}" stroke-width="2.2"/><path d="M18 8v3M18 25v3M8 18h3M25 18h3M11 11l2 2M23 23l2 2M25 11l-2 2M13 23l-2 2" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>`
+        : worldNum === 3
+          ? `<path d="M18 8l7 10-7 10-7-10z" fill="none" stroke="${c.rim}" stroke-width="2"/><circle cx="18" cy="18" r="2.5" fill="${c.accent}"/>`
+          : worldNum === 4
+            ? `<path d="M10 23l3-11 5 5 5-5 3 11z" fill="none" stroke="${c.rim}" stroke-width="2" stroke-linejoin="round"/><line x1="10" y1="26" x2="26" y2="26" stroke="${c.accent}" stroke-width="2"/>`
+            : `<path d="M18 7l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="none" stroke="${c.rim}" stroke-width="2" stroke-linejoin="round"/>`;
+  } else if (stageNum === 2) {
+    // Stage 2: The Sub-Editor (red pencil -> shears -> crime stamp -> dispatch box -> twin gold shears)
+    glyph = worldNum === 1
+      ? `<path d="M11 25l3-1 12-12-2-2-12 12-1 3z" fill="none" stroke="${c.rim}" stroke-width="2" stroke-linejoin="round"/><line x1="21" y1="11" x2="25" y2="15" stroke="${c.accent}" stroke-width="2"/>`
+      : worldNum === 2
+        ? `<circle cx="13" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2"/><circle cx="23" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M14.5 21.5L23 10M21.5 21.5L13 10" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>`
+        : worldNum === 3
+          ? `<rect x="10" y="20" width="16" height="5" rx="1.5" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M15 20v-4c0-3 6-3 6 0v4" fill="none" stroke="${c.accent}" stroke-width="2"/>`
+          : worldNum === 4
+            ? `<rect x="9" y="13" width="18" height="13" rx="2" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M14 13v-2a4 4 0 0 1 8 0v2" fill="none" stroke="${c.accent}" stroke-width="2"/>`
+            : `<circle cx="12" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2.2"/><circle cx="24" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2.2"/><path d="M14 21L25 8M22 21L11 8" stroke="${c.accent}" stroke-width="2.2" stroke-linecap="round"/>`;
+  } else if (stageNum === 3) {
+    // Stage 3: The Proofreader (galley loupe -> ticker lens -> scales -> monocle -> gold broadsheet loupe)
+    glyph = worldNum === 3
+      ? `<line x1="18" y1="9" x2="18" y2="26" stroke="${c.rim}" stroke-width="2"/><line x1="10" y1="13" x2="26" y2="13" stroke="${c.accent}" stroke-width="2"/><path d="M10 13l-3 6h6zM26 13l-3 6h6z" fill="none" stroke="${c.rim}" stroke-width="1.6"/>`
+      : `<circle cx="16" cy="16" r="6.5" fill="none" stroke="${c.rim}" stroke-width="2.2"/><line x1="21" y1="21" x2="27" y2="27" stroke="${c.accent}" stroke-width="2.6" stroke-linecap="round"/><path d="M13 15h6M13 18h4" stroke="${c.accent}" stroke-width="1.6" stroke-linecap="round"/>`;
+  } else {
+    // Stage 4: Floor Bosses -> Penthouse Editor-in-Chief
+    glyph = worldNum === 1
+      ? `<path d="M9 17c2-5 16-5 18 0" fill="${c.accent}" fill-opacity="0.35" stroke="${c.accent}" stroke-width="2"/><path d="M11 23l14-4" stroke="${c.rim}" stroke-width="2.6" stroke-linecap="round"/>`
+      : worldNum === 2
+        ? `<circle cx="18" cy="19" r="8" fill="none" stroke="${c.rim}" stroke-width="2.2"/><path d="M15 9h6M18 11v2M18 19v-4M18 19l3.5 2" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>`
+        : worldNum === 3
+          ? `<rect x="12" y="10" width="12" height="6" rx="1.5" transform="rotate(-25 18 13)" fill="none" stroke="${c.rim}" stroke-width="2.2"/><line x1="17" y1="16" x2="25" y2="26" stroke="${c.accent}" stroke-width="2.4" stroke-linecap="round"/><line x1="9" y1="26" x2="20" y2="26" stroke="${c.rim}" stroke-width="2"/>`
+          : worldNum === 4
+            ? `<path d="M12 22h12l-1.5-8a4.5 4.5 0 0 0-9 0z" fill="none" stroke="${c.rim}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="25" r="1.8" fill="${c.accent}"/>`
+            : `<rect x="9" y="10" width="18" height="16" rx="2" fill="none" stroke="${c.rim}" stroke-width="2.2"/><line x1="12" y1="14" x2="24" y2="14" stroke="${c.accent}" stroke-width="2.4"/><line x1="12" y1="18" x2="20" y2="18" stroke="${c.rim}" stroke-width="1.6"/><line x1="12" y1="22" x2="24" y2="22" stroke="${c.rim}" stroke-width="1.6"/>`;
+  }
+
+  const sweat = lowHp
+    ? `<path class="boss-sweat" d="M29 9c1.5 2.5 1.5 4 0 4s-1.5-1.5 0-4z" fill="#38bdf8"/><path class="boss-sweat" d="M7 11c1.2 2 1.2 3.3 0 3.3s-1.2-1.3 0-3.3z" fill="#38bdf8"/>`
+    : '';
+
+  return `<svg class="boss-emblem-svg${lowHp ? ' sweating' : ''}" width="${size}" height="${size}" viewBox="0 0 36 36" aria-hidden="true">
+    <circle cx="18" cy="18" r="16" fill="${c.fill}" stroke="${c.rim}" stroke-width="1.8" />
+    ${glyph}
+    ${sweat}
+  </svg>`;
+}
+
 export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) {
   if (!containerEl) return;
   const { wp, steps } = getWorldSubMap(worldId, getSkill, progress);
@@ -434,7 +500,10 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
         <div class="submap-bar"><i style="width:${pct}%"></i></div>
         <div class="submap-sub">${s.sub}</div>
         <div class="submap-tip" role="tooltip">
-          <div class="submap-tip-title">Stage ${s.num} · ${s.fullTitle} (${s.done}/${s.target})</div>
+          <div class="submap-tip-head">
+            ${renderBossEmblemSvg(wp.worldNum, s.num, { size: 28 })}
+            <div class="submap-tip-title">Stage ${s.num} · ${s.fullTitle} (${s.done}/${s.target})</div>
+          </div>
           <div class="submap-tip-row"><strong>Learns:</strong> ${s.learns}</div>
           <div class="submap-tip-row"><strong>To pass this stage:</strong> ${s.passReq}</div>
         </div>
@@ -452,7 +521,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
           : `Clear Stages 1–3 &amp; their Mini-Bosses to face the <strong>Floor ${wp.worldNum} Boss</strong>`;
 
   containerEl.innerHTML = `
-    <div class="submap-label">WORLD ${wp.worldNum} · ${wp.pct}%</div>
+    <div class="submap-label">FLOOR ${wp.worldNum} · ${wp.pct}%</div>
     <div class="submap-track">${cards}</div>
     <div class="submap-gate ${wp.readiness?.needsReview ? 'warn' : wp.isComplete ? 'done' : ''}">${gateMsg}</div>
   `;
@@ -480,91 +549,120 @@ function branchPath(parent, sq) {
 export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNodeId, selectedSpeedTier = 0, onSelectNode, onSelectSpeedTier }) {
   if (!containerEl) return;
 
-  const worldStates = WORLD_NODES.map(w => ({
+  const floorStates = WORLD_NODES.map(w => ({
     node: w,
     unlocked: w.isUnlocked(getSkill, progress),
     complete: w.isComplete(getSkill, progress),
   }));
 
-  // Determine the highest unlocked incomplete world (active frontier)
-  const activeWorldIdx = Math.max(0, worldStates.findIndex(ws => ws.unlocked && !ws.complete));
+  // Highest unlocked incomplete floor (active frontier)
+  const activeFloorIdx = Math.max(0, floorStates.findIndex(fs => fs.unlocked && !fs.complete));
+
+  // 5-Floor Fleet Street Newspaper Building Cross-Section (Floor 1 at bottom -> Floor 5 Penthouse at top! #47)
+  const floorRowY = { 5: 36, 4: 80, 3: 124, 2: 168, 1: 212 };
+  const liftX = 76;
 
   const svgParts = [];
-  svgParts.push(`<svg class="ink-map-svg" viewBox="0 0 720 250" role="img" aria-label="Teeline Press Ink Trail World Map">`);
+  svgParts.push(`<svg class="ink-map-svg building-map-svg" viewBox="0 0 720 264" role="img" aria-label="Fleet Street Five-Floor Newspaper Office Map">`);
 
-  // Subtle notebook ruling lines behind the ink trail
-  svgParts.push(`<g class="map-rules">`);
-  for (let y = 34; y <= 226; y += 32) {
-    svgParts.push(`<line x1="18" y1="${y}" x2="702" y2="${y}" />`);
-  }
-  svgParts.push(`</g>`);
+  // Art-Deco Fleet Street Rooftop Pediment & Building Frame
+  svgParts.push(`
+    <g class="bldg-frame">
+      <path d="M 18 26 L 360 6 L 702 26 Z" class="bldg-roof" />
+      <text x="360" y="21" text-anchor="middle" class="bldg-sign">THE DAILY PRESS · FLEET STREET</text>
+      <rect x="22" y="26" width="676" height="232" rx="8" class="bldg-shell" />
+      <rect x="54" y="30" width="44" height="224" rx="5" class="bldg-shaft" />
+    </g>
+  `);
 
-  // 1) Side-quest ink tributaries (curved gold/emerald branches — strictly gated by parent World! #34)
-  for (const sq of SIDE_QUESTS) {
-    const parent = WORLD_NODES.find(w => w.id === sq.parentId);
-    const unlocked = isNodeUnlocked(sq, getSkill, progress);
-    const cls = `trail-branch ${unlocked ? 'unlocked' : 'locked'}`;
-    svgParts.push(`<path class="${cls}" style="stroke: var(${sq.colourVar})" d="${branchPath(parent, sq)}" />`);
-  }
-
-  // 2) Main fountain-pen ink trail segments between Worlds 1 -> 5
-  for (let i = 0; i < worldStates.length - 1; i++) {
-    const a = worldStates[i];
-    const b = worldStates[i + 1];
-    const d = cubicPath(a.node, b.node);
+  // Lift shaft cable segments climbing Floor 1 -> Floor 5
+  for (let i = 0; i < floorStates.length - 1; i++) {
+    const a = floorStates[i];
+    const b = floorStates[i + 1];
+    const y1 = floorRowY[a.node.num] + 20;
+    const y2 = floorRowY[b.node.num] + 20;
     const segClass = a.complete && b.unlocked
       ? 'trail-seg done'
-      : (a.unlocked && (b.unlocked || i === activeWorldIdx))
+      : (a.unlocked && (b.unlocked || i === activeFloorIdx))
         ? 'trail-seg active'
         : 'trail-seg locked';
-    svgParts.push(`<path class="${segClass}" d="${d}" />`);
+    svgParts.push(`<line class="${segClass}" x1="${liftX}" y1="${y1}" x2="${liftX}" y2="${y2}" />`);
   }
 
-  // 3) Side-quest diamond nodes
-  for (const sq of SIDE_QUESTS) {
-    const unlocked = isNodeUnlocked(sq, getSkill, progress);
-    const selected = selectedNodeId === sq.id;
-    const cls = `map-sq ${unlocked ? 'unlocked' : 'locked'}${selected ? ' selected' : ''}`;
-    svgParts.push(`
-      <g class="${cls}" data-node="${sq.id}" tabindex="${unlocked ? '0' : '-1'}" role="button" aria-label="${sq.name}">
-        <rect x="${sq.x - 13}" y="${sq.y - 13}" width="26" height="26" rx="5"
-          transform="rotate(45 ${sq.x} ${sq.y})"
-          style="--node-col: var(${sq.colourVar})" />
-        <text class="sq-icon" x="${sq.x}" y="${sq.y + 4}" text-anchor="middle">${unlocked ? '✦' : '🔒'}</text>
-        <text class="node-lbl sq-lbl" x="${sq.x}" y="${sq.y + 27}" text-anchor="middle">${sq.shortName}</text>
-      </g>
-    `);
-  }
-
-  // 4) Main World circular ink-stamp nodes
-  for (let i = 0; i < worldStates.length; i++) {
-    const { node: w, unlocked, complete } = worldStates[i];
+  // Render Floors 5 down to 1 with Floor Boss emblems, 4-stage pips, and branching Office Side-Rooms
+  for (let i = floorStates.length - 1; i >= 0; i--) {
+    const { node: w, unlocked, complete } = floorStates[i];
+    const y = floorRowY[w.num];
+    const cy = y + 20;
     const selected = selectedNodeId === w.id;
-    const isFrontier = i === activeWorldIdx && !complete;
-    const cls = `map-world ${complete ? 'done' : unlocked ? 'unlocked' : 'locked'}${selected ? ' selected' : ''}${isFrontier ? ' frontier' : ''}`;
+    const isFrontier = i === activeFloorIdx && !complete;
+    const cls = `map-world bldg-floor ${complete ? 'done' : unlocked ? 'unlocked' : 'locked'}${selected ? ' selected' : ''}${isFrontier ? ' frontier' : ''}`;
     const wp = getWorldProgress(w.id, getSkill, progress);
+    const fb = getBossSpec(w.num, 4);
     const earnedStars = progress.worldMedals?.[w.id] || 0;
     const starText = earnedStars > 0 ? '★'.repeat(earnedStars) : '';
-    const badgeText = complete ? '✓' : unlocked ? `${w.num}` : '🔒';
+    const liftBadge = complete ? '✓' : unlocked ? `F${w.num}` : '🔒';
+
+    // Subtle floor divider slab
+    if (w.num > 1) {
+      svgParts.push(`<line x1="26" y1="${y + 42}" x2="694" y2="${y + 42}" class="bldg-slab" />`);
+    }
+
+    // 4 stage pip indicators (Signs, Constructs, Fluency, Floor Boss)
+    const stageDoneFlags = [
+      wp.doneSigns >= wp.neededSigns && wp.miniCleared.includes(1),
+      wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2),
+      wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3),
+      wp.bossDefeated,
+    ];
+    const pips = stageDoneFlags.map((done, pIdx) => {
+      const px = 376 + pIdx * 14;
+      return `<circle cx="${px}" cy="${cy + 7}" r="4" class="bldg-pip${done ? ' done' : ''}" />`;
+    }).join('');
+
     svgParts.push(`
-      <g class="${cls}" data-node="${w.id}" tabindex="${unlocked ? '0' : '-1'}" role="button" aria-label="World ${w.num}: ${w.name}">
-        ${selected || isFrontier ? `<circle class="node-pulse" cx="${w.x}" cy="${w.y}" r="26" />` : ''}
-        <circle class="node-ring" cx="${w.x}" cy="${w.y}" r="21" />
-        <text class="node-num" x="${w.x}" y="${w.y + 5}" text-anchor="middle">${badgeText}</text>
-        <text class="node-lbl" x="${w.x}" y="${w.y + 36}" text-anchor="middle">${w.shortName}</text>
-        <text class="node-sub" x="${w.x}" y="${w.y + 49}" text-anchor="middle">${wp.doneSigns}S · ${wp.doneWords}W</text>
-        ${starText ? `<text class="node-stars" x="${w.x}" y="${w.y - 26}" text-anchor="middle">${starText}</text>` : ''}
+      <g class="${cls}" data-node="${w.id}" tabindex="${unlocked ? '0' : '-1'}" role="button" aria-label="${w.name}">
+        <circle class="node-ring" cx="${liftX}" cy="${cy}" r="14" />
+        <text class="node-num" style="font-size:11px" x="${liftX}" y="${cy + 4}" text-anchor="middle">${liftBadge}</text>
+        <rect class="bldg-room" x="114" y="${y + 2}" width="346" height="36" rx="7" />
+        <text class="bldg-floor-title" x="128" y="${y + 17}">${w.name}</text>
+        <text class="bldg-floor-sub" x="128" y="${y + 31}">${fb.icon} ${fb.name} (${fb.hp} HP) · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneConstructs}/${wp.neededConstructs}C</text>
+        ${pips}
+        <text class="bldg-floor-pct" x="448" y="${y + 17}" text-anchor="end">${starText ? `${starText} ` : ''}${wp.pct}%</text>
       </g>
     `);
+
+    // Branching Office Side-Room on this floor (if any)
+    const sq = SIDE_QUESTS.find(s => s.parentId === w.id);
+    if (sq) {
+      const sqUnlocked = isNodeUnlocked(sq, getSkill, progress);
+      const sqSelected = selectedNodeId === sq.id;
+      const sqCls = `map-sq bldg-side ${sqUnlocked ? 'unlocked' : 'locked'}${sqSelected ? ' selected' : ''}`;
+      svgParts.push(`<line class="trail-branch ${sqUnlocked ? 'unlocked' : 'locked'}" style="stroke: var(${sq.colourVar})" x1="460" y1="${cy}" x2="490" y2="${cy}" />`);
+      svgParts.push(`
+        <g class="${sqCls}" data-node="${sq.id}" tabindex="${sqUnlocked ? '0' : '-1'}" role="button" aria-label="${sq.name}">
+          <rect class="bldg-side-room" x="490" y="${y + 5}" width="194" height="30" rx="7" style="--node-col: var(${sq.colourVar})" />
+          <text class="sq-icon" x="506" y="${cy + 4}" text-anchor="middle">${sqUnlocked ? '✦' : '🔒'}</text>
+          <text class="bldg-side-title" x="520" y="${cy + 4}">${sq.shortName}</text>
+        </g>
+      `);
+    } else {
+      svgParts.push(`
+        <g class="bldg-decor">
+          <rect x="490" y="${y + 8}" width="194" height="24" rx="6" class="bldg-plaque" />
+          <text x="587" y="${cy + 4}" text-anchor="middle" class="bldg-plaque-txt">WESTMINSTER ARCHIVE</text>
+        </g>
+      `);
+    }
   }
 
   svgParts.push(`</svg>`);
 
-  // Inspector bar directly underneath showing the currently selected World, Side-Quest, or Newsroom Beat (#29, #33)
+  // Inspector bar directly underneath showing the currently selected Floor, Side-Room, or Newsroom Beat
   const sel = getMapNodeById(selectedNodeId);
   const isSideQuest = SIDE_QUESTS.some(sq => sq.id === sel.id) || SPECIALIST_BEATS.some(b => b.id === sel.id);
-  const selBadge = isSideQuest ? sel.badge : `WORLD ${sel.num} OF 5`;
-  const selTitle = isSideQuest ? sel.name : `World ${sel.num}: ${sel.name}`;
+  const selBadge = isSideQuest ? sel.badge : `FLOOR ${sel.num} OF 5`;
+  const selTitle = isSideQuest ? sel.name : sel.name;
   const selLocked = !isNodeUnlocked(sel, getSkill, progress);
   const bestStars = !isSideQuest ? (progress.worldMedals?.[sel.id] || 0) : 0;
   const maxUnlockedSpeed = !isSideQuest ? getMaxUnlockedSpeedTier(sel.id, getSkill, progress) : 0;
@@ -579,8 +677,8 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
           const active = effectiveSpeedTier === t.id;
           const prevTier = t.id > 0 ? SPEED_TIERS[t.id - 1] : null;
           const lockHint = t.id <= 1
-            ? `Pass World ${sel.num} in Studio first to unlock ${t.short}`
-            : `Clear all 4 stages of World ${sel.num} at ${prevTier ? prevTier.short : 'previous tier'} first`;
+            ? `Clear Floor ${sel.num} Boss in Studio first to unlock ${t.short}`
+            : `Clear all 4 stages of Floor ${sel.num} at ${prevTier ? prevTier.short : 'previous tier'} first`;
           const tip = unlockedSpeed
             ? (t.timed ? `Timed ${t.speedMult}× wire · Clear all 4 stages at ${t.minAcc}%+ accuracy (${clearedCount}/4 done)` : 'Untimed form practice')
             : lockHint;
@@ -611,7 +709,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
         <strong class="mi-title">${selTitle}</strong>
         <span class="mi-sub">${sel.sub}</span>
       </div>
-      ${selLocked ? '<span class="badge warn">LOCKED · FINISH PREVIOUS WORLD</span>' : speedButtons}
+      ${selLocked ? '<span class="badge warn">LOCKED · DEFEAT PREVIOUS FLOOR BOSS</span>' : speedButtons}
     </div>
   `;
 
