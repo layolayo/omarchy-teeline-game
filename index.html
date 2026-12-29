@@ -366,6 +366,12 @@
     stroke-width: 2.5; transition: transform 0.15s, stroke 0.15s, fill 0.15s;
   }
   .map-world.unlocked .node-ring { stroke: var(--accent); }
+  .map-world.unlocked:hover .node-ring, .map-world.done:hover .node-ring {
+    stroke: var(--yellow); stroke-width: 3.5;
+    fill: color-mix(in srgb, var(--accent) 28%, var(--background));
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--yellow) 55%, transparent));
+  }
+  .map-world.unlocked:hover .node-lbl, .map-world.done:hover .node-lbl { fill: var(--yellow); }
   .map-world.done .node-ring { stroke: var(--green); fill: color-mix(in srgb, var(--green) 22%, var(--background)); }
   .map-world.selected .node-ring { stroke: var(--yellow); stroke-width: 3.5; fill: color-mix(in srgb, var(--accent) 26%, var(--background)); }
   .map-world .node-pulse {
@@ -382,8 +388,14 @@
   .map-sq.locked { cursor: not-allowed; opacity: 0.36; }
   .map-sq rect {
     fill: color-mix(in srgb, var(--node-col) 16%, var(--background));
-    stroke: var(--node-col); stroke-width: 2;
+    stroke: var(--node-col); stroke-width: 2; transition: fill 0.15s, stroke-width 0.15s, filter 0.15s;
   }
+  .map-sq.unlocked:hover rect {
+    stroke-width: 3.4;
+    fill: color-mix(in srgb, var(--node-col) 34%, var(--background));
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--node-col) 65%, transparent));
+  }
+  .map-sq.unlocked:hover .sq-lbl { fill: var(--foreground); }
   .map-sq.selected rect { stroke-width: 3.2; fill: color-mix(in srgb, var(--node-col) 30%, var(--background)); }
   .map-sq .sq-icon { fill: var(--foreground); font-size: 11px; font-weight: 900; pointer-events: none; }
   .map-sq .sq-lbl { fill: color-mix(in srgb, var(--foreground) 80%, var(--background)); font-size: 10px; font-weight: 800; pointer-events: none; }
@@ -527,8 +539,12 @@
 
 <div id="paused" class="screen"><div>
   <h1>PAUSED</h1>
-  <p>Press <span class="key">Esc</span> to resume</p>
-  <p class="leave">Press <span class="key">Q</span> to go back to Game Vibes</p>
+  <p>Press <span class="key">Esc</span> to resume · <span class="key">W</span> for World Map</p>
+  <div class="title-actions" style="margin-top:14px">
+    <button id="btn-resume" class="primary-btn" type="button">Resume (Esc)</button>
+    <button id="btn-pause-map" class="tool-btn" type="button">World Map (W)</button>
+  </div>
+  <p class="leave" style="margin-top:10px">Press <span class="key">Q</span> to go back to Game Vibes</p>
 </div></div>
 
 <div id="over" class="screen"><div>
@@ -537,7 +553,7 @@
   <p id="over-best" class="key"></p>
   <div class="title-actions">
     <button id="btn-again" class="primary-btn" type="button">Next Shift (Space)</button>
-    <button id="btn-menu" class="tool-btn" type="button">Pick Edition</button>
+    <button id="btn-menu" class="tool-btn" type="button">World Map</button>
   </div>
 </div></div>
 
@@ -1550,6 +1566,8 @@ function build() {
     sound(640, 0.06, 'triangle', 760, 0.08);
   });
   $('btn-reset-save').addEventListener('click', () => clearProgress());
+  $('btn-resume').addEventListener('click', () => { if (state === 'paused') show('playing'); });
+  $('btn-pause-map').addEventListener('click', () => { if (state === 'paused') { renderStageGrid(); show('title'); } });
   $('btn-again').addEventListener('click', () => { if (state === 'over' || state === 'won') startRound(); });
   $('btn-menu').addEventListener('click', () => { if (state === 'over' || state === 'won') { renderStageGrid(); show('title'); } });
   $('btn-director').addEventListener('click', () => {
@@ -1584,12 +1602,14 @@ function updatePaceButtons() {
 }
 
 function selectMapNode(node) {
+  const alreadySelected = progress.selectedNodeId === node.id;
   progress.selectedNodeId = node.id;
   progress.selectedStage = node.stageIdx;
   activeSideQuest = SIDE_QUESTS.some(sq => sq.id === node.id) ? node.kind : null;
   saveProgress();
   renderStageGrid();
   sound(540 + (node.num || 3) * 40, 0.06, 'triangle', 640 + (node.num || 3) * 40, 0.08);
+  if (alreadySelected && state === 'title') startRound();
 }
 
 function renderStageGrid() {
@@ -4306,6 +4326,7 @@ function frame() {
     if (!kept && (wasPressed('action') || wasClicked(0))) startRound();
   } else if (state === 'paused') {
     if (wasPressed('pause')) show('playing');
+    else if (_pressed.has('KeyW')) { renderStageGrid(); show('title'); }
     else if (wasPressed('leave') && history.length > 1) history.back();
   } else if (wasPressed('pause')) {
     show('paused');
