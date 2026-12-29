@@ -5,6 +5,7 @@
 // =============================================================================
 
 import { CURRICULUM, OUTLINES, SIGN_ORDER, READ_PASSAGES, BRIEF_MIN_REPS, UNLOCK_REPS } from './curriculum.js';
+import { generateDynamicPassages } from './sentence-generator.js';
 
 // FSRS-4.5 power-law forgetting curve: R(t, S) = (1 + t / (9 * S))^-1
 export const FSRS_DECAY_FACTOR = 9;
@@ -557,10 +558,13 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
   }
 
   if (stageNum === 3) {
-    // Stage 3 Sign-Off (The Proofreader): pure cold-read passages + words with accurate word counts!
+    // Stage 3 Sign-Off (The Proofreader): pure cold-read passages (curated + procedural!) + words with accurate word counts!
     const unlockedCount = worldNum === 1 ? 6 : worldNum === 2 ? 13 : worldNum === 3 ? 21 : 30;
-    const signSet = new Set(SIGN_ORDER.slice(0, unlockedCount));
-    const passages = READ_PASSAGES.filter(p => p.reqs.every(r => signSet.has(r)));
+    const floorSigns = SIGN_ORDER.slice(0, unlockedCount);
+    const signSet = new Set(floorSigns);
+    const curatedPassages = READ_PASSAGES.filter(p => p.reqs.every(r => signSet.has(r)));
+    const dynPassages = generateDynamicPassages(floorSigns, { maxPerKind: 16, seed: Date.now() & 0xffff }).readPassages;
+    const passages = shuffleNoRepeat([...curatedPassages, ...dynPassages]);
     const items = [];
     for (let i = 0; i < Math.min(passages.length, count); i++) {
       const p = passages[i];

@@ -5,7 +5,8 @@
 // =============================================================================
 
 import assert from 'node:assert/strict';
-import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE, isSameTeelineOutline, getHomographWords } from '../curriculum.js';
+import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE, isSameTeelineOutline, getHomographWords, SIGN_ORDER } from '../curriculum.js';
+import { generateDynamicPassages } from '../sentence-generator.js';
 import {
   WORLD_NODES,
   getWorldProgress,
@@ -573,6 +574,23 @@ test('Typesetter Tray, Headline Cloze, STOP PRESS briefs & FSRS Sub-Game Selecto
   assert.equal(selectSubGameForItem('P1', { officeNum: 3, worldNum: 3, speedTierId: 0, isPassage: true, mem: { read: { reps: 2, stability: 4 } }, shiftIndex: 8, shiftTotal: 18 }).subGame, 'red_pen');
   assert.equal(selectSubGameForItem('HAT', { officeNum: 3, worldNum: 3, speedTierId: 0, isPassage: false, hasHomographFamily: true, mem: { read: { reps: 2, stability: 4 } }, shiftIndex: 8, shiftTotal: 18 }).subGame, 'headline_cloze');
   assert.equal(selectSubGameForItem('REPORT', { officeNum: 2, worldNum: 2, speedTierId: 0, reps: 0 }).subGame, 'blue_pencil');
+});
+
+test('Procedural Fleet Street sentence generator scales cleanly from Floor 1 to full 30 signs', () => {
+  const f1 = generateDynamicPassages(SIGN_ORDER.slice(0, 6), { maxPerKind: 25, seed: 42 });
+  assert.ok(f1.readPassages.length >= 15, `Floor 1 should generate 15+ fresh passages (got ${f1.readPassages.length})`);
+  assert.ok(f1.writePhrases.length >= 15, `Floor 1 should generate 15+ fresh write phrases (got ${f1.writePhrases.length})`);
+
+  const full = generateDynamicPassages(SIGN_ORDER, { maxPerKind: 36, seed: 42 });
+  assert.ok(full.readPassages.length >= 90, `Full 30 signs should generate 90+ distinct passages (got ${full.readPassages.length})`);
+  // Every single generated outline must exist in OUTLINES and have valid distractors
+  for (const p of full.readPassages) {
+    assert.ok(p.outlines.every(id => !!OUTLINES[id]?.strokes?.length), `Missing outline in generated passage "${p.text}"`);
+    assert.ok(Array.isArray(p.distractors) && p.distractors.length >= 3, `Generated passage "${p.text}" must have 3 distractors`);
+  }
+  for (const wp of full.writePhrases) {
+    assert.ok(wp.outlines.every(id => id === '/' || !!OUTLINES[id]?.strokes?.length), `Missing outline in generated write phrase "${wp.text}"`);
+  }
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

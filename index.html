@@ -1466,6 +1466,7 @@ import {
   buildHeadlineCloze,
   pickStopPressBriefs,
 } from './engine.js';
+import { generateDynamicPassages } from './sentence-generator.js';
 import {
   WORLD_NODES,
   SIDE_QUESTS,
@@ -7695,7 +7696,9 @@ reset();
     }
     return a;
   };
-  const qaSamplePassages = qaShuffle(READ_PASSAGES.filter(x => x.outlines.length >= 2));
+  const qaDyn = generateDynamicPassages(SIGN_ORDER, { maxPerKind: 36, seed: Date.now() & 0xffff });
+  const qaSamplePassages = qaShuffle([...READ_PASSAGES, ...qaDyn.readPassages].filter(x => x.outlines.length >= 2));
+  const qaSampleWritePhrases = qaShuffle([...WRITE_PHRASES, ...qaDyn.writePhrases].filter(x => x.outlines.length >= 3));
   const qaSampleWords = qaShuffle(CURRICULUM.wordIds.slice(0, 60));
   const ensureSampleReadCard = (asPassage = false, offset = 0) => {
     const p = qaSamplePassages[offset % qaSamplePassages.length] || READ_PASSAGES[0];
@@ -7720,12 +7723,11 @@ reset();
   } else if (qaMode === 'notebook_relay') {
     progress.selectedNodeId = 'w2'; activeRoomNum = 2; activeBossSpec = null;
     reset();
-    const relayPhrases = WRITE_PHRASES.filter(p => p.outlines.length >= 3);
-    const srcPhrases = relayPhrases.length ? relayPhrases : WRITE_PHRASES;
+    const srcPhrases = qaSampleWritePhrases.length ? qaSampleWritePhrases : WRITE_PHRASES;
     for (const b of wireBlocks) disposeWireBlock(b);
     wireBlocks = [];
     upcomingQueue = [];
-    srcPhrases.slice(0, 6).forEach((wp, i) => {
+    srcPhrases.slice(0, 12).forEach((wp, i) => {
       const c = makeWritePhraseCard(wp);
       if (i < 3) spawnWireBlock(c, 1.2 + i * 2.1);
       else upcomingQueue.push(c);

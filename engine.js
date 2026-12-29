@@ -16,6 +16,7 @@ import {
   WORD_READY_REPS,
   DISJOIN_STEP_REPS,
 } from './curriculum.js';
+import { generateDynamicPassages } from './sentence-generator.js';
 
 const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
@@ -266,10 +267,23 @@ export const WRITE_PAIR_UNLOCK_WORDS = 4;
 export const WRITE_CLAUSE_UNLOCK_PAIRS = 6;
 export const WRITE_SENTENCE_UNLOCK_CLAUSES = 6;
 
+const _dynPassageCache = new Map();
+function getCachedDynamicPassages(signs) {
+  const key = [...signs].sort().join(',');
+  if (!_dynPassageCache.has(key)) {
+    _dynPassageCache.set(key, generateDynamicPassages(signs, { maxPerKind: 36, seed: 1337 }));
+  }
+  return _dynPassageCache.get(key);
+}
+
 export function computeReadyPassages(signs, { readModeOnly = false, readStats = {}, getSkill }) {
   const minOutlineReps = readModeOnly ? 1 : 2;
   const rs = { singles: 0, pairs: 0, statements: 0, sentences: 0, ...readStats };
-  const ready = getUnlockedPassages(signs).filter(p => {
+  const curated = getUnlockedPassages(signs);
+  const dynamic = getCachedDynamicPassages(signs).readPassages;
+  const seenTxt = new Set(curated.map(p => p.text.toLowerCase()));
+  const combined = [...curated, ...dynamic.filter(p => !seenTxt.has(p.text.toLowerCase()))];
+  const ready = combined.filter(p => {
     if (!p.outlines.every(oid => getSkill(oid).reps >= minOutlineReps)) return false;
     if (p.kind === 'pair' && rs.singles < READ_PAIR_UNLOCK_SINGLES) return false;
     if (p.kind === 'statement' && (rs.singles < READ_PAIR_UNLOCK_SINGLES || rs.pairs < READ_STATEMENT_UNLOCK_PAIRS)) return false;
@@ -288,7 +302,11 @@ export function computeReadyWritePhrases(signs, { readModeOnly = false, writePhr
   const ws = { pairs: 0, clauses: 0, sentences: 0, ...writePhraseStats };
   const provenWords = CURRICULUM.wordIds.filter(w => getSkill(w).reps >= 2).length;
   if (provenWords < WRITE_PAIR_UNLOCK_WORDS) return [];
-  const ready = getUnlockedWritePhrases(signs).filter(p => {
+  const curated = getUnlockedWritePhrases(signs);
+  const dynamic = getCachedDynamicPassages(signs).writePhrases;
+  const seenTxt = new Set(curated.map(p => p.text.toLowerCase()));
+  const combined = [...curated, ...dynamic.filter(p => !seenTxt.has(p.text.toLowerCase()))];
+  const ready = combined.filter(p => {
     if (!p.outlines.every(oid => oid === '/' || getSkill(oid).reps >= 2)) return false;
     if (p.kind === 'clause' && ws.pairs < WRITE_CLAUSE_UNLOCK_PAIRS) return false;
     if (p.kind === 'sentence' && (ws.pairs < WRITE_CLAUSE_UNLOCK_PAIRS || ws.clauses < WRITE_SENTENCE_UNLOCK_CLAUSES)) return false;
