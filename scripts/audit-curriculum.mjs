@@ -20,6 +20,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 const outDir = path.join(repoRoot, 'curriculum');
 
+// Hydrate extended 9,000-word shard so the audit validates all 12,000+ outlines (#31)
+await CURRICULUM.loadExtended();
+
 const TIER_LABELS = {
   1: 'Tier 1 · Continuous Joins',
   2: 'Tier 2 · Vowel Indicators & Curves',

@@ -142,7 +142,7 @@ export const SIDE_QUESTS = [
     badge: 'SIDE-QUEST · ARCADE',
     name: '100 WPM Press Wire',
     shortName: '100 WPM Wire',
-    sub: 'Endless timed speed-run across all 30 signs & 4,057 outlines',
+    sub: 'Endless timed speed-run across all 30 signs & 12,000+ outlines',
     stageIdx: 5,
     x: 618, y: 46,
     colourVar: '--red',
@@ -150,8 +150,16 @@ export const SIDE_QUESTS = [
   },
 ];
 
+// Specialist Newsroom Beat Side-Quests branching off World 5 (#33)
+export const SPECIALIST_BEATS = [
+  { id: 'beat_court',    domain: 'court',    kind: 'beat_court',    badge: 'NEWSROOM BEAT · COURT',    name: 'Court & Law Beat',        shortName: 'Court & Law',    sub: 'Magistrate, defendant, verdict, prosecution, custody & distinguishing pairs', stageIdx: 5 },
+  { id: 'beat_council',  domain: 'council',  kind: 'beat_council',  badge: 'NEWSROOM BEAT · COUNCIL',  name: 'Council & Parliament',    shortName: 'Council',        sub: 'Committee, parliament, minister, budget, election & civic reporting',        stageIdx: 5 },
+  { id: 'beat_business', domain: 'business', kind: 'beat_business', badge: 'NEWSROOM BEAT · BUSINESS', name: 'Business & Finance',      shortName: 'Business',       sub: 'Account, company, profit, revenue, merger, audit & corporate briefs',        stageIdx: 5 },
+  { id: 'beat_science',  domain: 'science',  kind: 'beat_science',  badge: 'NEWSROOM BEAT · SCIENCE',  name: 'Science, Tech & Sport',   shortName: 'Science & Sport',sub: 'Climate, energy, virus, radar, stadium, league & championship vocabulary',   stageIdx: 5 },
+];
+
 export function getAllMapNodes() {
-  return [...WORLD_NODES, ...SIDE_QUESTS];
+  return [...WORLD_NODES, ...SIDE_QUESTS, ...SPECIALIST_BEATS];
 }
 
 export function getMapNodeById(id) {
@@ -251,12 +259,12 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
 
   svgParts.push(`</svg>`);
 
-  // Inspector bar directly underneath showing the currently selected World or Side-Quest + Speed Tier selector (#29)
+  // Inspector bar directly underneath showing the currently selected World, Side-Quest, or Newsroom Beat (#29, #33)
   const sel = getMapNodeById(selectedNodeId);
-  const isSideQuest = SIDE_QUESTS.some(sq => sq.id === sel.id);
+  const isSideQuest = SIDE_QUESTS.some(sq => sq.id === sel.id) || SPECIALIST_BEATS.some(b => b.id === sel.id);
   const selBadge = isSideQuest ? sel.badge : `WORLD ${sel.num} OF 5`;
   const selTitle = isSideQuest ? sel.name : `World ${sel.num}: ${sel.name}`;
-  const selLocked = !sel.isUnlocked(getSkill, progress);
+  const selLocked = typeof sel.isUnlocked === 'function' ? !sel.isUnlocked(getSkill, progress) : false;
   const bestStars = !isSideQuest ? (progress.worldMedals?.[sel.id] || 0) : 0;
 
   const speedButtons = (!isSideQuest && !selLocked)
@@ -269,8 +277,18 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       </div>`
     : '';
 
+  const beatsStrip = `
+    <div class="beats-strip" role="group" aria-label="Specialist Newsroom Beats">
+      <span class="beats-lbl">NEWSROOM BEATS (12K):</span>
+      ${SPECIALIST_BEATS.map(b =>
+        `<button type="button" class="beat-pill${selectedNodeId === b.id ? ' active' : ''}" data-node="${b.id}">${b.shortName}</button>`
+      ).join('')}
+    </div>
+  `;
+
   containerEl.innerHTML = `
     ${svgParts.join('')}
+    ${beatsStrip}
     <div class="map-inspector">
       <div class="mi-left">
         <span class="badge${isSideQuest ? ' gold' : ''}">${selBadge}</span>
@@ -291,7 +309,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   containerEl.querySelectorAll('[data-node]').forEach(el => {
     const nid = el.getAttribute('data-node');
     const node = getMapNodeById(nid);
-    const unlocked = node.isUnlocked(getSkill, progress);
+    const unlocked = typeof node.isUnlocked === 'function' ? node.isUnlocked(getSkill, progress) : true;
     if (!unlocked) return;
     el.addEventListener('click', () => onSelectNode(node));
     el.addEventListener('keydown', ev => {
@@ -335,6 +353,12 @@ export function buildSideQuestQueue(sideQuestKind, unlockedSigns, getSkill) {
       if (ids.length >= 16) break;
     }
     return ids;
+  }
+  if (sideQuestKind && sideQuestKind.startsWith('beat_')) {
+    const dom = sideQuestKind.slice(5);
+    const domWords = CURRICULUM.getDomainWords(dom);
+    const tag = dom.toUpperCase();
+    return domWords.slice(0, 24).map(w => ({ id: w.id, phraseTag: `${tag} BEAT` }));
   }
   return [];
 }

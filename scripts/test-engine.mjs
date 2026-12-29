@@ -170,4 +170,23 @@ test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL,
   }
 });
 
+// 6) 12,000-Word Sharded Lexicon (#30, #31), Distinguishing Outlines (#32), & Newsroom Beats (#33)
+test('Distinguishing outlines (ACCEPT/EXCEPT, ADAPT/ADOPT, AFFECT/EFFECT, FORM/FROM, COUNCIL/COUNSEL, QUIET/QUITE) are distinct (#32)', () => {
+  assert.notEqual(OUTLINES.ACCEPT.equivKey, OUTLINES.EXCEPT.equivKey);
+  assert.notEqual(OUTLINES.ADAPT.equivKey, OUTLINES.ADOPT.equivKey);
+  assert.notEqual(OUTLINES.AFFECT.equivKey, OUTLINES.EFFECT.equivKey);
+  assert.notEqual(OUTLINES.FORM.equivKey, OUTLINES.FROM.equivKey);
+  assert.notEqual(OUTLINES.COUNCIL.equivKey, OUTLINES.COUNSEL.equivKey);
+  assert.notEqual(OUTLINES.QUIET.equivKey, OUTLINES.QUITE.equivKey);
+});
+
+const totalAfterExt = await CURRICULUM.loadExtended();
+test('Sharded extended lexicon hydrates cleanly to 12,000+ outlines with domain beats (#30, #31, #33)', () => {
+  assert.ok(totalAfterExt >= 12000, `Expected 12,000+ outlines, got ${totalAfterExt}`);
+  for (const dom of ['court', 'council', 'business', 'science']) {
+    const list = CURRICULUM.getDomainWords(dom);
+    assert.ok(list.length >= 15, `Expected 15+ words for ${dom} beat, got ${list.length}`);
+  }
+});
+
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

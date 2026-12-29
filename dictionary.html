@@ -201,10 +201,17 @@
 import { CURRICULUM, SIGN_ORDER, getHomographWords, previewRuleOutline } from './curriculum.js';
 
 const beat1Set = new Set(SIGN_ORDER.slice(0, 6));
-const allEntries = CURRICULUM.entries;
-const verifiedCount = allEntries.filter(e => e.verified).length;
-document.getElementById('summary-line').textContent =
-  `${allEntries.length.toLocaleString()} frequency-ranked outlines (${CURRICULUM.signs.length} signs · ${CURRICULUM.words.length.toLocaleString()} words) · ${verifiedCount.toLocaleString()} verified`;
+let allEntries = CURRICULUM.entries;
+
+function updateSummaryLine() {
+  allEntries = CURRICULUM.entries;
+  const verifiedCount = allEntries.filter(e => e.verified).length;
+  document.getElementById('summary-line').textContent =
+    `${allEntries.length.toLocaleString()} frequency-ranked outlines (${CURRICULUM.signs.length} signs · ${CURRICULUM.words.length.toLocaleString()} words) · ${verifiedCount.toLocaleString()} verified`;
+}
+updateSummaryLine();
+// Lazy-hydrate the full 12,000-word extended lexicon cleanly in the background (#31)
+CURRICULUM.loadExtended().then(() => { updateSummaryLine(); if (searchQuery || activeFilter) render(); });
 
 let activeFilter = null; // null = clean search-first landing state (#18)
 let searchQuery = '';

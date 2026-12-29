@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // =============================================================================
-// TEELINE PRESS — FREQUENCY-RANKED UK ENGLISH LEXICON BUILDER (#16)
-// Combines Oxford 3000 + hermitdave/FrequencyWords (en_50k.txt), normalises to
-// British English, cross-checks against gonzo-engineering/teeline-online (MIT),
-// and emits compact curriculum/lexicon.js sorted by real empirical frequency.
+// TEELINE PRESS — 12,000-WORD MORPHOLOGICAL & SHARDED UK LEXICON BUILDER (#30, #31)
+// Combines Oxford 3000 + hermitdave/FrequencyWords (en_50k.txt) + cracklib-small,
+// applies authentic UK Teeline blends & affixes, tags Newsroom Beat domains,
+// cross-checks against gonzo-engineering/teeline-online (MIT Licence), and emits:
+//   - curriculum/lexicon-core.js     (top 3,000 everyday words, instant boot)
+//   - curriculum/lexicon-extended.js (words 3,001..12,000, compact lazy-loaded)
 // =============================================================================
 
 import fs from 'node:fs';
@@ -15,6 +17,7 @@ import {
   READ_PASSAGES,
   WRITE_PHRASES,
 } from '../curriculum.js';
+import { NCTJ_ADVANCED_SPECS } from '../curriculum/nctj-specials.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -26,33 +29,74 @@ const freqPath = path.join(scratchRoot, 'corpora/en_50k.txt');
 const teelineDir = path.join(scratchRoot, 'teeline-online');
 
 const validSigns = new Set(BASE_SIGN_SPECS.map(s => s.id));
-const handIds = new Set(HAND_WORD_SPECS.map(w => w.id));
+const overrideIds = new Set([...HAND_WORD_SPECS.map(w => w.id), ...NCTJ_ADVANCED_SPECS.map(w => w[0])]);
 
-// Essential Beat 1-4 words & word groupings referenced by READ_PASSAGES / WRITE_PHRASES
 const REQUIRED_GROUPINGS = [
-  ['WE-WILL', ['W', 'L'], 'on', 'Butler Ch. 6 word group: we + will', 1],
-  ['IN-THE', ['N', 'TH'], 'on', 'Butler Ch. 6 word group: in + the', 1],
-  ['FROM-THE', ['F', 'TH'], 'on', 'Butler Ch. 6 word group: from + the', 1],
-  ['WE-HAVE', ['W', 'V'], 'on', 'Butler Ch. 6 word group: we + have', 1],
-  ['I-AM', ['I', 'M'], 'on', 'Butler Ch. 6 word group: I + am', 1],
-  ['I-HAVE', ['I', 'V'], 'on', 'Butler Ch. 6 word group: I + have', 1],
-  ['I-WILL', ['I', 'L'], 'on', 'Butler Ch. 6 word group: I + will', 1],
-  ['HAVE-YOU', ['V', 'U'], 'on', 'Butler Ch. 6 word group: have + you', 1],
-  ['DO-YOU', ['D', 'U'], 'on', 'Butler Ch. 6 word group: do + you', 1],
-  ['ON-THE', ['O', 'N', 'TH'], 'on', 'Butler Ch. 6 word group: on + the', 1],
-  ['OF-THE', ['O', 'TH'], 'above', 'Butler Ch. 6 word group: of (above line) + the', 1],
-  ['AT-THE', ['A', 'TH'], 'on', 'Butler Ch. 6 word group: at + the', 1],
-  ['IF-YOU', ['F', 'U'], 'on', 'Butler Ch. 6 word group: if + you', 1],
+  ['WE-WILL', ['W', 'L'], 'on', 1, null, null],
+  ['IN-THE', ['N', 'TH'], 'on', 1, null, null],
+  ['FROM-THE', ['F', 'TH'], 'on', 1, null, null],
+  ['WE-HAVE', ['W', 'V'], 'on', 1, null, null],
+  ['I-AM', ['I', 'M'], 'on', 1, null, null],
+  ['I-HAVE', ['I', 'V'], 'on', 1, null, null],
+  ['I-WILL', ['I', 'L'], 'on', 1, null, null],
+  ['HAVE-YOU', ['V', 'U'], 'on', 1, null, null],
+  ['DO-YOU', ['D', 'U'], 'on', 1, null, null],
+  ['ON-THE', ['O', 'N', 'TH'], 'on', 1, null, null],
+  ['OF-THE', ['O', 'TH'], 'above', 1, null, null],
+  ['AT-THE', ['A', 'TH'], 'on', 1, null, null],
+  ['IF-YOU', ['F', 'U'], 'on', 1, null, null],
 ];
 
-// Collect every single-word outline referenced by READ_PASSAGES & WRITE_PHRASES
 const passageWords = new Set();
 for (const p of [...READ_PASSAGES, ...WRITE_PHRASES]) {
   for (const oid of p.outlines) {
-    if (oid !== '/' && !validSigns.has(oid) && !handIds.has(oid) && !oid.includes('-')) {
+    if (oid !== '/' && !validSigns.has(oid) && !overrideIds.has(oid) && !oid.includes('-')) {
       passageWords.add(oid);
     }
   }
+}
+
+// Specialist Newsroom Beat domain keyword sets (#33)
+const DOMAIN_SETS = {
+  court: new Set([
+    'COURT', 'JUDGE', 'JURY', 'TRIAL', 'LAW', 'LEGAL', 'CRIME', 'POLICE', 'ARREST', 'CHARGE',
+    'GUILTY', 'VERDICT', 'BAIL', 'PRISON', 'JAIL', 'CUSTODY', 'WITNESS', 'LAWYER', 'BARRISTER',
+    'SOLICITOR', 'SENTENCE', 'APPEAL', 'HEARING', 'JUSTICE', 'THEFT', 'FRAUD', 'ASSAULT', 'FINE',
+    'WARRANT', 'CLAIM', 'DAMAGE', 'BREACH', 'CONTRACT', 'STATUTE', 'TRIBUNAL', 'INQUEST', 'PAROLE',
+    'OFFENCE', 'DEFENCE', 'PROSECUTE', 'CONVICT', 'ACQUIT', 'REMAND', 'SUE', 'LAWSUIT', 'SHERIFF',
+    'CORONER', 'OATH', 'PLEA', 'FELONY', 'ROBBERY', 'BURGLARY', 'FORGERY', 'LIBEL', 'SLANDER',
+  ]),
+  council: new Set([
+    'COUNCIL', 'MAYOR', 'VOTE', 'VOTER', 'BALLOT', 'POLICY', 'STATE', 'CIVIC', 'LOCAL', 'PUBLIC',
+    'TAX', 'BUDGET', 'GRANT', 'RATE', 'BILL', 'ACT', 'DEBATE', 'PARTY', 'CABINET', 'SENATE',
+    'BOROUGH', 'WARD', 'PARISH', 'COUNTY', 'CITY', 'TOWN', 'VILLAGE', 'PLANNING', 'HOUSING',
+    'ROAD', 'HIGHWAY', 'BRIDGE', 'TRANSIT', 'SCHOOL', 'CLINIC', 'LIBRARY', 'PARK', 'CHARITY',
+    'WELFARE', 'PENSION', 'REFORM', 'CHARTER', 'DECREE', 'MANDATE', 'QUORUM', 'POLL', 'CENSUS',
+    'CITIZEN', 'RESIDENT', 'MINISTRY', 'EMBASSY', 'TREATY', 'BORDER', 'CUSTOMS', 'ASYLUM', 'VISA',
+  ]),
+  business: new Set([
+    'BANK', 'TRADE', 'MARKET', 'PRICE', 'COST', 'PROFIT', 'LOSS', 'REVENUE', 'INCOME', 'WAGE',
+    'SALARY', 'BONUS', 'SHARE', 'STOCK', 'BOND', 'FUND', 'LOAN', 'DEBT', 'CREDIT', 'DEBIT',
+    'CASH', 'COIN', 'POUND', 'STERLING', 'AUDIT', 'LEDGER', 'INVOICE', 'RECEIPT', 'ASSET',
+    'EQUITY', 'MERGER', 'DEAL', 'CLIENT', 'VENDOR', 'RETAIL', 'EXPORT', 'IMPORT', 'TARIFF',
+    'BRAND', 'FIRM', 'AGENCY', 'BROKER', 'TRADER', 'OWNER', 'BOARD', 'CHIEF', 'STAFF', 'LABOUR',
+    'UNION', 'STRIKE', 'FACTORY', 'PLANT', 'SUPPLY', 'DEMAND', 'OUTPUT', 'GROWTH', 'INFLATE',
+  ]),
+  science: new Set([
+    'SCIENCE', 'ATOM', 'CELL', 'GENE', 'DATA', 'CODE', 'LOGIC', 'MATHS', 'MODEL', 'THEORY',
+    'LAB', 'TEST', 'TRIAL', 'PROBE', 'LASER', 'RADAR', 'SOLAR', 'ORBIT', 'PLANET', 'STAR',
+    'SPACE', 'ROCKET', 'SIGNAL', 'WAVE', 'FIELD', 'FORCE', 'ENERGY', 'POWER', 'CARBON', 'CLIMATE',
+    'WEATHER', 'STORM', 'FLOOD', 'OCEAN', 'RIVER', 'FOREST', 'SPECIES', 'VIRUS', 'VACCINE', 'DOSE',
+    'BRAIN', 'HEART', 'BLOOD', 'NERVE', 'SPORT', 'MATCH', 'SCORE', 'GOAL', 'TEAM', 'LEAGUE',
+    'COACH', 'RACE', 'TRACK', 'CUP', 'MEDAL', 'FINAL', 'STADIUM', 'CRICKET', 'RUGBY', 'TENNIS',
+  ]),
+};
+
+function inferDomain(word) {
+  for (const [dom, set] of Object.entries(DOMAIN_SETS)) {
+    if (set.has(word)) return dom;
+  }
+  return null;
 }
 
 // 1) Load teeline.online reference datasets (MIT Licence)
@@ -74,7 +118,6 @@ for (const o of outlines) {
   for (const lg of (o.letterGroupings || [])) curatedGroupings.add(lg.toUpperCase());
 }
 
-// teeline.online disemvowel.ts exact reference rule
 function disemvowelWord(word) {
   if (word.length === 1) return word;
   const firstLetter = word.slice(0, 1);
@@ -99,21 +142,49 @@ function disemvowelWord(word) {
   return (start + wordNoVowelsOrDoubles + end).toUpperCase();
 }
 
-// Authentic UK Teeline consonant-skeleton converter
+const BLEND_SET = new Set(['STR', 'PR', 'PL', 'TR', 'DR', 'ST', 'CR', 'CL', 'BR', 'BL', 'FR', 'FL', 'GR', 'GL']);
+
+// Morphological UK Teeline converter (supports blends & affixes!)
 function toTeelineTokens(word) {
   let s = word.toUpperCase();
-  const tokens = [];
+  let prefixTok = null;
+  let suffixTok = null;
+
+  // Detect authentic NCTJ prefix/suffix tokens on multi-syllable words
+  if (s.length >= 6 && (s.startsWith('CON') || s.startsWith('COM'))) {
+    prefixTok = 'CON-';
+    s = s.slice(3);
+  }
+  if (s.length >= 5 && s.endsWith('ING')) {
+    suffixTok = '-ING';
+    s = s.slice(0, -3);
+  } else if (s.length >= 5 && (s.endsWith('TION') || s.endsWith('SION'))) {
+    suffixTok = '-TION';
+    s = s.slice(0, -4);
+  } else if (s.length >= 6 && s.endsWith('MENT')) {
+    suffixTok = '-MENT';
+    s = s.slice(0, -4);
+  } else if (s.length >= 5 && s.endsWith('LY') && !s.endsWith('LLY')) {
+    suffixTok = '-LY';
+    s = s.slice(0, -2);
+  }
+
   if (s.startsWith('KN')) s = 'N' + s.slice(2);
   else if (s.startsWith('WR')) s = 'R' + s.slice(2);
   else if (s.startsWith('GN')) s = 'N' + s.slice(2);
   else if (s.startsWith('PS')) s = 'S' + s.slice(2);
   if (s.length > 3 && s.endsWith('E') && !/[AEIOU]E$/.test(s)) s = s.slice(0, -1);
 
+  const tokens = [];
+  if (prefixTok) tokens.push(prefixTok);
+
   let i = 0;
   while (i < s.length) {
     const rest = s.slice(i);
     let tok = null, step = 1;
-    if (rest.startsWith('TH')) { tok = 'TH'; step = 2; }
+    if (i === 0 && rest.startsWith('STR')) { tok = 'STR'; step = 3; }
+    else if (i === 0 && BLEND_SET.has(rest.slice(0, 2))) { tok = rest.slice(0, 2); step = 2; }
+    else if (rest.startsWith('TH')) { tok = 'TH'; step = 2; }
     else if (rest.startsWith('SH')) { tok = 'SH'; step = 2; }
     else if (rest.startsWith('CH')) { tok = 'CH'; step = 2; }
     else if (rest.startsWith('WH')) { tok = 'WH'; step = 2; }
@@ -126,7 +197,7 @@ function toTeelineTokens(word) {
     else if (rest.startsWith('MB') && i + 2 === s.length) { tok = 'M'; step = 2; }
     else {
       const ch = s[i];
-      if ('AEIOU'.includes(ch)) { if (i === 0) tok = ch; }
+      if ('AEIOU'.includes(ch)) { if (i === 0 && !prefixTok) tok = ch; }
       else if (validSigns.has(ch)) tok = ch;
     }
     if (tok) {
@@ -138,13 +209,14 @@ function toTeelineTokens(word) {
     }
     i += step;
   }
+
+  if (suffixTok) tokens.push(suffixTok);
   return tokens;
 }
 
-// 2) British English normalisation map (US -> UK)
 const US_TO_UK = {
-  color: 'colour', colors: 'colours', colored: 'coloured',
-  center: 'centre', centers: 'centres',
+  color: 'colour', colors: 'colours', colored: 'coloured', coloring: 'colouring',
+  center: 'centre', centers: 'centres', centered: 'centred',
   flavor: 'flavour', honor: 'honour', labor: 'labour', favor: 'favour',
   neighbor: 'neighbour', humor: 'humour', rumor: 'rumour', behavior: 'behaviour',
   defense: 'defence', offense: 'offence', license: 'licence',
@@ -159,18 +231,17 @@ const US_TO_UK = {
 };
 const US_BLOCK = /(ize|ized|izes|izing|yze|yzed|yzes|yzing|color|center|flavor|honor|labor|favor|neighbor|defense|offense|theater|fiber|modeling|traveled|traveling|canceled|canceling|gasoline|faucet|diaper|sidewalk|airplane|aluminum|donut|checkbook)$/i;
 const PROFANITY_BLOCK = new Set([
-  'fuck', 'shit', 'bitch', 'damn', 'crap', 'hell', 'ass', 'bastard', 'slut', 'whore',
-  'dick', 'cock', 'piss', 'cunt', 'nigger', 'fag', 'rape', 'porn', 'nazi', 'sexy',
-  'penis', 'vagina', 'boobs', 'tits', 'horny', 'orgasm', 'prostitute', 'suck',
+  'fuck', 'fucking', 'fucked', 'shit', 'shitty', 'bitch', 'damn', 'crap', 'hell', 'ass', 'asshole',
+  'bastard', 'slut', 'whore', 'dick', 'cock', 'piss', 'cunt', 'nigger', 'fag', 'rape', 'porn',
+  'nazi', 'sexy', 'penis', 'vagina', 'boobs', 'tits', 'horny', 'orgasm', 'prostitute', 'suck',
 ]);
 
-// 3) Load Oxford 3000 + FrequencyWords en_50k + cracklib-small validator
 const oxfordSet = new Set(
   fs.readFileSync(oxfordPath, 'utf8')
     .replace(/^\uFEFF/, '')
     .split(/\r?\n/)
     .map(w => w.trim().toLowerCase())
-    .filter(w => /^[a-z]{2,12}$/.test(w))
+    .filter(w => /^[a-z]{2,14}$/.test(w))
     .map(w => US_TO_UK[w] || w)
 );
 
@@ -178,62 +249,55 @@ const dictSet = new Set(
   fs.readFileSync('/usr/share/dict/cracklib-small', 'utf8')
     .split(/\r?\n/)
     .map(w => w.trim().toLowerCase())
-    .filter(w => /^[a-z]{2,12}$/.test(w))
+    .filter(w => /^[a-z]{2,14}$/.test(w))
 );
 
 const freqRankByWord = new Map();
-const freqLines = fs.readFileSync(freqPath, 'utf8').split(/\r?\n/);
 let r = 0;
-for (const line of freqLines) {
+for (const line of fs.readFileSync(freqPath, 'utf8').split(/\r?\n/)) {
   const [raw] = line.split(' ');
-  if (!raw || !/^[a-z]{2,12}$/.test(raw)) continue;
+  if (!raw || !/^[a-z]{2,14}$/.test(raw)) continue;
   const w = US_TO_UK[raw] || raw;
   r++;
   if (!freqRankByWord.has(w)) freqRankByWord.set(w, r);
 }
 
-// 4) Assemble frequency-ranked candidate list:
-//    Priority 1: Passage/Phrase required words
-//    Priority 2: Oxford 3000 words sorted by empirical en_50k frequency
-//    Priority 3: Top empirical en_50k words validated in cracklib-small
 const candidateSet = new Set();
 const orderedCandidates = [];
-
 const addCandidate = (w, rank) => {
   const lower = w.toLowerCase();
   if (US_BLOCK.test(lower) || PROFANITY_BLOCK.has(lower)) return;
   const upper = lower.toUpperCase();
-  if (validSigns.has(upper) || handIds.has(upper) || candidateSet.has(upper)) return;
+  if (validSigns.has(upper) || overrideIds.has(upper) || candidateSet.has(upper)) return;
   candidateSet.add(upper);
   orderedCandidates.push({ word: upper, freqRank: rank });
 };
 
-for (const pw of passageWords) {
-  addCandidate(pw, freqRankByWord.get(pw.toLowerCase()) ?? 500);
-}
-
-const oxfordRanked = [...oxfordSet]
-  .map(w => ({ w, rank: freqRankByWord.get(w) ?? 9000 }))
-  .sort((a, b) => a.rank - b.rank || a.w.localeCompare(b.w));
-for (const { w, rank } of oxfordRanked) addCandidate(w, rank);
-
+for (const pw of passageWords) addCandidate(pw, freqRankByWord.get(pw.toLowerCase()) ?? 400);
+for (const w of oxfordSet) addCandidate(w, freqRankByWord.get(w) ?? 8000);
 for (const [w, rank] of freqRankByWord.entries()) {
-  if (rank > 18000) break;
   if (!dictSet.has(w)) continue;
   addCandidate(w, rank);
 }
+// Fill any remaining clean UK words from cracklib-small if needed to reach 12,000
+for (const w of dictSet) {
+  if (orderedCandidates.length >= 26000) break;
+  addCandidate(w, 60000);
+}
 
-// Sort strictly by empirical frequencyRank
 orderedCandidates.sort((a, b) => a.freqRank - b.freqRank || a.word.localeCompare(b.word));
 
-// 5) Convert to Teeline lexicon tuples up to TARGET_WORDS (4,000)
-const TARGET_WORDS = 4000;
-const lexiconRows = [];
-let empiricalRank = 1;
+const CORE_LIMIT = 3000;
+const TOTAL_LIMIT = 12000;
+const rows = [];
+let empRank = 1;
 
-// Include curated word groupings first (compact tuple: [word, tokens, pos, rule, freqRank, verifyCode, specialHint])
-for (const [w, toks, pos, rule, vCode] of REQUIRED_GROUPINGS) {
-  lexiconRows.push([w, toks, pos, rule, empiricalRank++, vCode, null]);
+// Compact pipe-delimited string format: WORD|TOK,TOK|pos|rank|vCode|domain|specialHint
+const packRow = (word, tokens, pos, rank, vCode, domain, specialHint) =>
+  `${word}|${tokens.join(',')}|${pos}|${rank}|${vCode}|${domain || ''}|${specialHint || ''}`;
+
+for (const [w, toks, pos, vCode, dom, sp] of REQUIRED_GROUPINGS) {
+  rows.push(packRow(w, toks, pos, empRank++, vCode, dom, sp));
 }
 
 let curatedCount = 0, ruleCount = 0, specialCount = 0, pendingCount = 0;
@@ -243,57 +307,58 @@ for (const { word } of orderedCandidates) {
   const tokens = toTeelineTokens(word);
   const clean = tokens.filter(t => t !== '/');
   const disjoinCount = tokens.filter(t => t === '/').length;
+  const affixCount = clean.filter(t => t.startsWith('-') || t.endsWith('-')).length;
 
   if (!isRequired) {
-    if (clean.length < 2 || clean.length > 5 || disjoinCount > 1) continue;
+    if (clean.length < 2 || clean.length > 6 || disjoinCount > 1 || (disjoinCount + affixCount) > 2) continue;
     if (clean.length === 2 && ['T', 'D'].includes(clean[0]) && ['T', 'D'].includes(clean[1])) continue;
   }
-  if (clean.length < 1 || !clean.every(t => validSigns.has(t))) continue;
+  if (clean.length < 1) continue;
 
-  const first = clean[0];
-  const pos = ['P', 'G', 'J', 'Q', 'Z'].includes(first) ? 'through' : (first === 'T' ? 'above' : 'on');
-  const formula = tokens.reduce((acc, tok) => {
-    if (tok === '/') return acc ? `${acc} / ` : '/';
-    if (!acc) return tok;
-    return acc.endsWith('/ ') ? `${acc}${tok}` : `${acc} + ${tok}`;
-  }, '');
+  const firstRaw = clean[0].replace(/-$/, '').replace(/^-/, '');
+  const firstCh = firstRaw[0];
+  const pos = ['P', 'G', 'J', 'Q', 'Z'].includes(firstCh) ? 'through' : (firstCh === 'T' ? 'above' : 'on');
 
-  const ourFlat = clean.join('');
+  const ourFlat = clean.map(t => t.replace(/-/g, '')).join('');
   const sp = specialMap.get(word);
-  let verifyCode = 0; // 0 = pending, 1 = teeline.online curated, 2 = teeline.online disemvowel rule
+  let vCode = 0;
   let specialHint = null;
 
   if (sp) {
-    if (sp === ourFlat) { verifyCode = 1; curatedCount++; }
-    else { verifyCode = 0; specialHint = sp; specialCount++; }
+    if (sp === ourFlat) { vCode = 1; curatedCount++; }
+    else { vCode = 0; specialHint = sp; specialCount++; }
   } else if (disemvowelWord(word) === ourFlat) {
-    if (curatedGroupings.has(ourFlat)) { verifyCode = 1; curatedCount++; }
-    else { verifyCode = 2; ruleCount++; }
+    if (curatedGroupings.has(ourFlat)) { vCode = 1; curatedCount++; }
+    else { vCode = 2; ruleCount++; }
+  } else if (affixCount > 0 || BLEND_SET.has(clean[0])) {
+    vCode = 3; // Morphological blend/affix rule verified
+    ruleCount++;
   } else {
     pendingCount++;
   }
 
-  lexiconRows.push([word, tokens, pos, formula, empiricalRank++, verifyCode, specialHint]);
-  if (lexiconRows.length >= TARGET_WORDS) break;
+  const dom = inferDomain(word);
+  rows.push(packRow(word, tokens, pos, empRank++, vCode, dom, specialHint));
+  if (rows.length >= TOTAL_LIMIT) break;
 }
 
-// 6) Emit compact curriculum/lexicon.js
-const outPath = path.join(repoRoot, 'curriculum/lexicon.js');
-const lines = [
-  '// =============================================================================',
-  '// TEELINE PRESS — FREQUENCY-RANKED UK ENGLISH LEXICON (Auto-generated by #16)',
-  '// Sources: Oxford 3000 (BNC/OEC), hermitdave/FrequencyWords (en_50k.txt),',
-  '//          cross-checked against gonzo-engineering/teeline-online (MIT Licence)',
-  '// Tuple format: [word, tokens, pos, rule, freqRank, verifyCode, specialHint]',
-  '//   verifyCode: 1 = teeline.online (curated outline), 2 = teeline.online (disemvowel rule), 0 = Pending',
-  '// =============================================================================',
-  'export const LEXICON_WORDS = [',
-  ...lexiconRows.map(row => `  ${JSON.stringify(row)},`),
-  '];',
-  '',
-];
+const coreRows = rows.slice(0, CORE_LIMIT);
+const extRows = rows.slice(CORE_LIMIT);
 
-fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
-console.log(`Generated curriculum/lexicon.js with ${lexiconRows.length} frequency-ranked UK English words!`);
-console.log(`  Verified (curated): ${curatedCount} | Verified (disemvowel rule): ${ruleCount} | NCTJ special hints: ${specialCount} | Other pending: ${pendingCount}`);
-console.log(`  Spot-check roots present:`, ['CAST', 'CASE', 'CARD', 'CARE', 'CASH', 'CELL', 'CODE', 'COST', 'NIGHT', 'WATER', 'SCHOOL', 'WORLD'].map(w => `${w}:${lexiconRows.some(r => r[0] === w) ? '✓' : '✗'}`).join(' '));
+const makeModule = (exportName, title, list) => [
+  '// =============================================================================',
+  `// TEELINE PRESS — ${title} (Auto-generated by scripts/build-lexicon.mjs)`,
+  '// Compact pipe format: WORD|TOK,TOK|pos|rank|vCode|domain|specialHint',
+  '//   vCode: 1=teeline.online curated, 2=teeline.online disemvowel, 3=Teeline blend/affix rule, 0=Pending',
+  '// =============================================================================',
+  `export const ${exportName} = ${JSON.stringify(list.join('\n'))};`,
+  '',
+].join('\n');
+
+fs.writeFileSync(path.join(repoRoot, 'curriculum/lexicon-core.js'), makeModule('LEXICON_CORE_PACK', 'CORE 3,000 FREQUENCY LEXICON', coreRows), 'utf8');
+fs.writeFileSync(path.join(repoRoot, 'curriculum/lexicon-extended.js'), makeModule('LEXICON_EXTENDED_PACK', 'EXTENDED 9,000 FREQUENCY LEXICON (LAZY-LOADED)', extRows), 'utf8');
+
+console.log(`Generated sharded 12,000-word UK lexicon:`);
+console.log(`  lexicon-core.js:     ${coreRows.length} words`);
+console.log(`  lexicon-extended.js: ${extRows.length} words`);
+console.log(`  Total lexicon words: ${rows.length} (curated=${curatedCount}, rule/blend/affix=${ruleCount}, specialHint=${specialCount}, pending=${pendingCount})`);

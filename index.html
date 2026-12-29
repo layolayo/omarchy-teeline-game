@@ -398,6 +398,24 @@
   .st-pill.earned { border-color: color-mix(in srgb, var(--green) 45%, transparent); color: var(--green); }
   .st-pill.active { color: var(--background); background: var(--yellow); border-color: var(--yellow); }
 
+  .beats-strip {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 8px; padding: 6px 10px; border-radius: 9px;
+    background: color-mix(in srgb, var(--foreground) 3%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
+  .beats-lbl { font-size: 9.5px; font-weight: 800; letter-spacing: 0.8px; color: color-mix(in srgb, var(--foreground) 55%, var(--background)); }
+  .beat-pill {
+    cursor: pointer; font: inherit; font-size: 10.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px;
+    color: var(--cyan);
+    background: color-mix(in srgb, var(--cyan) 10%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--cyan) 36%, transparent);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .beat-pill:hover { border-color: var(--yellow); color: var(--yellow); }
+  .beat-pill.active { color: var(--background); background: var(--cyan); border-color: var(--cyan); }
+
   .map-sq { cursor: pointer; outline: none; }
   .map-sq.locked { cursor: not-allowed; opacity: 0.36; }
   .map-sq rect {
@@ -633,6 +651,7 @@ import {
 import {
   WORLD_NODES,
   SIDE_QUESTS,
+  SPECIALIST_BEATS,
   SPEED_TIERS,
   getMapNodeById,
   renderInkTrailMap,
@@ -1626,7 +1645,11 @@ function selectMapNode(node) {
   const alreadySelected = progress.selectedNodeId === node.id;
   progress.selectedNodeId = node.id;
   progress.selectedStage = node.stageIdx;
-  activeSideQuest = SIDE_QUESTS.some(sq => sq.id === node.id) ? node.kind : null;
+  const isSide = SIDE_QUESTS.some(sq => sq.id === node.id) || SPECIALIST_BEATS.some(b => b.id === node.id);
+  activeSideQuest = isSide ? node.kind : null;
+  if (node.id === 'w5' || node.id === 'sq_wire' || SPECIALIST_BEATS.some(b => b.id === node.id)) {
+    CURRICULUM.loadExtended().then(() => renderStageGrid());
+  }
   saveProgress();
   renderStageGrid();
   sound(540 + (node.num || 3) * 40, 0.06, 'triangle', 640 + (node.num || 3) * 40, 0.08);
@@ -1644,7 +1667,7 @@ function selectSpeedTier(tierId) {
 function renderStageGrid() {
   const selNode = getMapNodeById(progress.selectedNodeId);
   progress.selectedStage = selNode.stageIdx;
-  activeSideQuest = SIDE_QUESTS.some(sq => sq.id === selNode.id) ? selNode.kind : null;
+  activeSideQuest = (SIDE_QUESTS.some(sq => sq.id === selNode.id) || SPECIALIST_BEATS.some(b => b.id === selNode.id)) ? selNode.kind : null;
 
   renderInkTrailMap($('world-map-wrap'), {
     progress,
@@ -1672,7 +1695,7 @@ function renderStageGrid() {
   $('mastery-summary').textContent = trainedAny
     ? `${words.length} unlocked · ${masteredSigns} blind (20/20★)`
     : 'Starts with T & D · 20-rep smooth guide fade';
-  const isSide = SIDE_QUESTS.some(sq => sq.id === selNode.id);
+  const isSide = SIDE_QUESTS.some(sq => sq.id === selNode.id) || SPECIALIST_BEATS.some(b => b.id === selNode.id);
   const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
   $('btn-start').textContent = isSide
     ? `Play ${selNode.shortName} (Space)`
@@ -4003,7 +4026,7 @@ function reset() {
   isEndlessMode = st.endless;
   readModeOnly = !!st.readOnly;
   upcomingQueue = [];
-  if (activeSideQuest === 'contrast_dojo' || activeSideQuest === 'homograph_hunter') {
+  if (activeSideQuest === 'contrast_dojo' || activeSideQuest === 'homograph_hunter' || (activeSideQuest && activeSideQuest.startsWith('beat_'))) {
     const sqItems = buildSideQuestQueue(activeSideQuest, getUnlockedSigns(), getSkill);
     for (const item of sqItems) {
       upcomingQueue.push({
@@ -4013,7 +4036,10 @@ function reset() {
         guided: true,
       });
     }
-    if (upcomingQueue.length > 0) totalEditionCards = upcomingQueue.length;
+    if (upcomingQueue.length > 0) {
+      isEndlessMode = false;
+      totalEditionCards = upcomingQueue.length;
+    }
   }
   turnCounter = 0;
   lastSpawnedId = null;

@@ -12,9 +12,9 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 
 ## Features & Files
 - **`index.html`** — 3D Fleet Street desk, conveyor, audio, untimed **Studio** vs timed **Press Wire** modes, and Lesson Director.
-- **`map-ui.js`** — Interactive **Ink-Trail Game World Map** with 5 connected progression Worlds and 4 branching Side-Quests (*Contrast Dojo*, *Sub-Editor Read-Back*, *Homograph Hunter*, and *100 WPM Press Wire*).
+- **`map-ui.js`** — Interactive **Ink-Trail Game World Map** with 5 connected progression Worlds, 3-star NCTJ speed-tier replays (60 / 80 / 100 WPM), 4 branching Side-Quests, and 4 **Specialist Newsroom Beats** (*Court & Law*, *Council*, *Business*, *Science & Sport*).
 - **`engine.js`** — Zero-DOM / zero-Three.js stroke recogniser (`gradeAttempt`) and progression/spaced-repetition rules (`computeTargetReps`, `computeActiveWordPool`, `computeReadyPassages`, `computeReadyWritePhrases`).
-- **`curriculum.js`** & **`curriculum/lexicon.js`** — Standalone zero-dependency ES modules with lazy stroke synthesis containing **4,071 frequency-ranked outlines** (30 base signs + 4,041 UK English words), 7 minimal pairs, 33 Read-Back passages, and 19 multi-word write phrases.
+- **`curriculum.js`**, **`curriculum/nctj-specials.js`**, **`curriculum/lexicon-core.js`** (3,000 core words, 83 KB), & **`curriculum/lexicon-extended.js`** (9,000 lazy-loaded words, 268 KB) — **12,171 frequency-ranked outlines** (30 base signs + 12,141 UK English words, 10,782 verified), 7 minimal pairs, 33 Read-Back passages, and 19 multi-word write phrases.
 - **`dictionary.html`** — Clean search-first shorthand dictionary with instant lookup, live "Type Any Word" rule-generated outline previews, animated stroke playback, homograph links, and per-outline provenance badges.
 - **`scripts/test-engine.mjs`**, **`scripts/build-lexicon.mjs`**, & **`scripts/audit-curriculum.mjs`** — Automated Node.js unit tests, reproducible frequency-ranked lexicon builder, and curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
 
