@@ -938,16 +938,28 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     }
     const pts = [];
     const letterScale = mode === 'prefix' || mode === 'suffix' ? 0.72 : (grp.length >= 4 ? 0.62 : grp.length === 3 ? 0.72 : 0.84);
-    for (const tok of grp) {
+    let firstTokMinY = Infinity, firstTokMaxY = -Infinity;
+    for (let ti = 0; ti < grp.length; ti++) {
+      const tok = grp[ti];
       const base = getStrokeForToken(tok, signById);
       const sampled = resamplePolyline(base, 14);
       const sx0 = sampled[0][0] * letterScale, sy0 = sampled[0][1] * letterScale;
       for (let i = 0; i < sampled.length; i++) {
         if (pts.length > 0 && i === 0) continue;
-        pts.push([cx + sampled[i][0] * letterScale - sx0, cy + sampled[i][1] * letterScale - sy0]);
+        const px = cx + sampled[i][0] * letterScale - sx0;
+        const py = cy + sampled[i][1] * letterScale - sy0;
+        pts.push([px, py]);
+        if (gi === 0 && ti === 0) {
+          if (py < firstTokMinY) firstTokMinY = py;
+          if (py > firstTokMaxY) firstTokMaxY = py;
+        }
       }
       const last = pts[pts.length - 1];
       cx = last[0]; cy = last[1];
+    }
+    if (gi === 0 && firstTokMinY !== Infinity) {
+      rawStrokes._firstMinY = firstTokMinY;
+      rawStrokes._firstMaxY = firstTokMaxY;
     }
     rawStrokes.push(resamplePolyline(pts, Math.min(54, Math.max(16, grp.length * 14))));
     prevEnd = pts[pts.length - 1];
@@ -966,9 +978,19 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
   const cxMid = (minX + maxX) / 2;
   const scaledH = h * scale;
 
+  // Authentic UK Teeline descender rule: if a non-initial token is a descender (P, G, J, Q, PR, PL, GR),
+  // anchor the FIRST token to its true line (T-line or baseline) so the descender plunges cleanly BELOW the baseline!
+  const DESCENDER_TOKS = new Set(['P', 'G', 'J', 'Q', 'PR', 'PL', 'GR']);
+  const hasTrailingDescender = tokens.slice(1).some(t => DESCENDER_TOKS.has(t));
+  const fMinY = rawStrokes._firstMinY ?? minY;
+
   let yShift = 0;
   if (pos === 'above') {
-    yShift = (0.72 + Math.max(0, 0.50 - scaledH * 0.5)) - minY * scale;
+    if (hasTrailingDescender) {
+      yShift = 1.12 - fMinY * scale;
+    } else {
+      yShift = (0.72 + Math.max(0, 0.50 - scaledH * 0.5)) - minY * scale;
+    }
   } else if (pos === 'through') {
     const targetMid = -0.08;
     yShift = targetMid - ((minY + maxY) / 2) * scale;
@@ -976,7 +998,12 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     if (minY * scale + yShift > -0.38) yShift = -0.42 - minY * scale;
     if (maxY * scale + yShift < 0.24) yShift = 0.28 - maxY * scale;
   } else {
-    yShift = 0.04 - minY * scale;
+    if (hasTrailingDescender) {
+      yShift = 0.04 - fMinY * scale;
+      if (minY * scale + yShift < -1.12) yShift = -1.12 - minY * scale;
+    } else {
+      yShift = 0.04 - minY * scale;
+    }
     if (maxY * scale + yShift > 1.78) yShift = 1.78 - maxY * scale;
   }
 

@@ -436,6 +436,12 @@ test('TOP / TAP / TIP / TAPE and all audited homograph families share equivKeys 
   assert.equal(isSameTeelineOutline('DEEP', 'DIP'), true, 'DIP must exist and match DEEP');
   assert.equal(isSameTeelineOutline('DROP', 'DRIP'), true, 'DRIP must exist and match DROP');
 
+  // Authentic descender anchoring: trailing P/G must plunge cleanly BELOW the baseline (minY < -0.3)
+  for (const w of ['DIP', 'DEEP', 'TIP', 'TAPE', 'DROP', 'DRIP', 'STOP']) {
+    const ys = OUTLINES[w].strokes.flat().map(p => p[1]);
+    assert.ok(Math.min(...ys) < -0.3, `${w} has trailing descender P and must drop below the baseline (got minY=${Math.min(...ys).toFixed(2)})`);
+  }
+
   // Round-robin twin rotation: once HAT already has a sibling (HAD), TOP should get its sibling (TAP/TIP) next!
   const rrPool = computeActiveWordPool(['T', 'D', 'H', 'P'], {
     selectedStage: 0,
