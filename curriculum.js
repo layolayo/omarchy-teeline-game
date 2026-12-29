@@ -1382,7 +1382,17 @@ function isSameTeelineOutline(a, b) {
 // Full sentences end with Butler's authentic upward Teeline full-stop slash (p. 19)!
 // =============================================================================
 const READ_PASSAGES = [
-  // Tier 1: Short Statements (Beat 1 Core: T D H P R TH)
+  // Tier 0: Two-Word Read-Back Pairs (#24 — bridges 1-word Read-Back -> 3-word Statements!)
+  { id: 'R2_RED_HAT', kind: 'pair', outlines: ['RED', 'HAT'], text: 'Red hat', distractors: ['Her hat', 'Top hat', 'Hard path'] },
+  { id: 'R2_HER_HAT', kind: 'pair', outlines: ['HER', 'HAT'], text: 'Her hat', distractors: ['Red hat', 'He had', 'Top hat'] },
+  { id: 'R2_HE_HAD', kind: 'pair', outlines: ['H', 'HAD'], text: 'He had', distractors: ['Her hat', 'Red hat', 'To do'] },
+  { id: 'R2_TOP_HAT', kind: 'pair', outlines: ['TOP', 'HAT'], text: 'Top hat', distractors: ['Red hat', 'Her hat', 'Hard path'] },
+  { id: 'R2_HARD_PATH', kind: 'pair', outlines: ['HARD', 'PATH'], text: 'Hard path', distractors: ['Red hat', 'Read paper', 'Top hat'] },
+  { id: 'R2_READ_PAPER', kind: 'pair', outlines: ['READ', 'PAPER'], text: 'Read paper', distractors: ['Write report', 'Hard path', 'Red hat'] },
+  { id: 'R2_LOCAL_NEWS', kind: 'pair', outlines: ['LOCAL', 'NEWS'], text: 'Local news', distractors: ['Call press', 'Read news', 'City court'] },
+  { id: 'R2_CALL_PRESS', kind: 'pair', outlines: ['CALL', 'PRESS'], text: 'Call press', distractors: ['Local news', 'Read paper', 'Meet later'] },
+
+  // Tier 1: Three-Word Statements (Beat 1 Core: T D H P R TH — unlocks ONLY after 3+ two-word pairs!)
   { id: 'P_HER_HAT', kind: 'statement', outlines: ['HER', 'RED', 'HAT'], text: 'Her red hat', distractors: ['Her right hat', 'He had a hat', 'Her hard path'] },
   { id: 'S_HE_HAD_HAT', kind: 'sentence', outlines: ['H', 'HAD', 'TH', 'RED', 'HAT'], text: 'He had the red hat.', distractors: ['He hit the right road.', 'Her hard path to top.', 'He hid the red pot.'] },
   { id: 'P_READ_PAPER', kind: 'statement', outlines: ['READ', 'TH', 'PAPER'], text: 'Read the paper', distractors: ['Write the report', 'Read the part', 'Put the paper'] },

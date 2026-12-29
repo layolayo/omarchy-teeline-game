@@ -94,6 +94,7 @@
   #card-balloon .cb-drop { color: var(--foreground); opacity: 0.56; text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 600; }
   #card-balloon .cb-arrow { color: var(--muted); font-weight: 700; }
   #card-balloon .cb-formula { color: var(--yellow); font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
+  #card-balloon .cb-hom { font-size: 11px; font-weight: 700; color: var(--cyan); padding-left: 6px; border-left: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent); }
 
   /* ON-TABLE LEFT WING: Big tactile Working & Mastered letter tiles resting on the desk! */
   #desk-tray {
@@ -755,7 +756,7 @@ let progress = {
   intuitionMode: 'off',
   completedContrasts: [],
   seenTips: [],
-  readStats: { singles: 0, statements: 0, sentences: 0 },
+  readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
   writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
 };
 
@@ -816,8 +817,25 @@ function getActiveWordPool(signs) {
   const groovingDisjoined = stillGrooving.some(w => CURRICULUM.isDisjoined(w));
   const nextNew = [];
   let addedDisjoined = false;
+
+  // Homograph twin rotation (#23): once a lead word (e.g. HAT) has 2+ clean reps,
+  // proactively surface one unseen homograph sibling (e.g. HAD / HIT / HOT) so the learner
+  // internalises that one Teeline outline represents multiple vowel-omitted English words!
+  for (const kw of known) {
+    if (getSkill(kw).reps < 2) continue;
+    const twin = ready.find(w =>
+      w !== kw && getSkill(w).reps === 0 && !nextNew.includes(w)
+      && CURRICULUM.getTokenCount(w) <= maxLen
+      && isSameTeelineOutline(w, kw)
+    );
+    if (twin) {
+      nextNew.push(twin);
+      break;
+    }
+  }
+
   for (const w of ready) {
-    if (getSkill(w).reps !== 0) continue;
+    if (getSkill(w).reps !== 0 || nextNew.includes(w)) continue;
     if (CURRICULUM.getTokenCount(w) > maxLen) continue;
     const isDisj = CURRICULUM.isDisjoined(w);
     if (isDisj && (groovingDisjoined || addedDisjoined)) continue;
@@ -828,17 +846,17 @@ function getActiveWordPool(signs) {
   return [...known, ...nextNew];
 }
 
-// Strict Known-Only Read-Back Gate:
-// NEVER show a Statement or Sentence containing an outline the player has not ALREADY seen and gotten right!
+// Strict Known-Only Read-Back Gate (#24):
+// Escalates cleanly: 1-word singles (3+) -> 2-word pairs (3+) -> 3-word statements (2+) -> full sentences!
 function getReadyPassages(signs) {
   const minOutlineReps = readModeOnly ? 1 : 2;
-  const rs = progress.readStats || { singles: 0, statements: 0, sentences: 0 };
+  const rs = progress.readStats || { singles: 0, pairs: 0, statements: 0, sentences: 0 };
   return getUnlockedPassages(signs).filter(p => {
-    // Every single outline in the phrase/sentence MUST already be proven by the player!
+    // Every single outline in the pair/statement/sentence MUST already be proven by the player!
     if (!p.outlines.every(oid => getSkill(oid).reps >= minOutlineReps)) return false;
-    // Escalate strictly: Single Read-Backs (3+) -> Short Statements (2+) -> Full Sentences!
-    if (p.kind === 'statement' && rs.singles < 3) return false;
-    if (p.kind === 'sentence' && (rs.singles < 3 || rs.statements < 2)) return false;
+    if (p.kind === 'pair' && rs.singles < 3) return false;
+    if (p.kind === 'statement' && (rs.singles < 3 || rs.pairs < 3)) return false;
+    if (p.kind === 'sentence' && (rs.singles < 3 || rs.pairs < 3 || rs.statements < 2)) return false;
     return true;
   });
 }
@@ -889,6 +907,7 @@ function loadProgress() {
     progress.seenTips = Array.isArray(st.seenTips) ? st.seenTips : [];
     progress.readStats = {
       singles: Number(st.readStats?.singles) || 0,
+      pairs: Number(st.readStats?.pairs) || 0,
       statements: Number(st.readStats?.statements) || 0,
       sentences: Number(st.readStats?.sentences) || 0,
     };
@@ -919,7 +938,7 @@ function clearProgress() {
     intuitionMode: 'off',
     completedContrasts: [],
     seenTips: [],
-    readStats: { singles: 0, statements: 0, sentences: 0 },
+    readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
     writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
   };
   if (!FIXED_SEED) saved.remove('state');
@@ -1303,7 +1322,7 @@ function makeQuoteCardTexture(card) {
   ctx.font = 'bold 16px ui-monospace, monospace';
   ctx.textAlign = 'center';
   const pct = Math.max(0, Math.round((1 - Math.min(MASTER_REPS, reps) / MASTER_REPS) * 100));
-  const tag = card.mode === 'read' ? (card.passage ? (card.passage.kind === 'sentence' ? 'SENTENCE' : 'STATEMENT') : 'READ-BACK')
+  const tag = card.mode === 'read' ? (card.passage ? (card.passage.kind === 'sentence' ? 'SENTENCE' : card.passage.kind === 'pair' ? '2-WORD READ' : 'STATEMENT') : 'READ-BACK')
     : card.writePhrase ? `WRITE ${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
     : card.intuition ? '★ INTUITION 2.5×'
     : card.urgent ? 'URGENT 2×'
@@ -2048,7 +2067,7 @@ function updateActivePromptHUD() {
 
   const modeEl = $('mode-tag');
   if (card.mode === 'read') {
-    modeEl.textContent = card.passage ? (card.passage.kind === 'sentence' ? 'READ SENTENCE' : 'READ STATEMENT') : 'READ-BACK';
+    modeEl.textContent = card.passage ? (card.passage.kind === 'sentence' ? 'READ SENTENCE' : card.passage.kind === 'pair' ? 'READ 2-WORD' : 'READ 3-WORD') : 'READ-BACK';
     modeEl.className = 'badge green';
   } else if (card.writePhrase) {
     const kindLabel = card.writePhrase.kind === 'sentence' ? 'WRITE SENTENCE' : card.writePhrase.kind === 'clause' ? 'WRITE CLAUSE' : 'WRITE 2-WORD';
@@ -2190,7 +2209,12 @@ function renderWordSkeletonPill(card, reps) {
   const wordHtml = skel.segments
     .map(s => `<span class="${s.kept ? 'cb-kept' : 'cb-drop'}">${s.text}</span>`)
     .join('');
-  balloon.innerHTML = `<span class="cb-word">${wordHtml}</span><span class="cb-arrow">→</span><span class="cb-formula">${skel.formula}</span>`;
+  const unlockedSet = new Set(getUnlockedSigns());
+  const homs = getHomographWords(card.id)
+    .filter(w => w !== card.id && CURRICULUM.getReqs(w).every(r => unlockedSet.has(r)))
+    .slice(0, 3);
+  const homHtml = homs.length ? `<span class="cb-hom">also ${homs.join(' · ')}</span>` : '';
+  balloon.innerHTML = `<span class="cb-word">${wordHtml}</span><span class="cb-arrow">→</span><span class="cb-formula">${skel.formula}</span>${homHtml}`;
   balloon.dataset.active = '1';
   balloon.className = reps >= 2 ? 'show muted' : 'show';
 }
@@ -2731,6 +2755,19 @@ function maybeShowFirstTimeTip(card, force = false) {
         force,
       });
     }
+    if (card.passage && card.passage.kind === 'pair' && (force || !progress.seenTips.includes('read_pair'))) {
+      return showMechanicTip('read_pair', {
+        badge: 'DIRECTOR · 2-WORD READ-BACK',
+        badgeClass: 'green',
+        title: 'READ TWO WORDS TOGETHER',
+        body: 'Now scan <strong>two outlines left to right</strong> and pick the matching 2-word phrase below (<strong>1–4</strong>).',
+        sub: 'Master 2-word pairs before 3-word statements unlock.',
+        btnText: 'Read 2-Word Pair (Space)',
+        demo: { mode: 'passage', outlines: card.passage.outlines, hasStop: false },
+        caption: 'Two known outlines side-by-side',
+        force,
+      });
+    }
     if (card.passage && card.passage.kind === 'statement' && (force || !progress.seenTips.includes('statement'))) {
       return showMechanicTip('statement', {
         badge: 'DIRECTOR · SHORT PHRASE',
@@ -3086,12 +3123,14 @@ function pickReadCardFromPool(excludeId = null) {
   const knownWords = getReadyWords(signs).filter(w => getSkill(w).reps >= minReps);
   const passages = getReadyPassages(signs).filter(p => p.id !== excludeId);
 
-  // Escalate strictly: Single Known Outlines -> Known Short Statements -> Known Full Sentences!
-  if (passages.length > 0 && random() < (readModeOnly ? 0.50 : 0.40)) {
+  // Escalate strictly (#24): 1-Word Singles -> 2-Word Pairs -> 3-Word Statements -> Full Sentences!
+  if (passages.length > 0 && random() < (readModeOnly ? 0.50 : 0.42)) {
+    const pairs = passages.filter(p => p.kind === 'pair');
     const statements = passages.filter(p => p.kind === 'statement');
     const sentences = passages.filter(p => p.kind === 'sentence');
-    const useSentence = sentences.length > 0 && random() < 0.45;
-    const pool = useSentence ? sentences : (statements.length > 0 ? statements : passages);
+    const pool = (sentences.length > 0 && random() < 0.40) ? sentences
+      : (statements.length > 0 && random() < 0.50) ? statements
+      : (pairs.length > 0 ? pairs : passages);
     const chosen = pool.sort((a, b) => getSkill(a.id).reps - getSkill(b.id).reps)[Math.floor(random() * Math.min(3, pool.length))];
     if (chosen) return makePassageReadCard(chosen);
   }
@@ -3586,9 +3625,10 @@ function handleReadChoice(choiceIdx) {
       const res = applyLetterScoreDelta(card, 1);
       compSigns = res.compSigns;
       newlyMastered = res.newlyMastered;
-      // Track Read-Back progression cleanly so Statements unlock after Singles & Sentences after Statements!
-      if (!progress.readStats) progress.readStats = { singles: 0, statements: 0, sentences: 0 };
+      // Track Read-Back progression cleanly: Singles -> 2-Word Pairs -> 3-Word Statements -> Sentences!
+      if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
       if (!isPassage) progress.readStats.singles++;
+      else if (card.passage.kind === 'pair') progress.readStats.pairs++;
       else if (card.passage.kind === 'statement') progress.readStats.statements++;
       else progress.readStats.sentences++;
       saveProgress();

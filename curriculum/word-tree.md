@@ -7,7 +7,7 @@
 - **Verified Base Signs:** 30/30
 - **Verified Words:** 3502/4041 (539 composed words queued for manual NCTJ cross-check)
 - **Homograph Outline Families:** 594
-- **Read-Back Passages:** 25
+- **Read-Back Passages:** 33
 
 ## Authoritative Verification Sources & Attribution
 1. **[teeline.online](https://teeline.online)** ([gonzo-engineering/teeline-online](https://github.com/gonzo-engineering/teeline-online), MIT Licence) — Open-source UK Teeline dictionary (`outlines.json`, `special-outlines.json`, `disemvowel.ts`) used for automated cross-checking
