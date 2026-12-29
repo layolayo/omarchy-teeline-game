@@ -5318,7 +5318,7 @@ function setActiveBlock(block) {
         renderBluePencilBar();
       }
     }
-    const dtTwin = (card.contrastPair || activeSideQuest === 'distinguishing_pairs') ? getDoubleTakeTwin(card.id) : null;
+    const dtTwin = (CURRICULUM.isWord(card.id) && (card.contrastPair || activeSideQuest === 'distinguishing_pairs')) ? getDoubleTakeTwin(card.id) : null;
     if (dtTwin && dtPill) {
       $('dt-tag').textContent = `⚔ DOUBLE-TAKE · ${dtTwin.pair[0]} vs ${dtTwin.pair[1]}`;
       $('dt-tip').textContent = dtTwin.tip;
