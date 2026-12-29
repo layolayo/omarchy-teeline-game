@@ -1054,7 +1054,7 @@ function clampToPad(wx, wz) {
 // =============================================================================
 let deskGroup, padGroup, penGroup, nibTipMesh, cursorReticle;
 let ghostGroup, demoOrbMesh, startBeadMesh;
-let inkGroup, prevOutlinesGroup, clockGroup, clockRimMat, clockHandMesh, inkLiquidMesh;
+let inkGroup, prevOutlinesGroup, clockGroup, clockRimMat, clockDialCtx, clockDialTex, clockHandMesh, inkLiquidMesh;
 let bellGroup, bellRingMat, conveyorGroup, conveyorBeltTex, targetBeamLine, boltMesh;
 let sparkPoints, sparkVel, sparkLife, sparkCount = 110;
 let dustPoints;
@@ -1415,6 +1415,37 @@ function buildInkwell() {
   return g;
 }
 
+function redrawPressClockDial(mode = 'studio') {
+  if (!clockDialCtx || !clockDialTex) return;
+  const dctx = clockDialCtx;
+  const accent = mode === 'auto' ? PALETTE.green : mode === 'wire' ? PALETTE.yellow : PALETTE.cyan;
+  const faceCol = _light ? mixCol(PALETTE.background, '#ffffff', 0.72) : mixCol(PALETTE.background, accent, 0.16);
+  dctx.clearRect(0, 0, 256, 256);
+  dctx.fillStyle = `#${faceCol.getHexString()}`;
+  dctx.beginPath(); dctx.arc(128, 128, 122, 0, Math.PI * 2); dctx.fill();
+
+  dctx.strokeStyle = accent;
+  dctx.lineWidth = 6;
+  dctx.beginPath(); dctx.arc(128, 128, 114, 0, Math.PI * 2); dctx.stroke();
+
+  dctx.strokeStyle = PALETTE.foreground;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    dctx.lineWidth = i % 3 === 0 ? 6 : 2.5;
+    dctx.beginPath(); dctx.moveTo(128 + Math.cos(a) * 92, 128 + Math.sin(a) * 92);
+    dctx.lineTo(128 + Math.cos(a) * 108, 128 + Math.sin(a) * 108); dctx.stroke();
+  }
+
+  dctx.textAlign = 'center';
+  dctx.fillStyle = accent;
+  dctx.font = 'bold 42px ui-monospace, monospace';
+  dctx.fillText(mode === 'auto' ? 'AUTO' : mode === 'wire' ? 'WIRE' : 'STUDIO', 128, 116);
+  dctx.fillStyle = _light ? PALETTE.foreground : '#ffffff';
+  dctx.font = 'bold 22px ui-monospace, monospace';
+  dctx.fillText(mode === 'auto' ? 'FLOW WPM' : mode === 'wire' ? 'TIMED' : 'UNTIMED', 128, 166);
+  clockDialTex.needsUpdate = true;
+}
+
 function buildPressClock() {
   const g = new THREE.Group();
   const brassMat = new THREE.MeshStandardMaterial({ color: PALETTE.yellow, roughness: 0.3, metalness: 0.78 });
@@ -1422,19 +1453,10 @@ function buildPressClock() {
   body.position.y = 0.16; body.castShadow = true; g.add(body);
 
   const dc = document.createElement('canvas'); dc.width = 256; dc.height = 256;
-  const dctx = dc.getContext('2d');
-  const faceCol = _light ? mixCol(PALETTE.background, '#ffffff', 0.7) : mixCol(PALETTE.background, PALETTE.foreground, 0.12);
-  dctx.fillStyle = `#${faceCol.getHexString()}`;
-  dctx.beginPath(); dctx.arc(128, 128, 122, 0, Math.PI * 2); dctx.fill();
-  dctx.strokeStyle = PALETTE.foreground;
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    dctx.lineWidth = i % 3 === 0 ? 7 : 3;
-    dctx.beginPath(); dctx.moveTo(128 + Math.cos(a) * 86, 128 + Math.sin(a) * 86);
-    dctx.lineTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110); dctx.stroke();
-  }
-  const dialTex = new THREE.CanvasTexture(dc); dialTex.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.CircleGeometry(0.62, 24), new THREE.MeshBasicMaterial({ map: dialTex }));
+  clockDialCtx = dc.getContext('2d');
+  clockDialTex = new THREE.CanvasTexture(dc); clockDialTex.colorSpace = THREE.SRGBColorSpace;
+  redrawPressClockDial(progress.paceMode || 'studio');
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.62, 24), new THREE.MeshBasicMaterial({ map: clockDialTex }));
   face.rotation.x = -Math.PI / 2; face.position.y = 0.33; g.add(face);
 
   clockHandMesh = new THREE.Group(); clockHandMesh.position.y = 0.36;
@@ -1710,6 +1732,7 @@ function updatePaceButtons() {
     clockRimMat.color.set(colHex);
     clockRimMat.emissive.set(colHex);
   }
+  redrawPressClockDial(mode);
 }
 
 function selectMapNode(node) {
