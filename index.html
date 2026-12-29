@@ -362,13 +362,13 @@
   /* Editorial Launch Screen & Learning Path (#10) */
   #title > div { width: min(820px, 94vw); box-sizing: border-box; text-align: left; padding: 22px 28px 20px; }
   .launch-head {
-    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
     padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
   }
   .launch-brand { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .launch-brand h1 { margin: 0; font-size: 28px; line-height: 1; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
   #launch-tier-pill { white-space: nowrap; flex-shrink: 0; }
-  .launch-sub { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: color-mix(in srgb, var(--foreground) 68%, var(--background)); white-space: nowrap; }
+  .launch-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: color-mix(in srgb, var(--foreground) 68%, var(--background)); }
   .launch-stats { display: flex; align-items: stretch; gap: 6px; flex-shrink: 0; }
   .stat-pill {
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -1274,7 +1274,7 @@
     <div class="launch-brand">
       <h1>TEELINE PRESS</h1>
       <div class="launch-sub">
-        <span id="launch-tier-pill" class="badge">TIER 1 · CORE LETTERS</span>
+        <span id="launch-tier-pill" class="badge">FLOOR 1 · COPY DESK</span>
         <span>UK Teeline Shorthand</span>
       </div>
     </div>
@@ -1283,7 +1283,6 @@
       <div class="stat-pill"><span id="stat-words" class="sp-val">0/321</span><span class="sp-lbl">Words</span></div>
       <div class="stat-pill"><span id="stat-phrases" class="sp-val">0/19</span><span class="sp-lbl">Phrases</span></div>
       <a class="dict-link" href="./dictionary.html" title="Search all 12,000+ Teeline outlines and watch stroke playback">📖 Dictionary</a>
-      <a class="dict-link" href="./qa.html" title="Temporary QA Switchboard: jump straight into any sub-game or sign-off" style="border-color:rgba(251,191,36,0.5);color:#fde68a;background:rgba(251,191,36,0.12)">🧪 QA Modes</a>
     </div>
   </div>
 
@@ -1301,6 +1300,7 @@
       <select id="profile-select" class="profile-select" aria-label="Select reporter profile"></select>
       <button id="btn-new-profile" class="tool-btn" type="button">+ New Player</button>
       <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
+      <a class="tool-btn" href="./qa.html" title="Temporary QA Switchboard: jump straight into any sub-game or sign-off" style="text-decoration:none;border-color:rgba(251,191,36,0.5);color:#fde68a;background:rgba(251,191,36,0.12)">🧪 QA Modes</a>
     </div>
   </div>
   <p class="launch-foot">Click any unlocked <span class="key">Floor</span> or <span class="key">Office Room</span> on the building map to begin · <span class="key">Space</span> quick-launch · <span class="key">1–4</span> read-back · <span class="key">?</span> help</p>
