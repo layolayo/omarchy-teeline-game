@@ -489,9 +489,10 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
           const earned = t.stars > 0 && bestStars >= t.stars;
           const clearedCount = t.stars > 0 ? getClearedSubLevelsForSpeed(sel.id, t.id, progress).length : 0;
           const active = effectiveSpeedTier === t.id;
-          const lockHint = t.id === 1
+          const prevTier = t.id > 0 ? SPEED_TIERS[t.id - 1] : null;
+          const lockHint = t.id <= 1
             ? `Pass World ${sel.num} in Studio first to unlock ${t.short}`
-            : `Clear all 4 sub-levels of World ${sel.num} at ${SPEED_TIERS[t.id - 1].short} first`;
+            : `Clear all 4 sub-levels of World ${sel.num} at ${prevTier ? prevTier.short : 'previous tier'} first`;
           const tip = unlockedSpeed
             ? (t.timed ? `Timed ${t.speedMult}× wire · Clear all 4 sub-levels at ${t.minAcc}%+ accuracy (${clearedCount}/4 done)` : 'Untimed form practice')
             : lockHint;
