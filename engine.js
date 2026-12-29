@@ -437,3 +437,73 @@ export function evaluateTypedTranscription(card, rawInput, { getFamilyFn = null,
     wordResults: [{ expected: targetNorm, got: gotNorm, ok: isCorrect }],
   };
 }
+
+// =============================================================================
+// SUB-EDITOR'S CUT & PASTE — SENTENCE SLOT ASSEMBLY (#59)
+// =============================================================================
+export function buildCutAndPastePuzzle(card, { extraDistractors = [], rng = Math.random } = {}) {
+  if (!card?.passage?.text) return null;
+  const expectedWords = card.passage.text
+    .replace(/[.,!?;:]+$/g, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (expectedWords.length < 2) return null;
+
+  const expectedNormSet = new Set(expectedWords.map(w => normaliseTranscript(w)));
+  const distractorCandidates = [];
+  const addCandidate = raw => {
+    const clean = String(raw || '').replace(/[.,!?;:'"“”‘’/]+/g, '').trim();
+    if (!clean) return;
+    const norm = normaliseTranscript(clean);
+    if (!norm || expectedNormSet.has(norm)) return;
+    if (!distractorCandidates.some(x => normaliseTranscript(x) === norm)) {
+      distractorCandidates.push(clean.toLowerCase());
+    }
+  };
+
+  for (const d of (card.passage.distractors || [])) {
+    for (const tok of String(d).split(/\s+/)) addCandidate(tok);
+  }
+  for (const tok of extraDistractors) addCandidate(tok);
+
+  // Shuffle distractor candidates and pick up to 2 plausible red herrings
+  for (let i = distractorCandidates.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [distractorCandidates[i], distractorCandidates[j]] = [distractorCandidates[j], distractorCandidates[i]];
+  }
+  const pickedDistractors = distractorCandidates.slice(0, 2);
+
+  // Match casing cleanly (all lowercase except first word if desired — keep lowercase tiles so position isn't given away!)
+  const tileTexts = [...expectedWords.map(w => w.toLowerCase()), ...pickedDistractors];
+  for (let i = tileTexts.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [tileTexts[i], tileTexts[j]] = [tileTexts[j], tileTexts[i]];
+  }
+
+  return {
+    expectedWords,
+    tiles: tileTexts.map((text, idx) => ({ id: idx, text })),
+  };
+}
+
+export function evaluateCutAndPaste(expectedWords, placedTexts, missCount = 0) {
+  const exp = Array.isArray(expectedWords) ? expectedWords : [];
+  const got = Array.isArray(placedTexts) ? placedTexts : [];
+  if (!exp.length) return { valid: false, isCorrect: false, wordCount: 0, accuracyScore: 0, wordResults: [] };
+  const wordResults = exp.map((ew, i) => ({
+    expected: ew,
+    got: got[i] || '',
+    ok: normaliseTranscript(got[i] || '') === normaliseTranscript(ew),
+  }));
+  const isCorrect = got.length === exp.length && wordResults.every(w => w.ok);
+  const prior = Number(missCount || 0);
+  const accuracyScore = isCorrect ? (prior <= 0 ? 100 : prior === 1 ? 65 : prior === 2 ? 30 : 0) : 0;
+  return {
+    valid: true,
+    isCorrect,
+    wordCount: exp.length,
+    accuracyScore,
+    wordResults,
+  };
+}

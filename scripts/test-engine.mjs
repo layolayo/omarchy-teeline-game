@@ -46,6 +46,8 @@ import {
   computeReadCardTimeLimit,
   shouldUseRemingtonMode,
   evaluateTypedTranscription,
+  buildCutAndPastePuzzle,
+  evaluateCutAndPaste,
 } from '../engine.js';
 
 let passed = 0;
@@ -461,6 +463,31 @@ test('The Remington Desk typewriter cold-transcribe grading & Floor progression 
   assert.equal(pTypo.isCorrect, false);
   assert.equal(pTypo.wordResults[2].ok, false, 'Word-level feedback should pinpoint the 3rd word');
   assert.equal(pTypo.wordResults[3].ok, true);
+});
+
+test('Sub-Editor Cut & Paste puzzle builder & slot evaluator (#59)', () => {
+  const pCard = {
+    id: 'P_LOCAL_NEWS',
+    passage: {
+      text: 'Read the local news.',
+      outlines: ['READ', 'TH', 'LOCAL', 'NEWS'],
+      distractors: ['Call the local press', 'Write the court report'],
+    },
+  };
+  const puzzle = buildCutAndPastePuzzle(pCard, { rng: () => 0.42 });
+  assert.equal(puzzle.expectedWords.length, 4);
+  assert.equal(puzzle.tiles.length, 6, '4 sentence words + 2 distractor clippings = 6 tiles');
+  assert.ok(puzzle.tiles.every(t => t.text === t.text.toLowerCase()), 'Lowercase clippings avoid giving away word 1 via capitalisation');
+
+  const okRes = evaluateCutAndPaste(puzzle.expectedWords, ['read', 'the', 'local', 'news'], 0);
+  assert.equal(okRes.isCorrect, true);
+  assert.equal(okRes.wordCount, 4);
+  assert.equal(okRes.accuracyScore, 100);
+
+  const badRes = evaluateCutAndPaste(puzzle.expectedWords, ['read', 'the', 'press', 'news'], 1);
+  assert.equal(badRes.isCorrect, false);
+  assert.equal(badRes.wordResults[2].ok, false, 'Should pinpoint the wrong slot');
+  assert.equal(badRes.wordResults[3].ok, true);
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

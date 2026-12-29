@@ -870,6 +870,59 @@
   .rd-word { padding: 2px 8px; border-radius: 6px; }
   .rd-word.ok { color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); }
   .rd-word.bad { color: #fca5a5; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); }
+
+  /* SUB-EDITOR'S CUT & PASTE — Sentence Slot Assembly (#59) */
+  #cutpaste-wrap {
+    display: none; flex-direction: column; gap: 11px; width: 100%;
+  }
+  #cutpaste-wrap.show { display: flex; }
+  .cp-galley {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 54px;
+    padding: 10px 14px; border-radius: 11px;
+    background: linear-gradient(180deg, rgba(16, 72, 54, 0.42), rgba(12, 46, 36, 0.56));
+    border: 1.5px dashed rgba(52, 211, 153, 0.52);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  .cp-slot {
+    min-width: 76px; height: 38px; padding: 0 12px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    color: rgba(226, 232, 240, 0.45);
+    background: rgba(15, 23, 42, 0.45);
+    border: 1.5px dashed rgba(148, 163, 184, 0.4);
+    transition: transform 0.12s, border-color 0.14s, background 0.14s;
+  }
+  .cp-slot.dragover { border-color: #fbbf24; background: rgba(251, 191, 36, 0.18); transform: scale(1.04); }
+  .cp-slot.filled {
+    color: #1b2a4a; background: #faf4e6; border: 1.5px solid #c2ab7e; border-style: solid;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  }
+  .cp-slot.filled:hover { transform: translateY(-1px); border-color: #fbbf24; }
+  .cp-slot.ok { color: #065f46; background: #ecfdf5; border-color: #10b981; }
+  .cp-slot.bad { color: #991b1b; background: #fef2f2; border-color: #ef4444; }
+  .cp-bank {
+    display: flex; flex-wrap: wrap; gap: 9px; align-items: center;
+  }
+  .cp-tile {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 14px; border-radius: 9px; cursor: grab;
+    font: inherit; font-size: 16px; font-weight: 800;
+    color: #1b2a4a; background: linear-gradient(180deg, #faf4e6, #efe4ca);
+    border: 1.5px solid #b59e72;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.26);
+    transition: transform 0.12s, opacity 0.14s, border-color 0.14s;
+  }
+  .cp-tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--green); }
+  .cp-tile:active:not(:disabled) { cursor: grabbing; transform: translateY(0); }
+  .cp-tile.used { opacity: 0.26; pointer-events: none; transform: scale(0.96); }
+  .cp-tile .cp-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; color: #fbbf24; background: #1e293b;
+  }
+  .cp-actions {
+    display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+  }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -986,6 +1039,14 @@
     <button id="btn-remington-submit" class="primary-btn" type="button">File Copy (↵)</button>
   </div>
   <div id="remington-diff" aria-live="polite"></div>
+  <div id="cutpaste-wrap" aria-label="Sub-Editor Cut and Paste assembly">
+    <div id="cp-galley" class="cp-galley"></div>
+    <div id="cp-bank" class="cp-bank"></div>
+    <div class="cp-actions">
+      <button id="btn-cp-undo" class="tool-btn" type="button" style="font-size:12px">Undo (⌫)</button>
+      <button id="btn-cp-submit" class="primary-btn" type="button" style="padding:8px 18px;font-size:14px">File Copy (↵)</button>
+    </div>
+  </div>
   <div id="read-breakdown" aria-live="polite"></div>
 </section>
 
@@ -1155,6 +1216,8 @@ import {
   computeReadCardTimeLimit,
   shouldUseRemingtonMode,
   evaluateTypedTranscription,
+  buildCutAndPastePuzzle,
+  evaluateCutAndPaste,
 } from './engine.js';
 import {
   WORLD_NODES,
@@ -1745,8 +1808,10 @@ let activeReadCard = null;
 let readCardElapsed = 0, readCardTimeLimit = 0, readHintLevel = 0, readStrokeAnimT = 1;
 let readHistory = [];     // Last 3 decoded items for green pencil ticks on the notebook
 let readAdvanceTimer = 0;
-let remingtonUserToggle = null; // null = Floor auto-unlock (Floor 2+ / ★★+), 'type', or 'cards'
+let remingtonUserToggle = null; // null = Floor auto-unlock, 'cards' | 'cutpaste' | 'type'
 let remingtonActive = false;
+let readSubMode = 'cards';      // 'cards' | 'cutpaste' | 'type'
+let cutPasteState = null;       // { expectedWords, tiles, placedTileIds }
 let bossMaxHp = 24, bossHp = 24;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
 let wireBlocks = [];       // active 3D Quote Blocks moving on the conveyor!
@@ -2386,9 +2451,33 @@ function build() {
   $('btn-clear').addEventListener('click', () => { if (state === 'playing') clearPlayerInk(true); });
   $('btn-tip-close').addEventListener('click', () => dismissTip());
   $('btn-read-mode-toggle').addEventListener('click', () => {
-    if (state !== 'playing' || deskMode !== 'read') return;
-    remingtonUserToggle = remingtonActive ? 'cards' : 'type';
-    if (activeReadCard) renderReadChoices(activeReadCard);
+    if (state !== 'playing' || deskMode !== 'read' || !activeReadCard) return;
+    const isPassage = !!activeReadCard.passage;
+    if (isPassage) {
+      remingtonUserToggle = readSubMode === 'cards' ? 'cutpaste' : readSubMode === 'cutpaste' ? 'type' : 'cards';
+    } else {
+      remingtonUserToggle = readSubMode === 'cards' ? 'type' : 'cards';
+    }
+    renderReadChoices(activeReadCard);
+  });
+  $('btn-cp-undo').addEventListener('click', () => popCutPasteSlot());
+  $('btn-cp-submit').addEventListener('click', () => handleCutPasteSubmit());
+  addEventListener('keydown', e => {
+    if (state !== 'playing' || deskMode !== 'read' || readSubMode !== 'cutpaste' || !cutPasteState || readAdvanceTimer) return;
+    if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+    if (e.key >= '1' && e.key <= '6') {
+      const idx = Number(e.key) - 1;
+      if (idx < cutPasteState.tiles.length && !cutPasteState.placedTileIds.includes(idx)) {
+        e.preventDefault();
+        placeCutPasteTile(idx);
+      }
+    } else if (e.key === 'Backspace') {
+      e.preventDefault();
+      popCutPasteSlot();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      handleCutPasteSubmit();
+    }
   });
   $('btn-remington-submit').addEventListener('click', () => handleTypedSubmit());
   $('remington-input').addEventListener('keydown', e => {
@@ -2910,6 +2999,171 @@ function showReadBreakdown(card) {
   bd.classList.add('show');
 }
 
+function renderCutPasteBoard(wordResults = null) {
+  const galley = $('cp-galley');
+  const bank = $('cp-bank');
+  if (!galley || !bank || !cutPasteState) return;
+  const { expectedWords, tiles, placedTileIds } = cutPasteState;
+
+  galley.innerHTML = '';
+  expectedWords.forEach((_, slotIdx) => {
+    const tid = placedTileIds[slotIdx];
+    const slotBtn = document.createElement('button');
+    slotBtn.type = 'button';
+    slotBtn.className = 'cp-slot' + (tid !== null ? ' filled' : '');
+    if (wordResults && wordResults[slotIdx]) {
+      slotBtn.classList.add(wordResults[slotIdx].ok ? 'ok' : 'bad');
+    }
+    slotBtn.textContent = tid !== null ? tiles[tid].text : String(slotIdx + 1);
+    slotBtn.addEventListener('click', () => {
+      if (readAdvanceTimer || tid === null) return;
+      cutPasteState.placedTileIds[slotIdx] = null;
+      playTypewriterClack();
+      renderCutPasteBoard();
+    });
+    slotBtn.addEventListener('dragover', e => { e.preventDefault(); slotBtn.classList.add('dragover'); });
+    slotBtn.addEventListener('dragleave', () => slotBtn.classList.remove('dragover'));
+    slotBtn.addEventListener('drop', e => {
+      e.preventDefault();
+      slotBtn.classList.remove('dragover');
+      const draggedTid = Number(e.dataTransfer.getData('text/plain'));
+      if (!Number.isInteger(draggedTid) || draggedTid < 0 || draggedTid >= tiles.length) return;
+      placeCutPasteTile(draggedTid, slotIdx);
+    });
+    galley.appendChild(slotBtn);
+  });
+
+  bank.innerHTML = '';
+  tiles.forEach((tile, tid) => {
+    const isUsed = placedTileIds.includes(tid);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cp-tile' + (isUsed ? ' used' : '');
+    btn.disabled = isUsed;
+    btn.draggable = !isUsed;
+    btn.innerHTML = `<span class="cp-num">${tid + 1}</span><span>${tile.text}</span>`;
+    btn.addEventListener('click', () => { if (!readAdvanceTimer) placeCutPasteTile(tid); });
+    btn.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', String(tid)); });
+    bank.appendChild(btn);
+  });
+
+  const allFilled = placedTileIds.every(id => id !== null);
+  const subBtn = $('btn-cp-submit');
+  if (subBtn) subBtn.disabled = !allFilled;
+}
+
+function placeCutPasteTile(tileId, targetSlotIdx = null) {
+  if (!cutPasteState || readAdvanceTimer) return;
+  const { placedTileIds } = cutPasteState;
+  const existingIdx = placedTileIds.indexOf(tileId);
+  if (existingIdx >= 0) placedTileIds[existingIdx] = null;
+  const slotIdx = targetSlotIdx !== null ? targetSlotIdx : placedTileIds.indexOf(null);
+  if (slotIdx < 0) return;
+  placedTileIds[slotIdx] = tileId;
+  noise(0.025, 0.06, 1800);
+  sound(320 + slotIdx * 40, 0.04, 'triangle', 380 + slotIdx * 40, 0.08);
+  renderCutPasteBoard();
+}
+
+function popCutPasteSlot() {
+  if (!cutPasteState || readAdvanceTimer) return;
+  for (let i = cutPasteState.placedTileIds.length - 1; i >= 0; i--) {
+    if (cutPasteState.placedTileIds[i] !== null) {
+      cutPasteState.placedTileIds[i] = null;
+      playTypewriterClack();
+      renderCutPasteBoard();
+      return;
+    }
+  }
+}
+
+function handleCutPasteSubmit() {
+  const card = getActiveCard();
+  if (state !== 'playing' || !card || !card.passage || readSubMode !== 'cutpaste' || !cutPasteState || readAdvanceTimer) return;
+  const { expectedWords, tiles, placedTileIds } = cutPasteState;
+  if (placedTileIds.some(id => id === null)) return;
+  const placedTexts = placedTileIds.map(id => tiles[id].text);
+  const evalRes = evaluateCutAndPaste(expectedWords, placedTexts, card.missCount || 0);
+  renderCutPasteBoard(evalRes.wordResults);
+
+  if (evalRes.isCorrect) {
+    combo++;
+    if (combo > bestCombo) bestCombo = combo;
+    capturedCount++;
+    capturedWordUnits += evalRes.wordCount;
+    totalAccuracy += evalRes.accuracyScore;
+
+    const mult = Math.min(5, 1 + Math.floor(combo / 3));
+    const basePts = card.passage.kind === 'sentence' ? 260 : 200;
+    const pts = Math.round(basePts * mult);
+    score += pts;
+
+    if (!card.hadMiss) {
+      applyLetterScoreDelta(card, 1);
+      if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
+      if (card.passage.kind === 'pair') progress.readStats.pairs++;
+      else if (card.passage.kind === 'statement') progress.readStats.statements++;
+      else progress.readStats.sentences++;
+      saveProgress();
+    }
+    clearReiterateIfClean(card);
+    renderMasteryShelf();
+
+    capturedWords.push(card.passage.outlines.join(' '));
+    readHistory.push(card.passage.text);
+    if (readHistory.length > 6) readHistory.shift();
+    renderReadHistoryStrip();
+
+    playTypewriterDing(true);
+    setFeedback(`✓ CLIPPED & FILED "${card.passage.text}" · +${pts}`, 'ok', 2.0);
+    updateEditionBar();
+
+    if (shouldFinishCurrentShift()) {
+      readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; finishShiftWin(); }, 280);
+      return;
+    }
+    readAdvanceTimer = setTimeout(() => {
+      readAdvanceTimer = 0;
+      if (state === 'playing') advanceReadCard();
+    }, 280);
+  } else {
+    combo = 0;
+    showReadBreakdown(card);
+    if (!card.hadMiss) {
+      card.hadMiss = true;
+      applyLetterScoreDelta(card, -2);
+      markForReiterate(card);
+      if (activeBossSpec) {
+        inkBlots = Math.max(0, inkBlots - 1);
+        updateEditionBar();
+        if (inkBlots <= 0) {
+          activeReadCard = null;
+          const specFail = activeBossSpec;
+          activeBossSpec = null;
+          pendingTransition = null;
+          saveProgress();
+          const diagList = [...reiterateIds].slice(0, 4).join(', ');
+          sound(220, 0.22, 'triangle', 165, 0.14);
+          $('btn-again').textContent = 'Practise & Retry (Space)';
+          endRound(false, {
+            title: `✎ NOT QUITE READY FOR ${specFail.name.toUpperCase()}`,
+            detail: `Used all ${specFail.lives || 3} ♥ slips — Learning Engine logged ${diagList || card.id} for desk review!`,
+            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
+          });
+          return;
+        }
+      } else {
+        queueRetrySoon(card.id, true, card.passage || null);
+      }
+    }
+    card.missCount = (card.missCount || 0) + 1;
+    shake = 0.14;
+    playReadMiss();
+    setFeedback('Check the red slot(s) — click a clipping to swap it out!', 'err', 2.2);
+  }
+}
+
 function renderReadChoices(card) {
   const wrap = $('read-choices');
   const tray = $('transcription-tray');
@@ -2917,12 +3171,15 @@ function renderReadChoices(card) {
   const remWrap = $('remington-wrap');
   const remInput = $('remington-input');
   const remDiff = $('remington-diff');
+  const cpWrap = $('cutpaste-wrap');
   if (bd) { bd.classList.remove('show'); bd.innerHTML = ''; }
   if (remDiff) { remDiff.classList.remove('show'); remDiff.innerHTML = ''; }
+  cutPasteState = null;
   if (!card || card.mode !== 'read') {
     wrap.classList.remove('show', 'passage', 'layout-single', 'layout-phrase', 'layout-sentence', 'layout-stack');
     wrap.innerHTML = '';
     if (remWrap) remWrap.classList.remove('show');
+    if (cpWrap) cpWrap.classList.remove('show');
     if (tray) tray.classList.remove('show');
     return;
   }
@@ -2930,23 +3187,46 @@ function renderReadChoices(card) {
   const selNode = getMapNodeById(progress.selectedNodeId);
   const worldNum = selNode?.num || 1;
   const speedTierId = activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0;
-  remingtonActive = shouldUseRemingtonMode({
-    worldNum,
-    speedTierId,
-    isProofreader: !!(activeBossSpec && activeBossSpec.stageNum === 3),
-    userToggle: remingtonUserToggle,
-  });
-
   const isPassage = !!card.passage;
+
+  // Floor-gated progression: Floor 1 = 1-4 Cards; Floor 2+ = Cut & Paste on fresh passages + Remington Typewriter on words/grooved; ★★+ = pure Remington!
+  if (speedTierId >= 2) {
+    readSubMode = 'type';
+  } else if (remingtonUserToggle === 'cutpaste' && isPassage) {
+    readSubMode = 'cutpaste';
+  } else if (remingtonUserToggle === 'type') {
+    readSubMode = 'type';
+  } else if (remingtonUserToggle === 'cards') {
+    readSubMode = 'cards';
+  } else if (worldNum >= 2 && isPassage && getSkill(card.id).reps < 2) {
+    readSubMode = 'cutpaste';
+  } else {
+    readSubMode = shouldUseRemingtonMode({
+      worldNum,
+      speedTierId,
+      isProofreader: !!(activeBossSpec && activeBossSpec.stageNum === 3),
+      userToggle: null,
+    }) ? 'type' : 'cards';
+  }
+  remingtonActive = readSubMode === 'type';
+
   const kickerEl = $('tray-kicker');
   const hintEl = $('tray-hint');
   const toggleBtn = $('btn-read-mode-toggle');
   if (toggleBtn) {
-    toggleBtn.textContent = remingtonActive ? '1–4 Cards' : '⌨ Typewriter';
+    toggleBtn.textContent = readSubMode === 'cards'
+      ? (isPassage ? '✂ Cut & Paste' : '⌨ Typewriter')
+      : readSubMode === 'cutpaste'
+        ? '⌨ Typewriter'
+        : '1–4 Cards';
     toggleBtn.style.display = (speedTierId >= 2) ? 'none' : '';
   }
   if (kickerEl) {
-    const prefix = remingtonActive ? 'REMINGTON DESK · TYPE ' : 'TRANSCRIBE ';
+    const prefix = readSubMode === 'type'
+      ? 'REMINGTON DESK · TYPE '
+      : readSubMode === 'cutpaste'
+        ? 'SUB-EDITOR’S CUT & PASTE · '
+        : 'TRANSCRIBE ';
     kickerEl.textContent = isPassage
       ? (card.passage.kind === 'sentence'
           ? `${prefix}FULL SENTENCE · / = FULL STOP`
@@ -2956,10 +3236,32 @@ function renderReadChoices(card) {
       : (CURRICULUM.isWord(card.id) ? `${prefix}WORD OUTLINE` : `${prefix}TEELINE SIGN`);
   }
   if (hintEl) {
-    hintEl.textContent = remingtonActive ? 'TYPE + ENTER · TAB FOR CLUE' : 'PRESS 1–4 OR CLICK';
+    hintEl.textContent = readSubMode === 'type'
+      ? 'TYPE + ENTER · TAB FOR CLUE'
+      : readSubMode === 'cutpaste'
+        ? 'CLICK, DRAG, OR KEYS 1–6 · ENTER TO FILE'
+        : 'PRESS 1–4 OR CLICK';
   }
 
-  if (remingtonActive && remWrap && remInput) {
+  if (readSubMode === 'cutpaste' && isPassage && cpWrap) {
+    wrap.classList.remove('show');
+    wrap.innerHTML = '';
+    if (remWrap) remWrap.classList.remove('show');
+    const puzzle = buildCutAndPastePuzzle(card, { rng: random });
+    if (puzzle) {
+      cutPasteState = {
+        expectedWords: puzzle.expectedWords,
+        tiles: puzzle.tiles,
+        placedTileIds: new Array(puzzle.expectedWords.length).fill(null),
+      };
+      cpWrap.classList.add('show');
+      renderCutPasteBoard();
+      return;
+    }
+  }
+  if (cpWrap) cpWrap.classList.remove('show');
+
+  if (readSubMode === 'type' && remWrap && remInput) {
     wrap.classList.remove('show');
     wrap.innerHTML = '';
     remWrap.classList.add('show');
@@ -5910,10 +6212,12 @@ function update(dt) {
       }
     }
 
-    if (wasPressed('pick1')) handleReadChoice(0);
-    else if (wasPressed('pick2')) handleReadChoice(1);
-    else if (wasPressed('pick3')) handleReadChoice(2);
-    else if (wasPressed('pick4')) handleReadChoice(3);
+    if (readSubMode === 'cards') {
+      if (wasPressed('pick1')) handleReadChoice(0);
+      else if (wasPressed('pick2')) handleReadChoice(1);
+      else if (wasPressed('pick3')) handleReadChoice(2);
+      else if (wasPressed('pick4')) handleReadChoice(3);
+    }
 
     const dwpm = elapsedShift > 2 ? computeReadWpm(capturedWordUnits, elapsedShift) : 0;
     const targetDwpm = activeTierObj.targetWpm || 0;
@@ -5982,10 +6286,12 @@ function update(dt) {
 
   // Read-Back keyboard choices (1-4)
   if (activeBlock?.card.mode === 'read') {
-    if (wasPressed('pick1')) handleReadChoice(0);
-    else if (wasPressed('pick2')) handleReadChoice(1);
-    else if (wasPressed('pick3')) handleReadChoice(2);
-    else if (wasPressed('pick4')) handleReadChoice(3);
+    if (readSubMode === 'cards') {
+      if (wasPressed('pick1')) handleReadChoice(0);
+      else if (wasPressed('pick2')) handleReadChoice(1);
+      else if (wasPressed('pick3')) handleReadChoice(2);
+      else if (wasPressed('pick4')) handleReadChoice(3);
+    }
   } else {
     // Keyboard pen steering
     const kx = (isHeld('right') ? 1 : 0) - (isHeld('left') ? 1 : 0);
