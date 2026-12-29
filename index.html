@@ -1514,7 +1514,9 @@ import {
   FULL_STOP_OUTLINE,
   WRITE_PHRASES,
   getUnlockedWritePhrases,
+  PROGRESSION_MATRIX,
   MASTER_REPS,
+  BLIND_REPS,
   WORD_READY_REPS,
   SAFE_ACQUISITION_REPS,
   SKELETON_FADE_REPS,
@@ -2058,6 +2060,10 @@ function loadProgress() {
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
+    // Clamp any legacy 20-rep saves cleanly to the unified PROGRESSION_MATRIX mastery cap
+    for (const sk of Object.values(progress.skills)) {
+      if (sk && typeof sk.reps === 'number' && sk.reps > MASTER_REPS) sk.reps = MASTER_REPS;
+    }
     progress.memory = (st.memory && typeof st.memory === 'object') ? st.memory : {};
     if (['studio', 'auto', 'wire'].includes(st.paceMode)) progress.paceMode = st.paceMode;
     if (['words', 'all', 'off'].includes(st.intuitionMode)) progress.intuitionMode = st.intuitionMode;
@@ -2969,8 +2975,8 @@ function renderStageGrid() {
   $('stat-words').textContent = `${provenWords}/${totalWords}`;
   $('stat-phrases').textContent = `${totalPhrasesDone}/${WRITE_PHRASES.length}`;
   $('mastery-summary').textContent = trainedAny
-    ? `${words.length} unlocked · ${masteredSigns} blind (20/20★)`
-    : 'Starts with T & D · 20-rep smooth guide fade';
+    ? `${words.length} unlocked · ${masteredSigns} mastered (${MASTER_REPS}/${MASTER_REPS}★)`
+    : `Starts with T & D · ${MASTER_REPS}-rep mastery (blind at ${BLIND_REPS})`;
 
   const intInfo = {
     off: { val: 'Trace First', desc: 'Shows a faint guide outline on every new sign & word.' },
@@ -2990,7 +2996,7 @@ function renderStageGrid() {
     const r = getSkill(id).reps;
     const brief = CURRICULUM.getBriefPrompt(id);
     const chip = document.createElement('span');
-    chip.className = 'm-chip' + (r >= MASTER_REPS ? ' lv4' : r >= 12 ? ' lv3' : r >= 4 ? ' lv2' : (unlocked || r >= 1) ? ' lv1' : '');
+    chip.className = 'm-chip' + (r >= MASTER_REPS ? ' lv4' : r >= BLIND_REPS ? ' lv3' : r >= WORD_READY_REPS ? ' lv2' : (unlocked || r >= 1) ? ' lv1' : '');
     chip.textContent = r >= MASTER_REPS ? `${id}★` : id;
     chip.title = `${id}: ${r}/${MASTER_REPS} reps${brief ? ` · Brief "${brief}"` : ''}`;
     strip.appendChild(chip);
@@ -4425,8 +4431,9 @@ function updateActivePromptHUD() {
   const sk = getSkill(card.id);
   const target = getTargetReps(card.id);
   const st = STAGES[progress.selectedStage];
-  const repsClamped = Math.min(target, sk.reps);
-  const guidePct = Math.round((1 - repsClamped / target) * 100);
+  const guideEnd = CURRICULUM.isWord(card.id) ? target : BLIND_REPS;
+  const repsClamped = Math.min(guideEnd, sk.reps);
+  const guidePct = Math.max(0, Math.round((1 - repsClamped / Math.max(1, guideEnd)) * 100));
 
   $('stage-tag').textContent = card.mode === 'read' ? 'SUB-EDITOR' : (card.phraseTag || st.code);
   $('fade-meter').textContent = card.mode === 'read'
@@ -4691,19 +4698,20 @@ function syncActiveBlockGuideFromReps() {
   const card = activeBlock.card;
   const reps = getSkill(card.id).reps;
   const target = getTargetReps(card.id);
-  const forceBlind = !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= target;
+  const guideEnd = CURRICULUM.isWord(card.id) ? target : BLIND_REPS;
+  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= guideEnd;
   if (forceBlind) {
     showGhost = false;
     showDemoOrb = false;
     ghostOpacityTarget = 0;
     startOpacityTarget = 0;
   } else {
-    const fadeT = 1 - reps / target;
+    const fadeT = Math.max(0, 1 - reps / Math.max(1, guideEnd));
     showGhost = true;
-    showDemoOrb = reps <= 1;
+    showDemoOrb = reps <= PROGRESSION_MATRIX.sign.demoOrbUntilRep;
     ghostOpacityTarget = 0.06 + fadeT * (_light ? 0.50 : 0.58);
-    const halfT = target * 0.5;
-    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, target - halfT)) * 0.81;
+    const halfT = guideEnd * 0.5;
+    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, guideEnd - halfT)) * 0.81;
   }
   rebuildGhostGuide();
   updateActivePromptHUD();
@@ -5593,9 +5601,10 @@ function setActiveBlock(block) {
     return;
   }
 
-  // Strictly NO guide lines on Senior Editor Sign-Offs, Gold Brief, Blind Intuition, Urgent, or Mastered cards!
+  // Strictly NO guide lines on Senior Editor Sign-Offs, Gold Brief, Blind Intuition, Urgent, or once reps >= guideEnd (BLIND_REPS for signs)!
   const target = getTargetReps(card.id);
-  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= target;
+  const guideEnd = CURRICULUM.isWord(card.id) ? target : BLIND_REPS;
+  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= guideEnd;
   if (forceBlind) {
     showGhost = false;
     showDemoOrb = false;
@@ -5603,13 +5612,13 @@ function setActiveBlock(block) {
     startOpacityTarget = 0;
     flashGhostTimer = 0;
   } else {
-    // Proportional dimming curve across 0..targetReps until guide disappears completely!
-    const fadeT = 1 - reps / target;
+    // Proportional dimming curve across 0..guideEnd until guide disappears completely!
+    const fadeT = Math.max(0, 1 - reps / Math.max(1, guideEnd));
     showGhost = true;
-    showDemoOrb = reps <= 1; // Moving demo nib for the first 2 reps only
+    showDemoOrb = reps <= PROGRESSION_MATRIX.sign.demoOrbUntilRep; // Moving demo nib for the first 2 reps only
     ghostOpacityTarget = 0.06 + fadeT * (_light ? 0.50 : 0.58);
-    const halfT = target * 0.5;
-    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, target - halfT)) * 0.81;
+    const halfT = guideEnd * 0.5;
+    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, guideEnd - halfT)) * 0.81;
   }
 
   directorHoldingCard = false;
@@ -5870,7 +5879,7 @@ function makeCardForId(id, { forceUrgent = false } = {}) {
   const isTimedWire = isEndlessMode || progress.paceMode === 'wire' || progress.paceMode === 'auto';
   const briefPrompt = CURRICULUM.getBriefPrompt(id);
   const blindReady = canServeBlind(id, { mem: getMemory(id), reps, seenBriefs: progress.seenBriefs || [], reiterateIds });
-  const canBrief = !intuition && !isReiterating && !!briefPrompt && (blindReady || reps >= BRIEF_MIN_REPS) && random() < (reps >= 18 ? 0.55 : 0.35);
+  const canBrief = !intuition && !isReiterating && !!briefPrompt && (blindReady || reps >= BRIEF_MIN_REPS) && random() < (reps >= MASTER_REPS - 1 ? 0.55 : 0.35);
   const briefIntro = canBrief && !(progress.seenBriefs || []).includes(id);
   const urgent = isTimedWire && !intuition && !canBrief && !isReiterating && (forceUrgent || (reps >= URGENT_MIN_REPS && capturedCount >= 8 && reiterateIds.size === 0 && random() < 0.20));
   // Safe acquisition: reps 0..5, first-time Brief Intro, Studio (untimed) mode, Intuition, or reiterated coaching tiles wait safely ahead of the bell!

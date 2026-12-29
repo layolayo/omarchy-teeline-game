@@ -1704,17 +1704,55 @@ function getUnlockedPassages(signs) {
   return READ_PASSAGES.filter(p => p.reqs.every(r => set.has(r)));
 }
 
-const MASTER_REPS = 20;         // Smooth dimming 0..20 reps until guide & start dot disappear completely!
-const WORD_READY_REPS = 3;      // Clean reps required on EVERY component letter before words/passages using it spawn
-const SAFE_ACQUISITION_REPS = 5;// Clean reps during which cards wait safely ahead of the bell (form before speed)
-const SKELETON_FADE_REPS = 4;   // Word-skeleton breakdown visible on reps 0-1 (full) and 2-3 (muted), hidden at 4+
-const BRIEF_MIN_REPS = 14;      // Clean reps before a sign promotes to no-guide Gold Brief recall
-const URGENT_MIN_REPS = 16;     // Clean reps before Red Urgent 2x speed cards appear (timed Press Wire / Endless only)
-const UNLOCK_REPS = 6;          // Clean reps per active Working sign to unlock the next sign in Cumulative Course
-const MAX_WORKING = 6;          // Cap active unmastered Working letters — master one (20/20★) to open a slot for the next!
+// =============================================================================
+// UNIFIED PROGRESSION MATRIX — Single Source of Truth for All Floors & Signs
+// =============================================================================
+// Every base sign follows the exact same 0 -> 10 mastery curve across all 5 floors:
+//   Reps 0..2  : Guided Trace   (guide fades smoothly + demo nib on reps 0-1)
+//   Reps 3..4  : Words Ready    (words using this sign begin appearing)
+//   Reps 5..6  : Interleave     (next sign unlocks at 5/10; safe-hold ends at 5/10)
+//   Reps 7..9  : Blind Recall   (0% guide! Zero blue lines; Gold Briefs active; 3 blind reps)
+//   Rep  10/10 : Mastered ★     (Sign complete! All floor signs 10/10 ★ unlocks Room 1 Sign-Off)
+const PROGRESSION_MATRIX = Object.freeze({
+  sign: Object.freeze({
+    masteryReps: 10,
+    blindAtRep: 7,
+    unlockNextAtRep: 5,
+    safeHoldUntilRep: 5,
+    wordsReadyAtRep: 3,
+    urgentAtRep: 8,
+    demoOrbUntilRep: 1,
+    maxWorkingSigns: 6,
+  }),
+  word: Object.freeze({
+    skeletonFadeReps: 4,
+    baseTargetReps: 5,
+    groovedTargetReps: 3,
+    familyTwinReps: 2,
+    specialTargetReps: 6,
+    constructProveReps: 3,
+  }),
+  floors: Object.freeze({
+    1: Object.freeze({ signsNeeded: 6,  reqSignReps: 10 }),
+    2: Object.freeze({ signsNeeded: 7,  reqSignReps: 10 }),
+    3: Object.freeze({ signsNeeded: 8,  reqSignReps: 10 }),
+    4: Object.freeze({ signsNeeded: 9,  reqSignReps: 10 }),
+    5: Object.freeze({ signsNeeded: 24, reqSignReps: 10 }),
+  }),
+});
+
+const MASTER_REPS = PROGRESSION_MATRIX.sign.masteryReps;
+const BLIND_REPS = PROGRESSION_MATRIX.sign.blindAtRep;
+const WORD_READY_REPS = PROGRESSION_MATRIX.sign.wordsReadyAtRep;
+const SAFE_ACQUISITION_REPS = PROGRESSION_MATRIX.sign.safeHoldUntilRep;
+const SKELETON_FADE_REPS = PROGRESSION_MATRIX.word.skeletonFadeReps;
+const BRIEF_MIN_REPS = PROGRESSION_MATRIX.sign.blindAtRep;
+const URGENT_MIN_REPS = PROGRESSION_MATRIX.sign.urgentAtRep;
+const UNLOCK_REPS = PROGRESSION_MATRIX.sign.unlockNextAtRep;
+const MAX_WORKING = PROGRESSION_MATRIX.sign.maxWorkingSigns;
 
 const STAGES = [
-  { id: 0, code: 'GRADIENT', name: 'Cumulative Course', sub: 'Write + Read-Back · 20-rep fade', poolCap: null, shiftGoal: 24, readOnly: false, endless: false },
+  { id: 0, code: 'GRADIENT', name: 'Cumulative Course', sub: 'Write + Read-Back · 10-rep mastery (blind at 7)', poolCap: null, shiftGoal: 24, readOnly: false, endless: false },
   { id: 1, code: 'BEAT 1', name: 'Core 6 + 30 Words', sub: 'T·D·H·P·R·TH · 1-stroke joins → disjoined', poolCap: 6, shiftGoal: 24, readOnly: false, endless: false },
   { id: 2, code: 'BEAT 2', name: 'Core + Curves (13)', sub: '+ C·S·M·N·W·SH·L (115+ words)', poolCap: 13, shiftGoal: 26, readOnly: false, endless: false },
   { id: 3, code: 'BEAT 3', name: 'Rare & Blends (21)', sub: '+ B·F·G·J·Q·Z·CH·WH (185+ words)', poolCap: 21, shiftGoal: 28, readOnly: false, endless: false },
@@ -1786,7 +1824,9 @@ export {
   FULL_STOP_OUTLINE,
   WRITE_PHRASES,
   getUnlockedWritePhrases,
+  PROGRESSION_MATRIX,
   MASTER_REPS,
+  BLIND_REPS,
   WORD_READY_REPS,
   SAFE_ACQUISITION_REPS,
   SKELETON_FADE_REPS,

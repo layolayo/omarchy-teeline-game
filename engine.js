@@ -12,7 +12,9 @@ import {
   isSameTeelineOutline,
   getUnlockedPassages,
   getUnlockedWritePhrases,
+  PROGRESSION_MATRIX,
   MASTER_REPS,
+  BLIND_REPS,
   WORD_READY_REPS,
   DISJOIN_STEP_REPS,
 } from './curriculum.js';
@@ -188,14 +190,16 @@ export function gradeAttempt(playerStrokes, outline) {
 // DYNAMIC MASTERY TARGETS & PROGRESSION SELECTORS
 // =============================================================================
 export function computeTargetReps(id, getSkill) {
-  if (!CURRICULUM.isWord(id)) return MASTER_REPS;
+  if (!CURRICULUM.isWord(id)) return PROGRESSION_MATRIX.sign.masteryReps;
   const entry = CURRICULUM.get(id);
-  if (!entry) return 5;
-  if (entry.disjoined || entry.specialHint) return 6;
+  if (!entry) return PROGRESSION_MATRIX.word.baseTargetReps;
+  if (entry.disjoined || entry.specialHint) return PROGRESSION_MATRIX.word.specialTargetReps;
   const fam = CURRICULUM.getFamily(id);
-  if (fam.some(w => w.id !== id && getSkill(w.id).reps >= 3)) return 2;
-  const allGrooved = entry.reqs.every(r => getSkill(r).reps >= 12);
-  return allGrooved ? 3 : 5;
+  if (fam.some(w => w.id !== id && getSkill(w.id).reps >= PROGRESSION_MATRIX.word.constructProveReps)) {
+    return PROGRESSION_MATRIX.word.familyTwinReps;
+  }
+  const allGrooved = entry.reqs.every(r => getSkill(r).reps >= PROGRESSION_MATRIX.sign.blindAtRep);
+  return allGrooved ? PROGRESSION_MATRIX.word.groovedTargetReps : PROGRESSION_MATRIX.word.baseTargetReps;
 }
 
 export function computeWordLengthCap(getSkill) {

@@ -124,10 +124,10 @@ test('Butler p. 12 TO-DO (TD), TODAY (stepped T/D), and full-stop slash (/) grad
 });
 
 // 2) Dynamic Mastery Target Tests (#25)
-test('Base signs target 20 reps; words scale dynamically (2 / 3 / 5 / 6)', () => {
-  assert.equal(computeTargetReps('T', makeSkillMap()), 20);
+test('Base signs target unified PROGRESSION_MATRIX mastery (10 reps, blind at 7); words scale dynamically (2 / 3 / 5 / 6)', () => {
+  assert.equal(computeTargetReps('T', makeSkillMap()), 10);
   assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 3, T: 3 })), 5);
-  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 14, T: 14 })), 3);
+  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 7, T: 7 })), 3);
   assert.equal(computeTargetReps('HIT', makeSkillMap({ H: 3, T: 3, HAT: 4 })), 2);
   assert.equal(computeTargetReps('TO-DO', makeSkillMap({ T: 15, D: 15 })), 6);
   assert.equal(REITERATE_WORD_STREAK, 3);
@@ -255,14 +255,16 @@ test('Lower-tier unfinished words always sort ahead of higher-tier words (#38)',
 });
 
 test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss pass with zero pending reviews (#40, #44, #45)', () => {
-  const signsOnly = makeSkillMap({ T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 });
+  const halfSigns = makeSkillMap({ T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 });
   const dummyProg = { unlockedCount: 6, completedStages: [1], readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 }, writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 }, blindExams: {} };
   const w2 = WORLD_NODES.find(w => w.id === 'w2');
+  assert.equal(getWorldProgress('w1', halfSigns, dummyProg).doneSigns, 0, 'Signs at 6/10 must not count as mastered yet (blind recall starts at 7, mastery at 10)');
+  const signsOnly = makeSkillMap({ T: 10, D: 10, H: 10, P: 10, R: 10, TH: 10 });
   assert.equal(getWorldProgress('w1', signsOnly, dummyProg).isComplete, false, 'World 1 must not pass on signs alone');
   assert.equal(w2.isUnlocked(signsOnly, dummyProg), false, 'World 2 must stay locked until World 1 Boss is defeated');
 
   // Prove just 2-3 representative words per World 1 Construct Group (not all 313 words!)
-  const passedMap = { T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 };
+  const passedMap = { T: 10, D: 10, H: 10, P: 10, R: 10, TH: 10 };
   const w1Groups = getConstructGroupsForWorld(1, makeSkillMap({}));
   assert.equal(w1Groups.length, 5, 'World 1 should have 5 Construct Groups');
   for (const g of w1Groups) {
@@ -344,7 +346,7 @@ test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
   assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete Floor 1 must stay in Studio only');
 
-  const passedMap = { T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 };
+  const passedMap = { T: 10, D: 10, H: 10, P: 10, R: 10, TH: 10 };
   for (const g of getConstructGroupsForWorld(1, makeSkillMap({}))) {
     for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
   }

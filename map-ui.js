@@ -4,7 +4,7 @@
 // and 4 branching Side-Quests with full Omarchy live theme reactivity.
 // =============================================================================
 
-import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS, UNLOCK_REPS } from './curriculum.js';
+import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, PROGRESSION_MATRIX, MASTER_REPS, WORD_READY_REPS, UNLOCK_REPS } from './curriculum.js';
 import { getConstructGroupsForWorld, getBossSpec, BLIND_EXAM_MIN_ACC } from './learning-engine.js';
 
 export const SPEED_TIERS = [
@@ -231,13 +231,14 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const idx = WORLD_NODES.findIndex(w => w.id === worldId);
   const w = idx >= 0 ? WORLD_NODES[idx] : WORLD_NODES[0];
   const nextW = idx >= 0 && idx + 1 < WORLD_NODES.length ? WORLD_NODES[idx + 1] : null;
-  const reqSignReps = w.num === 5 ? MASTER_REPS : UNLOCK_REPS;
-  const neededSigns = w.num === 1 ? 6 : w.num === 2 ? 7 : w.num === 3 ? 8 : w.num === 4 ? 9 : 24;
+  const floorRule = PROGRESSION_MATRIX.floors[w.num] || PROGRESSION_MATRIX.floors[1];
+  const reqSignReps = floorRule.reqSignReps;
+  const neededSigns = floorRule.signsNeeded;
   const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqSignReps, reps: getSkill(s).reps }));
   const doneSigns = signStates.filter(s => s.done).length;
 
   // Stage 2: Construct Group Mastery (#45 — prove 2-3 words per construct instead of grinding 4,421 words!)
-  const constructs = getConstructGroupsForWorld(w.num, getSkill, WORD_READY_REPS);
+  const constructs = getConstructGroupsForWorld(w.num, getSkill, PROGRESSION_MATRIX.word.constructProveReps);
   const doneConstructs = constructs.filter(c => c.done).length;
   const neededConstructs = constructs.length;
 
@@ -326,7 +327,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       target: wp.neededSigns,
       sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
       learns: w.signs.join(', '),
-      passReq: `Draw ${wp.neededSigns} signs (${wp.reqSignReps}+ reps), then defeat ${mb1.name} (${mb1.hp} HP blind) to open Room 2`,
+      passReq: `Master all ${wp.neededSigns} signs (${wp.reqSignReps}/${wp.reqSignReps} ★, last ${wp.reqSignReps - PROGRESSION_MATRIX.sign.blindAtRep} blind), then pass ${mb1.name} (${mb1.hp} blind) to open Office 2`,
       boss: mb1,
       bossReady: wp.doneSigns >= wp.neededSigns && !wp.miniCleared.includes(1),
       bossDefeated: wp.miniCleared.includes(1),
