@@ -2067,6 +2067,7 @@ let cutPasteState = null;       // { expectedWords, tiles, placedTileIds }
 let redPenState = null;         // { text, faultIdx, faultId, ruleNote, items }
 let trayMatchState = null;      // { left, right, totalPairs, matchedCount, selLeft, selRight }
 let clozeState = null;          // { target, headline, strokes, options }
+let recentClozeHeadlines = [];  // Sliding window so Headline Cloze never repeats back-to-back!
 let bluePencilState = null;     // { id, formula, tiles, totalDrops }
 let bluePencilSeen = new Set(); // words already stripped this shift
 let activeDictationText = '';   // spoken text for Dictation Wire (#56)
@@ -3912,8 +3913,10 @@ function renderReadChoices(card) {
   }
 
   if (readSubMode === 'cloze' && !isPassage && clWrap) {
-    const clPuz = buildHeadlineCloze({ unlockedSigns: getUnlockedSigns(), rng: random });
+    const clPuz = buildHeadlineCloze({ unlockedSigns: getUnlockedSigns(), excludeHeadlines: recentClozeHeadlines, rng: random });
     if (clPuz) {
+      recentClozeHeadlines.push(clPuz.headline);
+      if (recentClozeHeadlines.length > 14) recentClozeHeadlines.shift();
       wrap.classList.remove('show'); wrap.innerHTML = '';
       if (remWrap) remWrap.classList.remove('show');
       if (cpWrap) cpWrap.classList.remove('show');

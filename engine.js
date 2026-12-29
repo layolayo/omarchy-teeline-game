@@ -680,21 +680,45 @@ export function buildTypesetterTray(candidateIds, { outlines = OUTLINES, rng = M
 }
 
 export const HEADLINE_CLOZE_TEMPLATES = [
-  { target: 'HAT',  headline: 'THE MAYOR PUT ON HIS [ ___ ] BEFORE THE PARADE', options: ['HAT', 'HAD', 'HIT', 'HOT'] },
-  { target: 'HAD',  headline: 'THE COUNCIL [ ___ ] NO COMMENT ON THE LEAK',     options: ['HAD', 'HAT', 'HIT', 'HOT'] },
-  { target: 'HOT',  headline: 'REPORTERS BRAVE [ ___ ] SUMMER WEATHER AT COURT', options: ['HOT', 'HAT', 'HAD', 'HIT'] },
-  { target: 'TOP',  headline: 'THE PAPER RAN THE SCOOP ON THE [ ___ ] PAGE',    options: ['TOP', 'TAP', 'TIP', 'TAPE'] },
-  { target: 'TIP',  headline: 'POLICE ACTED ON AN ANONYMOUS [ ___ ] LAST NIGHT', options: ['TIP', 'TOP', 'TAP', 'TAPE'] },
-  { target: 'TAP',  headline: 'ENGINEERS FIXED THE BROKEN [ ___ ] IN THE HALL', options: ['TAP', 'TOP', 'TIP', 'TAPE'] },
-  { target: 'HER',  headline: 'THE EDITOR READ [ ___ ] REPORT BEFORE PRESS',    options: ['HER', 'HERE', 'HEAR'] },
-  { target: 'HERE', headline: 'THE PRIME MINISTER WILL SPEAK [ ___ ] AT NOON',  options: ['HERE', 'HER', 'HEAR'] },
-  { target: 'PUT',  headline: 'THE SUB-EDITOR [ ___ ] THE STORY ON PAGE ONE',   options: ['PUT', 'PAT', 'PET'] },
-  { target: 'DEEP', headline: 'DIVERS REACHED [ ___ ] WATER OFF THE COAST',     options: ['DEEP', 'DIP'] },
-  { target: 'DROP', headline: 'MARKETS SAW A SHARP [ ___ ] IN OIL PRICES',      options: ['DROP', 'DRIP'] },
+  // Floor 1 families (T, D, H, P, R, TH)
+  { target: 'HAT',   headline: 'THE MAYOR PUT ON HIS [ ___ ] BEFORE THE PARADE',     options: ['HAT', 'HAD', 'HIT', 'HOT'] },
+  { target: 'HAD',   headline: 'THE COUNCIL [ ___ ] NO COMMENT ON THE LEAK',          options: ['HAD', 'HAT', 'HIT', 'HOT'] },
+  { target: 'HIT',   headline: 'HEAVY RAIN [ ___ ] COMMUTERS ACROSS THE CITY',        options: ['HIT', 'HAT', 'HAD', 'HOT'] },
+  { target: 'HOT',   headline: 'REPORTERS BRAVE [ ___ ] SUMMER WEATHER AT COURT',     options: ['HOT', 'HAT', 'HAD', 'HIT'] },
+  { target: 'TOP',   headline: 'THE PAPER RAN THE SCOOP ON THE [ ___ ] PAGE',         options: ['TOP', 'TAP', 'TIP', 'TAPE'] },
+  { target: 'TIP',   headline: 'POLICE ACTED ON AN ANONYMOUS [ ___ ] LAST NIGHT',     options: ['TIP', 'TOP', 'TAP', 'TAPE'] },
+  { target: 'TAP',   headline: 'ENGINEERS FIXED THE BROKEN [ ___ ] IN THE HALL',      options: ['TAP', 'TOP', 'TIP', 'TAPE'] },
+  { target: 'TAPE',  headline: 'OFFICERS SEALED THE STREET WITH POLICE [ ___ ]',      options: ['TAPE', 'TOP', 'TAP', 'TIP'] },
+  { target: 'HER',   headline: 'THE EDITOR READ [ ___ ] REPORT BEFORE PRESS',         options: ['HER', 'HERE', 'HEAR'] },
+  { target: 'HERE',  headline: 'THE PRIME MINISTER WILL SPEAK [ ___ ] AT NOON',       options: ['HERE', 'HER', 'HEAR'] },
+  { target: 'HEAR',  headline: 'MAGISTRATES WILL [ ___ ] THE APPEAL TOMORROW',        options: ['HEAR', 'HER', 'HERE'] },
+  { target: 'PUT',   headline: 'THE SUB-EDITOR [ ___ ] THE STORY ON PAGE ONE',        options: ['PUT', 'PAT', 'PET'] },
+  { target: 'PET',   headline: 'RESCUERS SAVED A MISSING [ ___ ] FROM THE CANAL',     options: ['PET', 'PUT', 'PAT'] },
+  { target: 'DEEP',  headline: 'DIVERS REACHED [ ___ ] WATER OFF THE COAST',          options: ['DEEP', 'DIP'] },
+  { target: 'DIP',   headline: 'SHARES SUFFERED A BRIEF [ ___ ] AT MARKET OPEN',      options: ['DIP', 'DEEP'] },
+  { target: 'DROP',  headline: 'MARKETS SAW A SHARP [ ___ ] IN OIL PRICES',           options: ['DROP', 'DRIP'] },
+  { target: 'RED',   headline: 'FIRE CREWS HALTED AT THE [ ___ ] SIGNAL',             options: ['RED', 'READ', 'ROAD'] },
+  { target: 'READ',  headline: 'MILLIONS [ ___ ] THE MORNING EDITION ON TRAINS',      options: ['READ', 'RED', 'ROAD'] },
+  { target: 'ROAD',  headline: 'FLOODING CLOSED THE MAIN [ ___ ] INTO TOWN',          options: ['ROAD', 'RED', 'READ'] },
+  { target: 'PART',  headline: 'WITNESSES RECALLED EVERY [ ___ ] OF THE DEBATE',      options: ['PART', 'PORT'] },
+  { target: 'PORT',  headline: 'FERRIES REMAINED DOCKED AT THE [ ___ ] OVERNIGHT',    options: ['PORT', 'PART'] },
+  { target: 'DATE',  headline: 'MINISTERS SET A FIRM [ ___ ] FOR THE VOTE',           options: ['DATE', 'DEBT', 'DOT'] },
+  { target: 'HARD',  headline: 'UNIONS FACED [ ___ ] TALKS OVER PAY RISES',           options: ['HARD', 'HEARD'] },
+  { target: 'HEARD', headline: 'THE JURY [ ___ ] EVIDENCE FOR THREE HOURS',           options: ['HEARD', 'HARD'] },
+  // Floor 2-4 families
+  { target: 'SAME',  headline: 'BOTH PARTIES BACKED THE [ ___ ] BUDGET PLAN',         options: ['SAME', 'SOME', 'SEEM'] },
+  { target: 'SOME',  headline: '[ ___ ] RESIDENTS OPPOSED THE NEW BYPASS',            options: ['SOME', 'SAME', 'SEEM'] },
+  { target: 'MAN',   headline: 'A LOCAL [ ___ ] WON THE PRESS PHOTOGRAPHY PRIZE',     options: ['MAN', 'MEN', 'MAIN'] },
+  { target: 'POST',  headline: 'ROYAL MAIL DELAYED [ ___ ] ACROSS THE NORTH',         options: ['POST', 'PAST', 'POSED'] },
+  { target: 'STORY', headline: 'THE REPORTER FILED HER [ ___ ] BEFORE DEADLINE',      options: ['STORY', 'STAR', 'STORE'] },
+  { target: 'BAD',   headline: '[ ___ ] WEATHER FORCED THE MATCH TO BE CANCELLED',    options: ['BAD', 'BED', 'BID'] },
+  { target: 'BLACK', headline: 'SMOKE TURNED THE SKY [ ___ ] ABOVE THE DOCKS',        options: ['BLACK', 'BLOCK'] },
+  { target: 'WHAT',  headline: 'VOTERS ASKED [ ___ ] THE BILL WOULD COST',            options: ['WHAT', 'WHITE', 'WHEAT'] },
 ];
 
-export function buildHeadlineCloze({ unlockedSigns = [], outlines = OUTLINES, rng = Math.random } = {}) {
+export function buildHeadlineCloze({ unlockedSigns = [], outlines = OUTLINES, excludeHeadlines = [], rng = Math.random } = {}) {
   const signSet = new Set(unlockedSigns);
+  const excl = new Set(excludeHeadlines || []);
   const eligible = HEADLINE_CLOZE_TEMPLATES.filter(t => {
     const o = outlines[t.target];
     if (!o?.strokes?.length) return false;
@@ -702,8 +726,10 @@ export function buildHeadlineCloze({ unlockedSigns = [], outlines = OUTLINES, rn
     const reqs = CURRICULUM.getReqs(t.target);
     return reqs.every(r => signSet.has(r));
   });
-  const pool = eligible.length ? eligible : HEADLINE_CLOZE_TEMPLATES.filter(t => outlines[t.target]?.strokes?.length);
-  if (!pool.length) return null;
+  const basePool = eligible.length ? eligible : HEADLINE_CLOZE_TEMPLATES.filter(t => outlines[t.target]?.strokes?.length);
+  if (!basePool.length) return null;
+  const freshPool = basePool.filter(t => !excl.has(t.headline));
+  const pool = freshPool.length ? freshPool : basePool;
   const tpl = pool[Math.floor(rng() * pool.length)];
   const opts = [...tpl.options];
   for (let i = opts.length - 1; i > 0; i--) {
