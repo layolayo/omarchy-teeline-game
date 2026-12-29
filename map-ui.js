@@ -16,6 +16,19 @@ export const SPEED_TIERS = [
   { id: 5, code: 'FRONTPAGE', rank: 'Front Page', label: '★★★★★ Front Page · 100 WPM', short: '★★★★★ 100 WPM', targetWpm: 100, speedMult: 1.75, timed: true,  minAcc: 95, stars: 5 },
 ];
 
+export const READ_SPEED_TIERS = [
+  { id: 0, code: 'DRAFT',     rank: 'Draft',      label: 'Draft (Untimed Read)',        short: 'Draft',          targetWpm: 0,  speedMult: 1.0, timed: false, minAcc: 0,  stars: 0 },
+  { id: 1, code: 'BRIEF',     rank: 'Brief',      label: '★ Brief · 25 DWPM',           short: '★ 25 DWPM',      targetWpm: 25, speedMult: 1.0, timed: true,  minAcc: 85, stars: 1 },
+  { id: 2, code: 'COLUMN',    rank: 'Column',     label: '★★ Column · 40 DWPM',         short: '★★ 40 DWPM',     targetWpm: 40, speedMult: 1.0, timed: true,  minAcc: 88, stars: 2 },
+  { id: 3, code: 'BYLINE',    rank: 'Byline',     label: '★★★ Byline · 55 DWPM',        short: '★★★ 55 DWPM',    targetWpm: 55, speedMult: 1.0, timed: true,  minAcc: 90, stars: 3 },
+  { id: 4, code: 'SCOOP',     rank: 'Scoop',      label: '★★★★ Scoop · 75 DWPM',        short: '★★★★ 75 DWPM',   targetWpm: 75, speedMult: 1.0, timed: true,  minAcc: 93, stars: 4 },
+  { id: 5, code: 'FRONTPAGE', rank: 'Front Page', label: '★★★★★ Front Page · 95 DWPM',  short: '★★★★★ 95 DWPM',  targetWpm: 95, speedMult: 1.0, timed: true,  minAcc: 96, stars: 5 },
+];
+
+export function getSpeedTiersForRoom(roomNum) {
+  return Number(roomNum) === 3 ? READ_SPEED_TIERS : SPEED_TIERS;
+}
+
 export const WORLD_NODES = [
   {
     id: 'w1',
@@ -91,7 +104,7 @@ export const SIDE_QUESTS = [
     stageIdx: 4,
     x: 256, y: 214,
     colourVar: '--green',
-    isUnlocked: () => true,
+    isUnlocked: (getSkill, progress) => !!(progress?.miniBosses?.w1?.includes(2)) || SIGN_ORDER.slice(0, 6).every(s => getSkill(s).reps >= UNLOCK_REPS),
   },
   {
     id: 'sq_homograph',
@@ -181,12 +194,11 @@ function getWorldMechanicSpec(worldNum) {
 
 function getWorldFluencySpec(worldNum, progress) {
   const rs = progress?.readStats || { singles: 0, pairs: 0, statements: 0, sentences: 0 };
-  const ws = progress?.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
-  if (worldNum === 1) return { short: '2-Word', full: 'Two-Word Pairs', done: (rs.pairs || 0) + (ws.pairs || 0), target: 8, sub: 'Red hat · Her hat', detail: 'Red hat, Her hat, He had, Hard path (Read-Back & Write)', passReq: 'Complete 8 two-word pairs cleanly' };
-  if (worldNum === 2) return { short: '3-Word', full: 'Three-Word Statements', done: (rs.statements || 0) + (ws.clauses || 0), target: 10, sub: 'Read the news', detail: 'Read the news, Call the press, The local council', passReq: 'Complete 10 three-word statements or clauses' };
-  if (worldNum === 3) return { short: 'Clauses', full: 'Three-Word Clauses', done: (rs.statements || 0) + (ws.clauses || 0), target: 16, sub: 'In the city court', detail: 'In the city court, Write the report, We will meet later', passReq: 'Complete 16 three-word statements or clauses' };
-  if (worldNum === 4) return { short: 'Sentences', full: 'Full Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 8, sub: '4+ words + / stop', detail: 'Full 4–6 word sentences ending with Butler’s upward / full stop', passReq: 'Complete 8 full sentences cleanly' };
-  return { short: 'Copy', full: 'Press Room Copy', done: (rs.sentences || 0) + (ws.sentences || 0), target: 15, sub: 'Full copy at speed', detail: 'Full newsroom sentences combining blends, affixes & specials', passReq: 'Complete 15 full newsroom sentences' };
+  if (worldNum === 1) return { short: 'Cold-Read', full: 'Cold-Read Desk · Pairs', done: (rs.pairs || 0), target: 8, sub: 'Notebook · Red hat · Her hat', detail: 'Pure reading desk: decode single signs and 2-word pairs from your shorthand pad', passReq: 'Transcribe 8 two-word pairs cleanly' };
+  if (worldNum === 2) return { short: 'Cold-Read', full: 'Cold-Read Desk · Statements', done: (rs.statements || 0), target: 10, sub: 'Notebook · Read the news', detail: 'Pure reading desk: decode 3-word statements from your shorthand pad', passReq: 'Transcribe 10 three-word statements cleanly' };
+  if (worldNum === 3) return { short: 'Cold-Read', full: 'Cold-Read Desk · Clauses', done: (rs.statements || 0), target: 16, sub: 'Notebook · In the city court', detail: 'Pure reading desk: decode 3-word newsroom clauses from your shorthand pad', passReq: 'Transcribe 16 three-word clauses cleanly' };
+  if (worldNum === 4) return { short: 'Cold-Read', full: 'Cold-Read Desk · Sentences', done: (rs.sentences || 0), target: 8, sub: 'Notebook · 4+ words + / stop', detail: 'Pure reading desk: transcribe 4–6 word sentences ending with Butler’s / full stop', passReq: 'Transcribe 8 full sentences cleanly' };
+  return { short: 'Cold-Read', full: 'Cold-Read Desk · Full Copy', done: (rs.sentences || 0), target: 15, sub: 'Notebook · Full copy', detail: 'Pure reading desk: transcribe full newsroom sentences with blends, affixes & specials', passReq: 'Transcribe 15 full newsroom sentences' };
 }
 
 // Stage Readiness & Review Gate (#44): checks if any prerequisite signs/words have active lapses before advancing
@@ -415,9 +427,10 @@ export function recordSubLevelSpeedClear(progress, worldId, speedTierId, subLeve
   if (!progress.subLevelMedals || typeof progress.subLevelMedals !== 'object') progress.subLevelMedals = {};
   if (!progress.subLevelMedals[worldId] || typeof progress.subLevelMedals[worldId] !== 'object') progress.subLevelMedals[worldId] = {};
 
-  // Automatic skip-ahead credit (#52): hitting a higher WPM + accuracy awards all lower tiers in one go!
+  // Automatic skip-ahead credit (#52): hitting a higher WPM/DWPM + accuracy awards all lower tiers in one go!
+  const tiers = getSpeedTiersForRoom(subLevelNum);
   let highestCredited = speedTierId;
-  for (const t of SPEED_TIERS) {
+  for (const t of tiers) {
     if (t.id > 0 && achievedWpm >= t.targetWpm && avgAcc >= t.minAcc) {
       highestCredited = Math.max(highestCredited, t.id);
     }

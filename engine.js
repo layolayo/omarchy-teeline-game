@@ -295,3 +295,57 @@ export function computePlayerGradientTier(signs, { readModeOnly = false, readSta
   if (rs.singles >= 1 || provenWords >= 1 || groovedSigns >= 3) return { tier: 2, label: 'TIER 2 · CONTINUOUS JOINS' };
   return { tier: 1, label: 'TIER 1 · CORE LETTERS' };
 }
+
+// =============================================================================
+// READING / TRANSCRIPTION DESK PURE ENGINE HELPERS
+// =============================================================================
+export function resolveDeskMode({ cardMode = 'learn', readModeOnly = false, roomNum = null } = {}) {
+  if (readModeOnly || cardMode === 'read' || Number(roomNum) === 3) return 'read';
+  return 'write';
+}
+
+export function evaluateReadChoice(card, choiceIdx, isSameOutlineFn = null) {
+  const choices = Array.isArray(card?.choices) ? card.choices : [];
+  if (choiceIdx < 0 || choiceIdx >= choices.length) {
+    return { valid: false, isCorrect: false, isHomographMatch: false, wordCount: 1, accuracyScore: 0 };
+  }
+  const picked = choices[choiceIdx];
+  const isPassage = !!card.passage;
+  const wordCount = isPassage ? Math.max(1, card.passage.outlines.length) : 1;
+  const exactMatch = isPassage ? picked === card.passage.text : picked === card.id;
+  const homographMatch = !exactMatch && !isPassage && typeof isSameOutlineFn === 'function'
+    ? !!isSameOutlineFn(picked, card.id)
+    : false;
+  const isCorrect = exactMatch || homographMatch;
+  const priorMisses = Number(card.missCount || 0);
+  const accuracyScore = isCorrect
+    ? (priorMisses <= 0 ? 100 : priorMisses === 1 ? 60 : priorMisses === 2 ? 25 : 0)
+    : 0;
+  return { valid: true, isCorrect, isHomographMatch: homographMatch, wordCount, accuracyScore };
+}
+
+export function computeReadHintStep(card, currentLevel = 0) {
+  if (!card || card.blindBoss) {
+    return { allowed: false, nextLevel: currentLevel, shouldReplayStrokes: false, shouldEliminateDistractor: false };
+  }
+  const lvl = Math.min(2, Math.max(0, Number(currentLevel) || 0) + 1);
+  return {
+    allowed: true,
+    nextLevel: lvl,
+    shouldReplayStrokes: lvl >= 1,
+    shouldEliminateDistractor: lvl >= 2,
+  };
+}
+
+export function computeReadWpm(wordCount, elapsedSec) {
+  const mins = Math.max(0.08, (Number(elapsedSec) || 0) / 60);
+  return Math.round(Math.max(0, Number(wordCount) || 0) / mins);
+}
+
+export function computeReadCardTimeLimit(wordCount, targetWpm) {
+  const wpm = Number(targetWpm) || 0;
+  if (wpm <= 0) return 0; // untimed Draft mode
+  const words = Math.max(1, Number(wordCount) || 1);
+  // Generous reading envelope: base seconds per word + 2.2s recognition buffer
+  return Math.max(3.5, Math.min(24, (words / wpm) * 60 + 2.2));
+}

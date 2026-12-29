@@ -5,7 +5,7 @@
 // =============================================================================
 
 import assert from 'node:assert/strict';
-import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE } from '../curriculum.js';
+import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE, isSameTeelineOutline } from '../curriculum.js';
 import {
   WORLD_NODES,
   getWorldProgress,
@@ -21,6 +21,9 @@ import {
   computeRetrievability,
   diagnoseFailure,
   canServeBlind,
+  canServeRead,
+  getOfficeModality,
+  computeReadTranscriptionSpeed,
   computeAdaptiveWpm,
   getConstructGroupsForWorld,
   buildBlindMasteryQueue,
@@ -36,6 +39,11 @@ import {
   computeReadyWritePhrases,
   REITERATE_WORD_STREAK,
   REITERATE_SIGN_STREAK,
+  resolveDeskMode,
+  evaluateReadChoice,
+  computeReadHintStep,
+  computeReadWpm,
+  computeReadCardTimeLimit,
 } from '../engine.js';
 
 let passed = 0;
@@ -247,7 +255,7 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
     for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
   }
   const constructed = makeSkillMap(passedMap);
-  const preBossProg = { unlockedCount: 6, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: {} };
+  const preBossProg = { unlockedCount: 6, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: {} };
   const wpPre = getWorldProgress('w1', constructed, preBossProg);
   assert.equal(wpPre.doneConstructs, 5, 'All 5 World 1 Construct Groups should be proven via representative words');
   assert.equal(wpPre.bossReady, true, 'Floor 1 Boss should unlock once Stages 1-3 and their Mini-Bosses are defeated');
@@ -318,7 +326,7 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
 });
 
 test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto skip-ahead credit (#43, #49, #52)', () => {
-  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
+  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
   assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete Floor 1 must stay in Studio only');
 
@@ -347,6 +355,55 @@ test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto
   const skipRes = recordSubLevelSpeedClear(rProg, 'w1', 1, 1, { achievedWpm: 62, avgAcc: 88 });
   assert.equal(skipRes.highestCredited, 3, 'Averaging 62 WPM at 88% should credit up to ★★★ 60 WPM immediately');
   assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 4, 'Room 1 should jump straight to ★★★★ 80 WPM next');
+});
+
+test('Reading Desk modality separation, DWPM scoring, homograph-safe choices, and progressive hints', () => {
+  assert.equal(getOfficeModality(1), 'write');
+  assert.equal(getOfficeModality(2), 'write');
+  assert.equal(getOfficeModality(3), 'read');
+  assert.equal(getOfficeModality(4), 'write');
+
+  assert.equal(resolveDeskMode({ cardMode: 'learn', readModeOnly: false, roomNum: 1 }), 'write');
+  assert.equal(resolveDeskMode({ cardMode: 'learn', readModeOnly: false, roomNum: 3 }), 'read');
+  assert.equal(resolveDeskMode({ cardMode: 'read', readModeOnly: false, roomNum: 1 }), 'read');
+  assert.equal(resolveDeskMode({ cardMode: 'learn', readModeOnly: true, roomNum: null }), 'read');
+
+  // Writing-first reading gate
+  assert.equal(canServeRead('T', { writeReps: 2 }), false, 'Outlines below 3 write reps must not be served for reading');
+  assert.equal(canServeRead('T', { writeReps: 3 }), true, 'Outlines with 3+ write reps are eligible for reading');
+
+  // Homograph-safe read evaluation & attempt-degraded accuracy
+  const wordCard = { id: 'HAT', choices: ['HAD', 'CAT', 'RED', 'TOP'], missCount: 0 };
+  const homographRes = evaluateReadChoice(wordCard, 0, isSameTeelineOutline);
+  assert.equal(homographRes.isCorrect, true, 'Homograph HAD shares HAT outline and must be accepted');
+  assert.equal(homographRes.isHomographMatch, true);
+  assert.equal(homographRes.accuracyScore, 100);
+
+  const secondTryRes = evaluateReadChoice({ id: 'HAT', choices: ['HAT', 'CAT'], missCount: 1 }, 0, isSameTeelineOutline);
+  assert.equal(secondTryRes.accuracyScore, 60, 'Second-try read pick should score 60% accuracy, not 100%');
+
+  const passageCard = { id: 'p1', passage: { text: 'Read the local news', outlines: ['READ', 'THE', 'LOCAL', 'NEWS'] }, choices: ['Read the local news', 'Other'], missCount: 0 };
+  const pRes = evaluateReadChoice(passageCard, 0);
+  assert.equal(pRes.wordCount, 4, '4-word passage must credit 4 decoded words');
+
+  // Progressive hint steps & blind sign-off protection
+  const h1 = computeReadHintStep(wordCard, 0);
+  assert.equal(h1.nextLevel, 1);
+  assert.equal(h1.shouldReplayStrokes, true);
+  assert.equal(h1.shouldEliminateDistractor, false);
+  const h2 = computeReadHintStep(wordCard, 1);
+  assert.equal(h2.nextLevel, 2);
+  assert.equal(h2.shouldEliminateDistractor, true);
+  assert.equal(computeReadHintStep({ ...wordCard, blindBoss: true }, 0).allowed, false, 'Blind sign-off must block hints');
+
+  // DWPM & time limit scaling
+  assert.equal(computeReadWpm(20, 30), 40, '20 decoded words in 30s = 40 DWPM');
+  assert.equal(computeReadCardTimeLimit(4, 0), 0, 'Draft mode has no card time limit');
+  assert.ok(computeReadCardTimeLimit(4, 60) > computeReadCardTimeLimit(1, 60), '4-word passage must get more time than 1-word card');
+
+  const readStats = computeReadTranscriptionSpeed({ decodedWords: 25, elapsedReadSec: 30, firstTryHits: 9, totalCards: 10 });
+  assert.equal(readStats.dwpm, 50);
+  assert.equal(readStats.cleanAcc, 90);
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

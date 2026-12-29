@@ -705,6 +705,139 @@
   .bt-title { margin: 4px 0 0; font-size: clamp(20px, 3vw, 27px); font-weight: 900; letter-spacing: 0.04em; color: #f8fafc; }
   .bt-sub { margin: 0; font-size: 13.5px; font-style: italic; color: #cbd5e1; line-height: 1.45; }
   .bt-meta { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: #94a3b8; text-transform: uppercase; margin-top: 2px; }
+
+  /* =========================================================================
+     READING / TRANSCRIPTION DESK (Reporter's Shorthand Notebook + Typewriter)
+     ========================================================================= */
+  body.desk-read::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 6;
+    background: radial-gradient(circle at 50% 34%, rgba(255, 207, 119, 0.09), rgba(10, 14, 20, 0.34) 78%);
+  }
+  body.desk-read #floor-header {
+    border-color: color-mix(in srgb, var(--green) 58%, transparent);
+  }
+  body.desk-read .fh-role {
+    color: var(--green);
+    background: color-mix(in srgb, var(--green) 16%, transparent);
+    border-color: color-mix(in srgb, var(--green) 42%, transparent);
+  }
+  body.desk-read #boss-hp-hud.show {
+    position: fixed; left: 50%; top: 76px; transform: translateX(-50%);
+    z-index: 16; margin-bottom: 0; width: min(460px, 86vw);
+  }
+  @media (max-width: 1180px) { body.desk-read #desk-tray { display: none !important; } }
+
+  #reading-desk {
+    display: none; position: fixed; left: 50%; top: 142px; transform: translateX(-50%);
+    width: min(760px, 90vw); z-index: 13; pointer-events: none;
+    flex-direction: column; align-items: stretch;
+  }
+  body.desk-read #reading-desk.show { display: flex; }
+
+  .notebook-shell {
+    position: relative; border-radius: 6px 6px 12px 12px; overflow: hidden;
+    background: linear-gradient(180deg, #faf4e6, #f2e8d2);
+    border: 1.5px solid #c2ab7e;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    color: #1b2a4a;
+  }
+  .notebook-spiral {
+    height: 16px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 26px, #475569 26px 32px, #cbd5e1 32px 35px, transparent 35px 52px),
+      linear-gradient(180deg, #334155, #1e293b);
+    border-bottom: 2px solid #94a3b8;
+  }
+  #read-pace-wrap {
+    display: none; height: 5px; width: 100%; background: rgba(27, 42, 74, 0.12);
+  }
+  #read-pace-wrap.show { display: block; }
+  #read-pace-fill {
+    height: 100%; width: 100%; background: linear-gradient(90deg, #10b981, #f59e0b);
+    transition: width 0.08s linear;
+  }
+  #read-pace-fill.low { background: linear-gradient(90deg, #ef4444, #f97316); }
+  .notebook-meta-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 7px 16px 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.10em;
+    text-transform: uppercase; color: #6b5a3e;
+    border-bottom: 1px dashed rgba(107, 90, 62, 0.25);
+  }
+  #read-history {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    font-size: 11px; font-weight: 700; color: #15803d; letter-spacing: 0.02em; text-transform: none;
+  }
+  .rh-item { display: inline-flex; align-items: center; gap: 4px; opacity: 0.86; }
+  #read-notebook-canvas {
+    display: block; width: 100%; height: clamp(148px, 23vh, 215px);
+  }
+
+  #transcription-tray {
+    display: none; position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
+    width: min(860px, 92vw); z-index: 15; pointer-events: auto;
+    flex-direction: column; gap: 10px;
+    padding: 13px 18px 15px; border-radius: 14px;
+    background: color-mix(in srgb, var(--background) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--green) 42%, transparent);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+  }
+  body.desk-read #transcription-tray.show { display: flex; }
+  .tray-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  #tray-kicker { color: var(--green); }
+  .tray-hint { color: color-mix(in srgb, var(--foreground) 58%, var(--background)); }
+
+  body.desk-read #read-choices {
+    display: grid; width: 100%; max-width: none; gap: 11px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.desk-read #read-choices.layout-sentence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.desk-read #read-choices.layout-stack {
+    grid-template-columns: 1fr;
+  }
+  @media (max-width: 820px) {
+    body.desk-read #read-choices.layout-sentence { grid-template-columns: 1fr; }
+  }
+  body.desk-read .choice-btn {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    min-width: 0; padding: 13px 16px; font-size: 18px; line-height: 1.3;
+    border-radius: 12px;
+  }
+  body.desk-read #read-choices.layout-single .choice-btn { font-size: 20px; padding: 14px 18px; }
+  body.desk-read #read-choices.layout-sentence .choice-btn,
+  body.desk-read #read-choices.layout-stack .choice-btn { font-size: 16px; padding: 12px 16px; }
+  body.desk-read .choice-btn .ckey {
+    width: 28px; height: 28px; border-radius: 50%; margin-right: 0; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: var(--yellow);
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid color-mix(in srgb, var(--yellow) 65%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 2px 0 rgba(0,0,0,0.45);
+  }
+  body.desk-read .choice-btn:active:not(:disabled) .ckey { transform: translateY(1px); }
+  .choice-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .choice-btn.correct {
+    border-color: #10b981 !important;
+    background: rgba(16, 185, 129, 0.22) !important;
+    color: #ecfdf5 !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+  }
+  .choice-btn.correct::after {
+    content: '✓'; font-size: 20px; font-weight: 900; color: #34d399; margin-left: auto;
+  }
+  #read-breakdown {
+    display: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; line-height: 1.4;
+    background: color-mix(in srgb, var(--yellow) 12%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--yellow) 45%, transparent);
+    color: var(--foreground);
+  }
+  #read-breakdown.show { display: block; }
+  #read-breakdown strong { color: var(--yellow); }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -793,6 +926,29 @@
   <p id="tip-sub"></p>
 </aside>
 
+<!-- READING / TRANSCRIPTION DESK: Reporter's Spiral Shorthand Notebook -->
+<section id="reading-desk" aria-label="Reporter's Shorthand Notebook">
+  <div class="notebook-shell">
+    <div class="notebook-spiral" aria-hidden="true"></div>
+    <div id="read-pace-wrap"><div id="read-pace-fill"></div></div>
+    <div class="notebook-meta-row">
+      <span id="notebook-page-label">REPORTER’S NOTEBOOK · COLD-READ</span>
+      <div id="read-history" aria-label="Recently transcribed notes"></div>
+    </div>
+    <canvas id="read-notebook-canvas" width="760" height="210"></canvas>
+  </div>
+</section>
+
+<!-- SPACIOUS TYPEWRITER TRANSCRIPTION TRAY (Lower half of screen during Reading Desk) -->
+<section id="transcription-tray" aria-label="Transcription choices">
+  <div class="tray-head">
+    <span id="tray-kicker">TRANSCRIBE OUTLINE</span>
+    <span class="tray-hint">PRESS 1–4 OR CLICK</span>
+  </div>
+  <div id="read-choices" aria-label="Read shorthand choices"></div>
+  <div id="read-breakdown" aria-live="polite"></div>
+</section>
+
 <div id="bottom-bar">
   <div id="feedback"></div>
   <div id="boss-hp-hud" aria-label="Boss Health">
@@ -803,7 +959,6 @@
       <div id="boss-hp-quip" class="boss-hp-quip"></div>
     </div>
   </div>
-  <div id="read-choices" aria-label="Read shorthand choices"></div>
   <div id="controls-strip">
     <div id="edition-wrap">
       <span id="edition-label" class="dim">SCOOP 0/18</span>
@@ -953,12 +1108,19 @@ import {
   computeReadyPassages,
   computeReadyWritePhrases,
   computePlayerGradientTier,
+  resolveDeskMode,
+  evaluateReadChoice,
+  computeReadHintStep,
+  computeReadWpm,
+  computeReadCardTimeLimit,
 } from './engine.js';
 import {
   WORLD_NODES,
   SIDE_QUESTS,
   SPECIALIST_BEATS,
   SPEED_TIERS,
+  READ_SPEED_TIERS,
+  getSpeedTiersForRoom,
   getMapNodeById,
   getWorldProgress,
   checkStageReadiness,
@@ -977,6 +1139,8 @@ import {
   accuracyToRating,
   diagnoseFailure,
   canServeBlind,
+  canServeRead,
+  getOfficeModality,
   getBossSpec,
   buildBossEncounterQueue,
   BLIND_EXAM_MIN_ACC,
@@ -1530,13 +1694,19 @@ let ghostOpacityTarget = 0.64, startOpacityTarget = 0.95, showDemoOrb = true;
 let readModeOnly = false, tipOpen = false, directorPinned = false, directorHoldingCard = false;
 let activeSideQuest = null;
 let activeBossSpec = null;
+let activeRoomNum = null; // 1 = Signs (write), 2 = Constructs (write), 3 = Cold-Read (read), 4 = Corner Office (write)
+let deskMode = 'write';   // 'write' | 'read'
+let activeReadCard = null;
+let readCardElapsed = 0, readCardTimeLimit = 0, readHintLevel = 0, readStrokeAnimT = 1;
+let readHistory = [];     // Last 3 decoded items for green pencil ticks on the notebook
+let readAdvanceTimer = 0;
 let bossMaxHp = 24, bossHp = 24;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
 let wireBlocks = [];       // active 3D Quote Blocks moving on the conveyor!
 let activeBlock = null;    // frontmost block targeted by the player
 let playerStrokes = [], activeStroke = null;
 let inkBlots = 4, maxInkBlots = 4;
-let combo = 0, bestCombo = 0, capturedCount = 0, missedCount = 0, totalAccuracy = 0, elapsedShift = 0;
+let combo = 0, bestCombo = 0, capturedCount = 0, capturedWordUnits = 0, missedCount = 0, totalAccuracy = 0, elapsedShift = 0;
 let isEndlessMode = false;
 let wireSpeed = 0.68, adaptivePace = 1.0, slowWireTimer = 0, bellWobble = 0;
 let reiterateIds = new Set(); // Missed/shaky outlines that pause new unlocks until cleanly re-grooved!
@@ -2117,7 +2287,7 @@ function build() {
   });
   renderer.domElement.addEventListener('pointerdown', e => {
     if (e.button !== 0 || state !== 'playing') return;
-    if (activeBlock?.card.mode === 'read') return;
+    if (deskMode === 'read' || activeBlock?.card.mode === 'read') return;
     pointerMoved = true;
     const hit = pickPlane(PAD_TOP_Y);
     if (!hit) return;
@@ -2160,7 +2330,10 @@ function build() {
   $('btn-director').addEventListener('click', () => {
     if (state !== 'playing') return;
     if (tipOpen) dismissTip();
-    else if (activeBlock) { directorPinned = true; maybeShowFirstTimeTip(activeBlock.card, true); }
+    else {
+      const c = getActiveCard();
+      if (c) { directorPinned = true; maybeShowFirstTimeTip(c, true); }
+    }
   });
   $('btn-demo').addEventListener('click', () => { if (state === 'playing') triggerDemo(); });
   $('btn-clear').addEventListener('click', () => { if (state === 'playing') clearPlayerInk(true); });
@@ -2385,21 +2558,27 @@ function updateEditionBar() {
   if (fh) {
     if (state === 'playing') {
       fh.classList.add('show');
-      const activeTier = SPEED_TIERS[activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0] || SPEED_TIERS[0];
+      const roomForTiers = activeBossSpec?.stageNum || activeRoomNum || (deskMode === 'read' ? 3 : 1);
+      const roomTiers = getSpeedTiersForRoom(roomForTiers);
+      const activeTier = roomTiers[activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0] || roomTiers[0];
       if (isWorld && wpNow) {
         $('fh-floor').textContent = selMapNode.name.toUpperCase();
         const officeTxt = activeBossSpec
           ? (activeBossSpec.isWorldBoss ? `CORNER OFFICE · ${activeBossSpec.name.toUpperCase()}` : `OFFICE ${activeBossSpec.stageNum} · ${activeBossSpec.name.toUpperCase()}`)
+          : deskMode === 'read' ? 'OFFICE 3 · COLD-READ DESK'
           : wpNow.doneSigns < wpNow.neededSigns ? 'OFFICE 1 · SIGNS'
           : wpNow.doneConstructs < wpNow.neededConstructs ? 'OFFICE 2 · CONSTRUCTS'
-          : wpNow.doneFluency < wpNow.neededFluency ? 'OFFICE 3 · FLUENCY'
+          : wpNow.doneFluency < wpNow.neededFluency ? 'OFFICE 3 · COLD-READ DESK'
           : 'CORNER OFFICE · SIGN-OFF READY';
         $('fh-office').textContent = officeTxt;
-        $('fh-role').textContent = activeTier.stars > 0 ? `${activeTier.rank.toUpperCase()} · ${activeTier.targetWpm} WPM` : 'DRAFT';
+        const unit = deskMode === 'read' ? 'DWPM' : 'WPM';
+        $('fh-role').textContent = activeTier.stars > 0
+          ? `${deskMode === 'read' ? 'READ-BACK · ' : ''}${activeTier.rank.toUpperCase()} · ${activeTier.targetWpm} ${unit}`
+          : (deskMode === 'read' ? 'READ-BACK · DRAFT' : 'DRAFT');
       } else {
         $('fh-floor').textContent = (selMapNode.badge || 'FLEET STREET').toUpperCase();
         $('fh-office').textContent = selMapNode.name.toUpperCase();
-        $('fh-role').textContent = isEndlessMode ? '100 WPM WIRE' : 'TRAINING';
+        $('fh-role').textContent = isEndlessMode ? '100 WPM WIRE' : (deskMode === 'read' ? 'READ-BACK' : 'TRAINING');
       }
     } else {
       fh.classList.remove('show');
@@ -2461,26 +2640,249 @@ function setFeedback(text, kind = 'info', duration = 2.2) {
   feedbackTimer = duration;
 }
 
-function renderReadChoices(card) {
-  const wrap = $('read-choices');
-  if (!card || card.mode !== 'read') {
-    wrap.classList.remove('show', 'passage');
-    wrap.innerHTML = '';
+function getActiveCard() {
+  return deskMode === 'read' ? activeReadCard : (activeBlock?.card ?? null);
+}
+
+function setDeskMode(mode) {
+  deskMode = mode === 'read' ? 'read' : 'write';
+  const isRead = deskMode === 'read';
+  document.body.classList.toggle('desk-read', isRead && state === 'playing');
+  if (conveyorGroup) conveyorGroup.visible = !isRead;
+  if (padGroup) padGroup.visible = !isRead;
+  if (ghostGroup) ghostGroup.visible = !isRead;
+  if (inkGroup) inkGroup.visible = !isRead;
+  if (prevOutlinesGroup) prevOutlinesGroup.visible = !isRead;
+  if (cursorReticle) cursorReticle.visible = !isRead;
+  if (demoOrbMesh) demoOrbMesh.visible = !isRead;
+  if (startBeadMesh) startBeadMesh.visible = !isRead;
+  if (targetBeamLine) targetBeamLine.visible = false;
+  if (isRead) {
+    pointerDown = false;
+    keyDrawing = false;
+    drawSource = null;
+    clearPlayerInk(true);
+    $('card-balloon').className = '';
+    $('desk-note').className = '';
+    $('btn-demo').innerHTML = 'Hint (<span class="key">H</span>)';
+    $('btn-demo').style.display = '';
+    $('btn-clear').style.display = 'none';
+  } else {
+    $('reading-desk').classList.remove('show');
+    $('transcription-tray').classList.remove('show');
+    $('btn-demo').innerHTML = 'Peek Guide (<span class="key">H</span>)';
     $('btn-demo').style.display = '';
     $('btn-clear').style.display = '';
+  }
+}
+
+function playTypewriterClack() {
+  noise(0.022, 0.08, 2400);
+  sound(195, 0.035, 'triangle', 95, 0.11);
+}
+
+function playTypewriterDing(isMajor = false) {
+  sound(1760, 0.28, 'sine', 1760, 0.085);
+  sound(2637, 0.24, 'sine', 2637, 0.055);
+  setTimeout(() => noise(0.065, 0.045, 1400), 55);
+  if (isMajor) {
+    setTimeout(() => sound(3520, 0.28, 'sine', 3520, 0.055), 85);
+  }
+}
+
+function playReadMiss() {
+  sound(260, 0.055, 'triangle', 180, 0.09);
+  setTimeout(() => sound(195, 0.065, 'triangle', 140, 0.08), 72);
+}
+
+function renderReadHistoryStrip() {
+  const el = $('read-history');
+  if (!el) return;
+  if (!readHistory.length) {
+    el.innerHTML = '<span class="rh-item" style="color:#8b7757;opacity:0.75">Fresh page — decode left → right</span>';
     return;
   }
-  $('btn-demo').style.display = 'none';
-  $('btn-clear').style.display = 'none';
-  wrap.classList.add('show');
-  wrap.classList.toggle('passage', !!card.passage);
-  wrap.innerHTML = '';
+  el.innerHTML = readHistory.slice(-3).map(txt => `<span class="rh-item">✓ ${txt}</span>`).join('');
+}
+
+function renderReadingNotebook(animProgress = 1) {
+  const canvas = $('read-notebook-canvas');
+  if (!canvas || !activeReadCard) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = canvas.getBoundingClientRect();
+  const cssW = Math.max(320, Math.round(rect.width || 760));
+  const cssH = Math.max(140, Math.round(rect.height || 200));
+  if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  // Authentic feint-ruled reporter's shorthand lines
+  const baseY = Math.round(cssH * 0.62);
+  const tLineY = Math.round(baseY - cssH * 0.30);
+  const descY = Math.round(baseY + cssH * 0.24);
+  ctx.strokeStyle = 'rgba(59, 108, 168, 0.16)';
+  ctx.lineWidth = 1;
+  for (let y = 26; y < cssH; y += 26) {
+    ctx.beginPath(); ctx.moveTo(14, y); ctx.lineTo(cssW - 14, y); ctx.stroke();
+  }
+  // Subtle red left margin rule
+  ctx.strokeStyle = 'rgba(185, 65, 65, 0.24)';
+  ctx.beginPath(); ctx.moveTo(64, 0); ctx.lineTo(64, cssH); ctx.stroke();
+
+  // Subtle T-LINE & BASELINE reference cues
+  ctx.save();
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = 'rgba(27, 42, 74, 0.22)';
+  ctx.beginPath(); ctx.moveTo(68, tLineY); ctx.lineTo(cssW - 18, tLineY); ctx.stroke();
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(27, 42, 74, 0.36)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(68, baseY); ctx.lineTo(cssW - 18, baseY); ctx.stroke();
+
+  ctx.font = '700 9.5px ui-monospace, monospace';
+  ctx.fillStyle = 'rgba(107, 90, 62, 0.72)';
+  ctx.fillText('T-LINE', 12, tLineY + 3);
+  ctx.fillText('BASE', 12, baseY + 3);
+
+  // Build list of Teeline outlines to draw left -> right
+  const isPassage = !!activeReadCard.passage;
+  const outlineItems = [];
+  if (isPassage) {
+    for (const oid of activeReadCard.passage.outlines) {
+      const o = OUTLINES[oid];
+      if (o) outlineItems.push({ id: oid, strokes: o.strokes, isFullStop: false });
+    }
+    if (activeReadCard.passage.fullStop) {
+      outlineItems.push({ id: '/', strokes: FULL_STOP_OUTLINE.strokes, isFullStop: true });
+    }
+  } else {
+    const o = OUTLINES[activeReadCard.id];
+    if (o) outlineItems.push({ id: activeReadCard.id, strokes: o.strokes, isFullStop: false });
+  }
+  if (!outlineItems.length) { ctx.restore(); return; }
+
+  // Compute natural horizontal widths in shorthand coords (shorthand y=0 is BASELINE, y=1.1 is T-LINE)
+  const itemsBox = outlineItems.map(it => {
+    let minX = Infinity, maxX = -Infinity;
+    for (const st of it.strokes) for (const [x] of st) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+    const w = Math.max(0.65, maxX - minX);
+    return { ...it, minX, maxX, w };
+  });
+  const gapSh = isPassage ? 0.62 : 0;
+  const totalShW = itemsBox.reduce((s, it) => s + it.w, 0) + gapSh * Math.max(0, itemsBox.length - 1);
+  const availW = cssW - 116;
+  const scaleY = (baseY - tLineY) / 1.1; // 1.1 shorthand units = T-LINE height
+  const scaleX = Math.min(scaleY, availW / Math.max(1.4, totalShW));
+  const scale = isPassage ? Math.max(24, Math.min(scaleY * 0.96, scaleX)) : Math.min(scaleY * 1.05, 58);
+
+  const drawnTotalW = totalShW * scale;
+  let curX = 68 + Math.max(12, (availW - drawnTotalW) * 0.5);
+
+  // Flatten all strokes for progressive stroke-by-stroke hint playback
+  let totalPts = 0;
+  for (const it of itemsBox) for (const st of it.strokes) totalPts += st.length;
+  let ptsBudget = animProgress >= 0.999 ? Infinity : Math.max(2, Math.floor(totalPts * animProgress));
+
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  for (const it of itemsBox) {
+    const offsetX = curX - it.minX * scale;
+    ctx.strokeStyle = it.isFullStop ? '#b45309' : '#1b2a4a';
+    ctx.lineWidth = isPassage ? 3.8 : 4.8;
+    for (const st of it.strokes) {
+      if (ptsBudget <= 0) break;
+      const drawN = Math.min(st.length, ptsBudget);
+      if (drawN >= 2) {
+        ctx.beginPath();
+        for (let i = 0; i < drawN; i++) {
+          const px = offsetX + st[i][0] * scale;
+          const py = baseY - st[i][1] * scale;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        // Start dot during animated replay so stroke direction is unmistakable
+        if (animProgress < 0.999) {
+          ctx.fillStyle = '#0ea5e9';
+          ctx.beginPath();
+          ctx.arc(offsetX + st[0][0] * scale, baseY - st[0][1] * scale, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ptsBudget -= st.length;
+    }
+    curX += (it.w + gapSh) * scale;
+  }
+
+  ctx.restore();
+}
+
+function showReadBreakdown(card) {
+  const bd = $('read-breakdown');
+  if (!bd || !card) return;
   if (card.passage) {
+    const cues = card.passage.outlines.map((oid, idx) => {
+      const o = OUTLINES[oid];
+      const sk = CURRICULUM.getSkeletonBreakdown(oid);
+      const pos = POS_LABEL[o?.pos] || 'ON BASELINE';
+      return `${idx + 1}. <strong>${sk ? sk.formula : oid}</strong> (${pos.toLowerCase()})`;
+    });
+    const stopNote = card.passage.fullStop ? ' · <strong>/</strong> = full stop' : '';
+    bd.innerHTML = `<strong>CLUE:</strong> ${cues.join(' · ')}${stopNote}`;
+  } else {
+    const o = OUTLINES[card.id];
+    const sk = CURRICULUM.getSkeletonBreakdown(card.id);
+    const pos = POS_LABEL[o?.pos] || 'ON BASELINE';
+    const formula = sk ? `${sk.formula} — ` : '';
+    bd.innerHTML = `<strong>CLUE:</strong> ${formula}${o?.rule || card.id} (${pos})`;
+  }
+  bd.classList.add('show');
+}
+
+function renderReadChoices(card) {
+  const wrap = $('read-choices');
+  const tray = $('transcription-tray');
+  const bd = $('read-breakdown');
+  if (bd) { bd.classList.remove('show'); bd.innerHTML = ''; }
+  if (!card || card.mode !== 'read') {
+    wrap.classList.remove('show', 'passage', 'layout-single', 'layout-phrase', 'layout-sentence', 'layout-stack');
+    wrap.innerHTML = '';
+    if (tray) tray.classList.remove('show');
+    return;
+  }
+  if (tray) tray.classList.add('show');
+  const isPassage = !!card.passage;
+  const kickerEl = $('tray-kicker');
+  if (kickerEl) {
+    kickerEl.textContent = isPassage
+      ? (card.passage.kind === 'sentence'
+          ? 'TRANSCRIBE FULL SENTENCE · / = FULL STOP'
+          : card.passage.kind === 'statement'
+            ? 'TRANSCRIBE 3-WORD STATEMENT'
+            : 'TRANSCRIBE 2-WORD PHRASE')
+      : (CURRICULUM.isWord(card.id) ? 'TRANSCRIBE WORD OUTLINE' : 'TRANSCRIBE TEELINE SIGN');
+  }
+  const maxLen = Math.max(...card.choices.map(c => String(isPassage ? c : (OUTLINES[c]?.label || c)).length));
+  wrap.classList.remove('passage', 'layout-single', 'layout-phrase', 'layout-sentence', 'layout-stack');
+  wrap.classList.add('show');
+  if (!isPassage) wrap.classList.add('layout-single');
+  else if (maxLen > 42) wrap.classList.add('layout-stack');
+  else if (maxLen > 24 || card.passage.kind === 'sentence') wrap.classList.add('layout-sentence');
+  else wrap.classList.add('layout-phrase');
+
+  wrap.innerHTML = '';
+  if (isPassage) {
     card.choices.forEach((optText, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'choice-btn';
-      btn.innerHTML = `<span class="ckey">${idx + 1}</span>${optText}`;
+      btn.innerHTML = `<span class="ckey">${idx + 1}</span><span class="choice-text">${optText}</span>`;
       btn.addEventListener('click', () => handleReadChoice(idx));
       wrap.appendChild(btn);
     });
@@ -2493,7 +2895,7 @@ function renderReadChoices(card) {
       btn.dataset.choiceId = cid;
       const briefPrompt = CURRICULUM.getBriefPrompt(cid);
       const sub = briefPrompt ? `"${briefPrompt.toLowerCase()}"` : (CURRICULUM.isWord(cid) ? 'joined word' : 'letter');
-      btn.innerHTML = `<span class="ckey">${idx + 1}</span>${co.label}<span class="csub">${sub}</span>`;
+      btn.innerHTML = `<span class="ckey">${idx + 1}</span><span class="choice-text"><span>${co.label}</span><span class="csub">${sub}</span></span>`;
       btn.addEventListener('click', () => handleReadChoice(idx));
       wrap.appendChild(btn);
     });
@@ -2520,32 +2922,36 @@ function applyLetterScoreDelta(card, delta) {
   const now = performance.now();
 
   // Update dual-channel FSRS memory (write vs read) in learning-engine.js (#41)
+  // Decoupled channels: reading updates memory[id].read ONLY and never mutates writing sk.reps!
   const channel = card.mode === 'read' ? 'read' : 'write';
-  const rating = accuracyToRating({ passed: delta > 0, accuracy: delta > 0 ? 84 : 45, usedHint: !!card.coachingHold });
+  const rating = accuracyToRating({ passed: delta > 0, accuracy: delta > 0 ? 84 : 45, usedHint: !!(card.coachingHold || card.usedHint) });
   const wasGuided = channel === 'write' && !!card.guided;
 
-  // Score every component letter used (e.g. HAT scores H and T; misses drop double: -2!)
   for (const sid of compSigns) {
-    const sk = getSkill(sid);
-    const prev = sk.reps;
-    sk.reps = THREE.MathUtils.clamp(sk.reps + delta, 0, MASTER_REPS);
-    sk.lastSeen = turnCounter;
-    if (delta > 0) sk.streak++; else sk.streak = 0;
-    if (prev < MASTER_REPS && sk.reps >= MASTER_REPS) newlyMastered.push(sid);
+    if (channel === 'write') {
+      const sk = getSkill(sid);
+      const prev = sk.reps;
+      sk.reps = THREE.MathUtils.clamp(sk.reps + delta, 0, MASTER_REPS);
+      sk.lastSeen = turnCounter;
+      if (delta > 0) sk.streak++; else sk.streak = 0;
+      if (prev < MASTER_REPS && sk.reps >= MASTER_REPS) newlyMastered.push(sid);
+    }
     recordChannelReview(getMemory(sid)[channel], { rating, nowTurn: turnCounter, wasGuided });
     shelfFlashes.set(sid, { kind: delta > 0 ? 'hit' : 'drop', until: now + 900 });
   }
 
   // Also update the word/passage itself if card.id is a multi-letter word or passage
   if (isPassage || CURRICULUM.isWord(card.id)) {
-    const wsk = getSkill(card.id);
-    wsk.reps = THREE.MathUtils.clamp(wsk.reps + delta, 0, MASTER_REPS);
-    wsk.lastSeen = turnCounter;
-    if (delta > 0) wsk.streak++; else wsk.streak = 0;
     const ch = recordChannelReview(getMemory(card.id)[channel], { rating, nowTurn: turnCounter, wasGuided });
-    wsk.dueAt = ch.dueTurn;
+    if (channel === 'write') {
+      const wsk = getSkill(card.id);
+      wsk.reps = THREE.MathUtils.clamp(wsk.reps + delta, 0, MASTER_REPS);
+      wsk.lastSeen = turnCounter;
+      if (delta > 0) wsk.streak++; else wsk.streak = 0;
+      wsk.dueAt = ch.dueTurn;
+    }
     touched.add(card.id);
-  } else {
+  } else if (channel === 'write') {
     const sk = getSkill(card.id);
     sk.dueAt = getMemory(card.id)[channel].dueTurn;
   }
@@ -2584,7 +2990,8 @@ function renderMasteryShelf() {
   const masteredRack = $('mastered-rack');
   const workingWrap = $('working-group');
   const masteredWrap = $('mastered-group');
-  const activeSigns = new Set(activeBlock ? getComponentSigns(activeBlock.card.id, activeBlock.card.passage || null) : []);
+  const activeCardNow = getActiveCard();
+  const activeSigns = new Set(activeCardNow ? getComponentSigns(activeCardNow.id, activeCardNow.passage || null) : []);
   const now = performance.now();
 
   const working = [], mastered = [];
@@ -3759,35 +4166,35 @@ function hydrateReiterateFromProgress() {
 
 function pickReadCardFromPool(excludeId = null) {
   const signs = getUnlockedSigns();
-  const minReps = readModeOnly ? 1 : 2;
-  // Strictly ONLY read words & signs the player has ALREADY written/decoded cleanly!
-  const knownSigns = signs.filter(id => getSkill(id).reps >= minReps);
-  const knownWords = getReadyWords(signs).filter(w => getSkill(w).reps >= minReps);
+  // Prefer outlines where writing motor memory is already built (writeReps >= 3), falling back cleanly if early
+  const knownSigns = signs.filter(id => canServeRead(id, { mem: getMemory(id), writeReps: getSkill(id).reps }));
+  const readySigns = knownSigns.length >= 2 ? knownSigns : signs.filter(id => getSkill(id).reps >= 1);
+  const knownWords = getReadyWords(signs).filter(w => canServeRead(w, { mem: getMemory(w), writeReps: getSkill(w).reps }));
   const passages = getReadyPassages(signs).filter(p => p.id !== excludeId);
 
   // COACHING PRIORITY (#39): Reiterate any failed Read-Back passage or outline until solid again!
   if (reiterateIds.size > 0) {
     const failedPassage = passages.find(p => reiterateIds.has(p.id));
     if (failedPassage) return makePassageReadCard(failedPassage);
-    const failedOutline = [...knownSigns, ...knownWords].find(id => id !== excludeId && reiterateIds.has(id));
+    const failedOutline = [...readySigns, ...knownWords].find(id => id !== excludeId && reiterateIds.has(id));
     if (failedOutline) return makeReadCard(failedOutline);
   }
 
   // Sliding window (#39): 1-Word Singles (5+) -> 2-Word Pairs (8+) -> 3-Word Statements (8+) -> 4+ Word Sentences (2-word drops away!)
-  if (passages.length > 0 && random() < (readModeOnly ? 0.50 : 0.42)) {
+  if (passages.length > 0 && random() < 0.56) {
     const pairs = passages.filter(p => p.kind === 'pair');
     const statements = passages.filter(p => p.kind === 'statement');
     const sentences = passages.filter(p => p.kind === 'sentence');
-    const pool = (sentences.length > 0 && random() < 0.42) ? sentences
+    const pool = (sentences.length > 0 && random() < 0.45) ? sentences
       : (statements.length > 0 && random() < 0.55) ? statements
       : (pairs.length > 0 ? pairs : passages);
     const chosen = pool.sort((a, b) => getSkill(a.id).reps - getSkill(b.id).reps)[Math.floor(random() * Math.min(3, pool.length))];
     if (chosen) return makePassageReadCard(chosen);
   }
 
-  const activePool = [...knownSigns, ...knownWords];
+  const activePool = [...readySigns, ...knownWords];
   const filtered = activePool.filter(id => id !== excludeId);
-  const fallback = signs.slice(0, Math.min(2, signs.length)); // Only T & D if Read-Back opened on an empty career
+  const fallback = signs.slice(0, Math.min(2, signs.length));
   const src = filtered.length > 0 ? filtered : (activePool.length > 0 ? activePool : fallback);
   return makeReadCard(src[Math.floor(random() * src.length)]);
 }
@@ -3928,7 +4335,11 @@ function pickNextGradientCard() {
   const signs = getUnlockedSigns();
   const activeWords = getActiveWordPool(signs);
   const activePool = [...signs, ...activeWords];
-  const pendingIds = new Set([...wireBlocks.map(b => b.card.id), ...upcomingQueue.map(c => c.id)]);
+  const pendingIds = new Set([
+    ...wireBlocks.map(b => b.card.id),
+    ...upcomingQueue.map(c => c.id),
+    ...(activeReadCard ? [activeReadCard.id] : []),
+  ]);
   const notSameAsLast = id => activePool.length <= 1 || id !== lastSpawnedId;
 
   // COACHING PRIORITY: If the player missed something, reiterate it cleanly (paused new introductions!)
@@ -3956,19 +4367,7 @@ function pickNextGradientCard() {
     return makeCardForId(unseenSigns[0]);
   }
 
-  // Interleave a 2-card Sub-Editor READ-BACK wave every 6 writes once at least 2 signs have 2+ reps
-  // (and ONLY from outlines the player has actually written & gotten right — never while reiterating!)
-  const practicedSigns = signs.filter(id => getSkill(id).reps >= 2);
-  if (writesSinceRead >= 6 && practicedSigns.length >= 2 && reiterateIds.size === 0) {
-    writesSinceRead = 0;
-  writesSincePhrase = 0;
-    const c1 = pickReadCardFromPool(lastSpawnedId);
-    const c2 = pickReadCardFromPool(c1.id);
-    upcomingQueue.unshift(c2);
-    lastSpawnedId = c1.id;
-    return c1;
-  }
-  writesSinceRead++;
+  // Pure Writing Offices (1, 2, 4): zero interleaved reading cards — Reading lives in dedicated Office 3 Cold-Read Desk!
 
   // Interleave a Multi-Word Writing Phrase/Clause/Sentence every 6 writes once ready (#9)
   const readyWritePhrases = getReadyWritePhrases(signs);
@@ -4300,7 +4699,75 @@ function revealIntuitionCard() {
   maybeShowFirstTimeTip(card);
 }
 
+function dequeueNextCard() {
+  return upcomingQueue.length > 0 ? upcomingQueue.shift() : pickNextGradientCard();
+}
+
+function advanceReadCard() {
+  clearTimeout(readAdvanceTimer);
+  readAdvanceTimer = 0;
+  let nextCard = dequeueNextCard();
+  if (nextCard && nextCard.mode !== 'read') {
+    nextCard = nextCard.passage ? makePassageReadCard(nextCard.passage) : makeReadCard(nextCard.id);
+  }
+  activeReadCard = nextCard;
+  readCardElapsed = 0;
+  readHintLevel = 0;
+  readStrokeAnimT = 1;
+  const wordCount = activeReadCard?.passage ? activeReadCard.passage.outlines.length : 1;
+  const tierId = activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0;
+  const tierObj = READ_SPEED_TIERS[tierId] || READ_SPEED_TIERS[0];
+  readCardTimeLimit = tierObj.stars > 0 ? computeReadCardTimeLimit(wordCount, tierObj.targetWpm) : 0;
+  const paceWrap = $('read-pace-wrap');
+  if (paceWrap) {
+    paceWrap.classList.toggle('show', readCardTimeLimit > 0);
+    const fill = $('read-pace-fill');
+    if (fill) { fill.style.width = '100%'; fill.classList.remove('low'); }
+  }
+  const pageLbl = $('notebook-page-label');
+  if (pageLbl) {
+    pageLbl.textContent = activeBossSpec
+      ? `PROOFREADER SIGN-OFF · ${activeBossSpec.name.toUpperCase()}`
+      : 'REPORTER’S NOTEBOOK · COLD-READ DESK';
+  }
+  $('reading-desk').classList.add('show');
+  renderReadHistoryStrip();
+  renderReadingNotebook(1);
+  renderReadChoices(activeReadCard);
+  renderMasteryShelf();
+  updateEditionBar();
+}
+
 function triggerDemo() {
+  if (deskMode === 'read' && activeReadCard) {
+    const step = computeReadHintStep(activeReadCard, readHintLevel);
+    if (!step.allowed) {
+      sound(220, 0.08, 'triangle', 180, 0.08);
+      setFeedback('No hints during Blind Proofreader Sign-Off!', 'warn', 2.0);
+      return;
+    }
+    readHintLevel = step.nextLevel;
+    activeReadCard.usedHint = true;
+    if (step.shouldReplayStrokes) {
+      readStrokeAnimT = 0;
+      showReadBreakdown(activeReadCard);
+    }
+    if (step.shouldEliminateDistractor) {
+      const btns = [...$('read-choices').children];
+      const wrongIdx = btns.findIndex((b, idx) => {
+        if (b.disabled) return false;
+        const ev = evaluateReadChoice(activeReadCard, idx, isSameTeelineOutline);
+        return ev.valid && !ev.isCorrect;
+      });
+      if (wrongIdx >= 0) {
+        btns[wrongIdx].classList.add('wrong');
+        btns[wrongIdx].disabled = true;
+      }
+    }
+    sound(620, 0.07, 'sine', 780, 0.08);
+    setFeedback(readHintLevel === 1 ? 'Replaying ink strokes & skeleton clue…' : 'Eliminated one wrong option!', 'info', 2.2);
+    return;
+  }
   if (!activeBlock || activeBlock.card.mode === 'read') return;
   if (activeBlock.card.intuition) {
     revealIntuitionCard();
@@ -4329,47 +4796,36 @@ function queueRetrySoon(id, asRead = false, passage = null) {
 // SUB-EDITOR READ-BACK CHOICE HANDLER (Single Signs, Words, Statements & Sentences!)
 // =============================================================================
 function handleReadChoice(choiceIdx) {
-  if (state !== 'playing' || !activeBlock || activeBlock.card.mode !== 'read') return;
-  const card = activeBlock.card;
-  const picked = card.choices[choiceIdx];
-  if (!picked) return;
+  const card = getActiveCard();
+  if (state !== 'playing' || !card || card.mode !== 'read' || readAdvanceTimer) return;
+  const evalRes = evaluateReadChoice(card, choiceIdx, isSameTeelineOutline);
+  if (!evalRes.valid) return;
   const btn = $('read-choices').children[choiceIdx];
   if (!btn || btn.disabled) return;
 
+  playTypewriterClack();
   const isPassage = !!card.passage;
-  const isCorrect = isPassage ? (picked === card.passage.text) : isSameTeelineOutline(picked, card.id);
+  const picked = card.choices[choiceIdx];
   const pickedLabel = isPassage ? picked : OUTLINES[picked].label;
   const labelText = isPassage ? card.passage.text : OUTLINES[card.id].label;
-  const homographMatch = !isPassage && isCorrect && picked !== card.id;
 
-  if (isCorrect) {
-    const hitBlock = activeBlock;
-    const hitPos = hitBlock.mesh.position.clone();
-    boltAnim.active = true;
-    boltAnim.t = 0;
-    boltAnim.start.set(0, PAD_TOP_Y + 0.12, BASELINE_Z);
-    boltAnim.end.copy(hitPos);
-    boltAnim.color = PALETTE.green;
-    boltMesh.material.color.set(PALETTE.green);
-    boltMesh.material.emissive.set(PALETTE.green);
-    boltMesh.visible = true;
+  if (evalRes.isCorrect) {
+    btn.classList.add('correct');
+    for (const b of $('read-choices').children) b.disabled = true;
 
     combo++;
     if (combo > bestCombo) bestCombo = combo;
     capturedCount++;
-    totalAccuracy += 100;
+    capturedWordUnits += evalRes.wordCount;
+    totalAccuracy += evalRes.accuracyScore;
 
     const mult = Math.min(5, 1 + Math.floor(combo / 3));
     const basePts = isPassage ? (card.passage.kind === 'sentence' ? 240 : 180) : 140;
     const pts = Math.round(basePts * mult);
     score += pts;
 
-    let compSigns = [], newlyMastered = [];
     if (!card.hadMiss) {
-      const res = applyLetterScoreDelta(card, 1);
-      compSigns = res.compSigns;
-      newlyMastered = res.newlyMastered;
-      // Track Read-Back progression cleanly: Singles -> 2-Word Pairs -> 3-Word Statements -> Sentences!
+      applyLetterScoreDelta(card, 1);
       if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
       if (!isPassage) progress.readStats.singles++;
       else if (card.passage.kind === 'pair') progress.readStats.pairs++;
@@ -4378,47 +4834,47 @@ function handleReadChoice(choiceIdx) {
       saveProgress();
     }
     clearReiterateIfClean(card);
-
-    const unlocked = checkGradientUnlock();
     renderMasteryShelf();
 
     capturedWords.push(isPassage ? card.passage.outlines.join(' ') : labelText);
-    if (!isPassage) stampCompletedOutline(OUTLINES[card.id].strokes, goldInkMat);
-    spawnSparks(hitPos, PALETTE.green);
-    pageFlipAnim = 1.0;
+    readHistory.push(pickedLabel);
+    if (readHistory.length > 6) readHistory.shift();
+    renderReadHistoryStrip();
 
-    const baseFreq = 520 + Math.min(combo, 10) * 38;
-    sound(baseFreq, 0.09, 'triangle', baseFreq * 1.25, 0.13);
-    if (unlocked || newlyMastered.length || isPassage) setTimeout(() => sound(baseFreq * 1.5, 0.14, 'sine', baseFreq * 1.5, 0.11), 65);
-    if (unlocked) {
-      const joinMsg = unlocked.newlyUnlockedWords.length ? ` — groove ${unlocked.newSign} ${WORD_READY_REPS}× to unlock words (${unlocked.newlyUnlockedWords.slice(0, 3).join(', ')})` : '';
-      setFeedback(`★ NEW SIGN UNLOCKED: ${unlocked.newSign}${joinMsg}`, 'gold', 3.4);
-    } else if (newlyMastered.length) {
-      setFeedback(`★ MASTERED ${newlyMastered.join(', ')} (20/20) — moved to Mastered shelf!`, 'gold', 3.0);
-    } else {
-      const creditStr = (!card.hadMiss && compSigns.length) ? ` (${compSigns.map(s => `${s}+1`).join(' ')})` : '';
-      const sameNote = homographMatch ? ` (same outline as ${labelText}!)` : '';
-      setFeedback(`✓ DECODED "${pickedLabel}"${sameNote}${creditStr} · +${pts}`, 'ok', 2.4);
-    }
-
-    wireBlocks.shift();
-    disposeWireBlock(hitBlock);
-    for (const b of wireBlocks) b.x = Math.min(RAIL_START_X, b.x + 0.35);
+    playTypewriterDing(isPassage || combo >= 5);
+    const sameNote = evalRes.isHomographMatch ? ` (same outline as ${labelText}!)` : '';
+    setFeedback(`✓ TRANSCRIBED "${pickedLabel}"${sameNote} · +${pts}`, 'ok', 2.0);
     updateEditionBar();
 
     if (shouldFinishCurrentShift()) {
-      finishShiftWin();
+      readAdvanceTimer = setTimeout(() => {
+        readAdvanceTimer = 0;
+        finishShiftWin();
+      }, 280);
       return;
     }
-    setActiveBlock(wireBlocks[0] ?? null);
-    refillWireBlocks();
+
+    if (deskMode === 'read') {
+      readAdvanceTimer = setTimeout(() => {
+        readAdvanceTimer = 0;
+        if (state === 'playing') advanceReadCard();
+      }, 260);
+    } else if (activeBlock) {
+      const hitBlock = activeBlock;
+      wireBlocks.shift();
+      disposeWireBlock(hitBlock);
+      for (const b of wireBlocks) b.x = Math.min(RAIL_START_X, b.x + 0.35);
+      setActiveBlock(wireBlocks[0] ?? null);
+      refillWireBlocks();
+    }
   } else {
     combo = 0;
     btn.classList.add('wrong');
     btn.disabled = true;
+    showReadBreakdown(card);
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -2); // Wrong pick drops double (-2)!
+      applyLetterScoreDelta(card, -2);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -4427,6 +4883,7 @@ function handleReadChoice(choiceIdx) {
           for (const b of wireBlocks) disposeWireBlock(b);
           wireBlocks = [];
           setActiveBlock(null);
+          activeReadCard = null;
           const specFail = activeBossSpec;
           const bossName = specFail.name;
           const livesMax = specFail.lives || 3;
@@ -4450,11 +4907,10 @@ function handleReadChoice(choiceIdx) {
     }
     card.missCount = (card.missCount || 0) + 1;
     if (!isEndlessMode && card.missCount >= 2) maybeShowFirstTimeTip(card, true);
-    shake = 0.20;
-    noise(0.12, 0.11, 750);
-    sound(200, 0.13, 'sawtooth', 140, 0.09);
+    shake = 0.14;
+    playReadMiss();
     const wrongLabel = isPassage ? picked : OUTLINES[picked].label;
-    setFeedback(`Not "${wrongLabel}" (-2) — read the strokes left → right! (coming back soon)`, 'err', 2.2);
+    setFeedback(`Not "${wrongLabel}" — check the clue strip & read left → right!`, 'err', 2.2);
   }
 }
 
@@ -4477,21 +4933,23 @@ function finishShiftWin() {
   const stIdx = progress.selectedStage;
   if (!progress.completedStages.includes(stIdx)) progress.completedStages.push(stIdx);
   const avgAcc = Math.round(totalAccuracy / Math.max(1, capturedCount));
-  const wpm = Math.round(capturedCount / Math.max(0.1, elapsedShift / 60));
+  const wpm = computeReadWpm(Math.max(capturedCount, capturedWordUnits), Math.max(4.8, elapsedShift));
+  const wpmUnit = deskMode === 'read' ? 'DWPM' : 'WPM';
   let medalBanner = '';
   const selNode = getMapNodeById(progress.selectedNodeId);
   const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
 
-  // Stage Mini-Boss (1-3) or Floor Boss (4 -> Editor-in-Chief) completion (#45, #46, #49)!
+  // Stage Sign-Off (1-3) or Floor Corner Office Sign-Off (4 -> Editor-in-Chief) completion (#45, #46, #49)!
   if (activeBossSpec && isWorldNode && selNode.id === activeBossSpec.worldId) {
     const spec = activeBossSpec;
-    const speedTierObj = spec.speedTierId > 0 ? (SPEED_TIERS[spec.speedTierId] || SPEED_TIERS[1]) : null;
+    const roomTiers = getSpeedTiersForRoom(spec.stageNum);
+    const speedTierObj = spec.speedTierId > 0 ? (roomTiers[spec.speedTierId] || roomTiers[1]) : null;
     const minAccNeeded = speedTierObj ? speedTierObj.minAcc : BLIND_EXAM_MIN_ACC;
     const passedBoss = avgAcc >= minAccNeeded;
     let starMsg = '';
     if (passedBoss && speedTierObj) {
       const res = recordSubLevelSpeedClear(progress, selNode.id, speedTierObj.id, spec.stageNum, { achievedWpm: wpm, avgAcc });
-      const creditedObj = SPEED_TIERS[res.highestCredited] || speedTierObj;
+      const creditedObj = roomTiers[res.highestCredited] || speedTierObj;
       starMsg = res.allCleared
         ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (4/4 Rooms)!`
         : ` · ${creditedObj.label} earned on Room ${spec.stageNum} (${res.clearedCount}/4 Rooms)!`;
@@ -4502,18 +4960,18 @@ function finishShiftWin() {
         passed: prev.passed || passedBoss,
         bestAcc: Math.max(prev.bestAcc || 0, avgAcc),
       };
-      if (passedBoss && wpm >= 20 && avgAcc >= 80) {
+      if (passedBoss && wpm >= roomTiers[1].targetWpm && avgAcc >= roomTiers[1].minAcc) {
         const bonusRes = recordSubLevelSpeedClear(progress, selNode.id, 0, spec.stageNum, { achievedWpm: wpm, avgAcc });
-        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(SPEED_TIERS[bonusRes.highestCredited] || SPEED_TIERS[1]).label} earned!`;
+        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(roomTiers[bonusRes.highestCredited] || roomTiers[1]).label} earned!`;
       }
     } else if (passedBoss) {
       if (!progress.miniBosses || typeof progress.miniBosses !== 'object') progress.miniBosses = {};
       const arr = Array.isArray(progress.miniBosses[selNode.id]) ? progress.miniBosses[selNode.id] : [];
       if (!arr.includes(spec.stageNum)) arr.push(spec.stageNum);
       progress.miniBosses[selNode.id] = arr;
-      if (wpm >= 20 && avgAcc >= 80) {
+      if (wpm >= roomTiers[1].targetWpm && avgAcc >= roomTiers[1].minAcc) {
         const bonusRes = recordSubLevelSpeedClear(progress, selNode.id, 0, spec.stageNum, { achievedWpm: wpm, avgAcc });
-        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(SPEED_TIERS[bonusRes.highestCredited] || SPEED_TIERS[1]).label} earned!`;
+        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(roomTiers[bonusRes.highestCredited] || roomTiers[1]).label} earned!`;
       }
     }
     activeBossSpec = null;
@@ -4763,6 +5221,7 @@ function finishActiveStroke() {
     combo++;
     if (combo > bestCombo) bestCombo = combo;
     capturedCount++;
+    capturedWordUnits += 1;
     totalAccuracy += result.accuracy;
 
     // Fast-wire bonus + 2.5× INTUITION JACKPOT if solved blind on the first try!
@@ -5035,13 +5494,17 @@ function screenInput(key) {
 }
 
 function reset() {
+  clearTimeout(readAdvanceTimer);
+  readAdvanceTimer = 0;
   for (const b of wireBlocks) disposeWireBlock(b);
   wireBlocks = [];
   activeBlock = null;
+  activeReadCard = null;
+  readHistory = [];
 
   const st = STAGES[progress.selectedStage];
   isEndlessMode = st.endless;
-  readModeOnly = !!st.readOnly;
+  readModeOnly = !!st.readOnly || activeRoomNum === 3 || activeBossSpec?.stageNum === 3;
   upcomingQueue = [];
   totalEditionCards = st.shiftGoal;
   // If a Stage Sign-Off (1-3) or Floor Corner Office Sign-Off (4) is active (#45, #46), build its scaled queue!
@@ -5091,7 +5554,7 @@ function reset() {
   writesSincePhrase = 0;
 
   // Keep Cumulative Course's unlockedCount independent of jumping into Beat 1–3 or Endless!
-  score = 0; combo = 0; bestCombo = 0; capturedCount = 0; missedCount = 0;
+  score = 0; combo = 0; bestCombo = 0; capturedCount = 0; capturedWordUnits = 0; missedCount = 0;
   totalAccuracy = 0; elapsedShift = 0;
   wireSpeed = isEndlessMode ? 0.80 : 0.56;
   adaptivePace = (activeBossSpec?.speedTierId > 0 || progress.selectedSpeedTier > 0) ? 0.72 : 1.0;
@@ -5109,20 +5572,28 @@ function reset() {
   clearGroup(prevOutlinesGroup);
   renderInkBlots();
 
-  // Populate initial 3 blocks from the Cumulative Gradient Director!
-  spawnWireBlock(pickNextGradientCard(), 0.9);
-  spawnWireBlock(pickNextGradientCard(), 3.05);
-  spawnWireBlock(pickNextGradientCard(), 5.2);
-  setActiveBlock(wireBlocks[0] ?? null);
-  updateEditionBar();
+  const nextDesk = resolveDeskMode({ readModeOnly, roomNum: activeBossSpec?.stageNum || activeRoomNum });
+  setDeskMode(nextDesk);
 
-  $('combo-badge').style.display = 'none';
-  const poolSigns = getUnlockedSigns();
-  setFeedback(`Active pool: ${poolSigns.join(' ')} — repeat cleanly to fade guides & unlock more!`, 'info', 2.8);
+  if (deskMode === 'read') {
+    advanceReadCard();
+    $('combo-badge').style.display = 'none';
+    setFeedback('Cold-Read Desk — transcribe your Teeline shorthand using keys 1–4 or click!', 'info', 2.8);
+  } else {
+    // Populate initial 3 blocks from the Cumulative Gradient Director!
+    spawnWireBlock(dequeueNextCard(), 0.9);
+    spawnWireBlock(dequeueNextCard(), 3.05);
+    spawnWireBlock(dequeueNextCard(), 5.2);
+    setActiveBlock(wireBlocks[0] ?? null);
+    updateEditionBar();
+
+    $('combo-badge').style.display = 'none';
+    const poolSigns = getUnlockedSigns();
+    setFeedback(`Active pool: ${poolSigns.join(' ')} — repeat cleanly to fade guides & unlock more!`, 'info', 2.8);
+  }
 }
 
 function update(dt) {
-  elapsedShift += dt;
   scratchCooldown = Math.max(0, scratchCooldown - dt);
   if (_penMoveDecay > 0) {
     _penMoveDecay -= dt;
@@ -5132,31 +5603,114 @@ function update(dt) {
 
   if (wasPressed('director')) {
     if (tipOpen) dismissTip();
-    else if (activeBlock) { directorPinned = true; maybeShowFirstTimeTip(activeBlock.card, true); }
+    else {
+      const c = getActiveCard();
+      if (c) { directorPinned = true; maybeShowFirstTimeTip(c, true); }
+    }
   }
   if (wasPressed('hint')) triggerDemo();
-  if (wasPressed('clear')) clearPlayerInk(false);
+  if (deskMode !== 'read' && wasPressed('clear')) clearPlayerInk(false);
 
+  const bossTierId = activeBossSpec?.speedTierId || 0;
+  const roomForTiers = activeBossSpec?.stageNum || activeRoomNum || (deskMode === 'read' ? 3 : 1);
+  const roomTiers = getSpeedTiersForRoom(roomForTiers);
+  const activeTierObj = bossTierId > 0
+    ? (roomTiers[bossTierId] || roomTiers[0])
+    : ((!isEndlessMode && !activeSideQuest) ? (roomTiers[progress.selectedSpeedTier] || roomTiers[0]) : roomTiers[0]);
+  const studioHold = !isEndlessMode && activeTierObj.stars === 0;
+
+  // =========================================================================
+  // READING / TRANSCRIPTION DESK LOOP (No conveyor, no pen, pure DWPM clock!)
+  // =========================================================================
+  if (deskMode === 'read') {
+    const directorFrozen = tipOpen && !directorPinned;
+    if (!directorFrozen && !readAdvanceTimer) {
+      elapsedShift += dt;
+      if (readCardTimeLimit > 0 && activeReadCard) {
+        readCardElapsed += dt;
+        const remainRatio = Math.max(0, 1 - readCardElapsed / readCardTimeLimit);
+        const fill = $('read-pace-fill');
+        if (fill) {
+          fill.style.width = `${(remainRatio * 100).toFixed(1)}%`;
+          fill.classList.toggle('low', remainRatio < 0.28);
+        }
+        if (readCardElapsed >= readCardTimeLimit) {
+          readCardElapsed = 0;
+          if (activeBossSpec) {
+            inkBlots = Math.max(0, inkBlots - 1);
+            updateEditionBar();
+            playReadMiss();
+            if (inkBlots <= 0) {
+              const specFail = activeBossSpec;
+              activeBossSpec = null;
+              activeReadCard = null;
+              pendingTransition = null;
+              saveProgress();
+              $('btn-again').textContent = 'Practise & Retry (Space)';
+              endRound(false, {
+                title: `✎ TIME UP WITH ${specFail.name.toUpperCase()}`,
+                detail: `Pace limit reached — practise Cold-Read in Draft mode to sharpen instant recognition!`,
+                emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+                stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
+              });
+              return;
+            }
+            setFeedback('Pace slip (-1 ♥) — transcribe faster!', 'warn', 2.0);
+          } else {
+            // Non-punitive coaching hint on Draft/timed desk shifts
+            showReadBreakdown(activeReadCard);
+            readStrokeAnimT = 0;
+            setFeedback('Take a breath — check the clue strip & decode left → right!', 'info', 2.2);
+          }
+        }
+      }
+    }
+
+    if (wasPressed('pick1')) handleReadChoice(0);
+    else if (wasPressed('pick2')) handleReadChoice(1);
+    else if (wasPressed('pick3')) handleReadChoice(2);
+    else if (wasPressed('pick4')) handleReadChoice(3);
+
+    const dwpm = elapsedShift > 2 ? computeReadWpm(capturedWordUnits, elapsedShift) : 0;
+    const targetDwpm = activeTierObj.targetWpm || 0;
+    $('wpm-text').textContent = targetDwpm > 0 ? `${dwpm} / ${targetDwpm} DWPM` : `${dwpm} DWPM`;
+    const watchLabel = activeBossSpec ? 'PROOF' : (activeTierObj.rank ? activeTierObj.rank.toUpperCase() : 'READ');
+    redrawPressClockDial(dwpm, watchLabel, PALETTE.green);
+    if (clockHandMesh) {
+      const clampedWpm = Math.max(0, Math.min(100, dwpm));
+      const targetRot = THREE.MathUtils.degToRad(135 - (clampedWpm / 100) * 270);
+      clockHandMesh.rotation.y += (targetRot - clockHandMesh.rotation.y) * Math.min(1, dt * 6);
+    }
+    $('wire-speed-text').textContent = directorFrozen
+      ? 'DIRECTOR · PAUSED'
+      : studioHold
+        ? 'COLD-READ · UNTIMED'
+        : `${activeTierObj.rank.toUpperCase()} · ${targetDwpm} DWPM`;
+    const cb = $('combo-badge');
+    if (combo >= 2) { cb.style.display = 'inline-block'; cb.textContent = `STREAK ×${combo}`; }
+    else { cb.style.display = 'none'; }
+    return;
+  }
+
+  // =========================================================================
+  // WRITING DESK LOOP (Conveyor + Fountain Pen + Pure Writing WPM)
+  // =========================================================================
   // Adapt wire pace smoothly to the player's comfort & streak (never rushes during coaching!)
   const progressRatio = isEndlessMode
     ? Math.min(1.6, capturedCount / 22)
     : capturedCount / Math.max(1, totalEditionCards);
   const baseSpeed = (isEndlessMode ? 0.78 : 0.54) + progressRatio * (isEndlessMode ? 0.85 : 0.36);
-  const bossTierId = activeBossSpec?.speedTierId || 0;
-  const activeTierObj = bossTierId > 0
-    ? (SPEED_TIERS[bossTierId] || SPEED_TIERS[0])
-    : ((!isEndlessMode && !activeSideQuest) ? (SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0]) : SPEED_TIERS[0]);
   wireSpeed = baseSpeed * (isEndlessMode ? 1.0 : adaptivePace) * activeTierObj.speedMult;
 
   // Move Quote Blocks along the Brass Conveyor Rail (preserving spacing!)
   refillWireBlocks();
   const slowFactor = slowWireTimer > 0 ? 0.42 : 1.0;
 
-  const studioHold = !isEndlessMode && activeTierObj.stars === 0;
   // Let a newly promoted card glide completely out of the right dispenser chute before freezing for Director tips (#35)
   const activeClearingChute = !!(tipOpen && !directorPinned && activeBlock && activeBlock.x > RAIL_START_X - 1.55);
   const directorFrozen = tipOpen && !directorPinned && !activeClearingChute;
   if (!directorFrozen) {
+    elapsedShift += dt;
     for (let i = 0; i < wireBlocks.length; i++) {
       const b = wireBlocks[i];
       let stepSpeed = activeClearingChute ? 3.8 : (wireSpeed * b.speedMult * slowFactor);
@@ -5260,13 +5814,15 @@ const _balloonProj = new THREE.Vector3();
 
 function draw(dt) {
   const playing = state === 'playing';
-  $('prompt-card').classList.toggle('show', playing);
+  const isReadDesk = playing && deskMode === 'read';
+  $('prompt-card').classList.toggle('show', playing && !isReadDesk);
   const isBossPlaying = playing && !!activeBossSpec;
   document.body.classList.toggle('boss-mode', isBossPlaying);
+  document.body.classList.toggle('desk-read', isReadDesk);
   if (lampLight && sun) {
-    lampLight.color.set(isBossPlaying ? '#ff5555' : PALETTE.yellow);
-    lampLight.intensity = isBossPlaying ? (_light ? 14 : 44) : (_light ? 8 : 30);
-    sun.intensity = isBossPlaying ? (_light ? 0.72 : 0.85) : (_light ? 1.15 : 1.5);
+    lampLight.color.set(isBossPlaying ? '#ff5555' : (isReadDesk ? '#ffcf77' : PALETTE.yellow));
+    lampLight.intensity = isBossPlaying ? (_light ? 14 : 44) : (isReadDesk ? (_light ? 12 : 34) : (_light ? 8 : 30));
+    sun.intensity = isBossPlaying ? (_light ? 0.72 : 0.85) : (isReadDesk ? (_light ? 0.95 : 1.15) : (_light ? 1.15 : 1.5));
   }
   if (!playing) {
     $('prompt-skeleton').className = '';
@@ -5275,8 +5831,23 @@ function draw(dt) {
     $('floor-header').classList.remove('show');
     $('world-hud-progress').classList.remove('show');
     $('boss-hp-hud').classList.remove('show', 'hit');
+    $('reading-desk').classList.remove('show');
+    $('transcription-tray').classList.remove('show');
   } else if (tipOpen) {
     $('desk-note').className = '';
+  }
+  if (isReadDesk) {
+    // Animate stroke-by-stroke hint playback on the Reporter's Shorthand Notebook
+    if (readStrokeAnimT < 1) {
+      readStrokeAnimT = Math.min(1, readStrokeAnimT + dt * 0.95);
+      renderReadingNotebook(readStrokeAnimT);
+    }
+    // Lay the 3D fountain pen smoothly at rest beside the inkwell
+    penTargetPos.set(4.85, 0.16, 1.35);
+    penGroup.rotation.x = THREE.MathUtils.damp(penGroup.rotation.x, Math.PI / 2, 10, dt);
+    penGroup.rotation.z = THREE.MathUtils.damp(penGroup.rotation.z, -0.28, 10, dt);
+  } else {
+    penGroup.rotation.x = THREE.MathUtils.damp(penGroup.rotation.x, 0, 12, dt);
   }
   $('desk-tray').classList.toggle('show', playing);
   $('director-panel').classList.toggle('show', playing && tipOpen);
@@ -5489,13 +6060,20 @@ function openModuleLauncher() {
   $('intro-sub').textContent = node.sub;
   const submapEl = $('intro-submap');
   activeBossSpec = null;
+  activeRoomNum = null;
   if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
     submapEl.style.display = 'block';
     const wp = getWorldProgress(node.id, getSkill, progress);
+    // Default activeRoomNum to the current unfinished office on this floor (1 -> 2 -> 3 Cold-Read -> 4)
+    const step1Done = wp.doneSigns >= wp.neededSigns && wp.miniCleared.includes(1);
+    const step2Done = step1Done && wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2);
+    const step3Done = step2Done && wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
+    activeRoomNum = !step1Done ? 1 : !step2Done ? 2 : !step3Done ? 3 : 4;
     renderWorldSubMap(submapEl, node.id, {
       getSkill,
       progress,
       onSelectRoom: (roomNum, roomSpeed) => {
+        activeRoomNum = roomNum;
         if (roomSpeed > 0) {
           activeBossSpec = { ...getBossSpec(node.num, roomNum), worldId: node.id, speedTierId: roomSpeed };
           beginPlayingFromIntro();
@@ -5507,18 +6085,21 @@ function openModuleLauncher() {
     });
     if (wp.nextBoss && progress.selectedSpeedTier === 0) {
       activeBossSpec = wp.nextBoss;
+      activeRoomNum = wp.nextBoss.stageNum;
     } else if (wp.isComplete && progress.selectedSpeedTier > 0) {
       const nextSub = getNextSubLevelForSpeed(node.id, progress.selectedSpeedTier, progress);
       activeBossSpec = { ...getBossSpec(node.num, nextSub), worldId: node.id, speedTierId: progress.selectedSpeedTier };
+      activeRoomNum = nextSub;
     }
-    const speedLabel = activeBossSpec?.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
+    const activeRoomTiers = getSpeedTiersForRoom(activeBossSpec?.stageNum || activeRoomNum);
+    const speedLabel = activeBossSpec?.speedTierId > 0 ? ` · ${(activeRoomTiers[activeBossSpec.speedTierId] || activeRoomTiers[1]).short}` : '';
     $('btn-intro-go').textContent = activeBossSpec
       ? `★ Prove Yourself to ${activeBossSpec.name}${speedLabel} (${activeBossSpec.hp} Quotes · Space)`
-      : 'Begin Shift (Space)';
+      : (activeRoomNum === 3 ? 'Open Cold-Read Notebook (Space)' : 'Begin Shift (Space)');
   } else {
     submapEl.style.display = 'none';
     submapEl.innerHTML = '';
-    $('btn-intro-go').textContent = 'Begin Shift (Space)';
+    $('btn-intro-go').textContent = node.id === 'sq_readback' ? 'Open Cold-Read Notebook (Space)' : 'Begin Shift (Space)';
   }
   const paceLine = isEndlessMode
     ? 'Endless 100 WPM Press Wire'

@@ -157,6 +157,8 @@ export function diagnoseFailure(id, { getMemory, getSkill }) {
 // =============================================================================
 // DUAL-CHANNEL BLIND-CARD GATING (Zero Blind-Card Ambushes)
 // =============================================================================
+export const READ_MIN_WRITE_REPS = 3;
+
 export function canServeBlind(id, { mem, reps = 0, seenBriefs = [], reiterateIds = new Set() }) {
   if (!id || reiterateIds.has(id)) return false;
   const seenBefore = (mem?.write?.seenGuided || 0) > 0 || seenBriefs.includes(id);
@@ -164,6 +166,25 @@ export function canServeBlind(id, { mem, reps = 0, seenBriefs = [], reiterateIds
   const writeStable = (mem?.write?.stability || 0) >= MIN_BLIND_STABILITY;
   const repReady = reps >= BRIEF_MIN_REPS;
   return repReady || (writeStable && reps >= Math.floor(BRIEF_MIN_REPS * 0.7));
+}
+
+// Reading / Transcription gate: an outline may be served for reading only once writing motor memory is built
+export function canServeRead(id, { mem, writeReps = 0 } = {}) {
+  if (!id) return false;
+  const effectiveWriteReps = Math.max(mem?.write?.reps || 0, writeReps || 0);
+  return effectiveWriteReps >= READ_MIN_WRITE_REPS;
+}
+
+// Single source of truth for per-office modality: Offices 1, 2, 4 = pure Writing; Office 3 = pure Reading
+export function getOfficeModality(stageNum) {
+  return Number(stageNum) === 3 ? 'read' : 'write';
+}
+
+export function computeReadTranscriptionSpeed({ decodedWords = 0, elapsedReadSec = 0, firstTryHits = 0, totalCards = 0 } = {}) {
+  const safeMin = Math.max(0.08, (Number(elapsedReadSec) || 0) / 60);
+  const dwpm = Math.round((Number(decodedWords) || 0) / safeMin);
+  const cleanAcc = totalCards > 0 ? Math.round((firstTryHits / totalCards) * 100) : 100;
+  return { dwpm, cleanAcc };
 }
 
 // =============================================================================
@@ -475,18 +496,19 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
   }
 
   if (stageNum === 3) {
-    // Stage 3 Mini-Boss (The Proofreader): cold-read passages + cold-read words, shuffled!
+    // Stage 3 Sign-Off (The Proofreader): pure cold-read passages + words with accurate word counts!
     const unlockedCount = worldNum === 1 ? 6 : worldNum === 2 ? 13 : worldNum === 3 ? 21 : 30;
     const signSet = new Set(SIGN_ORDER.slice(0, unlockedCount));
     const passages = READ_PASSAGES.filter(p => p.reqs.every(r => signSet.has(r)));
     const items = [];
     for (let i = 0; i < Math.min(passages.length, count); i++) {
-      items.push({ id: passages[i].id, passage: passages[i], kind: 'read', blindBoss: true });
+      const p = passages[i];
+      items.push({ id: p.id, passage: p, kind: 'read', blindBoss: true, wordCount: p.outlines.length });
     }
     if (items.length < count) {
       const readWords = buildBlindMasteryQueue(worldNum, getSkill, count - items.length);
       for (const w of readWords) {
-        items.push({ id: w.id, kind: 'read', blindBoss: true });
+        items.push({ id: w.id, kind: 'read', blindBoss: true, wordCount: 1 });
       }
     }
     return { spec, items: shuffleNoRepeat(items.slice(0, count)) };
