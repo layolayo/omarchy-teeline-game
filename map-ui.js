@@ -228,7 +228,9 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       target: wp.neededSigns,
       sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
       learns: w.signs.join(', '),
-      passReq: `Pass ${wp.neededSigns} signs with ${reqSignReps}+ clean reps each · Required to pass World ${w.num}`,
+      passReq: w.num === 5
+        ? `Master ${wp.neededSigns} signs (${reqSignReps}+ clean reps each)`
+        : `Draw ${wp.neededSigns} signs cleanly ${reqSignReps}+ times each`,
       status: step1Done ? 'done' : 'active',
       required: true,
     },
@@ -240,7 +242,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       target: wp.neededWords,
       sub: sampleWords || 'Core vocabulary',
       learns: fullWordPreview + (tierWords.length > 12 ? ` (+${tierWords.length - 12} more)` : ''),
-      passReq: `Pass ${wp.neededWords} Tier-${w.num} words with 2+ clean reps each · Required to pass World ${w.num}`,
+      passReq: `Write ${wp.neededWords} Tier-${w.num} words cleanly 2+ times each`,
       status: step2Done ? 'done' : (wp.doneSigns >= 2 ? 'active' : 'locked'),
       required: true,
     },
@@ -252,7 +254,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       target: mechTarget,
       sub: mech.examples.slice(0, 3).join(' · '),
       learns: mech.examples.join(', '),
-      passReq: `Pass ${mechTarget} key outlines with 2+ clean reps each`,
+      passReq: `Write ${mechTarget} key outlines cleanly 2+ times each`,
       status: step3Done ? 'done' : (wp.doneWords >= 3 ? 'active' : 'locked'),
       required: false,
     },
@@ -351,18 +353,18 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
         <div class="submap-bar"><i style="width:${pct}%"></i></div>
         <div class="submap-sub">${s.sub}</div>
         <div class="submap-tip" role="tooltip">
-          <div class="submap-tip-title">${s.fullTitle} (${s.done}/${s.target})</div>
+          <div class="submap-tip-title">Stage ${s.num} · ${s.fullTitle} (${s.done}/${s.target})</div>
           <div class="submap-tip-row"><strong>Learns:</strong> ${s.learns}</div>
-          <div class="submap-tip-row"><strong>To pass:</strong> ${s.passReq}</div>
+          <div class="submap-tip-row"><strong>To pass this stage:</strong> ${s.passReq}</div>
         </div>
       </div>${conn}`;
   }).join('');
 
   const gateMsg = speedId > 0
-    ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 sub-levels</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Step ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
+    ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
     : wp.isComplete
       ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
-      : `To pass World ${wp.worldNum}: <strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} words</strong> (hover any step for details)`;
+      : `To pass World ${wp.worldNum}: finish Stages 1 &amp; 2 (<strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} words</strong>)`;
 
   containerEl.innerHTML = `
     <div class="submap-label">WORLD ${wp.worldNum} · ${wp.pct}%</div>
@@ -493,9 +495,9 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
           const prevTier = t.id > 0 ? SPEED_TIERS[t.id - 1] : null;
           const lockHint = t.id <= 1
             ? `Pass World ${sel.num} in Studio first to unlock ${t.short}`
-            : `Clear all 4 sub-levels of World ${sel.num} at ${prevTier ? prevTier.short : 'previous tier'} first`;
+            : `Clear all 4 stages of World ${sel.num} at ${prevTier ? prevTier.short : 'previous tier'} first`;
           const tip = unlockedSpeed
-            ? (t.timed ? `Timed ${t.speedMult}× wire · Clear all 4 sub-levels at ${t.minAcc}%+ accuracy (${clearedCount}/4 done)` : 'Untimed form practice')
+            ? (t.timed ? `Timed ${t.speedMult}× wire · Clear all 4 stages at ${t.minAcc}%+ accuracy (${clearedCount}/4 done)` : 'Untimed form practice')
             : lockHint;
           const suffix = earned ? ' ✓' : (unlockedSpeed && t.stars > 0 && clearedCount > 0 ? ` ${clearedCount}/4` : '');
           return `<button type="button" class="st-pill${active ? ' active' : ''}${earned ? ' earned' : ''}${unlockedSpeed ? '' : ' locked'}" data-speed="${t.id}"${unlockedSpeed ? '' : ' disabled'} title="${tip}">${unlockedSpeed ? '' : '🔒 '}${t.short}${suffix}</button>`;

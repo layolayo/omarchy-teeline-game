@@ -3917,8 +3917,8 @@ function finishShiftWin() {
       const targetSub = getNextSubLevelForSpeed(selNode.id, tierObj.id, progress);
       const res = recordSubLevelSpeedClear(progress, selNode.id, tierObj.id, targetSub);
       medalBanner = res.allCleared
-        ? ` · ${tierObj.label} WORLD MEDAL EARNED (4/4 Sub-Levels)!`
-        : ` · Step ${targetSub} cleared at ${tierObj.short} (${res.clearedCount}/4 Sub-Levels)`;
+        ? ` · ${tierObj.label} WORLD MEDAL EARNED (4/4 Stages)!`
+        : ` · Stage ${targetSub} cleared at ${tierObj.short} (${res.clearedCount}/4 Stages)`;
     } else {
       medalBanner = ` · Need ${tierObj.minAcc}%+ accuracy for ${tierObj.label}`;
     }
