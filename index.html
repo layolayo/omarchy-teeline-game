@@ -208,6 +208,26 @@
   }
 
   /* ON-TABLE RIGHT WING: Non-modal live animated Lesson Director clipboard (NEVER blocks drawing!) */
+  #desk-note {
+    position: fixed; right: 20px; top: 52%; transform: translateY(-50%); width: 228px;
+    display: none; flex-direction: column; gap: 5px; padding: 11px 13px; border-radius: 10px;
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+    border-left: 3.5px solid var(--accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px);
+    pointer-events: none; z-index: 12; transition: opacity 0.2s ease;
+  }
+  #desk-note.show { display: flex; }
+  #desk-note.is-new { border-left-color: var(--magenta); }
+  #desk-note.is-reit { border-left-color: var(--yellow); }
+  #dn-kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  #desk-note.is-new #dn-kicker { color: var(--magenta); }
+  #desk-note.is-reit #dn-kicker { color: var(--yellow); }
+  #dn-title { font-size: 15px; font-weight: 800; color: var(--foreground); line-height: 1.2; }
+  #dn-rule { font-size: 11.5px; line-height: 1.4; color: color-mix(in srgb, var(--foreground) 82%, var(--background)); }
+  #dn-dir { font-size: 10.5px; line-height: 1.35; color: color-mix(in srgb, var(--foreground) 58%, var(--background)); border-top: 1px dashed color-mix(in srgb, var(--foreground) 14%, transparent); padding-top: 5px; }
+  @media (max-width: 960px) { #desk-note { display: none !important; } }
+
   #director-panel {
     position: fixed; right: 16px; bottom: 82px; width: clamp(238px, 23vw, 304px);
     max-height: calc(100vh - 280px); overflow-y: auto;
@@ -653,6 +673,13 @@
 </div>
 
 <!-- ON-TABLE RIGHT WING: Non-modal live animated Lesson Director clipboard -->
+<aside id="desk-note" aria-label="Learning note">
+  <span id="dn-kicker">★ NEW LETTER</span>
+  <div id="dn-title">T · ABOVE LINE</div>
+  <div id="dn-rule">Short flat dash on the T-line.</div>
+  <div id="dn-dir">Drag left to right above the baseline.</div>
+</aside>
+
 <aside id="director-panel" aria-label="Lesson Director">
   <div id="director-head">
     <span id="tip-badge" class="badge">DIRECTOR</span>
@@ -2593,6 +2620,27 @@ function updateActivePromptHUD() {
   }
   renderReadChoices(card);
   renderWordSkeletonPill(card, sk.reps);
+  // Update quiet Right-Side Desk Note while learning (reps < 4 or re-grooving; hides when Director is open)
+  const dn = $('desk-note');
+  if (dn) {
+    const isReit = reiterateIds.has(card.id) || !!card.coachingHold;
+    const isNew = isNewOutlineCard(card);
+    const showNote = !activeBossSpec && !tipOpen && !card.passage && card.mode !== 'read' && (sk.reps < 4 || isReit);
+    if (showNote && o) {
+      dn.className = 'show' + (isNew ? ' is-new' : isReit ? ' is-reit' : '');
+      const posTxt = POS_LABEL[o.pos] || 'ON BASELINE';
+      $('dn-kicker').textContent = isReit ? 'RE-GROOVE' : isNew ? (CURRICULUM.isWord(card.id) ? '★ NEW WORD' : '★ NEW LETTER') : `LEARNING · ${sk.reps}/4`;
+      const skel = CURRICULUM.isWord(card.id) ? getWordSkeletonDisplay(card.id) : null;
+      $('dn-title').textContent = skel ? `${o.label} → ${skel.formula}` : `${o.label} · ${posTxt}`;
+      const sibs = CURRICULUM.isWord(card.id) ? getHomographWords(card.id).filter(w => w !== card.id) : [];
+      const briefTxt = CURRICULUM.getBriefPrompt(card.id);
+      const extra = sibs.length > 0 ? ` · also ${sibs.slice(0, 3).join(' · ')}` : (briefTxt ? ` · stands for "${briefTxt.toLowerCase()}"` : '');
+      $('dn-rule').textContent = `${o.rule || o.brief || ''}${extra}`;
+      $('dn-dir').textContent = o.dirHint || '';
+    } else {
+      dn.className = '';
+    }
+  }
   renderMasteryShelf();
   updatePaceButtons();
 }
@@ -4957,8 +5005,11 @@ function draw(dt) {
   if (!playing) {
     $('prompt-skeleton').className = '';
     $('card-balloon').className = '';
+    $('desk-note').className = '';
     $('world-hud-progress').classList.remove('show');
     $('boss-hp-hud').classList.remove('show', 'hit');
+  } else if (tipOpen) {
+    $('desk-note').className = '';
   }
   $('desk-tray').classList.toggle('show', playing);
   $('director-panel').classList.toggle('show', playing && tipOpen);
