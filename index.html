@@ -4124,11 +4124,13 @@ function update(dt) {
   const slowFactor = slowWireTimer > 0 ? 0.42 : 1.0;
 
   const studioHold = !isEndlessMode && progress.paceMode === 'studio' && activeTierObj.stars === 0;
-  const directorFrozen = tipOpen && !directorPinned;
+  // Let a newly promoted card glide completely out of the right dispenser chute before freezing for Director tips (#35)
+  const activeClearingChute = !!(tipOpen && !directorPinned && activeBlock && activeBlock.x > RAIL_START_X - 1.55);
+  const directorFrozen = tipOpen && !directorPinned && !activeClearingChute;
   if (!directorFrozen) {
     for (let i = 0; i < wireBlocks.length; i++) {
       const b = wireBlocks[i];
-      let stepSpeed = wireSpeed * b.speedMult * slowFactor;
+      let stepSpeed = activeClearingChute ? 3.8 : (wireSpeed * b.speedMult * slowFactor);
 
       // Fairness: Studio (untimed) mode, safe-acquisition cards (reps 0..5), coaching holds & first-time briefings wait safely ahead of the bell!
       const holdSafe = studioHold || b.card.guided || b.card.coachingHold || (i === 0 && directorHoldingCard);
