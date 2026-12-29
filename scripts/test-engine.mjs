@@ -8,6 +8,14 @@ import assert from 'node:assert/strict';
 import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE } from '../curriculum.js';
 import { WORLD_NODES, getWorldProgress, getWorldSubMap } from '../map-ui.js';
 import {
+  createMemoryNode,
+  recordChannelReview,
+  computeRetrievability,
+  diagnoseFailure,
+  canServeBlind,
+  computeAdaptiveWpm,
+} from '../learning-engine.js';
+import {
   gradeAttempt,
   computeTargetReps,
   computeReadyWords,
@@ -221,6 +229,44 @@ test('World 2 stays locked until World 1 signs AND core words are passed, and Su
   assert.equal(sub.steps.length, 4, 'Sub-map should expose 4 gradient milestones');
   assert.equal(sub.steps[0].status, 'done');
   assert.equal(sub.steps[1].status, 'done');
+});
+
+test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, and adaptive WPM (#41)', () => {
+  const mem = createMemoryNode();
+  recordChannelReview(mem.write, { rating: 3, nowTurn: 1, wasGuided: true });
+  const s1 = mem.write.stability;
+  recordChannelReview(mem.write, { rating: 4, nowTurn: 4, wasGuided: false });
+  assert.ok(mem.write.stability > s1, 'Good/Easy reviews should grow FSRS stability');
+  const retNow = computeRetrievability(mem.write, 4);
+  const retLater = computeRetrievability(mem.write, 20);
+  assert.ok(retNow > retLater && retLater > 0, 'Retrievability should decay smoothly over elapsed turns');
+
+  // Lapse pulls stability down and increases difficulty
+  const prevDiff = mem.write.difficulty;
+  recordChannelReview(mem.write, { rating: 1, nowTurn: 21 });
+  assert.ok(mem.write.difficulty > prevDiff, 'Lapse should increase difficulty');
+  assert.equal(mem.write.lapses, 1);
+
+  // Blind gating: never allow blind card without guided exposure
+  const fresh = createMemoryNode();
+  assert.equal(canServeBlind('P', { mem: fresh, reps: 15, seenBriefs: [] }), false, 'Unseen guided item must not be served blind');
+  fresh.write.seenGuided = 1;
+  assert.equal(canServeBlind('P', { mem: fresh, reps: 15, seenBriefs: [] }), true, 'Guided + grooved item may be served blind');
+
+  // Root-cause failure attribution identifies weakest prerequisite sign
+  const diag = diagnoseFailure('PART', {
+    getMemory: id => {
+      const n = createMemoryNode();
+      n.write.stability = id === 'R' ? 1.2 : 12.0;
+      return n;
+    },
+    getSkill: id => ({ reps: id === 'R' ? 2 : 12 }),
+  });
+  assert.equal(diag.weakestPrereq, 'R', 'Failure on PART with weak R should attribute to R');
+
+  // Adaptive WPM ramps up on high accuracy and backs off on low accuracy
+  assert.ok(computeAdaptiveWpm({ rollingAccuracy: 0.94, avgStrokeMs: 1100, currentWpm: 60 }) > 60);
+  assert.ok(computeAdaptiveWpm({ rollingAccuracy: 0.65, avgStrokeMs: 1800, currentWpm: 60 }) < 60);
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

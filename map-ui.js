@@ -180,13 +180,13 @@ export function getWorldProgress(worldId, getSkill, progress) {
   };
 }
 
-// World Sub-Map: 4-stage internal gradient learning path for each World (#40)
+// World Sub-Map: 4-stage learning breakdown for each World (#40, #42)
 const WORLD_MECHANICS = {
-  1: { title: 'R/T & R/D Disjoins', examples: ['PART', 'HARD', 'REPORT', 'THIRD'], target: 3 },
-  2: { title: 'Curves & Newsroom', examples: ['NEWS', 'CLASS', 'LOCAL', 'PRESS', 'STORY'], target: 4 },
-  3: { title: 'Loops & H-Digraphs', examples: ['JUDGE', 'QUITE', 'CHECK', 'WHAT', 'ZERO'], target: 4 },
-  4: { title: 'Vowels & Rare Joins', examples: ['VERY', 'EXTRA', 'BOX', 'RAY', 'WORK'], target: 4 },
-  5: { title: 'Blends & NCTJ Specials', examples: ['PUBLIC', 'WORKING', 'NATION', 'STREET', 'PRICE', 'GENERAL'], target: 6 },
+  1: { short: 'Disjoins', full: 'R/T & R/D Disjoins', examples: ['PART', 'HARD', 'REPORT', 'THIRD'], target: 3 },
+  2: { short: 'Curves', full: 'Sweeping Curves & Joins', examples: ['NEWS', 'CLASS', 'LOCAL', 'PRESS', 'STORY'], target: 4 },
+  3: { short: 'Digraphs', full: 'Descenders & H-Digraphs', examples: ['JUDGE', 'QUITE', 'CHECK', 'WHAT', 'ZERO'], target: 4 },
+  4: { short: 'Vowels', full: 'Vowels & Rare Outlines', examples: ['VERY', 'EXTRA', 'BOX', 'RAY', 'WORK'], target: 4 },
+  5: { short: 'Blends', full: 'Blends, Affixes & NCTJ Specials', examples: ['PUBLIC', 'WORKING', 'NATION', 'STREET', 'PRICE', 'GENERAL'], target: 6 },
 };
 
 export function getWorldSubMap(worldId, getSkill, progress) {
@@ -194,6 +194,8 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const w = WORLD_NODES.find(n => n.id === worldId) || WORLD_NODES[0];
   const tierWords = CURRICULUM.sortWords(CURRICULUM.words.filter(word => word.tier === w.num).map(word => word.id));
   const sampleWords = tierWords.slice(0, 5).join(' · ');
+  const fullWordPreview = tierWords.slice(0, 12).join(', ');
+  const reqSignReps = w.num === 5 ? MASTER_REPS : WORD_READY_REPS;
 
   const mech = WORLD_MECHANICS[w.num] || WORLD_MECHANICS[1];
   const mechDone = mech.examples.filter(id => getSkill(id).reps >= 2).length;
@@ -202,14 +204,14 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const rs = progress?.readStats || { singles: 0, pairs: 0, statements: 0, sentences: 0 };
   const ws = progress?.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
   const fluency = w.num === 1
-    ? { title: '2-Word Pairs', done: (rs.pairs || 0) + (ws.pairs || 0), target: 4, sub: 'Red hat · Her hat · Hard path' }
+    ? { short: '2-Word', full: 'Two-Word Pairs', done: (rs.pairs || 0) + (ws.pairs || 0), target: 4, sub: 'Red hat · Her hat', detail: 'Red hat, Her hat, He had, Hard path (Read-Back & Write)', passReq: 'Complete 4 two-word pairs cleanly' }
     : w.num === 2
-      ? { title: '3-Word Statements', done: (rs.statements || 0) + (ws.clauses || 0), target: 4, sub: 'Read the news · Call the press' }
+      ? { short: '3-Word', full: 'Three-Word Statements', done: (rs.statements || 0) + (ws.clauses || 0), target: 4, sub: 'Read the news', detail: 'Read the news, Call the press, The local council', passReq: 'Complete 4 three-word statements or clauses' }
       : w.num === 3
-        ? { title: '3-Word Clauses', done: (rs.statements || 0) + (ws.clauses || 0), target: 8, sub: 'In the city court · Write the report' }
+        ? { short: 'Clauses', full: 'Three-Word Clauses', done: (rs.statements || 0) + (ws.clauses || 0), target: 8, sub: 'In the city court', detail: 'In the city court, Write the report, We will meet later', passReq: 'Complete 8 three-word statements or clauses' }
         : w.num === 4
-          ? { title: '4+ Word Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 3, sub: 'Full sentences + / full stop' }
-          : { title: 'Press Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 6, sub: 'Full newsroom copy at speed' };
+          ? { short: 'Sentences', full: 'Full Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 3, sub: '4+ words + / stop', detail: 'Full 4–6 word sentences ending with Butler’s upward / full stop', passReq: 'Complete 3 full sentences cleanly' }
+          : { short: 'Copy', full: 'Press Room Copy', done: (rs.sentences || 0) + (ws.sentences || 0), target: 6, sub: 'Full copy at speed', detail: 'Full newsroom sentences combining blends, affixes & specials', passReq: 'Complete 6 full newsroom sentences' };
 
   const step1Done = wp.doneSigns >= wp.neededSigns;
   const step2Done = wp.doneWords >= wp.neededWords;
@@ -219,37 +221,49 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const steps = [
     {
       num: 1,
-      title: 'Base Signs',
+      title: 'Signs',
+      fullTitle: `Base Signs (${w.signs.length})`,
       done: wp.doneSigns,
       target: wp.neededSigns,
-      sub: w.signs.slice(0, 7).join(' · ') + (w.signs.length > 7 ? ' …' : ''),
+      sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
+      learns: w.signs.join(', '),
+      passReq: `Pass ${wp.neededSigns} signs with ${reqSignReps}+ clean reps each · Required to pass World ${w.num}`,
       status: step1Done ? 'done' : 'active',
       required: true,
     },
     {
       num: 2,
-      title: 'Core Words',
+      title: 'Words',
+      fullTitle: `Tier ${w.num} Core Words`,
       done: wp.doneWords,
       target: wp.neededWords,
-      sub: sampleWords || 'Tier vocabulary',
+      sub: sampleWords || 'Core vocabulary',
+      learns: fullWordPreview + (tierWords.length > 12 ? ` (+${tierWords.length - 12} more)` : ''),
+      passReq: `Pass ${wp.neededWords} Tier-${w.num} words with 2+ clean reps each · Required to pass World ${w.num}`,
       status: step2Done ? 'done' : (wp.doneSigns >= 2 ? 'active' : 'locked'),
       required: true,
     },
     {
       num: 3,
-      title: mech.title,
+      title: mech.short,
+      fullTitle: mech.full,
       done: Math.min(mechDone, mechTarget),
       target: mechTarget,
-      sub: mech.examples.slice(0, 4).join(' · '),
+      sub: mech.examples.slice(0, 3).join(' · '),
+      learns: mech.examples.join(', '),
+      passReq: `Pass ${mechTarget} key outlines with 2+ clean reps each`,
       status: step3Done ? 'done' : (wp.doneWords >= 3 ? 'active' : 'locked'),
       required: false,
     },
     {
       num: 4,
-      title: fluency.title,
+      title: fluency.short,
+      fullTitle: fluency.full,
       done: Math.min(fluency.done, fluency.target),
       target: fluency.target,
       sub: fluency.sub,
+      learns: fluency.detail,
+      passReq: fluency.passReq,
       status: step4Done ? 'done' : (wp.doneWords >= Math.ceil(wp.neededWords / 2) ? 'active' : 'locked'),
       required: false,
     },
@@ -267,7 +281,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
       ? `<div class="submap-conn ${s.status === 'done' ? 'done' : s.status === 'active' ? 'active' : ''}"></div>`
       : '';
     return `
-      <div class="submap-step ${s.status}">
+      <div class="submap-step ${s.status}" tabindex="0">
         <div class="submap-head">
           <span class="submap-dot">${badge}</span>
           <span class="submap-title">${s.title}</span>
@@ -275,15 +289,20 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
         </div>
         <div class="submap-bar"><i style="width:${pct}%"></i></div>
         <div class="submap-sub">${s.sub}</div>
+        <div class="submap-tip" role="tooltip">
+          <div class="submap-tip-title">${s.fullTitle} (${s.done}/${s.target})</div>
+          <div class="submap-tip-row"><strong>Learns:</strong> ${s.learns}</div>
+          <div class="submap-tip-row"><strong>To pass:</strong> ${s.passReq}</div>
+        </div>
       </div>${conn}`;
   }).join('');
 
   const gateMsg = wp.isComplete
     ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> is unlocked!`
-    : `World Gate: pass <strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} core words</strong> to unlock <strong>${wp.nextWorldName}</strong>`;
+    : `To pass World ${wp.worldNum}: <strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} words</strong> (hover any step for details)`;
 
   containerEl.innerHTML = `
-    <div class="submap-label">WORLD ${wp.worldNum} GRADIENT PATH · ${wp.pct}%</div>
+    <div class="submap-label">WORLD ${wp.worldNum} · ${wp.pct}%</div>
     <div class="submap-track">${cards}</div>
     <div class="submap-gate ${wp.isComplete ? 'done' : ''}">${gateMsg}</div>
   `;

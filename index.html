@@ -467,10 +467,16 @@
   #intro-submap { width: min(680px, 92vw); margin: 12px auto 8px; text-align: left; }
   .submap-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--dim); margin-bottom: 8px; text-align: center; }
   .submap-track { display: flex; align-items: center; gap: 6px; }
-  .submap-step { flex: 1; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .submap-step { position: relative; flex: 1; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 10px; padding: 8px 10px; min-width: 0; pointer-events: auto; cursor: help; transition: border-color 0.15s ease, transform 0.15s ease; }
+  .submap-step:hover, .submap-step:focus-visible { border-color: rgba(122, 162, 247, 0.85); transform: translateY(-2px); outline: none; z-index: 20; }
   .submap-step.done { border-color: rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.10); }
   .submap-step.active { border-color: rgba(251, 191, 36, 0.65); background: rgba(251, 191, 36, 0.10); }
-  .submap-step.locked { opacity: 0.52; }
+  .submap-step.locked { opacity: 0.68; }
+  .submap-tip { display: none; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: 250px; padding: 10px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(122, 162, 247, 0.55); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); color: #e2e8f0; font-size: 11.5px; line-height: 1.45; z-index: 40; pointer-events: none; text-align: left; }
+  .submap-step:hover .submap-tip, .submap-step:focus-visible .submap-tip { display: block; }
+  .submap-tip-title { font-size: 12px; font-weight: 800; color: #f8fafc; margin-bottom: 5px; }
+  .submap-tip-row { margin-top: 4px; color: #cbd5e1; }
+  .submap-tip-row strong { color: #fbbf24; font-weight: 700; }
   .submap-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
   .submap-dot { width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; background: rgba(148, 163, 184, 0.2); color: #e2e8f0; flex-shrink: 0; }
   .submap-step.done .submap-dot { background: rgba(52, 211, 153, 0.25); color: #34d399; }
@@ -714,6 +720,13 @@ import {
   renderWorldSubMap,
   buildSideQuestQueue,
 } from './map-ui.js';
+import {
+  ensureMemoryNode,
+  recordChannelReview,
+  accuracyToRating,
+  diagnoseFailure,
+  canServeBlind,
+} from './learning-engine.js';
 
 // =============================================================================
 // SETTINGS
@@ -950,6 +963,7 @@ let progress = {
   unlockedCount: 2,
   completedStages: [],
   skills: {},
+  memory: {},
   paceMode: 'studio',
   intuitionMode: 'off',
   completedContrasts: [],
@@ -973,6 +987,11 @@ function getSkill(id) {
     progress.skills[id] = { level: 0, reps: 0, streak: 0, dueAt: 0, lastSeen: -99 };
   }
   return progress.skills[id];
+}
+
+function getMemory(id) {
+  if (!progress.memory || typeof progress.memory !== 'object') progress.memory = {};
+  return ensureMemoryNode(progress.memory, id);
 }
 
 function getUnlockedSigns(stageIdx = progress.selectedStage) {
@@ -1020,6 +1039,7 @@ function loadProgress() {
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
+    progress.memory = (st.memory && typeof st.memory === 'object') ? st.memory : {};
     if (['studio', 'auto', 'wire'].includes(st.paceMode)) progress.paceMode = st.paceMode;
     if (['words', 'all', 'off'].includes(st.intuitionMode)) progress.intuitionMode = st.intuitionMode;
     progress.completedContrasts = Array.isArray(st.completedContrasts) ? st.completedContrasts : [];
@@ -1058,6 +1078,7 @@ function clearProgress() {
     unlockedCount: 2,
     completedStages: [],
     skills: {},
+    memory: {},
     paceMode: 'studio',
     intuitionMode: 'off',
     completedContrasts: [],
@@ -2019,6 +2040,11 @@ function applyLetterScoreDelta(card, delta) {
   const newlyMastered = [];
   const now = performance.now();
 
+  // Update dual-channel FSRS memory (write vs read) in learning-engine.js (#41)
+  const channel = card.mode === 'read' ? 'read' : 'write';
+  const rating = accuracyToRating({ passed: delta > 0, accuracy: delta > 0 ? 84 : 45, usedHint: !!card.coachingHold });
+  const wasGuided = channel === 'write' && !!card.guided;
+
   // Score every component letter used (e.g. HAT scores H and T; misses drop double: -2!)
   for (const sid of compSigns) {
     const sk = getSkill(sid);
@@ -2027,6 +2053,7 @@ function applyLetterScoreDelta(card, delta) {
     sk.lastSeen = turnCounter;
     if (delta > 0) sk.streak++; else sk.streak = 0;
     if (prev < MASTER_REPS && sk.reps >= MASTER_REPS) newlyMastered.push(sid);
+    recordChannelReview(getMemory(sid)[channel], { rating, nowTurn: turnCounter, wasGuided });
     shelfFlashes.set(sid, { kind: delta > 0 ? 'hit' : 'drop', until: now + 900 });
   }
 
@@ -2036,11 +2063,12 @@ function applyLetterScoreDelta(card, delta) {
     wsk.reps = THREE.MathUtils.clamp(wsk.reps + delta, 0, MASTER_REPS);
     wsk.lastSeen = turnCounter;
     if (delta > 0) wsk.streak++; else wsk.streak = 0;
-    wsk.dueAt = delta < 0 ? turnCounter + 2 : turnCounter + Math.min(14, 2 + Math.floor(wsk.reps * 0.65));
+    const ch = recordChannelReview(getMemory(card.id)[channel], { rating, nowTurn: turnCounter, wasGuided });
+    wsk.dueAt = ch.dueTurn;
     touched.add(card.id);
   } else {
     const sk = getSkill(card.id);
-    sk.dueAt = delta < 0 ? turnCounter + 2 : turnCounter + Math.min(14, 2 + Math.floor(sk.reps * 0.65));
+    sk.dueAt = getMemory(card.id)[channel].dueTurn;
   }
 
   saveProgress();
@@ -3272,11 +3300,9 @@ function markForReiterate(card) {
     if (card.writePhrase) addReit(card.writePhrase.id, 2);
     addReit(card.id);
     if (CURRICULUM.isWord(card.id)) {
-      // Also check if a component letter is shaky (< 6 reps) so we reinforce the building block!
-      const weakLetter = CURRICULUM.getReqs(card.id)
-        .filter(s => getSkill(s).reps < UNLOCK_REPS)
-        .sort((a, b) => getSkill(a).reps - getSkill(b).reps)[0];
-      if (weakLetter) addReit(weakLetter);
+      // Skill-Graph root-cause attribution (#41): pinpoint the weakest prerequisite sign by FSRS stability
+      const diag = diagnoseFailure(card.id, { getMemory, getSkill });
+      if (diag.weakestPrereq) addReit(diag.weakestPrereq);
     }
   }
   syncReiterateToProgress();
@@ -3363,7 +3389,8 @@ function makeCardForId(id, { forceUrgent = false } = {}) {
   const isReiterating = reiterateIds.has(id);
   const isTimedWire = isEndlessMode || progress.paceMode === 'wire' || progress.paceMode === 'auto';
   const briefPrompt = CURRICULUM.getBriefPrompt(id);
-  const canBrief = !intuition && !isReiterating && reps >= BRIEF_MIN_REPS && !!briefPrompt && random() < (reps >= 18 ? 0.55 : 0.35);
+  const blindReady = canServeBlind(id, { mem: getMemory(id), reps, seenBriefs: progress.seenBriefs || [], reiterateIds });
+  const canBrief = !intuition && !isReiterating && !!briefPrompt && (blindReady || reps >= BRIEF_MIN_REPS) && random() < (reps >= 18 ? 0.55 : 0.35);
   const briefIntro = canBrief && !(progress.seenBriefs || []).includes(id);
   const urgent = isTimedWire && !intuition && !canBrief && !isReiterating && (forceUrgent || (reps >= URGENT_MIN_REPS && capturedCount >= 8 && reiterateIds.size === 0 && random() < 0.20));
   // Safe acquisition: reps 0..5, first-time Brief Intro, Studio (untimed) mode, Intuition, or reiterated coaching tiles wait safely ahead of the bell!
