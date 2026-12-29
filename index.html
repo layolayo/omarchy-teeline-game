@@ -2658,7 +2658,7 @@ function build() {
   });
   renderer.domElement.addEventListener('pointerdown', e => {
     if (e.button !== 0 || state !== 'playing') return;
-    if (deskMode === 'read' || activeBlock?.card.mode === 'read') return;
+    if (deskMode === 'read' || activeBlock?.card.mode === 'read' || bluePencilState) return;
     pointerMoved = true;
     const hit = pickPlane(PAD_TOP_Y);
     if (!hit) return;
@@ -6472,7 +6472,7 @@ function finishShiftWin() {
 // DRAWING, CAPTURING QUOTES & DEADLINE COLLISION
 // =============================================================================
 function beginStrokeAt(wx, wz) {
-  if (bluePencilState) dismissBluePencil(false);
+  if (bluePencilState) return;
   if (tipOpen && !directorPinned) dismissTip();
   const [sx, sy] = worldToShorthand(wx, wz);
   activeStroke = [[sx, sy]];
@@ -7156,7 +7156,7 @@ function update(dt) {
     }
 
     // Keyboard pen-down (press & hold Space to draw, release to fire!)
-    if (wasPressed('action') && !keyDrawing && !pointerDown) {
+    if (!bluePencilState && wasPressed('action') && !keyDrawing && !pointerDown) {
       keyDrawing = true;
       drawSource = 'keyboard';
       penTargetPos.y = PAD_TOP_Y;
