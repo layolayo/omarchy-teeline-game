@@ -965,6 +965,49 @@
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 10.5px; font-weight: 900; color: #fca5a5; background: #1e293b;
   }
+
+  /* THE SUB'S BLUE PENCIL — Vowel-Drop Skeleton Stripper (#61) */
+  #blue-pencil-bar {
+    display: none; position: fixed; left: 50%; top: 148px; transform: translateX(-50%);
+    z-index: 16; pointer-events: auto; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+    padding: 10px 18px; border-radius: 13px; max-width: min(640px, 92vw);
+    background: rgba(15, 23, 42, 0.94); border: 1.5px solid #38bdf8;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.22);
+    backdrop-filter: blur(8px);
+  }
+  #blue-pencil-bar.show { display: flex; }
+  .bp-kicker {
+    font-size: 10px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #38bdf8; width: 100%; text-align: center;
+  }
+  .bp-tiles { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .bp-tile {
+    width: 40px; height: 44px; border-radius: 8px; cursor: pointer;
+    font: inherit; font-size: 20px; font-weight: 900;
+    color: #1b2a4a; background: linear-gradient(180deg, #faf4e6, #ebe0c6);
+    border: 2px solid #b59e72; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.14s, opacity 0.18s, border-color 0.14s, background 0.14s;
+  }
+  .bp-tile:hover:not(:disabled) { transform: translateY(-2px); border-color: #38bdf8; }
+  .bp-tile.dropped {
+    opacity: 0.28; text-decoration: line-through; text-decoration-color: #38bdf8; text-decoration-thickness: 3px;
+    background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45);
+    transform: scale(0.86) rotate(-6deg); pointer-events: none;
+  }
+  .bp-tile.keep-nudge { border-color: #fbbf24; background: #fef3c7; animation: bossHitShake 0.28s ease; }
+
+  /* SUB-EDITOR'S DOUBLE-TAKE — Minimal & Distinguishing-Pair Duel Pill (#61) */
+  #double-take-pill {
+    display: none; position: fixed; left: 50%; top: 146px; transform: translateX(-50%);
+    z-index: 14; pointer-events: none; align-items: center; gap: 8px;
+    padding: 6px 15px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.90); border: 1.5px solid rgba(244, 63, 94, 0.65);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    font-size: 11.5px; font-weight: 800; color: #f8fafc;
+  }
+  #double-take-pill.show { display: inline-flex; }
+  #double-take-pill .dt-tag { color: #fb7185; letter-spacing: 0.08em; text-transform: uppercase; }
+  #double-take-pill .dt-tip { color: #bae6fd; font-weight: 700; }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -1018,6 +1061,19 @@
 
 <!-- FLOATING THOUGHT-BALLOON hovering directly above the active 3D conveyor card (#22) -->
 <div id="card-balloon" aria-hidden="true"></div>
+
+<!-- THE SUB'S BLUE PENCIL: Vowel-Drop Skeleton Stripper (#61) -->
+<div id="blue-pencil-bar" aria-label="Sub-Editor Blue Pencil vowel stripper">
+  <span class="bp-kicker">✎ BLUE PENCIL · TAP SILENT VOWELS TO DROP</span>
+  <div id="bp-tiles" class="bp-tiles"></div>
+  <button id="btn-bp-skip" class="tool-btn" type="button" style="font-size:11px;padding:4px 10px">Draw Now</button>
+</div>
+
+<!-- SUB-EDITOR'S DOUBLE-TAKE: Minimal & Distinguishing-Pair Contrast Pill (#61) -->
+<div id="double-take-pill" aria-live="polite">
+  <span id="dt-tag" class="dt-tag">⚔ DOUBLE-TAKE</span>
+  <span id="dt-tip" class="dt-tip"></span>
+</div>
 
 <!-- ON-TABLE LEFT WING: Big Working & Mastered Letter Tiles resting on the desk -->
 <div id="desk-tray" aria-label="Letters on the desk">
@@ -1266,6 +1322,9 @@ import {
   evaluateCutAndPaste,
   buildRedPenPuzzle,
   evaluateRedPenPick,
+  buildBluePencilPuzzle,
+  shouldTriggerBluePencil,
+  getDoubleTakeTwin,
 } from './engine.js';
 import {
   WORLD_NODES,
@@ -1861,6 +1920,8 @@ let remingtonActive = false;
 let readSubMode = 'cards';      // 'cards' | 'cutpaste' | 'redpen' | 'type'
 let cutPasteState = null;       // { expectedWords, tiles, placedTileIds }
 let redPenState = null;         // { text, faultIdx, faultId, ruleNote, items }
+let bluePencilState = null;     // { id, formula, tiles, totalDrops }
+let bluePencilSeen = new Set(); // words already stripped this shift
 let bossMaxHp = 24, bossHp = 24;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
 let wireBlocks = [];       // active 3D Quote Blocks moving on the conveyor!
@@ -2514,6 +2575,7 @@ function build() {
   });
   $('btn-cp-undo').addEventListener('click', () => popCutPasteSlot());
   $('btn-cp-submit').addEventListener('click', () => handleCutPasteSubmit());
+  $('btn-bp-skip').addEventListener('click', () => dismissBluePencil(false));
   addEventListener('keydown', e => {
     if (state !== 'playing' || deskMode !== 'read' || readAdvanceTimer) return;
     if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
@@ -2887,6 +2949,8 @@ function setDeskMode(mode) {
   } else {
     $('reading-desk').classList.remove('show');
     $('transcription-tray').classList.remove('show');
+    $('blue-pencil-bar').classList.remove('show');
+    $('double-take-pill').classList.remove('show');
     $('btn-demo').innerHTML = 'Peek Guide (<span class="key">H</span>)';
     $('btn-demo').style.display = '';
     $('btn-clear').style.display = '';
@@ -4793,8 +4857,62 @@ function maybeShowFirstTimeTip(card, force = false) {
   }
 }
 
+function dismissBluePencil(celebrate = false) {
+  bluePencilState = null;
+  const bar = $('blue-pencil-bar');
+  if (bar) bar.classList.remove('show');
+  if (celebrate) {
+    sound(660, 0.08, 'triangle', 880, 0.11);
+  }
+}
+
+function renderBluePencilBar() {
+  const bar = $('blue-pencil-bar');
+  const wrap = $('bp-tiles');
+  if (!bar || !wrap || !bluePencilState) {
+    if (bar) bar.classList.remove('show');
+    return;
+  }
+  wrap.innerHTML = '';
+  bluePencilState.tiles.forEach((tile, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bp-tile' + (tile.dropped ? ' dropped' : '');
+    btn.textContent = tile.ch;
+    btn.disabled = tile.dropped;
+    btn.addEventListener('click', () => {
+      if (!bluePencilState) return;
+      if (!tile.kept) {
+        tile.dropped = true;
+        noise(0.025, 0.07, 2200);
+        sound(540, 0.05, 'triangle', 420, 0.08);
+        const remaining = bluePencilState.tiles.filter(t => !t.kept && !t.dropped).length;
+        if (remaining <= 0) {
+          const formula = bluePencilState.formula;
+          renderBluePencilBar();
+          setFeedback(`✎ SKELETON READY: ${formula} — draw it now!`, 'ok', 2.2);
+          setTimeout(() => dismissBluePencil(true), 240);
+        } else {
+          renderBluePencilBar();
+        }
+      } else {
+        btn.classList.remove('keep-nudge');
+        void btn.offsetWidth;
+        btn.classList.add('keep-nudge');
+        sound(210, 0.06, 'triangle', 175, 0.08);
+        setFeedback(`Keep "${tile.ch}" — consonants build the Teeline skeleton!`, 'info', 1.8);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+  bar.classList.add('show');
+}
+
 function setActiveBlock(block) {
   activeBlock = block;
+  dismissBluePencil(false);
+  const dtPill = $('double-take-pill');
+  if (dtPill) dtPill.classList.remove('show');
   if (!activeBlock) {
     showGhost = false;
     clearGroup(ghostGroup);
@@ -4814,6 +4932,24 @@ function setActiveBlock(block) {
   flashGhostTimer = 0;
   demoPhase = 0;
   clearPlayerInk(true);
+
+  if (card.mode !== 'read') {
+    const speedTierId = activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0;
+    if (!bluePencilSeen.has(card.id) && shouldTriggerBluePencil({ card, speedTierId, reps })) {
+      const bp = buildBluePencilPuzzle(card.id);
+      if (bp) {
+        bluePencilSeen.add(card.id);
+        bluePencilState = bp;
+        renderBluePencilBar();
+      }
+    }
+    const dtTwin = (card.contrastPair || activeSideQuest === 'distinguishing_pairs') ? getDoubleTakeTwin(card.id) : null;
+    if (dtTwin && dtPill) {
+      $('dt-tag').textContent = `⚔ DOUBLE-TAKE · ${dtTwin.pair[0]} vs ${dtTwin.pair[1]}`;
+      $('dt-tip').textContent = dtTwin.tip;
+      dtPill.classList.add('show');
+    }
+  }
 
   if (card.mode === 'read') {
     showGhost = false;
@@ -5899,6 +6035,7 @@ function finishShiftWin() {
 // DRAWING, CAPTURING QUOTES & DEADLINE COLLISION
 // =============================================================================
 function beginStrokeAt(wx, wz) {
+  if (bluePencilState) dismissBluePencil(false);
   if (tipOpen && !directorPinned) dismissTip();
   const [sx, sy] = worldToShorthand(wx, wz);
   activeStroke = [[sx, sy]];
@@ -6304,6 +6441,10 @@ function reset() {
   activeBlock = null;
   activeReadCard = null;
   readHistory = [];
+  bluePencilState = null;
+  bluePencilSeen = new Set();
+  $('blue-pencil-bar').classList.remove('show');
+  $('double-take-pill').classList.remove('show');
 
   const st = STAGES[progress.selectedStage];
   isEndlessMode = st.endless;
@@ -6640,6 +6781,8 @@ function draw(dt) {
     $('boss-hp-hud').classList.remove('show', 'hit');
     $('reading-desk').classList.remove('show');
     $('transcription-tray').classList.remove('show');
+    $('blue-pencil-bar').classList.remove('show');
+    $('double-take-pill').classList.remove('show');
   } else if (tipOpen) {
     $('desk-note').className = '';
   }

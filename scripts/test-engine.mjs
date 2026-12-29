@@ -50,6 +50,9 @@ import {
   evaluateCutAndPaste,
   buildRedPenPuzzle,
   evaluateRedPenPick,
+  buildBluePencilPuzzle,
+  shouldTriggerBluePencil,
+  getDoubleTakeTwin,
 } from '../engine.js';
 
 let passed = 0;
@@ -514,6 +517,23 @@ test('Proofreader Red Pen blunder generator & evaluator (#57)', () => {
   assert.equal(rightPick.isCorrect, true);
   assert.equal(rightPick.wordCount, 4);
   assert.equal(rightPick.accuracyScore, 100);
+});
+
+test('Sub Blue Pencil skeleton stripper & Double-Take pair resolver (#61)', () => {
+  const bp = buildBluePencilPuzzle('REPORT');
+  assert.ok(bp, 'REPORT should produce a Blue Pencil vowel-drop puzzle');
+  assert.ok(bp.totalDrops >= 2, 'REPORT has medial vowels E and O to slash');
+  assert.equal(bp.tiles.filter(t => !t.kept).map(t => t.ch).join(''), 'EO');
+
+  assert.equal(shouldTriggerBluePencil({ card: { id: 'REPORT', mode: 'learn' }, speedTierId: 0, reps: 0 }), true);
+  assert.equal(shouldTriggerBluePencil({ card: { id: 'REPORT', mode: 'learn' }, speedTierId: 0, reps: 3 }), false, 'Auto-retires once word is grooved');
+  assert.equal(shouldTriggerBluePencil({ card: { id: 'REPORT', mode: 'learn' }, speedTierId: 1, reps: 0 }), false, 'Never interrupts timed WPM star runs');
+
+  const tdTwin = getDoubleTakeTwin('T');
+  assert.equal(tdTwin.twin, 'D');
+  const qTwin = getDoubleTakeTwin('QUIET');
+  assert.equal(qTwin.twin, 'QUITE');
+  assert.ok(qTwin.tip.includes('I indicator'));
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

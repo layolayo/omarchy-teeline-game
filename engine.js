@@ -574,3 +574,57 @@ export function evaluateRedPenPick(puzzle, pickedIdx, missCount = 0) {
     ruleNote: puzzle.ruleNote,
   };
 }
+
+// =============================================================================
+// WRITING CONVEYOR TWISTS: SUB'S BLUE PENCIL & DOUBLE-TAKE DUELS (#61)
+// =============================================================================
+export const DISTINGUISHING_PAIRS = [
+  { id: 'ACCEPT_EXCEPT', pair: ['ACCEPT', 'EXCEPT'], tip: 'ACCEPT keeps initial A (A+C+P+T); EXCEPT uses X (X+P+T)' },
+  { id: 'ADAPT_ADOPT',   pair: ['ADAPT', 'ADOPT'],   tip: 'ADAPT inserts A indicator; ADOPT inserts O indicator' },
+  { id: 'AFFECT_EFFECT', pair: ['AFFECT', 'EFFECT'], tip: 'AFFECT starts with A; EFFECT starts with E' },
+  { id: 'FORM_FROM',     pair: ['FORM', 'FROM'],     tip: 'FORM keeps R (F+R+M); FROM drops R (F+M)' },
+  { id: 'COUNCIL_COUNSEL', pair: ['COUNCIL', 'COUNSEL'], tip: 'COUNCIL is brief C+N; COUNSEL writes C+N+S+L in full' },
+  { id: 'QUIET_QUITE',   pair: ['QUIET', 'QUITE'],   tip: 'QUIET inserts I indicator (Q+I+T); QUITE is Q+T' },
+  { id: 'PERSONAL_PERSONNEL', pair: ['PERSONAL', 'PERSONNEL'], tip: 'PERSONNEL adds E indicator before L' },
+];
+
+export function buildBluePencilPuzzle(id, { getSkeletonBreakdownFn = (w) => CURRICULUM.getSkeletonBreakdown(w) } = {}) {
+  if (!id || !CURRICULUM.isWord(id)) return null;
+  const sk = typeof getSkeletonBreakdownFn === 'function' ? getSkeletonBreakdownFn(id) : null;
+  if (!sk || !Array.isArray(sk.segments) || sk.segments.length < 3) return null;
+  const tiles = [];
+  for (const seg of sk.segments) {
+    // Split multi-character chunks into individual tappable letters so each vowel is slashed cleanly
+    for (const ch of String(seg.text || '')) {
+      if (!/[A-Z]/i.test(ch)) continue;
+      tiles.push({ idx: tiles.length, ch: ch.toUpperCase(), kept: !!seg.kept, dropped: false });
+    }
+  }
+  const totalDrops = tiles.filter(t => !t.kept).length;
+  const totalKept = tiles.filter(t => t.kept).length;
+  if (totalDrops < 1 || totalKept < 2) return null;
+  return { id, formula: sk.formula || id, tiles, totalDrops };
+}
+
+export function shouldTriggerBluePencil({ card, speedTierId = 0, reps = 0 } = {}) {
+  if (!card || speedTierId > 0 || card.blindBoss || card.mode === 'read' || card.writePhrase || card.contrastPair) return false;
+  if (reps >= 2 || !CURRICULUM.isWord(card.id)) return false;
+  return !!buildBluePencilPuzzle(card.id);
+}
+
+export function getDoubleTakeTwin(id, { minimalPairs = MINIMAL_PAIRS, distinguishingPairs = DISTINGUISHING_PAIRS } = {}) {
+  if (!id) return null;
+  for (const mp of minimalPairs) {
+    if (mp.pair.includes(id)) {
+      const twin = mp.pair[0] === id ? mp.pair[1] : mp.pair[0];
+      return { id: mp.id, pair: mp.pair, twin, tip: mp.tip || `${mp.pair[0]} vs ${mp.pair[1]}` };
+    }
+  }
+  for (const dp of distinguishingPairs) {
+    if (dp.pair.includes(id)) {
+      const twin = dp.pair[0] === id ? dp.pair[1] : dp.pair[0];
+      return { id: dp.id, pair: dp.pair, twin, tip: dp.tip };
+    }
+  }
+  return null;
+}
