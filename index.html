@@ -39,18 +39,19 @@
   .boss-hp-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
   .boss-hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b); border-radius: 999px; transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
   #world-hud-progress {
-    display: none; flex-direction: column; gap: 3px; margin-top: 6px;
-    padding: 5px 9px; border-radius: 9px; max-width: 230px;
-    background: color-mix(in srgb, var(--background) 82%, transparent);
-    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
-    backdrop-filter: blur(6px);
+    display: none; flex-direction: column; gap: 4px;
+    padding: 7px 14px; border-radius: 11px; width: min(460px, 82vw);
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
   }
   #world-hud-progress.show { display: flex; }
-  .whp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
-  .whp-bar { width: 100%; height: 5px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--foreground) 14%, var(--background)); }
-  .whp-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.25s ease; }
-  .whp-signs { display: flex; flex-wrap: wrap; gap: 3px; font-size: 9.5px; font-weight: 700; }
-  .whp-s { padding: 1px 4px; border-radius: 4px; color: color-mix(in srgb, var(--foreground) 48%, var(--background)); background: color-mix(in srgb, var(--foreground) 5%, transparent); }
+  .whp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; color: var(--accent); }
+  .whp-bar { width: 100%; height: 6px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--foreground) 14%, var(--background)); }
+  .whp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width 0.25s ease; }
+  .whp-signs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; }
+  .whp-s { padding: 1px 6px; border-radius: 5px; color: color-mix(in srgb, var(--foreground) 55%, var(--background)); background: color-mix(in srgb, var(--foreground) 6%, transparent); }
   .whp-s.done { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); }
   #score { font-size: 26px; font-weight: 800; color: var(--foreground); }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; background: color-mix(in srgb, var(--accent) 22%, var(--background)); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
@@ -86,7 +87,7 @@
     border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
     backdrop-filter: blur(8px); max-width: 100%;
   }
-  #prompt-card.show { display: flex; }
+  #prompt-card.show { display: none; }
   #prompt-letter { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--accent); line-height: 1; white-space: nowrap; }
   #prompt-letter .hl-kept { color: var(--accent); font-weight: 900; }
   #prompt-letter .hl-drop { color: var(--foreground); opacity: 0.56; text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 600; }
@@ -600,14 +601,14 @@
       <span id="wpm-text">0 WPM</span>
       <span id="wire-speed-text">WIRE 1.0×</span>
     </div>
-    <div id="world-hud-progress" aria-label="World progression">
-      <div class="whp-head"><span id="whp-label">WORLD 1</span><span id="whp-pct">0%</span></div>
-      <div class="whp-bar"><div id="whp-fill" class="whp-fill"></div></div>
-      <div id="whp-signs" class="whp-signs"></div>
-    </div>
   </div>
 
   <div class="hud-center">
+    <div id="world-hud-progress" aria-label="Floor and Office position">
+      <div class="whp-head"><span id="whp-label">FLOOR 1 · ROOM 1</span><span id="whp-pct">0%</span></div>
+      <div class="whp-bar"><div id="whp-fill" class="whp-fill"></div></div>
+      <div id="whp-signs" class="whp-signs"></div>
+    </div>
     <div id="boss-hp-hud" aria-label="Boss Health">
       <div id="boss-hp-portrait"></div>
       <div class="boss-hp-body">
@@ -2231,40 +2232,50 @@ function updateEditionBar() {
     }
   }
 
-  // Live Room Progress Meter (#37, #53): shows exact progress toward the active Room's Mini-Boss!
+  // Top-Centre Floor & Office Position Banner (#37, #53): clearly shows Floor, active Office Room, and live progress!
   const whp = $('world-hud-progress');
-  const isWorld = WORLD_NODES.some(w => w.id === progress.selectedNodeId);
+  const selMapNode = getMapNodeById(progress.selectedNodeId);
+  const isWorld = WORLD_NODES.some(w => w.id === selMapNode.id);
   if (whp) {
-    if (state === 'playing' && isWorld && !activeBossSpec) {
-      const wp = getWorldProgress(progress.selectedNodeId, getSkill, progress);
+    if (state === 'playing' && !activeBossSpec) {
       whp.classList.add('show');
-      if (wp.doneSigns < wp.neededSigns) {
-        const roomPct = Math.round((wp.doneSigns / Math.max(1, wp.neededSigns)) * 100);
-        $('whp-label').textContent = `ROOM 1 · SIGNS (${wp.doneSigns}/${wp.neededSigns})`;
-        $('whp-pct').textContent = `${roomPct}%`;
-        $('whp-fill').style.width = `${roomPct}%`;
-        $('whp-signs').innerHTML = wp.signStates.length <= 12
-          ? wp.signStates.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ` ${Math.min(s.reps, wp.reqSignReps)}/${wp.reqSignReps}`}</span>`).join('')
-          : `<span class="whp-s done">${wp.doneSigns}/${wp.totalSigns} signs</span>`;
-      } else if (wp.doneConstructs < wp.neededConstructs) {
-        const roomPct = Math.round((wp.doneConstructs / Math.max(1, wp.neededConstructs)) * 100);
-        $('whp-label').textContent = `ROOM 2 · CONSTRUCTS (${wp.doneConstructs}/${wp.neededConstructs})`;
-        $('whp-pct').textContent = `${roomPct}%`;
-        $('whp-fill').style.width = `${roomPct}%`;
-        $('whp-signs').innerHTML = wp.constructs.map(c =>
-          `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}</span>`
-        ).join('');
-      } else if (wp.doneFluency < wp.neededFluency) {
-        const roomPct = Math.round((wp.doneFluency / Math.max(1, wp.neededFluency)) * 100);
-        $('whp-label').textContent = `ROOM 3 · FLUENCY (${wp.doneFluency}/${wp.neededFluency})`;
-        $('whp-pct').textContent = `${roomPct}%`;
-        $('whp-fill').style.width = `${roomPct}%`;
-        $('whp-signs').innerHTML = `<span class="whp-s">Multi-word target: ${wp.doneFluency}/${wp.neededFluency}</span>`;
+      if (isWorld) {
+        const wp = getWorldProgress(selMapNode.id, getSkill, progress);
+        const floorPrefix = selMapNode.name.toUpperCase();
+        if (wp.doneSigns < wp.neededSigns) {
+          const roomPct = Math.round((wp.doneSigns / Math.max(1, wp.neededSigns)) * 100);
+          $('whp-label').textContent = `${floorPrefix} · ROOM 1: SIGNS (${wp.doneSigns}/${wp.neededSigns})`;
+          $('whp-pct').textContent = `${roomPct}%`;
+          $('whp-fill').style.width = `${roomPct}%`;
+          $('whp-signs').innerHTML = wp.signStates.length <= 12
+            ? wp.signStates.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ` ${Math.min(s.reps, wp.reqSignReps)}/${wp.reqSignReps}`}</span>`).join('')
+            : `<span class="whp-s done">${wp.doneSigns}/${wp.totalSigns} signs</span>`;
+        } else if (wp.doneConstructs < wp.neededConstructs) {
+          const roomPct = Math.round((wp.doneConstructs / Math.max(1, wp.neededConstructs)) * 100);
+          $('whp-label').textContent = `${floorPrefix} · ROOM 2: CONSTRUCTS (${wp.doneConstructs}/${wp.neededConstructs})`;
+          $('whp-pct').textContent = `${roomPct}%`;
+          $('whp-fill').style.width = `${roomPct}%`;
+          $('whp-signs').innerHTML = wp.constructs.map(c =>
+            `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}</span>`
+          ).join('');
+        } else if (wp.doneFluency < wp.neededFluency) {
+          const roomPct = Math.round((wp.doneFluency / Math.max(1, wp.neededFluency)) * 100);
+          $('whp-label').textContent = `${floorPrefix} · ROOM 3: FLUENCY (${wp.doneFluency}/${wp.neededFluency})`;
+          $('whp-pct').textContent = `${roomPct}%`;
+          $('whp-fill').style.width = `${roomPct}%`;
+          $('whp-signs').innerHTML = `<span class="whp-s">Multi-word target: ${wp.doneFluency}/${wp.neededFluency}</span>`;
+        } else {
+          $('whp-label').textContent = wp.isComplete ? `${floorPrefix} · CLEARED ★` : `${floorPrefix} · ⚔ BOSS READY!`;
+          $('whp-pct').textContent = `${wp.pct}%`;
+          $('whp-fill').style.width = `${wp.pct}%`;
+          $('whp-signs').innerHTML = `<span class="whp-s done">${wp.nextBoss ? wp.nextBoss.name : 'All rooms clear'}</span>`;
+        }
       } else {
-        $('whp-label').textContent = wp.isComplete ? `FLOOR ${wp.worldNum} CLEARED ★` : `⚔ BOSS READY!`;
-        $('whp-pct').textContent = `${wp.pct}%`;
-        $('whp-fill').style.width = `${wp.pct}%`;
-        $('whp-signs').innerHTML = `<span class="whp-s done">${wp.nextBoss ? wp.nextBoss.name : 'All rooms clear'}</span>`;
+        const pct = isEndlessMode ? 100 : Math.min(100, Math.round((capturedCount / Math.max(1, totalEditionCards)) * 100));
+        $('whp-label').textContent = `${selMapNode.badge || 'OFFICE'} · ${selMapNode.name.toUpperCase()}`;
+        $('whp-pct').textContent = isEndlessMode ? `${capturedCount}` : `${capturedCount}/${totalEditionCards}`;
+        $('whp-fill').style.width = `${pct}%`;
+        $('whp-signs').innerHTML = `<span class="whp-s">${selMapNode.shortName}</span>`;
       }
     } else {
       whp.classList.remove('show');
