@@ -263,7 +263,7 @@
   .screen { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--background) 52%, transparent); z-index: 20; }
   .screen.show { display: grid; }
   .screen > div { padding: 24px 32px; border-radius: 16px; max-width: 780px; width: min(94vw, 780px); box-sizing: border-box; background: color-mix(in srgb, var(--background) 93%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); backdrop-filter: blur(12px); }
-  .screen button, .screen [data-click] { pointer-events: auto; }
+  .screen button, .screen a, .screen [data-click], .screen [data-node] { pointer-events: auto; }
   .screen h1 { margin: 0 0 6px; font-size: 44px; letter-spacing: 3px; color: var(--accent); }
   .screen h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1.5px; color: var(--accent); }
   .screen p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
@@ -358,7 +358,7 @@
   .trail-branch { fill: none; stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; opacity: 0.72; }
   .trail-branch.locked { opacity: 0.18; }
 
-  .map-world { cursor: pointer; outline: none; }
+  .map-world { cursor: pointer; outline: none; pointer-events: bounding-box; }
   .map-world.locked { cursor: not-allowed; opacity: 0.45; }
   .map-world .node-ring {
     fill: color-mix(in srgb, var(--background) 88%, var(--accent) 12%);
@@ -416,7 +416,7 @@
   .beat-pill:hover { border-color: var(--yellow); color: var(--yellow); }
   .beat-pill.active { color: var(--background); background: var(--cyan); border-color: var(--cyan); }
 
-  .map-sq { cursor: pointer; outline: none; }
+  .map-sq { cursor: pointer; outline: none; pointer-events: bounding-box; }
   .map-sq.locked { cursor: not-allowed; opacity: 0.36; }
   .map-sq rect {
     fill: color-mix(in srgb, var(--node-col) 16%, var(--background));
