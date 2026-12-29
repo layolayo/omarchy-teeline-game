@@ -4538,7 +4538,7 @@ function reset() {
         };
       });
     }
-  } else if (activeSideQuest === 'contrast_dojo' || activeSideQuest === 'homograph_hunter' || (activeSideQuest && activeSideQuest.startsWith('beat_'))) {
+  } else if (activeSideQuest === 'distinguishing_pairs' || activeSideQuest === 'homograph_hunter' || (activeSideQuest && activeSideQuest.startsWith('beat_'))) {
     const sqItems = buildSideQuestQueue(activeSideQuest, getUnlockedSigns(), getSkill);
     for (const item of sqItems) {
       upcomingQueue.push({

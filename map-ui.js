@@ -79,23 +79,10 @@ export const WORLD_NODES = [
 
 export const SIDE_QUESTS = [
   {
-    id: 'sq_contrast',
-    parentId: 'w1',
-    kind: 'contrast_dojo',
-    badge: 'SIDE-QUEST · CONTRAST',
-    name: 'Contrast Dojo',
-    shortName: 'Contrast Dojo',
-    sub: 'Focused near-twin drills: T↔D, H↔P, M↔W, C↔L, O↔U',
-    stageIdx: 0,
-    x: 118, y: 54,
-    colourVar: '--yellow',
-    isUnlocked: () => true,
-  },
-  {
     id: 'sq_readback',
     parentId: 'w2',
     kind: 'readback',
-    badge: 'SIDE-QUEST · READING',
+    badge: 'TRAINING ROOM · READING',
     name: 'Sub-Editor Read-Back',
     shortName: 'Read-Back',
     sub: 'Pure cold-reading: single outlines → 2-word pairs → statements → sentences',
@@ -108,8 +95,8 @@ export const SIDE_QUESTS = [
     id: 'sq_homograph',
     parentId: 'w3',
     kind: 'homograph_hunter',
-    badge: 'SIDE-QUEST · HOMOGRAPHS',
-    name: 'Homograph Hunter',
+    badge: 'TRAINING ROOM · HOMOGRAPHS',
+    name: 'Homograph Desk',
     shortName: 'Homographs',
     sub: 'Practise sibling words sharing one outline (HAT · HAD · HIT · HOT)',
     stageIdx: 0,
@@ -118,10 +105,23 @@ export const SIDE_QUESTS = [
     isUnlocked: (getSkill) => getSkill('HAT').reps >= 1 || getSkill('H').reps >= 2,
   },
   {
+    id: 'sq_distinguish',
+    parentId: 'w4',
+    kind: 'distinguishing_pairs',
+    badge: 'TRAINING ROOM · VOWEL TRAPS',
+    name: 'Distinguishing Pairs',
+    shortName: 'Distinguishing',
+    sub: 'NCTJ vowel-indicator traps: ACCEPT/EXCEPT, ADAPT/ADOPT, AFFECT/EFFECT, QUIET/QUITE',
+    stageIdx: 0,
+    x: 516, y: 52,
+    colourVar: '--yellow',
+    isUnlocked: () => true,
+  },
+  {
     id: 'sq_wire',
     parentId: 'w5',
     kind: 'press_wire',
-    badge: 'SIDE-QUEST · ARCADE',
+    badge: 'TRAINING ROOM · ARCADE',
     name: '100 WPM Press Wire',
     shortName: '100 WPM Wire',
     sub: 'Endless timed speed-run across all 30 signs & full vocabulary',
@@ -656,7 +656,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       svgParts.push(`
         <g class="bldg-decor">
           <rect x="490" y="${y + 8}" width="194" height="24" rx="6" class="bldg-plaque" />
-          <text x="587" y="${cy + 4}" text-anchor="middle" class="bldg-plaque-txt">PRESS ARCHIVE</text>
+          <text x="587" y="${cy + 4}" text-anchor="middle" class="bldg-plaque-txt">RECEPTION · START HERE</text>
         </g>
       `);
     }
@@ -741,20 +741,18 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   });
 }
 
-// Build a focused card queue for optional Side-Quests (Contrast Dojo / Homograph Hunter)
+// Build a focused card queue for optional Floor Training Rooms & Specialist Desks
 export function buildSideQuestQueue(sideQuestKind, unlockedSigns, getSkill) {
-  const unlockedSet = new Set(unlockedSigns);
-  if (sideQuestKind === 'contrast_dojo') {
+  if (sideQuestKind === 'distinguishing_pairs') {
+    const pairs = [
+      ['ACCEPT', 'EXCEPT'], ['ADAPT', 'ADOPT'], ['AFFECT', 'EFFECT'],
+      ['FORM', 'FROM'], ['COUNCIL', 'COUNSEL'], ['QUIET', 'QUITE'], ['PERSONAL', 'PERSONNEL'],
+    ];
     const ids = [];
-    for (const mp of MINIMAL_PAIRS) {
-      if (mp.pair.every(s => unlockedSet.has(s))) {
-        const [a, b] = mp.pair;
-        ids.push({ id: a, contrastPair: mp }, { id: b, contrastPair: mp }, { id: a, contrastPair: mp }, { id: b, contrastPair: mp });
+    for (const [a, b] of pairs) {
+      if (CURRICULUM.get(a) && CURRICULUM.get(b)) {
+        ids.push({ id: a, phraseTag: 'PAIR' }, { id: b, phraseTag: 'PAIR' });
       }
-    }
-    if (ids.length === 0) {
-      const mp = MINIMAL_PAIRS[0];
-      ids.push({ id: 'T', contrastPair: mp }, { id: 'D', contrastPair: mp }, { id: 'T', contrastPair: mp }, { id: 'D', contrastPair: mp });
     }
     return ids;
   }
