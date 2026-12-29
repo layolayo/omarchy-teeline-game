@@ -856,7 +856,14 @@ function noise(seconds = 0.15, volume = 0.2, tone = 2000) {
 
 const $ = id => document.getElementById(id);
 let state = 'title', score = 0, best = saved.get('best', null), shake = 0;
-let _helpFrom = 'title';
+let _helpFrom = 'title', pauseFocusIdx = 0;
+
+function updatePauseButtons() {
+  const r = $('btn-resume'), m = $('btn-pause-map');
+  if (!r || !m) return;
+  r.className = pauseFocusIdx === 0 ? 'primary-btn' : 'tool-btn';
+  m.className = pauseFocusIdx === 1 ? 'primary-btn' : 'tool-btn';
+}
 
 // =============================================================================
 // THE GAME — TEELINE PRESS (Fleet Street Wire Shorthand Arcade Game)
@@ -4407,9 +4414,18 @@ function frame() {
     if (!kept && (wasPressed('action') || wasClicked(0))) startRound();
   } else if (state === 'paused') {
     if (wasPressed('pause')) show('playing');
-    else if (_pressed.has('KeyW')) { renderStageGrid(); show('title'); }
-    else if (wasPressed('leave') && history.length > 1) history.back();
+    else if (_pressed.has('w') || _pressed.has('W')) { renderStageGrid(); show('title'); }
+    else if (wasPressed('left') || wasPressed('right')) {
+      pauseFocusIdx = 1 - pauseFocusIdx;
+      updatePauseButtons();
+      sound(560 + pauseFocusIdx * 100, 0.05, 'triangle', 640 + pauseFocusIdx * 100, 0.08);
+    } else if (wasPressed('action') || _pressed.has('Enter')) {
+      if (pauseFocusIdx === 0) show('playing');
+      else { renderStageGrid(); show('title'); }
+    } else if (wasPressed('leave') && history.length > 1) history.back();
   } else if (wasPressed('pause')) {
+    pauseFocusIdx = 0;
+    updatePauseButtons();
     show('paused');
   } else {
     _accumulator += dt;
