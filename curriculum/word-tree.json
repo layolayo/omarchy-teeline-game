@@ -1,13 +1,13 @@
 {
   "generatedAt": "2026-12-29",
   "summary": {
-    "totalEntries": 4071,
+    "totalEntries": 4087,
     "signs": 30,
     "verifiedSigns": 30,
-    "words": 4041,
-    "verifiedWords": 3502,
-    "unverifiedWords": 539,
-    "homographFamilies": 594,
+    "words": 4057,
+    "verifiedWords": 3539,
+    "unverifiedWords": 518,
+    "homographFamilies": 590,
     "passages": 33
   },
   "verificationSources": [
@@ -80,6 +80,18 @@
           "familyRoot": "DID",
           "verified": true,
           "source": "Butler p. 12"
+        },
+        {
+          "id": "TODAY",
+          "word": "TODAY",
+          "formula": "T + D",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 124,
+          "familyRoot": "TODAY",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         }
       ]
     },
@@ -1129,6 +1141,30 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "READING",
+          "word": "READING",
+          "formula": "R / D + -ING",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 143,
+          "familyRoot": "READING",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "WRITING",
+          "word": "WRITING",
+          "formula": "R / T + -ING",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 144,
+          "familyRoot": "WRITING",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "HEART",
           "word": "HEART",
           "formula": "H + R / T",
@@ -1537,6 +1573,18 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "REPORTING",
+          "word": "REPORTING",
+          "formula": "R + P + R / T + -ING",
+          "tier": 4,
+          "tokenCount": 5,
+          "disjoined": true,
+          "frequencyRank": 140,
+          "familyRoot": "REPORTING",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "PREPARED",
           "word": "PREPARED",
           "formula": "P + R + P + R / D",
@@ -1855,6 +1903,18 @@
           "source": "Butler Ex. 9"
         },
         {
+          "id": "COULD",
+          "word": "COULD",
+          "formula": "C + D",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 109,
+          "familyRoot": "COULD",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
           "id": "CARE",
           "word": "CARE",
           "formula": "C + R",
@@ -1874,7 +1934,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 502,
-          "familyRoot": "CUT",
+          "familyRoot": "COULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -1910,7 +1970,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 756,
-          "familyRoot": "CUT",
+          "familyRoot": "COULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -1946,7 +2006,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 986,
-          "familyRoot": "CUT",
+          "familyRoot": "COULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -1982,7 +2042,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1329,
-          "familyRoot": "CUT",
+          "familyRoot": "COULD",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -2030,7 +2090,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1710,
-          "familyRoot": "CUT",
+          "familyRoot": "COULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -2239,18 +2299,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "PRICE",
-          "word": "PRICE",
-          "formula": "P + R + C",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 1119,
-          "familyRoot": "PRICE",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "TRACK",
           "word": "TRACK",
           "formula": "T + R + C",
@@ -2414,7 +2462,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 3364,
-          "familyRoot": "PRICE",
+          "familyRoot": "PRICK",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -2788,6 +2836,30 @@
           "source": "Auto-composed (Teeline rules)"
         },
         {
+          "id": "STREET",
+          "word": "STREET",
+          "formula": "STR + T",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 60,
+          "familyRoot": "STREET",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "POSSIBLE",
+          "word": "POSSIBLE",
+          "formula": "P + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 115,
+          "familyRoot": "POSSIBLE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "THIS",
           "word": "THIS",
           "formula": "TH + S",
@@ -2800,6 +2872,42 @@
           "source": "teeline.online (curated outline)"
         },
         {
+          "id": "SCHOOL",
+          "word": "SCHOOL",
+          "formula": "S + C",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 118,
+          "familyRoot": "SCHOOL",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "IT-IS",
+          "word": "IT-IS",
+          "formula": "T + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 136,
+          "familyRoot": "IT-IS",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "HE-IS",
+          "word": "HE-IS",
+          "formula": "H + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 137,
+          "familyRoot": "HE-IS",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "HIS",
           "word": "HIS",
           "formula": "H + S",
@@ -2807,9 +2915,21 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 158,
-          "familyRoot": "HIS",
+          "familyRoot": "HE-IS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
+        },
+        {
+          "id": "PRICE",
+          "word": "PRICE",
+          "formula": "PR + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 161,
+          "familyRoot": "PRICE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "HAS",
@@ -2819,7 +2939,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 186,
-          "familyRoot": "HIS",
+          "familyRoot": "HE-IS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -2903,7 +3023,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 281,
-          "familyRoot": "HIS",
+          "familyRoot": "HE-IS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -2975,7 +3095,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 609,
-          "familyRoot": "SICK",
+          "familyRoot": "SCHOOL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -2999,7 +3119,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 741,
-          "familyRoot": "PASS",
+          "familyRoot": "POSSIBLE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -3191,7 +3311,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2172,
-          "familyRoot": "HIS",
+          "familyRoot": "HE-IS",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -3215,7 +3335,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2626,
-          "familyRoot": "SICK",
+          "familyRoot": "SCHOOL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -3227,7 +3347,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2735,
-          "familyRoot": "SICK",
+          "familyRoot": "SCHOOL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -3287,7 +3407,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3285,
-          "familyRoot": "PASS",
+          "familyRoot": "POSSIBLE",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -3347,7 +3467,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3663,
-          "familyRoot": "SICK",
+          "familyRoot": "SCHOOL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -3371,7 +3491,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3688,
-          "familyRoot": "PASS",
+          "familyRoot": "POSSIBLE",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -3431,7 +3551,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3962,
-          "familyRoot": "TOES",
+          "familyRoot": "IT-IS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -3443,7 +3563,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3986,
-          "familyRoot": "TOES",
+          "familyRoot": "IT-IS",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -3467,7 +3587,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 4063,
-          "familyRoot": "TOES",
+          "familyRoot": "IT-IS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -3506,6 +3626,30 @@
           "familyRoot": "POST",
           "verified": true,
           "source": "Butler p. 12"
+        },
+        {
+          "id": "START",
+          "word": "START",
+          "formula": "ST + R / T",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 59,
+          "familyRoot": "START",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "HOSPITAL",
+          "word": "HOSPITAL",
+          "formula": "H + S + P",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 125,
+          "familyRoot": "HOSPITAL",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "STOP",
@@ -4732,30 +4876,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "START",
-          "word": "START",
-          "formula": "S + T + R / T",
-          "tier": 2,
-          "tokenCount": 4,
-          "disjoined": true,
-          "frequencyRank": 59,
-          "familyRoot": "START",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "STREET",
-          "word": "STREET",
-          "formula": "S + T + R / T",
-          "tier": 2,
-          "tokenCount": 4,
-          "disjoined": true,
-          "frequencyRank": 60,
-          "familyRoot": "START",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "SUPPOSED",
           "word": "SUPPOSED",
           "formula": "S + P + S + D",
@@ -4823,7 +4943,7 @@
           "tokenCount": 4,
           "disjoined": true,
           "frequencyRank": 686,
-          "familyRoot": "START",
+          "familyRoot": "STRAIGHT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -5948,9 +6068,57 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 85,
-          "familyRoot": "TEAM",
+          "familyRoot": "TOMORROW",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "IMPORTANT",
+          "word": "IMPORTANT",
+          "formula": "M + P",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 112,
+          "familyRoot": "IMPORTANT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "MEMBER",
+          "word": "MEMBER",
+          "formula": "M + M",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 113,
+          "familyRoot": "MEMBER",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
+          "id": "REMEMBER",
+          "word": "REMEMBER",
+          "formula": "R + M",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 117,
+          "familyRoot": "REMEMBER",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "TOMORROW",
+          "word": "TOMORROW",
+          "formula": "T + M",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 123,
+          "familyRoot": "TOMORROW",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "HIM",
@@ -5975,6 +6143,18 @@
           "familyRoot": "COME",
           "verified": true,
           "source": "teeline.online (curated outline)"
+        },
+        {
+          "id": "CRIME",
+          "word": "CRIME",
+          "formula": "CR + M",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 166,
+          "familyRoot": "CRIME",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "THEM",
@@ -6056,7 +6236,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 333,
-          "familyRoot": "ROOM",
+          "familyRoot": "REMEMBER",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -6104,7 +6284,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 549,
-          "familyRoot": "TEAM",
+          "familyRoot": "TOMORROW",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -6164,7 +6344,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 877,
-          "familyRoot": "TEAM",
+          "familyRoot": "TOMORROW",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -6248,7 +6428,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1770,
-          "familyRoot": "TEAM",
+          "familyRoot": "TOMORROW",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -6260,7 +6440,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1855,
-          "familyRoot": "ROOM",
+          "familyRoot": "REMEMBER",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -6272,7 +6452,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1865,
-          "familyRoot": "MAP",
+          "familyRoot": "IMPORTANT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -6416,7 +6596,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3821,
-          "familyRoot": "ROOM",
+          "familyRoot": "REMEMBER",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -6467,6 +6647,18 @@
           "familyRoot": "COME",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MEETING",
+          "word": "MEETING",
+          "formula": "M + T + -ING",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 142,
+          "familyRoot": "MEETING",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "MUST",
@@ -6589,18 +6781,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "CRIME",
-          "word": "CRIME",
-          "formula": "C + R + M",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 855,
-          "familyRoot": "CRIME",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "MISSED",
           "word": "MISSED",
           "formula": "M + S + D",
@@ -6692,7 +6872,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 1533,
-          "familyRoot": "CRIME",
+          "familyRoot": "CREAM",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -7606,6 +7786,18 @@
           "source": "Butler p. 15"
         },
         {
+          "id": "COUNCIL",
+          "word": "COUNCIL",
+          "formula": "C + N",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 46,
+          "familyRoot": "COUNCIL",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
           "id": "IN-THE",
           "word": "IN-THE",
           "formula": "N + TH",
@@ -7649,9 +7841,33 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 126,
-          "familyRoot": "CAN",
+          "familyRoot": "COUNCIL",
           "verified": true,
           "source": "teeline.online (curated outline)"
+        },
+        {
+          "id": "PAYMENT",
+          "word": "PAYMENT",
+          "formula": "P + -MENT",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 153,
+          "familyRoot": "PAYMENT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "TRAIN",
+          "word": "TRAIN",
+          "formula": "TR + N",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 163,
+          "familyRoot": "TRAIN",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "THEN",
@@ -8345,7 +8561,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3658,
-          "familyRoot": "CAN",
+          "familyRoot": "COUNCIL",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -8393,7 +8609,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3765,
-          "familyRoot": "CAN",
+          "familyRoot": "COUNCIL",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -8453,7 +8669,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 4010,
-          "familyRoot": "CAN",
+          "familyRoot": "COUNCIL",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -8480,6 +8696,18 @@
           "familyRoot": "NORTH",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STATEMENT",
+          "word": "STATEMENT",
+          "formula": "ST + T + -MENT",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 155,
+          "familyRoot": "STATEMENT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "SOMEONE",
@@ -8758,18 +8986,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "TRAIN",
-          "word": "TRAIN",
-          "formula": "T + R + N",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 780,
-          "familyRoot": "TURN",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "ROUND",
           "word": "ROUND",
           "formula": "R + N + D",
@@ -8780,18 +8996,6 @@
           "familyRoot": "ROUND",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "STATION",
-          "word": "STATION",
-          "formula": "S + T + N",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 797,
-          "familyRoot": "STONE",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "SITUATION",
@@ -9166,18 +9370,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "NATION",
-          "word": "NATION",
-          "formula": "N + T + N",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 1972,
-          "familyRoot": "NATION",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "NOTES",
           "word": "NOTES",
           "formula": "N + T + S",
@@ -9354,18 +9546,6 @@
           "disjoined": false,
           "frequencyRank": 2733,
           "familyRoot": "NATHAN",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "MOTION",
-          "word": "MOTION",
-          "formula": "M + T + N",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 2800,
-          "familyRoot": "MOTION",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -10402,18 +10582,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "SECTION",
-          "word": "SECTION",
-          "formula": "S + C + T + N",
-          "tier": 2,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 2196,
-          "familyRoot": "SECTION",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "MOMENTS",
           "word": "MOMENTS",
           "formula": "M + N + T + S",
@@ -11338,18 +11506,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "STATEMENT",
-          "word": "STATEMENT",
-          "formula": "S + T + M + N + T",
-          "tier": 2,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 1849,
-          "familyRoot": "STATEMENT",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "DEPENDS",
           "word": "DEPENDS",
           "formula": "D + P + N + D + S",
@@ -11887,6 +12043,18 @@
       "tier": 2,
       "unlockedWords": [
         {
+          "id": "WOULD",
+          "word": "WOULD",
+          "formula": "W + D",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 108,
+          "familyRoot": "WOULD",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "WAS",
           "word": "WAS",
           "formula": "W + S",
@@ -11897,6 +12065,18 @@
           "familyRoot": "WAS",
           "verified": true,
           "source": "teeline.online (curated outline)"
+        },
+        {
+          "id": "WITHOUT",
+          "word": "WITHOUT",
+          "formula": "W + TH",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 121,
+          "familyRoot": "WITHOUT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "KNOW",
@@ -11918,9 +12098,33 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 127,
-          "familyRoot": "WITH",
+          "familyRoot": "WITHOUT",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WITH-THE",
+          "word": "WITH-THE",
+          "formula": "W + TH",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 134,
+          "familyRoot": "WITHOUT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "WE-ARE",
+          "word": "WE-ARE",
+          "formula": "W + R",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 138,
+          "familyRoot": "WE-ARE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "NOW",
@@ -11954,7 +12158,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 171,
-          "familyRoot": "WAR",
+          "familyRoot": "WE-ARE",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -11978,7 +12182,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 231,
-          "familyRoot": "WAIT",
+          "familyRoot": "WOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -12038,7 +12242,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 525,
-          "familyRoot": "WAR",
+          "familyRoot": "WE-ARE",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -12062,7 +12266,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 782,
-          "familyRoot": "WAR",
+          "familyRoot": "WE-ARE",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -12086,7 +12290,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1594,
-          "familyRoot": "WAIT",
+          "familyRoot": "WOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -12098,7 +12302,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1672,
-          "familyRoot": "WAIT",
+          "familyRoot": "WOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -12110,7 +12314,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1998,
-          "familyRoot": "WAIT",
+          "familyRoot": "WOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -12158,7 +12362,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2209,
-          "familyRoot": "WAIT",
+          "familyRoot": "WOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -12170,7 +12374,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2358,
-          "familyRoot": "WAR",
+          "familyRoot": "WE-ARE",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -12194,7 +12398,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2806,
-          "familyRoot": "WAR",
+          "familyRoot": "WE-ARE",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -12206,7 +12410,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2924,
-          "familyRoot": "WAR",
+          "familyRoot": "WE-ARE",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -12230,7 +12434,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3579,
-          "familyRoot": "WAIT",
+          "familyRoot": "WOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -12242,7 +12446,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3874,
-          "familyRoot": "WAIT",
+          "familyRoot": "WOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -12317,18 +12521,6 @@
           "familyRoot": "WANT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "WITHOUT",
-          "word": "WITHOUT",
-          "formula": "W + TH + T",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 331,
-          "familyRoot": "WITHOUT",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "WATER",
@@ -12907,18 +13099,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "TOMORROW",
-          "word": "TOMORROW",
-          "formula": "T + M + R + W",
-          "tier": 2,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 370,
-          "familyRoot": "TOMORROW",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "WANTS",
           "word": "WANTS",
           "formula": "W + N + T + S",
@@ -13432,6 +13612,66 @@
       "tier": 2,
       "unlockedWords": [
         {
+          "id": "SHOULD",
+          "word": "SHOULD",
+          "formula": "SH + D",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 107,
+          "familyRoot": "SHOULD",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "NATIONAL",
+          "word": "NATIONAL",
+          "formula": "N + SH",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 126,
+          "familyRoot": "NATIONAL",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "NATION",
+          "word": "NATION",
+          "formula": "N + -TION",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 148,
+          "familyRoot": "NATION",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "STATION",
+          "word": "STATION",
+          "formula": "ST + -TION",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 149,
+          "familyRoot": "STATION",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "MOTION",
+          "word": "MOTION",
+          "formula": "M + -TION",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 150,
+          "familyRoot": "MOTION",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "SHOW",
           "word": "SHOW",
           "formula": "SH + W",
@@ -13451,7 +13691,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 449,
-          "familyRoot": "SHUT",
+          "familyRoot": "SHOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -13475,7 +13715,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 521,
-          "familyRoot": "SHUT",
+          "familyRoot": "SHOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -13487,7 +13727,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 617,
-          "familyRoot": "SHUT",
+          "familyRoot": "SHOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -13655,7 +13895,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2637,
-          "familyRoot": "SHUT",
+          "familyRoot": "SHOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -13679,7 +13919,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3153,
-          "familyRoot": "SHUT",
+          "familyRoot": "SHOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -13703,9 +13943,33 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3809,
-          "familyRoot": "SHUT",
+          "familyRoot": "SHOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
+        },
+        {
+          "id": "SPECIAL",
+          "word": "SPECIAL",
+          "formula": "S + P + SH",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 127,
+          "familyRoot": "SPECIAL",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "SECTION",
+          "word": "SECTION",
+          "formula": "S + C + -TION",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 151,
+          "familyRoot": "SECTION",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "SHORT",
@@ -14089,6 +14353,18 @@
           "source": "teeline.online (curated outline)"
         },
         {
+          "id": "PLAN",
+          "word": "PLAN",
+          "formula": "PL + N",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 82,
+          "familyRoot": "PLAN",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "WELL",
           "word": "WELL",
           "formula": "W + L",
@@ -14123,6 +14399,30 @@
           "familyRoot": "LET",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
+        },
+        {
+          "id": "PLACE",
+          "word": "PLACE",
+          "formula": "PL + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 162,
+          "familyRoot": "PLACE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "CLEAR",
+          "word": "CLEAR",
+          "formula": "CL + R",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 167,
+          "familyRoot": "CLEAR",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "TELL",
@@ -15272,7 +15572,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 47,
-          "familyRoot": "PLACE",
+          "familyRoot": "PALACE",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -15301,40 +15601,28 @@
           "source": "Butler p. 21 & Ex. 8"
         },
         {
-          "id": "PLAN",
-          "word": "PLAN",
-          "formula": "P + L + N",
-          "tier": 2,
+          "id": "CALLING",
+          "word": "CALLING",
+          "formula": "C + L + -ING",
+          "tier": 4,
           "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 82,
-          "familyRoot": "PLAN",
+          "disjoined": true,
+          "frequencyRank": 145,
+          "familyRoot": "CALLING",
           "verified": true,
-          "source": "teeline.online (disemvowel rule)"
+          "source": "Teeline Gold / LLTT"
         },
         {
-          "id": "WOULD",
-          "word": "WOULD",
-          "formula": "W + L + D",
-          "tier": 2,
+          "id": "CLEARLY",
+          "word": "CLEARLY",
+          "formula": "CL + R + -LY",
+          "tier": 4,
           "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 168,
-          "familyRoot": "WOULD",
+          "disjoined": true,
+          "frequencyRank": 158,
+          "familyRoot": "CLEARLY",
           "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "COULD",
-          "word": "COULD",
-          "formula": "C + L + D",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 182,
-          "familyRoot": "COULD",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "LITTLE",
@@ -15357,18 +15645,6 @@
           "disjoined": false,
           "frequencyRank": 197,
           "familyRoot": "PLEASE",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "SHOULD",
-          "word": "SHOULD",
-          "formula": "SH + L + D",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 199,
-          "familyRoot": "SHOULD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -15421,18 +15697,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "PLACE",
-          "word": "PLACE",
-          "formula": "P + L + C",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 259,
-          "familyRoot": "PLACE",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "CALLED",
           "word": "CALLED",
           "formula": "C + L + D",
@@ -15440,7 +15704,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 346,
-          "familyRoot": "COULD",
+          "familyRoot": "CALLED",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -15517,18 +15781,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "CLEAR",
-          "word": "CLEAR",
-          "formula": "C + L + R",
-          "tier": 2,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 570,
-          "familyRoot": "CLEAR",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "LORD",
           "word": "LORD",
           "formula": "L + R / D",
@@ -15560,7 +15812,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 639,
-          "familyRoot": "COULD",
+          "familyRoot": "CALLED",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -15764,7 +16016,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 1022,
-          "familyRoot": "PLAN",
+          "familyRoot": "PLANE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -15860,7 +16112,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 1260,
-          "familyRoot": "WOULD",
+          "familyRoot": "WILD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -15968,7 +16220,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 1413,
-          "familyRoot": "CLEAR",
+          "familyRoot": "COLOUR",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -16160,7 +16412,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 1982,
-          "familyRoot": "PLACE",
+          "familyRoot": "PALACE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -16196,7 +16448,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 2031,
-          "familyRoot": "CLEAR",
+          "familyRoot": "COLOUR",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -16460,7 +16712,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 2636,
-          "familyRoot": "WOULD",
+          "familyRoot": "WILD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -16508,7 +16760,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 2778,
-          "familyRoot": "PLAN",
+          "familyRoot": "PLANE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -16676,7 +16928,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 3084,
-          "familyRoot": "COULD",
+          "familyRoot": "CALLED",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -17144,7 +17396,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 3963,
-          "familyRoot": "SHOULD",
+          "familyRoot": "SHIELD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -17156,7 +17408,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 3985,
-          "familyRoot": "CLEAR",
+          "familyRoot": "COLOUR",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -17192,21 +17444,21 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 4059,
-          "familyRoot": "WOULD",
+          "familyRoot": "WILD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "COUNCIL",
-          "word": "COUNCIL",
-          "formula": "C + N + C + L",
-          "tier": 2,
+          "id": "CONTROL",
+          "word": "CONTROL",
+          "formula": "CON- + T + R + L",
+          "tier": 4,
           "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 46,
-          "familyRoot": "CANCEL",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
+          "disjoined": true,
+          "frequencyRank": 159,
+          "familyRoot": "CONTROL",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "WORLD",
@@ -17241,18 +17493,6 @@
           "disjoined": false,
           "frequencyRank": 535,
           "familyRoot": "WELCOME",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "SPECIAL",
-          "word": "SPECIAL",
-          "formula": "S + P + C + L",
-          "tier": 2,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 602,
-          "familyRoot": "SPECIAL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -17469,18 +17709,6 @@
           "disjoined": false,
           "frequencyRank": 1270,
           "familyRoot": "MEDICAL",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "NATIONAL",
-          "word": "NATIONAL",
-          "formula": "N + T + N + L",
-          "tier": 2,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 1386,
-          "familyRoot": "NATIONAL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -18601,30 +18829,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "CONTROL",
-          "word": "CONTROL",
-          "formula": "C + N + T + R + L",
-          "tier": 2,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 625,
-          "familyRoot": "CONTROL",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "HOSPITAL",
-          "word": "HOSPITAL",
-          "formula": "H + S + P + T + L",
-          "tier": 2,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 643,
-          "familyRoot": "HOSPITAL",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "PERSONAL",
           "word": "PERSONAL",
           "formula": "P + R + S + N + L",
@@ -18716,7 +18920,7 @@
           "tokenCount": 5,
           "disjoined": false,
           "frequencyRank": 2020,
-          "familyRoot": "CONTROL",
+          "familyRoot": "CENTRAL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19102,6 +19306,78 @@
           "source": "Butler Ex. 3"
         },
         {
+          "id": "PUBLIC",
+          "word": "PUBLIC",
+          "formula": "P + B",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 98,
+          "familyRoot": "PUBLIC",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
+          "id": "BUSINESS",
+          "word": "BUSINESS",
+          "formula": "B + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 102,
+          "familyRoot": "BUSINESS",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
+          "id": "CLUB",
+          "word": "CLUB",
+          "formula": "C + B",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 103,
+          "familyRoot": "CLUB",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
+          "id": "BECAUSE",
+          "word": "BECAUSE",
+          "formula": "B + C",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 106,
+          "familyRoot": "BECAUSE",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
+          "id": "NUMBER",
+          "word": "NUMBER",
+          "formula": "N + B",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 114,
+          "familyRoot": "NUMBER",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "SUBJECT",
+          "word": "SUBJECT",
+          "formula": "S + B",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 119,
+          "familyRoot": "SUBJECT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "BUT",
           "word": "BUT",
           "formula": "B + T",
@@ -19114,6 +19390,30 @@
           "source": "teeline.online (curated outline)"
         },
         {
+          "id": "TO-BE",
+          "word": "TO-BE",
+          "formula": "T + B",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 128,
+          "familyRoot": "TO-BE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "BY-THE",
+          "word": "BY-THE",
+          "formula": "B + TH",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 135,
+          "familyRoot": "BY-THE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "BACK",
           "word": "BACK",
           "formula": "B + C",
@@ -19121,7 +19421,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 165,
-          "familyRoot": "BACK",
+          "familyRoot": "BECAUSE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19145,7 +19445,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 341,
-          "familyRoot": "BOTH",
+          "familyRoot": "BY-THE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19181,7 +19481,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 592,
-          "familyRoot": "BOSS",
+          "familyRoot": "BUSINESS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19325,7 +19625,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1058,
-          "familyRoot": "BOSS",
+          "familyRoot": "BUSINESS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19361,7 +19661,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1527,
-          "familyRoot": "BOSS",
+          "familyRoot": "BUSINESS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19397,7 +19697,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1858,
-          "familyRoot": "BOTH",
+          "familyRoot": "BY-THE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19421,7 +19721,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 1948,
-          "familyRoot": "BOSS",
+          "familyRoot": "BUSINESS",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -19469,7 +19769,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2166,
-          "familyRoot": "CAB",
+          "familyRoot": "CLUB",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19541,7 +19841,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2818,
-          "familyRoot": "BACK",
+          "familyRoot": "BECAUSE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19577,7 +19877,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2922,
-          "familyRoot": "BOTH",
+          "familyRoot": "BY-THE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19589,7 +19889,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2947,
-          "familyRoot": "BOTH",
+          "familyRoot": "BY-THE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -19637,7 +19937,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3477,
-          "familyRoot": "TUBE",
+          "familyRoot": "TO-BE",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -19661,7 +19961,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3594,
-          "familyRoot": "PUB",
+          "familyRoot": "PUBLIC",
           "verified": true,
           "source": "teeline.online (curated outline)"
         },
@@ -19673,7 +19973,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3610,
-          "familyRoot": "BOSS",
+          "familyRoot": "BUSINESS",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -19798,16 +20098,16 @@
           "source": "Butler p. 6"
         },
         {
-          "id": "BECAUSE",
-          "word": "BECAUSE",
-          "formula": "B + C + S",
-          "tier": 3,
+          "id": "BETWEEN",
+          "word": "BETWEEN",
+          "formula": "B + T + N",
+          "tier": 4,
           "tokenCount": 3,
           "disjoined": false,
-          "frequencyRank": 195,
-          "familyRoot": "BUCKS",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
+          "frequencyRank": 110,
+          "familyRoot": "BETWEEN",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "BETTER",
@@ -19892,18 +20192,6 @@
           "familyRoot": "TABLE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "CLUB",
-          "word": "CLUB",
-          "formula": "C + L + B",
-          "tier": 3,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 836,
-          "familyRoot": "CLUB",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "BRAIN",
@@ -20182,18 +20470,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "MEMBER",
-          "word": "MEMBER",
-          "formula": "M + B + R",
-          "tier": 3,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 1616,
-          "familyRoot": "MEMBER",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "BASED",
           "word": "BASED",
           "formula": "B + S + D",
@@ -20357,7 +20633,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 2222,
-          "familyRoot": "BUTTON",
+          "familyRoot": "BETWEEN",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -20597,7 +20873,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 2758,
-          "familyRoot": "BUTTON",
+          "familyRoot": "BETWEEN",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -21046,16 +21322,16 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "REMEMBER",
-          "word": "REMEMBER",
-          "formula": "R + M + B + R",
-          "tier": 3,
+          "id": "BUILDING",
+          "word": "BUILDING",
+          "formula": "B + L + D + -ING",
+          "tier": 4,
           "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 302,
-          "familyRoot": "REMEMBER",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
+          "disjoined": true,
+          "frequencyRank": 146,
+          "familyRoot": "BUILDING",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "BROTHER",
@@ -21066,42 +21342,6 @@
           "disjoined": false,
           "frequencyRank": 354,
           "familyRoot": "BROTHER",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "BUSINESS",
-          "word": "BUSINESS",
-          "formula": "B + S + N + S",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 403,
-          "familyRoot": "BUSINESS",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
-          "id": "NUMBER",
-          "word": "NUMBER",
-          "formula": "N + M + B + R",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 481,
-          "familyRoot": "NUMBER",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "BETWEEN",
-          "word": "BETWEEN",
-          "formula": "B + T + W + N",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 506,
-          "familyRoot": "BETWEEN",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -21130,18 +21370,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "POSSIBLE",
-          "word": "POSSIBLE",
-          "formula": "P + S + B + L",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 616,
-          "familyRoot": "POSSIBLE",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "TERRIBLE",
           "word": "TERRIBLE",
           "formula": "T + R + B + L",
@@ -21152,18 +21380,6 @@
           "familyRoot": "TROUBLE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "PUBLIC",
-          "word": "PUBLIC",
-          "formula": "P + B + L + C",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 905,
-          "familyRoot": "PUBLIC",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "BESIDES",
@@ -21991,6 +22207,18 @@
           "source": "Butler / Teeline Gold"
         },
         {
+          "id": "BRIEF",
+          "word": "BRIEF",
+          "formula": "BR + F",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 66,
+          "familyRoot": "BRIEF",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "FROM-THE",
           "word": "FROM-THE",
           "formula": "F + TH",
@@ -22001,6 +22229,54 @@
           "familyRoot": "FROM-THE",
           "verified": true,
           "source": "teeline.online (curated outline)"
+        },
+        {
+          "id": "BEFORE",
+          "word": "BEFORE",
+          "formula": "B + F",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 105,
+          "familyRoot": "BEFORE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "DIFFERENT",
+          "word": "DIFFERENT",
+          "formula": "D + F",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 111,
+          "familyRoot": "DIFFERENT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "FOR-THE",
+          "word": "FOR-THE",
+          "formula": "F + TH",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 133,
+          "familyRoot": "FROM-THE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "FLOOR",
+          "word": "FLOOR",
+          "formula": "FL + R",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 169,
+          "familyRoot": "FLOOR",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "LIFE",
@@ -22538,7 +22814,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2844,
-          "familyRoot": "BEEF",
+          "familyRoot": "BEFORE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -22562,7 +22838,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3134,
-          "familyRoot": "DEAF",
+          "familyRoot": "DIFFERENT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -22591,18 +22867,6 @@
           "source": "teeline.online (curated outline)"
         },
         {
-          "id": "BRIEF",
-          "word": "BRIEF",
-          "formula": "B + R + F",
-          "tier": 3,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 66,
-          "familyRoot": "BRIEF",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "FIND",
           "word": "FIND",
           "formula": "F + N + D",
@@ -22627,16 +22891,16 @@
           "source": "Auto-composed (Teeline rules)"
         },
         {
-          "id": "BEFORE",
-          "word": "BEFORE",
-          "formula": "B + F + R",
-          "tier": 3,
+          "id": "FRONT",
+          "word": "FRONT",
+          "formula": "FR + N + T",
+          "tier": 4,
           "tokenCount": 3,
           "disjoined": false,
-          "frequencyRank": 229,
-          "familyRoot": "BEFORE",
+          "frequencyRank": 168,
+          "familyRoot": "FRONT",
           "verified": true,
-          "source": "teeline.online (disemvowel rule)"
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "FATHER",
@@ -22791,18 +23055,6 @@
           "disjoined": false,
           "frequencyRank": 776,
           "familyRoot": "FILM",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "FLOOR",
-          "word": "FLOOR",
-          "formula": "F + L + R",
-          "tier": 3,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 817,
-          "familyRoot": "FLOOR",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -23258,7 +23510,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 2377,
-          "familyRoot": "FLOOR",
+          "familyRoot": "FAILURE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -23731,6 +23983,18 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "CONFIRM",
+          "word": "CONFIRM",
+          "formula": "CON- + F + R + M",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 160,
+          "familyRoot": "CONFIRM",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "FIRST",
           "word": "FIRST",
           "formula": "F + R + S + T",
@@ -23763,18 +24027,6 @@
           "disjoined": false,
           "frequencyRank": 419,
           "familyRoot": "BEAUTIFUL",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "FRONT",
-          "word": "FRONT",
-          "formula": "F + R + N + T",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 548,
-          "familyRoot": "FRIEND",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -24463,18 +24715,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "DIFFERENT",
-          "word": "DIFFERENT",
-          "formula": "D + F + R + N + T",
-          "tier": 3,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 457,
-          "familyRoot": "DIFFERENT",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "PERFECT",
           "word": "PERFECT",
           "formula": "P + R + F + C + T",
@@ -24679,18 +24919,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "CONFIRM",
-          "word": "CONFIRM",
-          "formula": "C + N + F + R + M",
-          "tier": 3,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 2787,
-          "familyRoot": "CONFIRM",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "CONFESSION",
           "word": "CONFESSION",
           "formula": "C + N + F + S + N",
@@ -24820,6 +25048,30 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "GENERAL",
+          "word": "GENERAL",
+          "formula": "G + N",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 99,
+          "familyRoot": "GENERAL",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
+          "id": "TOGETHER",
+          "word": "TOGETHER",
+          "formula": "T + G",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 120,
+          "familyRoot": "TOGETHER",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "GET",
           "word": "GET",
           "formula": "G + T",
@@ -24842,6 +25094,30 @@
           "familyRoot": "GOOD",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
+        },
+        {
+          "id": "GROUP",
+          "word": "GROUP",
+          "formula": "GR + P",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 170,
+          "familyRoot": "GROUP",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "GLASS",
+          "word": "GLASS",
+          "formula": "GL + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 171,
+          "familyRoot": "GLASS",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "GOD",
@@ -24887,7 +25163,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 382,
-          "familyRoot": "GONE",
+          "familyRoot": "GENERAL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -24923,7 +25199,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 551,
-          "familyRoot": "GONE",
+          "familyRoot": "GENERAL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -25139,7 +25415,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2834,
-          "familyRoot": "GONE",
+          "familyRoot": "GENERAL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -25175,7 +25451,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3152,
-          "familyRoot": "GONE",
+          "familyRoot": "GENERAL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -25259,7 +25535,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3820,
-          "familyRoot": "TAG",
+          "familyRoot": "TOGETHER",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -25271,7 +25547,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3886,
-          "familyRoot": "GONE",
+          "familyRoot": "GENERAL",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -25310,6 +25586,30 @@
           "familyRoot": "GOING",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
+        },
+        {
+          "id": "STRONG",
+          "word": "STRONG",
+          "formula": "STR + N + G",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 165,
+          "familyRoot": "STRONG",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "GLOBAL",
+          "word": "GLOBAL",
+          "formula": "GL + B + L",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 172,
+          "familyRoot": "GLOBAL",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "DOING",
@@ -25552,18 +25852,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "GROUP",
-          "word": "GROUP",
-          "formula": "G + R + P",
-          "tier": 3,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 840,
-          "familyRoot": "GROUP",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "MARRIAGE",
           "word": "MARRIAGE",
           "formula": "M + R + G",
@@ -25608,18 +25896,6 @@
           "disjoined": false,
           "frequencyRank": 984,
           "familyRoot": "GREEN",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "GLASS",
-          "word": "GLASS",
-          "formula": "G + L + S",
-          "tier": 3,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 1015,
-          "familyRoot": "GLASS",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -26015,7 +26291,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 1871,
-          "familyRoot": "GLASS",
+          "familyRoot": "GLASSES",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -26471,7 +26747,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 3574,
-          "familyRoot": "GLASS",
+          "familyRoot": "GLASSES",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -26704,18 +26980,6 @@
           "source": "Auto-composed (Teeline rules)"
         },
         {
-          "id": "TOGETHER",
-          "word": "TOGETHER",
-          "formula": "T + G + TH + R",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 325,
-          "familyRoot": "TOGETHER",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "BRING",
           "word": "BRING",
           "formula": "B + R + N + G",
@@ -26800,18 +27064,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "MEETING",
-          "word": "MEETING",
-          "formula": "M + T + N + G",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 647,
-          "familyRoot": "MEETING",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "LONGER",
           "word": "LONGER",
           "formula": "L + N + G + R",
@@ -26820,18 +27072,6 @@
           "disjoined": false,
           "frequencyRank": 669,
           "familyRoot": "LONGER",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "CALLING",
-          "word": "CALLING",
-          "formula": "C + L + N + G",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 670,
-          "familyRoot": "CALLING",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -26870,18 +27110,6 @@
           "familyRoot": "WAITING",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "GENERAL",
-          "word": "GENERAL",
-          "formula": "G + N + R + L",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 737,
-          "familyRoot": "GENERAL",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "DURING",
@@ -27040,18 +27268,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "WRITING",
-          "word": "WRITING",
-          "formula": "R / T + N + G",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": true,
-          "frequencyRank": 1187,
-          "familyRoot": "WRITING",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "FIGURED",
           "word": "FIGURED",
           "formula": "F + G + R / D",
@@ -27072,18 +27288,6 @@
           "disjoined": false,
           "frequencyRank": 1205,
           "familyRoot": "HIDING",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "READING",
-          "word": "READING",
-          "formula": "R / D + N + G",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": true,
-          "frequencyRank": 1221,
-          "familyRoot": "READING",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -27707,7 +27911,7 @@
           "tokenCount": 4,
           "disjoined": true,
           "frequencyRank": 2087,
-          "familyRoot": "READING",
+          "familyRoot": "RIDING",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -27743,7 +27947,7 @@
           "tokenCount": 4,
           "disjoined": false,
           "frequencyRank": 2179,
-          "familyRoot": "CALLING",
+          "familyRoot": "CLEANING",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
         },
@@ -28324,18 +28528,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "GLOBAL",
-          "word": "GLOBAL",
-          "formula": "G + L + B + L",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 3365,
-          "familyRoot": "GLOBAL",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "SHARING",
           "word": "SHARING",
           "formula": "SH + R + N + G",
@@ -28660,18 +28852,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "STRONG",
-          "word": "STRONG",
-          "formula": "S + T + R + N + G",
-          "tier": 3,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 719,
-          "familyRoot": "STRONG",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "STRANGE",
           "word": "STRANGE",
           "formula": "S + T + R + N + G",
@@ -28679,19 +28859,7 @@
           "tokenCount": 5,
           "disjoined": false,
           "frequencyRank": 736,
-          "familyRoot": "STRONG",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "BUILDING",
-          "word": "BUILDING",
-          "formula": "B + L + D + N + G",
-          "tier": 3,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 751,
-          "familyRoot": "BUILDING",
+          "familyRoot": "STRANGE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -29063,7 +29231,7 @@
           "tokenCount": 5,
           "disjoined": false,
           "frequencyRank": 2043,
-          "familyRoot": "BUILDING",
+          "familyRoot": "BLEEDING",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -29147,7 +29315,7 @@
           "tokenCount": 5,
           "disjoined": false,
           "frequencyRank": 2233,
-          "familyRoot": "STRONG",
+          "familyRoot": "STRANGE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -29519,7 +29687,7 @@
           "tokenCount": 5,
           "disjoined": false,
           "frequencyRank": 3366,
-          "familyRoot": "STRONG",
+          "familyRoot": "STRANGE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -30397,18 +30565,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "SUBJECT",
-          "word": "SUBJECT",
-          "formula": "S + B + J + C + T",
-          "tier": 3,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 1735,
-          "familyRoot": "SUBJECT",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "JOHNSON",
           "word": "JOHNSON",
           "formula": "J + H + N + S + N",
@@ -30464,6 +30620,18 @@
           "familyRoot": "QUITE",
           "verified": true,
           "source": "Butler p. 8"
+        },
+        {
+          "id": "QUESTION",
+          "word": "QUESTION",
+          "formula": "Q + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 116,
+          "familyRoot": "QUESTION",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "QUIET",
@@ -30526,6 +30694,18 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "QUICKLY",
+          "word": "QUICKLY",
+          "formula": "Q + C + -LY",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 157,
+          "familyRoot": "QUICKLY",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "SQUARE",
           "word": "SQUARE",
           "formula": "S + Q + R",
@@ -30572,18 +30752,6 @@
           "familyRoot": "REQUIRE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "QUESTION",
-          "word": "QUESTION",
-          "formula": "Q + S + T + N",
-          "tier": 3,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 532,
-          "familyRoot": "QUESTION",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "REQUEST",
@@ -31250,18 +31418,6 @@
           "familyRoot": "CHAIN",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "SCHOOL",
-          "word": "SCHOOL",
-          "formula": "S + CH + L",
-          "tier": 3,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 381,
-          "familyRoot": "SCHOOL",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "WATCH",
@@ -32746,6 +32902,18 @@
           "source": "teeline.online (curated outline)"
         },
         {
+          "id": "ACCOUNT",
+          "word": "ACCOUNT",
+          "formula": "A + C",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 100,
+          "familyRoot": "ACCOUNT",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
           "id": "ARE",
           "word": "ARE",
           "formula": "A + R",
@@ -32768,6 +32936,18 @@
           "familyRoot": "ALL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
+        },
+        {
+          "id": "IN-A",
+          "word": "IN-A",
+          "formula": "N + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 130,
+          "familyRoot": "IN-A",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "AT",
@@ -33041,9 +33221,21 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 3917,
-          "familyRoot": "ACE",
+          "familyRoot": "ACCOUNT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
+        },
+        {
+          "id": "ABOUT",
+          "word": "ABOUT",
+          "formula": "A + B + T",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 104,
+          "familyRoot": "ABOUT",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
         },
         {
           "id": "AND",
@@ -33058,16 +33250,28 @@
           "source": "Auto-composed (Teeline rules)"
         },
         {
-          "id": "ABOUT",
-          "word": "ABOUT",
-          "formula": "A + B + T",
+          "id": "ACTION",
+          "word": "ACTION",
+          "formula": "A + C + -TION",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 147,
+          "familyRoot": "ACTION",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "AGREEMENT",
+          "word": "AGREEMENT",
+          "formula": "A + GR + -MENT",
           "tier": 4,
           "tokenCount": 3,
           "disjoined": false,
-          "frequencyRank": 138,
-          "familyRoot": "ABOUT",
+          "frequencyRank": 156,
+          "familyRoot": "AGREEMENT",
           "verified": true,
-          "source": "teeline.online (curated outline)"
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "AGAIN",
@@ -33718,18 +33922,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "ACTION",
-          "word": "ACTION",
-          "formula": "A + C + T + N",
-          "tier": 4,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 1115,
-          "familyRoot": "ACTION",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "ALLOWED",
           "word": "ALLOWED",
           "formula": "A + L + W + D",
@@ -33848,18 +34040,6 @@
           "familyRoot": "AGREED",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "ACCOUNT",
-          "word": "ACCOUNT",
-          "formula": "A + C + N + T",
-          "tier": 4,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 1373,
-          "familyRoot": "ACCENT",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         },
         {
           "id": "ANGEL",
@@ -35491,6 +35671,18 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "ELECTION",
+          "word": "ELECTION",
+          "formula": "E + L + C + -TION",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 152,
+          "familyRoot": "ELECTION",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "ENTIRE",
           "word": "ENTIRE",
           "formula": "E + N + T + R",
@@ -35799,18 +35991,6 @@
           "disjoined": false,
           "frequencyRank": 2794,
           "familyRoot": "ENDING",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "ELECTION",
-          "word": "ELECTION",
-          "formula": "E + L + C + T + N",
-          "tier": 4,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 2923,
-          "familyRoot": "ELECTION",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -36673,6 +36853,30 @@
           "source": "Butler / Teeline Gold"
         },
         {
+          "id": "OFFICE",
+          "word": "OFFICE",
+          "formula": "O + F",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 79,
+          "familyRoot": "OFFICE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "COMPANY",
+          "word": "COMPANY",
+          "formula": "C + O",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 101,
+          "familyRoot": "COMPANY",
+          "verified": true,
+          "source": "teeline.online / Teeline Gold"
+        },
+        {
           "id": "OF-THE",
           "word": "OF-THE",
           "formula": "O + TH",
@@ -36692,9 +36896,21 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 114,
-          "familyRoot": "OFF",
+          "familyRoot": "OFFICE",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "OF-A",
+          "word": "OF-A",
+          "formula": "O + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 132,
+          "familyRoot": "OF-A",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "OUT",
@@ -36764,7 +36980,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 204,
-          "familyRoot": "OFF",
+          "familyRoot": "OFFICE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -36853,18 +37069,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "OFFICE",
-          "word": "OFFICE",
-          "formula": "O + F + C",
-          "tier": 4,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 79,
-          "familyRoot": "OFFICE",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "ON-THE",
           "word": "ON-THE",
           "formula": "O + N + TH",
@@ -36875,6 +37079,18 @@
           "familyRoot": "ON-THE",
           "verified": true,
           "source": "teeline.online (curated outline)"
+        },
+        {
+          "id": "ON-A",
+          "word": "ON-A",
+          "formula": "O + N + A",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 131,
+          "familyRoot": "ON-A",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "OTHER",
@@ -37496,6 +37712,18 @@
           "familyRoot": "IF-YOU",
           "verified": true,
           "source": "teeline.online (curated outline)"
+        },
+        {
+          "id": "YOU-ARE",
+          "word": "YOU-ARE",
+          "formula": "U + R",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 139,
+          "familyRoot": "YOU-ARE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "US",
@@ -39247,6 +39475,18 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "WORKING",
+          "word": "WORKING",
+          "formula": "W + R + K + -ING",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 141,
+          "familyRoot": "WORKING",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "THANKS",
           "word": "THANKS",
           "formula": "TH + N + K + S",
@@ -39907,18 +40147,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "WORKING",
-          "word": "WORKING",
-          "formula": "W + R + K + N + G",
-          "tier": 4,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 426,
-          "familyRoot": "WORKING",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "ASKING",
           "word": "ASKING",
           "formula": "A + S + K + N + G",
@@ -40156,6 +40384,18 @@
       "tier": 4,
       "unlockedWords": [
         {
+          "id": "GOVERNMENT",
+          "word": "GOVERNMENT",
+          "formula": "G + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 81,
+          "familyRoot": "GOVERNMENT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "WE-HAVE",
           "word": "WE-HAVE",
           "formula": "W + V",
@@ -40216,6 +40456,30 @@
           "source": "teeline.online (curated outline)"
         },
         {
+          "id": "TO-HAVE",
+          "word": "TO-HAVE",
+          "formula": "T + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 129,
+          "familyRoot": "TO-HAVE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
+          "id": "DRIVE",
+          "word": "DRIVE",
+          "formula": "DR + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 164,
+          "familyRoot": "DRIVE",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "LOVE",
           "word": "LOVE",
           "formula": "L + V",
@@ -40235,7 +40499,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 203,
-          "familyRoot": "GIVE",
+          "familyRoot": "GOVERNMENT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -40283,7 +40547,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 440,
-          "familyRoot": "GIVE",
+          "familyRoot": "GOVERNMENT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -40343,7 +40607,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 770,
-          "familyRoot": "TV",
+          "familyRoot": "TO-HAVE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -40516,6 +40780,18 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
+          "id": "MOVEMENT",
+          "word": "MOVEMENT",
+          "formula": "M + V + -MENT",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 154,
+          "familyRoot": "MOVEMENT",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
+        },
+        {
           "id": "NEVER",
           "word": "NEVER",
           "formula": "N + V + R",
@@ -40608,18 +40884,6 @@
           "disjoined": false,
           "frequencyRank": 601,
           "familyRoot": "LIVES",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "DRIVE",
-          "word": "DRIVE",
-          "formula": "D + R + V",
-          "tier": 4,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 627,
-          "familyRoot": "DRIVE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -41003,7 +41267,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 1946,
-          "familyRoot": "DRIVE",
+          "familyRoot": "DROVE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -42700,18 +42964,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "MOVEMENT",
-          "word": "MOVEMENT",
-          "formula": "M + V + M + N + T",
-          "tier": 4,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 2332,
-          "familyRoot": "MOVEMENT",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
           "id": "SERVICES",
           "word": "SERVICES",
           "formula": "S + R + V + C + S",
@@ -43034,18 +43286,6 @@
           "familyRoot": "OVERNIGHT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "GOVERNMENT",
-          "word": "GOVERNMENT",
-          "formula": "G + V + R + N + M + N + T",
-          "tier": 4,
-          "tokenCount": 7,
-          "disjoined": false,
-          "frequencyRank": 81,
-          "familyRoot": "GOVERNMENT",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
         }
       ]
     },
@@ -43079,6 +43319,18 @@
           "familyRoot": "YEAR",
           "verified": false,
           "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "YESTERDAY",
+          "word": "YESTERDAY",
+          "formula": "Y + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 122,
+          "familyRoot": "YESTERDAY",
+          "verified": true,
+          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "THEY",
@@ -43124,7 +43376,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 159,
-          "familyRoot": "YES",
+          "familyRoot": "YESTERDAY",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -43701,18 +43953,6 @@
           "disjoined": false,
           "frequencyRank": 287,
           "familyRoot": "STAY",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "TODAY",
-          "word": "TODAY",
-          "formula": "T + D + Y",
-          "tier": 4,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 298,
-          "familyRoot": "TODAY",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -44684,7 +44924,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 2688,
-          "familyRoot": "TODAY",
+          "familyRoot": "TEDDY",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -45393,18 +45633,6 @@
           "disjoined": false,
           "frequencyRank": 853,
           "familyRoot": "ENJOY",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "QUICKLY",
-          "word": "QUICKLY",
-          "formula": "Q + C + L + Y",
-          "tier": 4,
-          "tokenCount": 4,
-          "disjoined": false,
-          "frequencyRank": 872,
-          "familyRoot": "QUICKLY",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -46849,18 +47077,6 @@
           "source": "Auto-composed (Teeline rules)"
         },
         {
-          "id": "COMPANY",
-          "word": "COMPANY",
-          "formula": "C + M + P + N + Y",
-          "tier": 4,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 610,
-          "familyRoot": "COMPANY",
-          "verified": false,
-          "source": "Auto-composed (Teeline rules)"
-        },
-        {
           "id": "SYSTEM",
           "word": "SYSTEM",
           "formula": "S + Y + S + T + M",
@@ -47097,18 +47313,6 @@
           "disjoined": false,
           "frequencyRank": 1322,
           "familyRoot": "FLYING",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "CLEARLY",
-          "word": "CLEARLY",
-          "formula": "C + L + R + L + Y",
-          "tier": 4,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 1325,
-          "familyRoot": "CLEARLY",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -47865,18 +48069,6 @@
           "disjoined": true,
           "frequencyRank": 3495,
           "familyRoot": "SHORTLY",
-          "verified": true,
-          "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "PAYMENT",
-          "word": "PAYMENT",
-          "formula": "P + Y + M + N + T",
-          "tier": 4,
-          "tokenCount": 5,
-          "disjoined": false,
-          "frequencyRank": 3508,
-          "familyRoot": "PAYMENT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -49064,6 +49256,19 @@
       ]
     },
     {
+      "equivKey": "on:W+TD",
+      "words": [
+        "WOULD",
+        "WAIT",
+        "WEIGHT",
+        "WET",
+        "WOOD",
+        "WIDE",
+        "WEED",
+        "WADE"
+      ]
+    },
+    {
       "equivKey": "through:G+TD",
       "words": [
         "GET",
@@ -49198,15 +49403,27 @@
       ]
     },
     {
-      "equivKey": "on:W+TD",
+      "equivKey": "on:SH+TD",
       "words": [
-        "WAIT",
-        "WEIGHT",
-        "WET",
-        "WOOD",
-        "WIDE",
-        "WEED",
-        "WADE"
+        "SHOULD",
+        "SHUT",
+        "SHOT",
+        "SHOOT",
+        "SHOUT",
+        "SHED",
+        "SHEET"
+      ]
+    },
+    {
+      "equivKey": "on:W+R",
+      "words": [
+        "WE-ARE",
+        "WERE",
+        "WAR",
+        "WEAR",
+        "WIRE",
+        "WORE",
+        "WARRIOR"
       ]
     },
     {
@@ -49240,6 +49457,17 @@
         "BRIAN",
         "BARN",
         "BARON"
+      ]
+    },
+    {
+      "equivKey": "on:B+S",
+      "words": [
+        "BUSINESS",
+        "BOSS",
+        "BUS",
+        "BASE",
+        "BABIES",
+        "BASIS"
       ]
     },
     {
@@ -49284,6 +49512,17 @@
         "CASES",
         "COUGHS",
         "CAUSES"
+      ]
+    },
+    {
+      "equivKey": "on:C+TD",
+      "words": [
+        "COULD",
+        "CUT",
+        "CAUGHT",
+        "CUTE",
+        "CODE",
+        "COAT"
       ]
     },
     {
@@ -49430,25 +49669,14 @@
       ]
     },
     {
-      "equivKey": "on:SH+TD",
+      "equivKey": "through:G+N",
       "words": [
-        "SHUT",
-        "SHOT",
-        "SHOOT",
-        "SHOUT",
-        "SHED",
-        "SHEET"
-      ]
-    },
-    {
-      "equivKey": "on:W+R",
-      "words": [
-        "WERE",
-        "WAR",
-        "WEAR",
-        "WIRE",
-        "WORE",
-        "WARRIOR"
+        "GENERAL",
+        "GONE",
+        "GUN",
+        "GAIN",
+        "GENE",
+        "GINA"
       ]
     },
     {
@@ -49474,6 +49702,16 @@
       ]
     },
     {
+      "equivKey": "above:T+M",
+      "words": [
+        "TOMORROW",
+        "TIME",
+        "TEAM",
+        "TOM",
+        "TIM"
+      ]
+    },
+    {
       "equivKey": "on:A+N",
       "words": [
         "AN",
@@ -49494,16 +49732,6 @@
       ]
     },
     {
-      "equivKey": "on:B+S",
-      "words": [
-        "BOSS",
-        "BUS",
-        "BASE",
-        "BABIES",
-        "BASIS"
-      ]
-    },
-    {
       "equivKey": "on:B+S+TD",
       "words": [
         "BEST",
@@ -49511,6 +49739,16 @@
         "BEAST",
         "BUST",
         "BESIDE"
+      ]
+    },
+    {
+      "equivKey": "on:B+TH",
+      "words": [
+        "BY-THE",
+        "BOTH",
+        "BATH",
+        "BETH",
+        "BOOTH"
       ]
     },
     {
@@ -49524,13 +49762,13 @@
       ]
     },
     {
-      "equivKey": "on:C+TD",
+      "equivKey": "on:C+N",
       "words": [
-        "CUT",
-        "CAUGHT",
-        "CUTE",
-        "CODE",
-        "COAT"
+        "COUNCIL",
+        "CAN",
+        "COIN",
+        "CON",
+        "COCAINE"
       ]
     },
     {
@@ -49571,6 +49809,16 @@
         "FARM",
         "FIRM",
         "FRAME"
+      ]
+    },
+    {
+      "equivKey": "on:H+S",
+      "words": [
+        "HE-IS",
+        "HIS",
+        "HAS",
+        "HOUSE",
+        "HOUSES"
       ]
     },
     {
@@ -49624,6 +49872,16 @@
       ]
     },
     {
+      "equivKey": "on:S+C",
+      "words": [
+        "SCHOOL",
+        "SICK",
+        "SEC",
+        "SAUCE",
+        "SACK"
+      ]
+    },
+    {
       "equivKey": "on:S+N+G",
       "words": [
         "SEEING",
@@ -49651,16 +49909,6 @@
         "STOLE",
         "SETTLE",
         "STEEL"
-      ]
-    },
-    {
-      "equivKey": "on:S+TD+N",
-      "words": [
-        "STATION",
-        "SITUATION",
-        "STONE",
-        "SUDDEN",
-        "STAN"
       ]
     },
     {
@@ -49704,16 +49952,6 @@
       ]
     },
     {
-      "equivKey": "through:G+N",
-      "words": [
-        "GONE",
-        "GUN",
-        "GAIN",
-        "GENE",
-        "GINA"
-      ]
-    },
-    {
       "equivKey": "through:P+L+TD",
       "words": [
         "PULLED",
@@ -49744,15 +49982,6 @@
       ]
     },
     {
-      "equivKey": "above:T+M",
-      "words": [
-        "TIME",
-        "TEAM",
-        "TOM",
-        "TIM"
-      ]
-    },
-    {
       "equivKey": "above:T+N",
       "words": [
         "TEN",
@@ -49777,6 +50006,15 @@
         "TEARS",
         "TIRES",
         "TRIES"
+      ]
+    },
+    {
+      "equivKey": "above:T+S",
+      "words": [
+        "IT-IS",
+        "TOES",
+        "TISSUE",
+        "TOSS"
       ]
     },
     {
@@ -49843,48 +50081,12 @@
       ]
     },
     {
-      "equivKey": "on:B+TH",
-      "words": [
-        "BOTH",
-        "BATH",
-        "BETH",
-        "BOOTH"
-      ]
-    },
-    {
       "equivKey": "on:C+K",
       "words": [
         "COOK",
         "CAKE",
         "COKE",
         "COOKIE"
-      ]
-    },
-    {
-      "equivKey": "on:C+L+R",
-      "words": [
-        "CLEAR",
-        "COLOUR",
-        "CLAIRE",
-        "CLARA"
-      ]
-    },
-    {
-      "equivKey": "on:C+L+TD",
-      "words": [
-        "COULD",
-        "CALLED",
-        "COLD",
-        "CLOUD"
-      ]
-    },
-    {
-      "equivKey": "on:C+N",
-      "words": [
-        "CAN",
-        "COIN",
-        "CON",
-        "COCAINE"
       ]
     },
     {
@@ -49960,12 +50162,12 @@
       ]
     },
     {
-      "equivKey": "on:H+S",
+      "equivKey": "on:F+TH",
       "words": [
-        "HIS",
-        "HAS",
-        "HOUSE",
-        "HOUSES"
+        "FOR-THE",
+        "FROM-THE",
+        "FAITH",
+        "FIFTH"
       ]
     },
     {
@@ -50068,21 +50270,21 @@
       ]
     },
     {
+      "equivKey": "on:R+M",
+      "words": [
+        "REMEMBER",
+        "ROOM",
+        "ROME",
+        "RAM"
+      ]
+    },
+    {
       "equivKey": "on:R+P+TD",
       "words": [
         "REPEAT",
         "RAPED",
         "RIPPED",
         "WRAPPED"
-      ]
-    },
-    {
-      "equivKey": "on:S+C",
-      "words": [
-        "SICK",
-        "SEC",
-        "SAUCE",
-        "SACK"
       ]
     },
     {
@@ -50131,12 +50333,12 @@
       ]
     },
     {
-      "equivKey": "on:S+TD+R+N+G",
+      "equivKey": "on:S+TD+N",
       "words": [
-        "STRONG",
-        "STRANGE",
-        "STARING",
-        "STRING"
+        "SITUATION",
+        "STONE",
+        "SUDDEN",
+        "STAN"
       ]
     },
     {
@@ -50173,15 +50375,6 @@
         "WAKE",
         "WEAK",
         "WOKE"
-      ]
-    },
-    {
-      "equivKey": "on:W+L+TD",
-      "words": [
-        "WOULD",
-        "WILD",
-        "WALLET",
-        "WALT"
       ]
     },
     {
@@ -50266,6 +50459,15 @@
       ]
     },
     {
+      "equivKey": "through:P+S",
+      "words": [
+        "POSSIBLE",
+        "PASS",
+        "PASSES",
+        "POPS"
+      ]
+    },
+    {
       "equivKey": "above:T+N+S",
       "words": [
         "TENSE",
@@ -50298,27 +50500,11 @@
       ]
     },
     {
-      "equivKey": "above:T+R+N",
-      "words": [
-        "TURN",
-        "TRAIN",
-        "TORN"
-      ]
-    },
-    {
       "equivKey": "above:T+R+Y",
       "words": [
         "TRY",
         "TERRY",
         "TROY"
-      ]
-    },
-    {
-      "equivKey": "above:T+S",
-      "words": [
-        "TOES",
-        "TISSUE",
-        "TOSS"
       ]
     },
     {
@@ -50359,6 +50545,14 @@
         "ARE",
         "AIR",
         "AREA"
+      ]
+    },
+    {
+      "equivKey": "on:B+C",
+      "words": [
+        "BECAUSE",
+        "BACK",
+        "BUCK"
       ]
     },
     {
@@ -50410,6 +50604,14 @@
       ]
     },
     {
+      "equivKey": "on:B+TD+N",
+      "words": [
+        "BETWEEN",
+        "BUTTON",
+        "BEATEN"
+      ]
+    },
+    {
       "equivKey": "on:B+TD+R",
       "words": [
         "BETTER",
@@ -50426,11 +50628,27 @@
       ]
     },
     {
+      "equivKey": "on:C+L+R",
+      "words": [
+        "COLOUR",
+        "CLAIRE",
+        "CLARA"
+      ]
+    },
+    {
       "equivKey": "on:C+L+S+TD",
       "words": [
         "CLOSED",
         "CLOSET",
         "CLOSEST"
+      ]
+    },
+    {
+      "equivKey": "on:C+L+TD",
+      "words": [
+        "CALLED",
+        "COLD",
+        "CLOUD"
       ]
     },
     {
@@ -50575,14 +50793,6 @@
         "PHOTOS",
         "FITS",
         "FIGHTS"
-      ]
-    },
-    {
-      "equivKey": "on:F+TH",
-      "words": [
-        "FROM-THE",
-        "FAITH",
-        "FIFTH"
       ]
     },
     {
@@ -50786,6 +50996,14 @@
       ]
     },
     {
+      "equivKey": "on:O+F",
+      "words": [
+        "OFFICE",
+        "OF",
+        "OFF"
+      ]
+    },
+    {
       "equivKey": "on:O+TD",
       "words": [
         "OUT",
@@ -50823,14 +51041,6 @@
         "REALLY",
         "RILEY",
         "RELY"
-      ]
-    },
-    {
-      "equivKey": "on:R+M",
-      "words": [
-        "ROOM",
-        "ROME",
-        "RAM"
       ]
     },
     {
@@ -50922,11 +51132,11 @@
       ]
     },
     {
-      "equivKey": "on:S+TD+R+/+T",
+      "equivKey": "on:S+TD+R+N+G",
       "words": [
-        "START",
-        "STREET",
-        "STRAIGHT"
+        "STRANGE",
+        "STARING",
+        "STRING"
       ]
     },
     {
@@ -50970,6 +51180,14 @@
       ]
     },
     {
+      "equivKey": "on:W+L+TD",
+      "words": [
+        "WILD",
+        "WALLET",
+        "WALT"
+      ]
+    },
+    {
       "equivKey": "on:W+N",
       "words": [
         "WON",
@@ -50986,19 +51204,19 @@
       ]
     },
     {
+      "equivKey": "on:W+TH",
+      "words": [
+        "WITHOUT",
+        "WITH-THE",
+        "WITH"
+      ]
+    },
+    {
       "equivKey": "on:WH+L",
       "words": [
         "WHOLE",
         "WHILE",
         "WHEEL"
-      ]
-    },
-    {
-      "equivKey": "through:G+L+S",
-      "words": [
-        "GLASS",
-        "GLASSES",
-        "GIGGLES"
       ]
     },
     {
@@ -51023,6 +51241,14 @@
         "GEORGE",
         "GARAGE",
         "GREG"
+      ]
+    },
+    {
+      "equivKey": "through:G+V",
+      "words": [
+        "GOVERNMENT",
+        "GIVE",
+        "GAVE"
       ]
     },
     {
@@ -51066,22 +51292,6 @@
       ]
     },
     {
-      "equivKey": "through:P+L+C",
-      "words": [
-        "PLACE",
-        "POLICE",
-        "PALACE"
-      ]
-    },
-    {
-      "equivKey": "through:P+L+N",
-      "words": [
-        "PLAN",
-        "PLANE",
-        "PLAIN"
-      ]
-    },
-    {
       "equivKey": "through:P+L+N+TD",
       "words": [
         "PLANET",
@@ -51114,14 +51324,6 @@
       ]
     },
     {
-      "equivKey": "through:P+S",
-      "words": [
-        "PASS",
-        "PASSES",
-        "POPS"
-      ]
-    },
-    {
       "equivKey": "through:P+S+N",
       "words": [
         "POISON",
@@ -51146,6 +51348,13 @@
       ]
     },
     {
+      "equivKey": "above:T+B",
+      "words": [
+        "TO-BE",
+        "TUBE"
+      ]
+    },
+    {
       "equivKey": "above:T+CH",
       "words": [
         "TOUCH",
@@ -51157,6 +51366,13 @@
       "words": [
         "TEACHING",
         "TOUCHING"
+      ]
+    },
+    {
+      "equivKey": "above:T+G",
+      "words": [
+        "TOGETHER",
+        "TAG"
       ]
     },
     {
@@ -51237,6 +51453,13 @@
       ]
     },
     {
+      "equivKey": "above:T+R+N",
+      "words": [
+        "TURN",
+        "TORN"
+      ]
+    },
+    {
       "equivKey": "above:T+R+N+G",
       "words": [
         "TRAINING",
@@ -51272,17 +51495,17 @@
       ]
     },
     {
-      "equivKey": "above:T+TD+Y",
-      "words": [
-        "TODAY",
-        "TEDDY"
-      ]
-    },
-    {
       "equivKey": "above:T+TH",
       "words": [
         "TEETH",
         "TOOTH"
+      ]
+    },
+    {
+      "equivKey": "above:T+V",
+      "words": [
+        "TO-HAVE",
+        "TV"
       ]
     },
     {
@@ -51314,10 +51537,10 @@
       ]
     },
     {
-      "equivKey": "on:A+C+N+TD",
+      "equivKey": "on:A+C",
       "words": [
         "ACCOUNT",
-        "ACCENT"
+        "ACE"
       ]
     },
     {
@@ -51384,13 +51607,6 @@
       ]
     },
     {
-      "equivKey": "on:B+C",
-      "words": [
-        "BACK",
-        "BUCK"
-      ]
-    },
-    {
       "equivKey": "on:B+C+M",
       "words": [
         "BECOME",
@@ -51398,10 +51614,10 @@
       ]
     },
     {
-      "equivKey": "on:B+C+S",
+      "equivKey": "on:B+F",
       "words": [
-        "BECAUSE",
-        "BUCKS"
+        "BEFORE",
+        "BEEF"
       ]
     },
     {
@@ -51451,13 +51667,6 @@
       "words": [
         "BLAST",
         "BLESSED"
-      ]
-    },
-    {
-      "equivKey": "on:B+L+TD+N+G",
-      "words": [
-        "BUILDING",
-        "BLEEDING"
       ]
     },
     {
@@ -51559,13 +51768,6 @@
       ]
     },
     {
-      "equivKey": "on:B+TD+N",
-      "words": [
-        "BUTTON",
-        "BEATEN"
-      ]
-    },
-    {
       "equivKey": "on:B+TD+R+Y",
       "words": [
         "BATTERY",
@@ -51577,6 +51779,13 @@
       "words": [
         "BUZZ",
         "BOOZE"
+      ]
+    },
+    {
+      "equivKey": "on:C+B",
+      "words": [
+        "CLUB",
+        "CAB"
       ]
     },
     {
@@ -51608,13 +51817,6 @@
       ]
     },
     {
-      "equivKey": "on:C+L+N+G",
-      "words": [
-        "CALLING",
-        "CLEANING"
-      ]
-    },
-    {
       "equivKey": "on:C+L+N+TD",
       "words": [
         "CLIENT",
@@ -51636,13 +51838,6 @@
       ]
     },
     {
-      "equivKey": "on:C+N+C+L",
-      "words": [
-        "COUNCIL",
-        "CANCEL"
-      ]
-    },
-    {
       "equivKey": "on:C+N+TD+C+TD",
       "words": [
         "CONTACT",
@@ -51654,13 +51849,6 @@
       "words": [
         "CENTRE",
         "COUNTER"
-      ]
-    },
-    {
-      "equivKey": "on:C+N+TD+R+L",
-      "words": [
-        "CONTROL",
-        "CENTRAL"
       ]
     },
     {
@@ -51696,13 +51884,6 @@
       "words": [
         "COURAGE",
         "CRAIG"
-      ]
-    },
-    {
-      "equivKey": "on:C+R+M",
-      "words": [
-        "CRIME",
-        "CREAM"
       ]
     },
     {
@@ -51790,6 +51971,13 @@
       ]
     },
     {
+      "equivKey": "on:D+F",
+      "words": [
+        "DIFFERENT",
+        "DEAF"
+      ]
+    },
+    {
       "equivKey": "on:D+L+R",
       "words": [
         "DOLLAR",
@@ -51843,13 +52031,6 @@
       "words": [
         "DRESS",
         "DOORS"
-      ]
-    },
-    {
-      "equivKey": "on:D+R+V",
-      "words": [
-        "DRIVE",
-        "DROVE"
       ]
     },
     {
@@ -52014,13 +52195,6 @@
       ]
     },
     {
-      "equivKey": "on:F+L+R",
-      "words": [
-        "FLOOR",
-        "FAILURE"
-      ]
-    },
-    {
       "equivKey": "on:F+L+Y",
       "words": [
         "FLY",
@@ -52053,13 +52227,6 @@
       "words": [
         "FORMER",
         "FARMER"
-      ]
-    },
-    {
-      "equivKey": "on:F+R+N+TD",
-      "words": [
-        "FRIEND",
-        "FRONT"
       ]
     },
     {
@@ -52392,6 +52559,13 @@
       ]
     },
     {
+      "equivKey": "on:M+P",
+      "words": [
+        "IMPORTANT",
+        "MAP"
+      ]
+    },
+    {
       "equivKey": "on:M+R+/+D+R",
       "words": [
         "MURDER",
@@ -52539,13 +52713,6 @@
       ]
     },
     {
-      "equivKey": "on:O+F",
-      "words": [
-        "OF",
-        "OFF"
-      ]
-    },
-    {
       "equivKey": "on:O+N",
       "words": [
         "ON",
@@ -52571,13 +52738,6 @@
       "words": [
         "OWE",
         "OW"
-      ]
-    },
-    {
-      "equivKey": "on:R+/+D+N+G",
-      "words": [
-        "READING",
-        "RIDING"
       ]
     },
     {
@@ -52994,13 +53154,6 @@
       ]
     },
     {
-      "equivKey": "on:SH+L+TD",
-      "words": [
-        "SHOULD",
-        "SHIELD"
-      ]
-    },
-    {
       "equivKey": "on:SH+L+TD+R",
       "words": [
         "SHOULDER",
@@ -53267,6 +53420,20 @@
       ]
     },
     {
+      "equivKey": "on:Y+S",
+      "words": [
+        "YESTERDAY",
+        "YES"
+      ]
+    },
+    {
+      "equivKey": "through:G+L+S",
+      "words": [
+        "GLASSES",
+        "GIGGLES"
+      ]
+    },
+    {
       "equivKey": "through:G+N+G",
       "words": [
         "GOING",
@@ -53330,13 +53497,6 @@
       ]
     },
     {
-      "equivKey": "through:G+V",
-      "words": [
-        "GIVE",
-        "GAVE"
-      ]
-    },
-    {
       "equivKey": "through:G+Y",
       "words": [
         "GUY",
@@ -53372,6 +53532,13 @@
       ]
     },
     {
+      "equivKey": "through:P+B",
+      "words": [
+        "PUBLIC",
+        "PUB"
+      ]
+    },
+    {
       "equivKey": "through:P+C+N+G",
       "words": [
         "PICKING",
@@ -53390,6 +53557,20 @@
       "words": [
         "PIGS",
         "PAGES"
+      ]
+    },
+    {
+      "equivKey": "through:P+L+C",
+      "words": [
+        "POLICE",
+        "PALACE"
+      ]
+    },
+    {
+      "equivKey": "through:P+L+N",
+      "words": [
+        "PLANE",
+        "PLAIN"
       ]
     },
     {
@@ -53446,13 +53627,6 @@
       "words": [
         "PARTS",
         "PARTIES"
-      ]
-    },
-    {
-      "equivKey": "through:P+R+C",
-      "words": [
-        "PRICE",
-        "PRICK"
       ]
     },
     {

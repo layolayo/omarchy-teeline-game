@@ -141,4 +141,33 @@ test('Multi-word writing escalates strictly: 2-word pairs -> 3-word clauses -> f
   assert.ok(withSentences.some(p => p.kind === 'sentence'));
 });
 
+// 5) NCTJ Special Outlines (#14), Affixes (#13), & Core Blends (#17)
+test('NCTJ Special Outlines & Word Groupings override longhand skeletons and grade cleanly (#14)', () => {
+  assert.deepEqual(OUTLINES.PUBLIC.tokens, ['P', 'B']);
+  assert.equal(OUTLINES.PUBLIC.verified, true);
+  assert.deepEqual(OUTLINES.GENERAL.tokens, ['G', 'N']);
+  assert.deepEqual(OUTLINES['TO-BE'].tokens, ['T', 'B']);
+  assert.equal(gradeAttempt(OUTLINES.PUBLIC.strokes, OUTLINES.PUBLIC).passed, true);
+  assert.equal(gradeAttempt(OUTLINES['TO-BE'].strokes, OUTLINES['TO-BE']).passed, true);
+});
+
+test('Teeline suffixes & prefixes (-ING, -TION, -MENT, -LY, CON-) synthesise and grade cleanly (#13)', () => {
+  assert.equal(OUTLINES.WORKING.strokes.length, 2);
+  assert.equal(OUTLINES.NATION.strokes.length, 2);
+  assert.equal(OUTLINES.CONTROL.strokes.length, 2);
+  assert.equal(OUTLINES.PAYMENT.strokes.length, 1);
+  assert.equal(gradeAttempt(OUTLINES.WORKING.strokes, OUTLINES.WORKING).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.NATION.strokes, OUTLINES.NATION).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.CONTROL.strokes, OUTLINES.CONTROL).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.PAYMENT.strokes, OUTLINES.PAYMENT).passed, true);
+});
+
+test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL, GR, GL) render & grade (#17)', () => {
+  for (const w of ['PRICE', 'PLAN', 'TRAIN', 'DRIVE', 'STREET', 'CRIME', 'CLEAR', 'BRIEF', 'FRONT', 'FLOOR', 'GROUP', 'GLASS']) {
+    const o = OUTLINES[w];
+    assert.ok(o && o.verified && o.featureTag === 'blend', `Expected verified blend for ${w}`);
+    assert.equal(gradeAttempt(o.strokes, o).passed, true, `Expected clean grade for blend ${w}`);
+  }
+});
+
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

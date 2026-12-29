@@ -792,14 +792,76 @@ const HAND_WORD_SPECS = [
 ];
 
 // =============================================================================
-// AUTHENTIC UK TEELINE WORD COMPOSER (Joins base Teeline letters head-to-tail
-// following Harry Butler's continuous-join, T-position, descender & disjoined R-T/R-D rules!)
+// =============================================================================
+// AUTHENTIC UK TEELINE CORE BLENDS (#17) & AFFIXES (#13)
+// =============================================================================
+const TEELINE_BLENDS = {
+  PR:  { reqs: ['P', 'R'], strokes: [smoothPath([[0.0, 0.92], [0.0, -0.58], [0.18, -0.45], [0.78, 0.65]], 34)] },
+  PL:  { reqs: ['P', 'L'], strokes: [smoothPath([[0.0, 0.98], [-0.08, 0.10], [-0.22, -0.62], [0.18, -0.82], [0.68, -0.52]], 34)] },
+  TR:  { reqs: ['T', 'R'], strokes: [smoothPath([[-0.55, 1.15], [0.15, 1.15], [0.22, 0.95], [0.85, 1.72]], 34)] },
+  DR:  { reqs: ['D', 'R'], strokes: [smoothPath([[-0.55, 0.04], [0.15, 0.04], [0.25, 0.12], [0.85, 1.25]], 34)] },
+  ST:  { reqs: ['S', 'T'], strokes: [joinPaths(circlePath(-0.35, 1.18, 0.22, 0.22, Math.PI, Math.PI * 2, 20), polyPath([[-0.15, 1.22], [0.68, 1.22]], 18))] },
+  STR: { reqs: ['S', 'T', 'R'], strokes: [joinPaths(circlePath(-0.48, 1.05, 0.20, 0.20, Math.PI, Math.PI * 2, 18), smoothPath([[-0.28, 1.10], [0.22, 1.10], [0.82, 1.76]], 24))] },
+  CR:  { reqs: ['C', 'R'], strokes: [smoothPath([[0.20, 0.72], [-0.24, 0.56], [-0.24, 0.14], [0.22, 0.10], [0.82, 1.15]], 34)] },
+  CL:  { reqs: ['C', 'L'], strokes: [smoothPath([[0.24, 1.48], [-0.20, 1.32], [-0.34, 0.72], [-0.14, 0.06], [0.46, 0.22]], 34)] },
+  BR:  { reqs: ['B', 'R'], strokes: [smoothPath([[0.18, 1.56], [-0.24, 0.85], [-0.14, 0.06], [0.36, 0.22], [0.86, 1.28]], 34)] },
+  BL:  { reqs: ['B', 'L'], strokes: [smoothPath([[0.22, 1.62], [-0.28, 0.86], [-0.26, 0.08], [0.26, 0.06], [0.58, 0.34]], 34)] },
+  FR:  { reqs: ['F', 'R'], strokes: [smoothPath([[-0.28, 0.04], [0.18, 1.38], [-0.14, 1.44], [-0.22, 0.24], [0.48, 1.28]], 36)] },
+  FL:  { reqs: ['F', 'L'], strokes: [smoothPath([[-0.26, 0.04], [0.22, 1.46], [-0.18, 1.48], [-0.32, 0.22], [0.38, 0.18]], 36)] },
+  GR:  { reqs: ['G', 'R'], strokes: [smoothPath([[-0.28, 0.48], [0.26, 0.66], [0.18, -0.35], [0.84, 0.86]], 34)] },
+  GL:  { reqs: ['G', 'L'], strokes: [smoothPath([[-0.28, 0.52], [0.26, 0.64], [-0.18, -0.68], [0.42, -0.42]], 34)] },
+};
+
+const TEELINE_AFFIXES = {
+  '-ING':  { kind: 'suffix', disjoin: true,  reqs: [],         strokes: [polyPath([[0.0, 0.0], [0.24, 0.36]], 12)] },
+  '-TION': { kind: 'suffix', disjoin: true,  reqs: ['SH'],     strokes: [smoothPath([[0.18, 0.52], [-0.10, 0.42], [0.14, 0.20], [-0.14, 0.04]], 20)] },
+  '-MENT': { kind: 'suffix', disjoin: false, reqs: ['M', 'N'], strokes: [smoothPath([[-0.42, 0.02], [-0.10, 0.38], [0.20, 0.02], [0.36, 0.42], [0.44, 0.0]], 26)] },
+  '-LY':   { kind: 'suffix', disjoin: true,  reqs: ['L'],      strokes: [smoothPath([[0.18, 0.85], [-0.14, 0.36], [0.28, 0.08]], 20)] },
+  'CON-':  { kind: 'prefix', disjoin: true,  reqs: ['C'],      strokes: [smoothPath([[0.20, 0.42], [-0.12, 0.24], [0.18, 0.04]], 18)] },
+};
+
+function expandTokenReqs(tokens) {
+  const out = [];
+  for (const tok of tokens) {
+    if (tok === '/') continue;
+    if (TEELINE_BLENDS[tok]) out.push(...TEELINE_BLENDS[tok].reqs);
+    else if (TEELINE_AFFIXES[tok]) out.push(...TEELINE_AFFIXES[tok].reqs);
+    else out.push(tok);
+  }
+  return [...new Set(out)];
+}
+
+function getStrokeForToken(tok, signById) {
+  if (TEELINE_BLENDS[tok]) return TEELINE_BLENDS[tok].strokes[0];
+  if (TEELINE_AFFIXES[tok]) return TEELINE_AFFIXES[tok].strokes[0];
+  return (signById ? signById[tok] : OUTLINES[tok]).strokes[0];
+}
+
+// =============================================================================
+// AUTHENTIC UK TEELINE WORD COMPOSER (Joins base Teeline letters, blends & affixes
+// following Harry Butler's continuous-join, T-position, descender & disjoined rules!)
 // =============================================================================
 function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
+  // Split into continuous stroke groups on '/' or disjoined affixes ('CON-', '-ING', '-TION', '-LY')
   const groups = [[]];
+  const groupModes = ['main'];
   for (const tok of tokens) {
-    if (tok === '/') groups.push([]);
-    else groups[groups.length - 1].push(tok);
+    if (tok === '/') {
+      groups.push([]);
+      groupModes.push('disjoin_td');
+    } else if (TEELINE_AFFIXES[tok]?.disjoin) {
+      if (TEELINE_AFFIXES[tok].kind === 'prefix') {
+        groups[groups.length - 1].push(tok);
+        groupModes[groupModes.length - 1] = 'prefix';
+        groups.push([]);
+        groupModes.push('main_after_prefix');
+      } else {
+        groups.push([tok]);
+        groupModes.push('suffix');
+      }
+    } else {
+      groups[groups.length - 1].push(tok);
+    }
   }
   const rawStrokes = [];
   let prevEnd = [0, 0];
@@ -808,16 +870,27 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
   for (let gi = 0; gi < groups.length; gi++) {
     const grp = groups[gi];
     if (grp.length === 0) continue;
+    const mode = groupModes[gi];
     let cx = 0, cy = 0;
     if (gi > 0) {
-      // Disjoined second stroke (e.g. Butler's T high or D low after R!)
-      cx = prevEnd[0] + 0.16;
-      cy = grp[0] === 'T' ? Math.max(prevEnd[1], prevMaxY * 0.92) : (prevMinY + (prevMaxY - prevMinY) * 0.30);
+      if (mode === 'main_after_prefix') {
+        cx = prevEnd[0] + 0.14;
+        cy = 0.0;
+      } else if (mode === 'suffix') {
+        cx = prevEnd[0] + 0.18;
+        cy = grp[0] === '-ING' ? Math.max(0.05, prevEnd[1] - 0.10) : (prevMinY + (prevMaxY - prevMinY) * 0.25);
+      } else {
+        // Disjoined second stroke (e.g. Butler's T high or D low after R!)
+        cx = prevEnd[0] + 0.16;
+        cy = grp[0] === 'T' ? Math.max(prevEnd[1], prevMaxY * 0.92) : (prevMinY + (prevMaxY - prevMinY) * 0.30);
+      }
+    } else if (mode === 'prefix') {
+      cy = 1.15;
     }
     const pts = [];
-    const letterScale = grp.length >= 4 ? 0.62 : grp.length === 3 ? 0.72 : 0.84;
+    const letterScale = mode === 'prefix' || mode === 'suffix' ? 0.72 : (grp.length >= 4 ? 0.62 : grp.length === 3 ? 0.72 : 0.84);
     for (const tok of grp) {
-      const base = (signById ? signById[tok] : OUTLINES[tok]).strokes[0];
+      const base = getStrokeForToken(tok, signById);
       const sampled = resamplePolyline(base, 14);
       const sx0 = sampled[0][0] * letterScale, sy0 = sampled[0][1] * letterScale;
       for (let i = 0; i < sampled.length; i++) {
@@ -827,7 +900,7 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
       const last = pts[pts.length - 1];
       cx = last[0]; cy = last[1];
     }
-    rawStrokes.push(resamplePolyline(pts, Math.min(54, Math.max(20, grp.length * 14))));
+    rawStrokes.push(resamplePolyline(pts, Math.min(54, Math.max(16, grp.length * 14))));
     prevEnd = pts[pts.length - 1];
     for (const [, y] of pts) { if (y > prevMaxY) prevMaxY = y; if (y < prevMinY) prevMinY = y; }
   }
@@ -860,6 +933,100 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
 
   return rawStrokes.map(st => st.map(([x, y]) => [(x - cxMid) * scale, y * scale + yShift]));
 }
+
+// Verified NCTJ Special Outlines (#14), Word Groupings (#14), Affix Words (#13), & Core Blends (#17)
+// Registered right after HAND_WORD_SPECS so authentic NCTJ short-forms & blends override longhand lexicon entries!
+const NCTJ_ADVANCED_SPECS = [
+  // --- NCTJ High-Frequency Special Outlines (#14) ---
+  ['PUBLIC',     ['P', 'B'],      'through', 'NCTJ Special Outline: P + B',            'special',  'teeline.online / Teeline Gold'],
+  ['GENERAL',    ['G', 'N'],      'through', 'NCTJ Special Outline: G + N',            'special',  'teeline.online / Teeline Gold'],
+  ['ACCOUNT',    ['A', 'C'],      'on',      'NCTJ Special Outline: A + C',            'special',  'teeline.online / Teeline Gold'],
+  ['COMPANY',    ['C', 'O'],      'on',      'NCTJ Special Outline: C + O',            'special',  'teeline.online / Teeline Gold'],
+  ['BUSINESS',   ['B', 'S'],      'on',      'NCTJ Special Outline: B + S',            'special',  'teeline.online / Teeline Gold'],
+  ['CLUB',       ['C', 'B'],      'on',      'NCTJ Special Outline: C + B',            'special',  'teeline.online / Teeline Gold'],
+  ['ABOUT',      ['A', 'B', 'T'], 'on',      'NCTJ Special Outline: A + B + T',        'special',  'teeline.online / Teeline Gold'],
+  ['BEFORE',     ['B', 'F'],      'on',      'NCTJ Special Outline: B + F',            'special',  'Teeline Gold / LLTT'],
+  ['BECAUSE',    ['B', 'C'],      'on',      'NCTJ Special Outline: B + C',            'special',  'teeline.online / Teeline Gold'],
+  ['SHOULD',     ['SH', 'D'],     'on',      'NCTJ Special Outline: SH + D',           'special',  'Teeline Gold / LLTT'],
+  ['WOULD',      ['W', 'D'],      'on',      'NCTJ Special Outline: W + D',            'special',  'Teeline Gold / LLTT'],
+  ['COULD',      ['C', 'D'],      'on',      'NCTJ Special Outline: C + D',            'special',  'teeline.online / Teeline Gold'],
+  ['BETWEEN',    ['B', 'T', 'N'], 'on',      'NCTJ Special Outline: B + T + N',        'special',  'Teeline Gold / LLTT'],
+  ['DIFFERENT',  ['D', 'F'],      'on',      'NCTJ Special Outline: D + F',            'special',  'Teeline Gold / LLTT'],
+  ['IMPORTANT',  ['M', 'P'],      'on',      'NCTJ Special Outline: M + P',            'special',  'Teeline Gold / LLTT'],
+  ['GOVERNMENT', ['G', 'V'],      'through', 'NCTJ Special Outline: G + V',            'special',  'Teeline Gold / LLTT'],
+  ['MEMBER',     ['M', 'M'],      'on',      'NCTJ Special Outline: M + M',            'special',  'teeline.online / Teeline Gold'],
+  ['COUNCIL',    ['C', 'N'],      'on',      'NCTJ Special Outline: C + N',            'special',  'teeline.online / Teeline Gold'],
+  ['NUMBER',     ['N', 'B'],      'on',      'NCTJ Special Outline: N + B',            'special',  'Teeline Gold / LLTT'],
+  ['OFFICE',     ['O', 'F'],      'on',      'NCTJ Special Outline: O + F',            'special',  'Teeline Gold / LLTT'],
+  ['POSSIBLE',   ['P', 'S'],      'through', 'NCTJ Special Outline: P + S',            'special',  'Teeline Gold / LLTT'],
+  ['QUESTION',   ['Q', 'S'],      'through', 'NCTJ Special Outline: Q + S',            'special',  'Teeline Gold / LLTT'],
+  ['REMEMBER',   ['R', 'M'],      'on',      'NCTJ Special Outline: R + M',            'special',  'Teeline Gold / LLTT'],
+  ['SCHOOL',     ['S', 'C'],      'on',      'NCTJ Special Outline: S + C',            'special',  'Teeline Gold / LLTT'],
+  ['SUBJECT',    ['S', 'B'],      'on',      'NCTJ Special Outline: S + B',            'special',  'Teeline Gold / LLTT'],
+  ['TOGETHER',   ['T', 'G'],      'above',   'NCTJ Special Outline: T + G',            'special',  'Teeline Gold / LLTT'],
+  ['WITHOUT',    ['W', 'TH'],     'on',      'NCTJ Special Outline: W + TH',           'special',  'Teeline Gold / LLTT'],
+  ['YESTERDAY',  ['Y', 'S'],      'on',      'NCTJ Special Outline: Y + S',            'special',  'Teeline Gold / LLTT'],
+  ['TOMORROW',   ['T', 'M'],      'above',   'NCTJ Special Outline: T + M',            'special',  'Teeline Gold / LLTT'],
+  ['TODAY',      ['T', 'D'],      'above',   'NCTJ Special Outline: T + D',            'special',  'Teeline Gold / LLTT'],
+  ['HOSPITAL',   ['H', 'S', 'P'], 'on',      'NCTJ Special Outline: H + S + P',        'special',  'Teeline Gold / LLTT'],
+  ['NATIONAL',   ['N', 'SH'],     'on',      'NCTJ Special Outline: N + SH',           'special',  'Teeline Gold / LLTT'],
+  ['SPECIAL',    ['S', 'P', 'SH'],'on',      'NCTJ Special Outline: S + P + SH',       'special',  'Teeline Gold / LLTT'],
+
+  // --- NCTJ High-Frequency Word Groupings (#14) ---
+  ['TO-BE',      ['T', 'B'],      'above',   'NCTJ Word Grouping: to + be',            'grouping', 'Teeline Gold / LLTT'],
+  ['TO-HAVE',    ['T', 'V'],      'above',   'NCTJ Word Grouping: to + have',          'grouping', 'Teeline Gold / LLTT'],
+  ['IN-A',       ['N', 'A'],      'on',      'NCTJ Word Grouping: in + a',             'grouping', 'Teeline Gold / LLTT'],
+  ['ON-A',       ['O', 'N', 'A'], 'on',      'NCTJ Word Grouping: on + a',             'grouping', 'Teeline Gold / LLTT'],
+  ['OF-A',       ['O', 'A'],      'above',   'NCTJ Word Grouping: of + a',             'grouping', 'Teeline Gold / LLTT'],
+  ['FOR-THE',    ['F', 'TH'],     'on',      'NCTJ Word Grouping: for + the',          'grouping', 'Teeline Gold / LLTT'],
+  ['WITH-THE',   ['W', 'TH'],     'on',      'NCTJ Word Grouping: with + the',         'grouping', 'Teeline Gold / LLTT'],
+  ['BY-THE',     ['B', 'TH'],     'on',      'NCTJ Word Grouping: by + the',           'grouping', 'Teeline Gold / LLTT'],
+  ['IT-IS',      ['T', 'S'],      'above',   'NCTJ Word Grouping: it + is',            'grouping', 'Teeline Gold / LLTT'],
+  ['HE-IS',      ['H', 'S'],      'on',      'NCTJ Word Grouping: he + is',            'grouping', 'Teeline Gold / LLTT'],
+  ['WE-ARE',     ['W', 'R'],      'on',      'NCTJ Word Grouping: we + are',           'grouping', 'Teeline Gold / LLTT'],
+  ['YOU-ARE',    ['U', 'R'],      'on',      'NCTJ Word Grouping: you + are',          'grouping', 'Teeline Gold / LLTT'],
+
+  // --- Authentic Teeline Suffixes & Prefixes (#13) ---
+  ['REPORTING',  ['R', 'P', 'R', '/', 'T', '-ING'], 'on',  'Root REPORT + disjoined -ING',     'affix', 'Teeline Gold / LLTT'],
+  ['WORKING',    ['W', 'R', 'K', '-ING'],           'on',  'Root WORK + disjoined -ING',       'affix', 'Teeline Gold / LLTT'],
+  ['MEETING',    ['M', 'T', '-ING'],                'on',  'Root MEET + disjoined -ING',       'affix', 'Teeline Gold / LLTT'],
+  ['READING',    ['R', '/', 'D', '-ING'],           'on',  'Root READ + disjoined -ING',       'affix', 'Teeline Gold / LLTT'],
+  ['WRITING',    ['R', '/', 'T', '-ING'],           'on',  'Root WRITE + disjoined -ING',      'affix', 'Teeline Gold / LLTT'],
+  ['CALLING',    ['C', 'L', '-ING'],                'on',  'Root CALL + disjoined -ING',       'affix', 'Teeline Gold / LLTT'],
+  ['BUILDING',   ['B', 'L', 'D', '-ING'],           'on',  'Root BUILD + disjoined -ING',      'affix', 'Teeline Gold / LLTT'],
+  ['ACTION',     ['A', 'C', '-TION'],               'on',  'Root ACT + disjoined -TION (SH)',  'affix', 'Teeline Gold / LLTT'],
+  ['NATION',     ['N', '-TION'],                    'on',  'Root N + disjoined -TION (SH)',    'affix', 'Teeline Gold / LLTT'],
+  ['STATION',    ['ST', '-TION'],                   'on',  'Blend ST + disjoined -TION (SH)',  'affix', 'Teeline Gold / LLTT'],
+  ['MOTION',     ['M', '-TION'],                    'on',  'Root M + disjoined -TION (SH)',    'affix', 'Teeline Gold / LLTT'],
+  ['SECTION',    ['S', 'C', '-TION'],               'on',  'Root SEC + disjoined -TION (SH)',  'affix', 'Teeline Gold / LLTT'],
+  ['ELECTION',   ['E', 'L', 'C', '-TION'],          'on',  'Root ELEC + disjoined -TION (SH)', 'affix', 'Teeline Gold / LLTT'],
+  ['PAYMENT',    ['P', '-MENT'],                    'through', 'Root PAY + -MENT (MN)',        'affix', 'Teeline Gold / LLTT'],
+  ['MOVEMENT',   ['M', 'V', '-MENT'],               'on',  'Root MOVE + -MENT (MN)',           'affix', 'Teeline Gold / LLTT'],
+  ['STATEMENT',  ['ST', 'T', '-MENT'],              'on',  'Root STATE + -MENT (MN)',          'affix', 'Teeline Gold / LLTT'],
+  ['AGREEMENT',  ['A', 'GR', '-MENT'],              'on',  'Root AGREE + -MENT (MN)',          'affix', 'Teeline Gold / LLTT'],
+  ['QUICKLY',    ['Q', 'C', '-LY'],                 'through', 'Root QUICK + disjoined -LY',   'affix', 'Teeline Gold / LLTT'],
+  ['CLEARLY',    ['CL', 'R', '-LY'],                'on',  'Root CLEAR + disjoined -LY',       'affix', 'Teeline Gold / LLTT'],
+  ['CONTROL',    ['CON-', 'T', 'R', 'L'],           'on',  'Disjoined CON- prefix + TRL',      'affix', 'Teeline Gold / LLTT'],
+  ['CONFIRM',    ['CON-', 'F', 'R', 'M'],           'on',  'Disjoined CON- prefix + FRM',      'affix', 'Teeline Gold / LLTT'],
+
+  // --- Core NCTJ Teeline Blends (#17: PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL, GR, GL) ---
+  ['PRICE',      ['PR', 'S'],           'through', 'PR blend + S circle',       'blend', 'Teeline Gold / LLTT'],
+  ['PLAN',       ['PL', 'N'],           'through', 'PL blend + N hook',         'blend', 'Teeline Gold / LLTT'],
+  ['PLACE',      ['PL', 'S'],           'through', 'PL blend + S circle',       'blend', 'Teeline Gold / LLTT'],
+  ['TRAIN',      ['TR', 'N'],           'above',   'TR blend + N hook',         'blend', 'Teeline Gold / LLTT'],
+  ['DRIVE',      ['DR', 'V'],           'on',      'DR blend + V',              'blend', 'Teeline Gold / LLTT'],
+  ['START',      ['ST', 'R', '/', 'T'], 'on',      'ST blend + R + high T',     'blend', 'Teeline Gold / LLTT'],
+  ['STREET',     ['STR', 'T'],          'on',      'STR blend + T',             'blend', 'Teeline Gold / LLTT'],
+  ['STRONG',     ['STR', 'N', 'G'],     'on',      'STR blend + N + G',         'blend', 'Teeline Gold / LLTT'],
+  ['CRIME',      ['CR', 'M'],           'on',      'CR blend + M arch',         'blend', 'Teeline Gold / LLTT'],
+  ['CLEAR',      ['CL', 'R'],           'on',      'CL blend + upward R',       'blend', 'Teeline Gold / LLTT'],
+  ['BRIEF',      ['BR', 'F'],           'on',      'BR blend + F loop',         'blend', 'Teeline Gold / LLTT'],
+  ['FRONT',      ['FR', 'N', 'T'],      'on',      'FR blend + N + T',          'blend', 'Teeline Gold / LLTT'],
+  ['FLOOR',      ['FL', 'R'],           'on',      'FL blend + upward R',       'blend', 'Teeline Gold / LLTT'],
+  ['GROUP',      ['GR', 'P'],           'through', 'GR blend + P through line', 'blend', 'Teeline Gold / LLTT'],
+  ['GLASS',      ['GL', 'S'],           'through', 'GL blend + S circle',       'blend', 'Teeline Gold / LLTT'],
+  ['GLOBAL',     ['GL', 'B', 'L'],      'through', 'GL blend + B + L',          'blend', 'Teeline Gold / LLTT'],
+];
 
 // Auto-composed vocabulary specifications fed into the unified curriculum engine.
 // Format: [word, tokens ('/' = Butler disjoined T high / D low), pos, briefNote]
@@ -991,6 +1158,62 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
       label: spec.word,
       rule: spec.skeletonHint,
     };
+    entry.equivKey = computeEntryEquivKey(entry);
+    byId[entry.id] = entry;
+    words.push(entry);
+    entries.push(entry);
+  }
+
+  // 2b. Verified NCTJ Special Outlines (#14), Word Groupings (#14), Affixes (#13), & Core Blends (#17)
+  for (const [word, tokens, pos, note, featureTag, source] of NCTJ_ADVANCED_SPECS) {
+    if (byId[word]) continue;
+    const cleanTokens = tokens.filter(t => t !== '/');
+    const reqs = expandTokenReqs(tokens);
+    const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin);
+    const disjoinIdx = tokens.indexOf('/');
+    const disjoinChar = disjoinIdx !== -1 ? tokens[disjoinIdx + 1] : null;
+    const tier = Math.max(4, ...reqs.map(r => signTierById[r] || 1));
+    const frequencyRank = freqRankMap[word] ?? nextFallbackRank++;
+    const entry = {
+      id: word,
+      kind: 'word',
+      word,
+      tokens: [...tokens],
+      pos,
+      tier,
+      frequencyRank,
+      familyRoot: null,
+      skeletonHint: note,
+      verified: true,
+      source,
+      featureTag,
+      specialHint: null,
+      briefPrompt: null,
+      brief: note,
+      dirHint: hasDisjoin ? `${note} (lift pen for disjoined stroke)` : `${note} in one smooth stroke`,
+      reqs,
+      disjoined: hasDisjoin,
+      disjoinOrder: null,
+      tdPair: null,
+      orderedStrokes: hasDisjoin,
+      mustRise: false,
+      mustRiseFirst: cleanTokens[0] === 'R',
+      anyDir: false,
+      disjoinHighT: disjoinChar === 'T',
+      disjoinLowD: disjoinChar === 'D',
+      tokenCount: cleanTokens.length,
+      complexity: cleanTokens.length + (hasDisjoin ? 1 : 0),
+      label: word,
+      rule: note,
+    };
+    let cachedStrokes = null;
+    Object.defineProperty(entry, 'strokes', {
+      enumerable: true,
+      get() {
+        if (!cachedStrokes) cachedStrokes = composeTeelineStrokes(tokens, pos, byId);
+        return cachedStrokes;
+      },
+    });
     entry.equivKey = computeEntryEquivKey(entry);
     byId[entry.id] = entry;
     words.push(entry);
@@ -1501,6 +1724,9 @@ export {
   joinPaths,
   BASE_SIGN_SPECS,
   HAND_WORD_SPECS,
+  NCTJ_ADVANCED_SPECS,
+  TEELINE_BLENDS,
+  TEELINE_AFFIXES,
   COMPOSED_WORD_SPECS,
   CURATED_WORD_FREQUENCY_ORDER,
   DISJOIN_MILESTONE_CONTINUOUS_COUNT,
