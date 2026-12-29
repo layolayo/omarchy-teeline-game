@@ -6,6 +6,13 @@
 
 import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS } from './curriculum.js';
 
+export const SPEED_TIERS = [
+  { id: 0, code: 'STUDIO', label: 'Studio',       short: 'Studio',     speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
+  { id: 1, code: 'BRONZE', label: '★ 60 WPM',     short: '★ 60 WPM',   speedMult: 1.0,  timed: true,  minAcc: 85, stars: 1 },
+  { id: 2, code: 'SILVER', label: '★★ 80 WPM',    short: '★★ 80 WPM',  speedMult: 1.35, timed: true,  minAcc: 90, stars: 2 },
+  { id: 3, code: 'GOLD',   label: '★★★ 100 WPM',  short: '★★★ 100 WPM',speedMult: 1.75, timed: true,  minAcc: 95, stars: 3 },
+];
+
 export const WORLD_NODES = [
   {
     id: 'w1',
@@ -161,7 +168,7 @@ function branchPath(parent, sq) {
   return `M ${parent.x} ${parent.y} Q ${mx} ${sq.y}, ${sq.x} ${sq.y}`;
 }
 
-export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNodeId, onSelectNode }) {
+export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNodeId, selectedSpeedTier = 0, onSelectNode, onSelectSpeedTier }) {
   if (!containerEl) return;
 
   const worldStates = WORLD_NODES.map(w => ({
@@ -227,7 +234,9 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
     const isFrontier = i === activeWorldIdx && !complete;
     const cls = `map-world ${complete ? 'done' : unlocked ? 'unlocked' : 'locked'}${selected ? ' selected' : ''}${isFrontier ? ' frontier' : ''}`;
     const grooved = w.signs.filter(s => getSkill(s).reps >= WORD_READY_REPS).length;
-    const badgeText = complete ? '★' : unlocked ? `${w.num}` : '🔒';
+    const earnedStars = progress.worldMedals?.[w.id] || 0;
+    const starText = earnedStars > 0 ? '★'.repeat(earnedStars) : '';
+    const badgeText = complete ? '✓' : unlocked ? `${w.num}` : '🔒';
     svgParts.push(`
       <g class="${cls}" data-node="${w.id}" tabindex="${unlocked ? '0' : '-1'}" role="button" aria-label="World ${w.num}: ${w.name}">
         ${selected || isFrontier ? `<circle class="node-pulse" cx="${w.x}" cy="${w.y}" r="26" />` : ''}
@@ -235,18 +244,30 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
         <text class="node-num" x="${w.x}" y="${w.y + 5}" text-anchor="middle">${badgeText}</text>
         <text class="node-lbl" x="${w.x}" y="${w.y + 36}" text-anchor="middle">${w.shortName}</text>
         <text class="node-sub" x="${w.x}" y="${w.y + 49}" text-anchor="middle">${grooved}/${w.signs.length} signs</text>
+        ${starText ? `<text class="node-stars" x="${w.x}" y="${w.y - 26}" text-anchor="middle">${starText}</text>` : ''}
       </g>
     `);
   }
 
   svgParts.push(`</svg>`);
 
-  // Inspector bar directly underneath showing the currently selected World or Side-Quest
+  // Inspector bar directly underneath showing the currently selected World or Side-Quest + Speed Tier selector (#29)
   const sel = getMapNodeById(selectedNodeId);
   const isSideQuest = SIDE_QUESTS.some(sq => sq.id === sel.id);
   const selBadge = isSideQuest ? sel.badge : `WORLD ${sel.num} OF 5`;
   const selTitle = isSideQuest ? sel.name : `World ${sel.num}: ${sel.name}`;
   const selLocked = !sel.isUnlocked(getSkill, progress);
+  const bestStars = !isSideQuest ? (progress.worldMedals?.[sel.id] || 0) : 0;
+
+  const speedButtons = (!isSideQuest && !selLocked)
+    ? `<div class="speed-tier-bar" role="group" aria-label="Speed Tier">
+        ${SPEED_TIERS.map(t => {
+          const earned = t.stars > 0 && bestStars >= t.stars;
+          const active = selectedSpeedTier === t.id;
+          return `<button type="button" class="st-pill${active ? ' active' : ''}${earned ? ' earned' : ''}" data-speed="${t.id}" title="${t.timed ? `Timed ${t.speedMult}× wire · Need ${t.minAcc}%+ accuracy` : 'Untimed form practice'}">${t.short}${earned ? ' ✓' : ''}</button>`;
+        }).join('')}
+      </div>`
+    : '';
 
   containerEl.innerHTML = `
     ${svgParts.join('')}
@@ -256,9 +277,16 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
         <strong class="mi-title">${selTitle}</strong>
         <span class="mi-sub">${sel.sub}</span>
       </div>
-      ${selLocked ? '<span class="badge warn">LOCKED · FINISH PREVIOUS WORLD</span>' : ''}
+      ${selLocked ? '<span class="badge warn">LOCKED · FINISH PREVIOUS WORLD</span>' : speedButtons}
     </div>
   `;
+
+  containerEl.querySelectorAll('[data-speed]').forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (onSelectSpeedTier) onSelectSpeedTier(Number(btn.getAttribute('data-speed')));
+    });
+  });
 
   containerEl.querySelectorAll('[data-node]').forEach(el => {
     const nid = el.getAttribute('data-node');

@@ -383,6 +383,20 @@
   .map-world.done .node-num { fill: var(--green); }
   .map-world .node-lbl { fill: var(--foreground); font-size: 11px; font-weight: 800; pointer-events: none; }
   .map-world .node-sub { fill: color-mix(in srgb, var(--foreground) 58%, var(--background)); font-size: 9.5px; font-weight: 700; pointer-events: none; }
+  .map-world .node-stars { fill: var(--yellow); font-size: 12px; font-weight: 900; letter-spacing: 1px; pointer-events: none; }
+
+  .speed-tier-bar { display: flex; gap: 4px; flex-wrap: wrap; }
+  .st-pill {
+    cursor: pointer; font: inherit; font-size: 10px; font-weight: 800;
+    padding: 4px 8px; border-radius: 999px;
+    color: color-mix(in srgb, var(--foreground) 75%, var(--background));
+    background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .st-pill:hover { border-color: var(--yellow); color: var(--foreground); }
+  .st-pill.earned { border-color: color-mix(in srgb, var(--green) 45%, transparent); color: var(--green); }
+  .st-pill.active { color: var(--background); background: var(--yellow); border-color: var(--yellow); }
 
   .map-sq { cursor: pointer; outline: none; }
   .map-sq.locked { cursor: not-allowed; opacity: 0.36; }
@@ -619,6 +633,7 @@ import {
 import {
   WORLD_NODES,
   SIDE_QUESTS,
+  SPEED_TIERS,
   getMapNodeById,
   renderInkTrailMap,
   buildSideQuestQueue,
@@ -840,6 +855,8 @@ const getOutline = id => (id === '/' ? FULL_STOP_OUTLINE : OUTLINES[id]);
 let progress = {
   selectedStage: 0,
   selectedNodeId: 'w1',
+  selectedSpeedTier: 0,
+  worldMedals: {},
   unlockedCount: 2,
   completedStages: [],
   skills: {},
@@ -906,6 +923,8 @@ function loadProgress() {
   if (st && typeof st === 'object') {
     progress.selectedStage = Math.max(0, Math.min(STAGES.length - 1, Number(st.selectedStage) || 0));
     if (typeof st.selectedNodeId === 'string') progress.selectedNodeId = st.selectedNodeId;
+    progress.selectedSpeedTier = Math.max(0, Math.min(SPEED_TIERS.length - 1, Number(st.selectedSpeedTier) || 0));
+    progress.worldMedals = (st.worldMedals && typeof st.worldMedals === 'object') ? st.worldMedals : {};
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
@@ -940,6 +959,8 @@ function clearProgress() {
   progress = {
     selectedStage: 0,
     selectedNodeId: 'w1',
+    selectedSpeedTier: 0,
+    worldMedals: {},
     unlockedCount: 2,
     completedStages: [],
     skills: {},
@@ -1612,6 +1633,14 @@ function selectMapNode(node) {
   if (alreadySelected && state === 'title') startRound();
 }
 
+function selectSpeedTier(tierId) {
+  progress.selectedSpeedTier = Math.max(0, Math.min(SPEED_TIERS.length - 1, tierId));
+  progress.paceMode = SPEED_TIERS[progress.selectedSpeedTier].timed ? 'wire' : 'studio';
+  saveProgress();
+  renderStageGrid();
+  sound(580 + tierId * 75, 0.06, 'triangle', 680 + tierId * 75, 0.08);
+}
+
 function renderStageGrid() {
   const selNode = getMapNodeById(progress.selectedNodeId);
   progress.selectedStage = selNode.stageIdx;
@@ -1621,7 +1650,9 @@ function renderStageGrid() {
     progress,
     getSkill,
     selectedNodeId: selNode.id,
+    selectedSpeedTier: progress.selectedSpeedTier,
     onSelectNode: selectMapNode,
+    onSelectSpeedTier: selectSpeedTier,
   });
 
   const signs = getUnlockedSigns(0);
@@ -1642,9 +1673,10 @@ function renderStageGrid() {
     ? `${words.length} unlocked · ${masteredSigns} blind (20/20★)`
     : 'Starts with T & D · 20-rep smooth guide fade';
   const isSide = SIDE_QUESTS.some(sq => sq.id === selNode.id);
+  const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
   $('btn-start').textContent = isSide
     ? `Play ${selNode.shortName} (Space)`
-    : `Play World ${selNode.num}: ${selNode.shortName} (Space)`;
+    : `Play World ${selNode.num}: ${selNode.shortName}${tierObj.stars > 0 ? ` · ${tierObj.short}` : ''} (Space)`;
 
   const intLabels = { off: 'Intuition: Off (Trace)', words: 'Intuition: Words 2.5×', all: 'Intuition: ALL Blind 2.5×' };
   $('btn-intuition').textContent = intLabels[progress.intuitionMode] || intLabels.off;
@@ -2107,7 +2139,7 @@ function disposeWireBlock(block) {
 function refreshWireBlockVisual(block) {
   if (!block || block.card.mode === 'read') return;
   const liveReps = getSkill(block.card.id).reps;
-  const studioHold = !isEndlessMode && progress.paceMode === 'studio';
+  const studioHold = !isEndlessMode && progress.paceMode === 'studio' && (progress.selectedSpeedTier === 0 || !!activeSideQuest);
   const nextGuided = block.card.intuition || studioHold || (block.card.mode !== 'brief' && !block.card.urgent && liveReps <= SAFE_ACQUISITION_REPS);
   if (block.card.repsSnapshot === liveReps && block.card.guided === nextGuided) return;
   block.card.repsSnapshot = liveReps;
@@ -3560,17 +3592,33 @@ function finishShiftWin() {
   setActiveBlock(null);
   const stIdx = progress.selectedStage;
   if (!progress.completedStages.includes(stIdx)) progress.completedStages.push(stIdx);
-  saveProgress();
-  renderStageGrid();
   const avgAcc = Math.round(totalAccuracy / Math.max(1, capturedCount));
   const wpm = Math.round(capturedCount / Math.max(0.1, elapsedShift / 60));
+
+  // Award NCTJ Speed Tier Medals (★ Bronze / ★★ Silver / ★★★ Gold) on World clears (#29)
+  let medalBanner = '';
+  const selNode = getMapNodeById(progress.selectedNodeId);
+  const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
+  const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
+  if (isWorldNode && tierObj.stars > 0) {
+    if (avgAcc >= tierObj.minAcc) {
+      if (!progress.worldMedals) progress.worldMedals = {};
+      progress.worldMedals[selNode.id] = Math.max(progress.worldMedals[selNode.id] || 0, tierObj.stars);
+      medalBanner = ` · ${tierObj.label} MEDAL EARNED!`;
+    } else {
+      medalBanner = ` · Need ${tierObj.minAcc}%+ accuracy for ${tierObj.label}`;
+    }
+  }
+
+  saveProgress();
+  renderStageGrid();
   const signsNow = getUnlockedSigns();
   sound(523, 0.14, 'triangle', 523, 0.15);
   setTimeout(() => sound(659, 0.14, 'triangle', 659, 0.15), 110);
   setTimeout(() => sound(784, 0.28, 'triangle', 1046, 0.18), 220);
   endRound(true, {
-    title: `${STAGES[stIdx].code} SHIFT COMPLETE!`,
-    detail: `${capturedCount} quotes printed · ${avgAcc}% accuracy · ${wpm} WPM · Pool: ${signsNow.length} signs`,
+    title: medalBanner.includes('EARNED') ? `${tierObj.label} MEDAL!` : `${isWorldNode ? `WORLD ${selNode.num}` : STAGES[stIdx].code} SHIFT COMPLETE!`,
+    detail: `${capturedCount} quotes printed · ${avgAcc}% accuracy · ${wpm} WPM${medalBanner}`,
   });
 }
 
@@ -4021,13 +4069,14 @@ function update(dt) {
     ? Math.min(1.6, capturedCount / 22)
     : capturedCount / Math.max(1, totalEditionCards);
   const baseSpeed = (isEndlessMode ? 0.78 : 0.54) + progressRatio * (isEndlessMode ? 0.85 : 0.36);
-  wireSpeed = baseSpeed * (isEndlessMode ? 1.0 : adaptivePace);
+  const activeTierObj = (!isEndlessMode && !activeSideQuest) ? (SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0]) : SPEED_TIERS[0];
+  wireSpeed = baseSpeed * (isEndlessMode ? 1.0 : adaptivePace) * activeTierObj.speedMult;
 
   // Move Quote Blocks along the Brass Conveyor Rail (preserving spacing!)
   refillWireBlocks();
   const slowFactor = slowWireTimer > 0 ? 0.42 : 1.0;
 
-  const studioHold = !isEndlessMode && progress.paceMode === 'studio';
+  const studioHold = !isEndlessMode && progress.paceMode === 'studio' && activeTierObj.stars === 0;
   const directorFrozen = tipOpen && !directorPinned;
   if (!directorFrozen) {
     for (let i = 0; i < wireBlocks.length; i++) {
@@ -4107,7 +4156,13 @@ function update(dt) {
   // Live HUD readouts
   const wpm = elapsedShift > 2 ? Math.round(capturedCount / (elapsedShift / 60)) : 0;
   $('wpm-text').textContent = `${wpm} WPM`;
-  $('wire-speed-text').textContent = directorFrozen ? 'DIRECTOR · PAUSED' : studioHold ? 'STUDIO · UNTIMED' : `WIRE ${(wireSpeed / 0.64).toFixed(1)}×`;
+  $('wire-speed-text').textContent = directorFrozen
+    ? 'DIRECTOR · PAUSED'
+    : studioHold
+      ? 'STUDIO · UNTIMED'
+      : activeTierObj.stars > 0
+        ? `${activeTierObj.short} · ${(wireSpeed / 0.64).toFixed(1)}×`
+        : `WIRE ${(wireSpeed / 0.64).toFixed(1)}×`;
   const cb = $('combo-badge');
   if (combo >= 2) { cb.style.display = 'inline-block'; cb.textContent = `STREAK ×${combo}`; }
   else { cb.style.display = 'none'; }
