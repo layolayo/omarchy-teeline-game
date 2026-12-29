@@ -5,7 +5,7 @@
 ## Summary
 - **Total Outlines:** 1035 (30 base signs, 1005 words)
 - **Verified Base Signs:** 30/30
-- **Verified Words:** 41/1005 (964 composed words queued for manual NCTJ cross-check)
+- **Verified Words:** 864/1005 (141 composed words queued for manual NCTJ cross-check)
 - **Homograph Outline Families:** 124
 - **Read-Back Passages:** 25
 
@@ -33,23 +33,23 @@
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **HAT** | `H + T` | Continuous | 1 | ✓ | Butler p. 12 |
-| **HAD** | `H + D` | Continuous | 1 | Pending | Butler p. 12 (auto-composed) |
-| **HIT** | `H + T` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **HOT** | `H + T` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **HEAD** | `H + D` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
+| **HAD** | `H + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HIT** | `H + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HOT** | `H + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HEAD** | `H + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 4: `P` (through · Brief: "PEOPLE") — Unlocks 9 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **TOP** | `T + P` | Continuous | 1 | ✓ | Butler Ex. 4 |
-| **PUT** | `P + T` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **PET** | `P + T` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **PAT** | `P + T` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **TAP** | `T + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **TIP** | `T + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DIP** | `D + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DEEP** | `D + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DEPOT** | `D + P + T` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
+| **PUT** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PET** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PAT** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TAP** | `T + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TIP** | `T + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DIP** | `D + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DEEP** | `D + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DEPOT** | `D + P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 5: `R` (on · Brief: "ARE") — Unlocks 22 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -57,38 +57,38 @@
 | **HER** | `H + R` | Continuous | 1 | ✓ | Butler p. 8 |
 | **RIGHT** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | Butler p. 12 |
 | **RED** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | Butler p. 12 |
-| **READ** | `R / D` | Disjoined (2-stroke) | 1 | Pending | Butler p. 12 (auto-composed) |
+| **READ** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **WRITE** | `R / T` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **ROAD** | `R / D` | Disjoined (2-stroke) | 1 | Pending | Butler p. 12 (auto-composed) |
-| **RATE** | `R / T` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **PAPER** | `P + P + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **HARD** | `H + R / D` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
+| **ROAD** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **RATE** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PAPER** | `P + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HARD** | `H + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PART** | `P + R / T` | Disjoined (2-stroke) | 1 | ✓ | Butler p. 25 |
-| **PORT** | `P + R / T` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **HEARD** | `H + R / D` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **TRIP** | `T + R + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DROP** | `D + R + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DRIP** | `D + R + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **TRADE** | `T + R / D` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **DAUGHTER** | `D + T + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DETOUR** | `D + T + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DRAPE** | `D + R + P` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DRIED** | `D + R / D` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **REPORT** | `R + P + R / T` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **DEPART** | `D + P + R / T` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
+| **PORT** | `P + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HEARD** | `H + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TRIP** | `T + R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DROP** | `D + R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DRIP** | `D + R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TRADE** | `T + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DAUGHTER** | `D + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DETOUR** | `D + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DRAPE** | `D + R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DRIED** | `D + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **REPORT** | `R + P + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DEPART** | `D + P + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 6: `TH` (on · Brief: "THE") — Unlocks 9 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **TO-THE** | `T + TH` | Continuous | 1 | ✓ | Butler p. 19 & Teeline Gold Unit 5 |
-| **PATH** | `P + TH` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
+| **PATH** | `P + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **THAT** | `TH + T` | Continuous | 1 | Pending | Butler Ch. 6 (auto-composed) |
 | **THERE** | `TH + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
 | **THEIR** | `TH + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
 | **THREE** | `TH + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **THIRD** | `TH + R / D` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
-| **TRUTH** | `T + R + TH` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DEPTH** | `D + P + TH` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
+| **THIRD** | `TH + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TRUTH** | `T + R + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DEPTH** | `D + P + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 7: `C` (on · Brief: "CAN") — Unlocks 38 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -96,610 +96,610 @@
 | **CAT** | `C + T` | Continuous | 2 | ✓ | Butler Ex. 4 |
 | **CAR** | `C + R` | Continuous | 2 | ✓ | Butler Ex. 9 |
 | **CITY** | `C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CARE** | `C + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COAT** | `C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CODE** | `C + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **CARE** | `C + R` | Continuous | 2 | ✓ | teeline.online (curated outline) |
+| **COAT** | `C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CODE** | `C + D` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **CAREER** | `C + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **COURT** | `C + R / T` | Disjoined (2-stroke) | 2 | ✓ | Butler p. 25 |
-| **CARD** | `C + R / D` | Disjoined (2-stroke) | 2 | Pending | Butler p. 25 (auto-composed) |
-| **CARROT** | `C + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CIDER** | `C + D + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COOPER** | `C + P + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COPPER** | `C + P + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRATE** | `C + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CREATE** | `C + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRUDE** | `C + R / D` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CUTTER** | `C + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DECADE** | `D + C + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DECIDE** | `D + C + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DECODE** | `D + C + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DECOR** | `D + C + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **CARD** | `C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CARROT** | `C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CIDER** | `C + D + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COOPER** | `C + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COPPER** | `C + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRATE** | `C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CREATE** | `C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRUDE** | `C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CUTTER** | `C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECADE** | `D + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECIDE** | `D + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECODE** | `D + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECOR** | `D + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECREE** | `D + C + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **DEDUCT** | `D + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DOCKET** | `D + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CAPTURE** | `C + P + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CARPET** | `C + R + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CIRCUIT** | `C + R + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COHORT** | `C + H + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CORRECT** | `C + R + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CORRIDOR** | `C + R / D + R` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CREDIT** | `C + R / D + T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRICKET** | `C + R + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRITIC** | `C + R / T + C` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CURATOR** | `C + R / T + R` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **DEPICT** | `D + P + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DETECT** | `D + T + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DIRECT** | `D + R + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DOCTOR** | `D + C + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DOCKET** | `D + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CAPTURE** | `C + P + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CARPET** | `C + R + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CIRCUIT** | `C + R + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COHORT** | `C + H + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CORRECT** | `C + R + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CORRIDOR** | `C + R / D + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CREDIT** | `C + R / D + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRICKET** | `C + R + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRITIC** | `C + R / T + C` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CURATOR** | `C + R / T + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEPICT** | `D + P + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETECT** | `D + T + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DIRECT** | `D + R + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DOCTOR** | `D + C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 8: `S` (on · Brief: "IS / SO") — Unlocks 43 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
-| **HOUSE** | `H + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CASE** | `C + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CAUSE** | `C + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CEASE** | `C + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **HOUSE** | `H + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CASE** | `C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CAUSE** | `C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CEASE** | `C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESS** | `P + R + S` | Continuous | 2 | ✓ | Butler p. 8 & 11 |
 | **STORY** | `S + T + R` | Continuous | 2 | ✓ | Butler / Teeline Gold |
 | **POST** | `P + S + T` | Continuous | 2 | ✓ | Butler p. 12 |
-| **STATE** | `S + T + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COST** | `C + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **STATE** | `S + T + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COST** | `C + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRICE** | `P + R + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **SPOT** | `S + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **STORE** | `S + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **SORT** | `S + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
+| **STORE** | `S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SORT** | `S + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CACTUS** | `C + T + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COAST** | `C + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COURSE** | `C + R + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CROSS** | `C + R + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRUISE** | `C + R + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CURIOUS** | `C + R + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DESIRE** | `D + S + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **COAST** | `C + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COURSE** | `C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CROSS** | `C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRUISE** | `C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CURIOUS** | `C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DESIRE** | `D + S + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISCO** | `D + S + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DRESS** | `D + R + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **START** | `S + T + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **STREET** | `S + T + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **SPORT** | `S + P + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **TRUST** | `T + R + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CREST** | `C + R + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRISP** | `C + R + S + P` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRUST** | `C + R + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DEPOSIT** | `D + P + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DESERT** | `D + S + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **DESPAIR** | `D + S + P + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DESPITE** | `D + S + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DESSERT** | `D + S + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISCUSS** | `D + S + C + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISPOSE** | `D + S + P + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISPUTE** | `D + S + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DUSTER** | `D + S + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CUSTARD** | `C + S + T + R / D` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISCARD** | `D + S + C + R / D` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISRUPT** | `D + S + R + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISTORT** | `D + S + T + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **DRASTIC** | `D + R + S + T + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DRESS** | `D + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **START** | `S + T + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **STREET** | `S + T + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SPORT** | `S + P + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TRUST** | `T + R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CREST** | `C + R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRISP** | `C + R + S + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRUST** | `C + R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEPOSIT** | `D + P + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DESERT** | `D + S + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DESPAIR** | `D + S + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DESPITE** | `D + S + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DESSERT** | `D + S + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISCUSS** | `D + S + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISPOSE** | `D + S + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISPUTE** | `D + S + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DUSTER** | `D + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CUSTARD** | `C + S + T + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISCARD** | `D + S + C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISRUPT** | `D + S + R + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISTORT** | `D + S + T + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DRASTIC** | `D + R + S + T + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 9: `M` (on · Brief: "ME") — Unlocks 31 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **SAME** | `S + M` | Continuous | 2 | ✓ | Butler p. 11 |
-| **MEET** | `M + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **MORE** | `M + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **MEET** | `M + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MORE** | `M + R` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **TIME** | `T + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **TEAM** | `T + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **HOME** | `H + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **MEMBER** | `M + M` | Continuous | 2 | Pending | Butler Appendix 1 Special Form (auto-composed) |
-| **MATTER** | `M + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **MOST** | `M + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **TEAM** | `T + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HOME** | `H + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MEMBER** | `M + M` | Continuous | 2 | ✓ | teeline.online (curated outline) |
+| **MATTER** | `M + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MOST** | `M + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAMERA** | `C + M + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMIC** | `C + M + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMMIT** | `C + M + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CREAM** | `C + R + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **COMIC** | `C + M + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMMIT** | `C + M + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CREAM** | `C + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRUMB** | `C + R + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **DRAMA** | `D + R + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DREAM** | `D + R + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **STORM** | `S + T + R + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CAMPUS** | `C + M + P + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CERAMIC** | `C + R + M + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMMERCE** | `C + M + R + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPARE** | `C + M + P + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPASS** | `C + M + P + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPETE** | `C + M + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPOSE** | `C + M + P + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPUTE** | `C + M + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COSTUME** | `C + S + T + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CUSTOM** | `C + S + T + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISMISS** | `D + S + M + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DRUMMER** | `D + R + M + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPACT** | `C + M + P + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DOMESTIC** | `D + M + S + T + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DREAM** | `D + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **STORM** | `S + T + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CAMPUS** | `C + M + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CERAMIC** | `C + R + M + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMMERCE** | `C + M + R + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPARE** | `C + M + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPASS** | `C + M + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPETE** | `C + M + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPOSE** | `C + M + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPUTE** | `C + M + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COSTUME** | `C + S + T + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CUSTOM** | `C + S + T + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISMISS** | `D + S + M + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DRUMMER** | `D + R + M + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPACT** | `C + M + P + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DOMESTIC** | `D + M + S + T + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 10: `N` (on · Brief: "IN") — Unlocks 76 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **MAN** | `M + N` | Continuous | 2 | ✓ | Butler p. 15 |
-| **COUNCIL** | `C + N` | Continuous | 2 | Pending | Butler Appendix 1 Special Form (auto-composed) |
+| **COUNCIL** | `C + N` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **IN-THE** | `N + TH` | Continuous | 2 | Pending | Butler Ch. 6 word group (auto-composed) |
-| **NORTH** | `N + TH` | Continuous | 2 | Pending | Butler Appendix 1 Special Form (auto-composed) |
-| **NAME** | `N + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **MAIN** | `M + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **MEAN** | `M + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **NINE** | `N + N` | Continuous | 2 | Pending | Butler Ch. 6 Special Form (auto-composed) |
-| **NOTE** | `N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **NEED** | `N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **NORTH** | `N + TH` | Continuous | 2 | ✓ | teeline.online (curated outline) |
+| **NAME** | `N + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MAIN** | `M + N` | Continuous | 2 | ✓ | teeline.online (curated outline) |
+| **MEAN** | `M + N` | Continuous | 2 | ✓ | teeline.online (curated outline) |
+| **NINE** | `N + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **NOTE** | `N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **NEED** | `N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NICE** | `N + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **NIGHT** | `N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **NIGHT** | `N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAND** | `H + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **MIND** | `M + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **MONTH** | `M + N + TH` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **MIND** | `M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MONTH** | `M + N + TH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POINT** | `P + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **TRAIN** | `T + R + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **TRAIN** | `T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CANDID** | `C + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CAUTION** | `C + T + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **CAUTION** | `C + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CENSUS** | `C + N + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **CINEMA** | `C + N + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMMON** | `C + M + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COTTON** | `C + T + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COUNT** | `C + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COUPON** | `C + P + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COUSIN** | `C + S + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRANE** | `C + R + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DANCE** | `D + N + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DENIM** | `D + N + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DENSE** | `D + N + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DETAIN** | `D + T + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DINER** | `D + N + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DINNER** | `D + N + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DOMAIN** | `D + M + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DONATE** | `D + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DONOR** | `D + N + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DRAIN** | `D + R + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DRONE** | `D + R + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **STAND** | `S + T + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **PRINT** | `P + R + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CAPTAIN** | `C + P + T + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CARTON** | `C + R / T + N` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CEMENT** | `C + M + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CENTRE** | `C + N + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CERTAIN** | `C + R / T + N` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMMAND** | `C + M + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMMENT** | `C + M + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCEDE** | `C + N + C + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCISE** | `C + N + C + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONNECT** | `C + N + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **COMMON** | `C + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COTTON** | `C + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUNT** | `C + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUPON** | `C + P + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUSIN** | `C + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRANE** | `C + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DANCE** | `D + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DENIM** | `D + N + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DENSE** | `D + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETAIN** | `D + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DINER** | `D + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DINNER** | `D + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DOMAIN** | `D + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DONATE** | `D + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DONOR** | `D + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DRAIN** | `D + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DRONE** | `D + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **STAND** | `S + T + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PRINT** | `P + R + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CAPTAIN** | `C + P + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CARTON** | `C + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CEMENT** | `C + M + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CENTRE** | `C + N + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CERTAIN** | `C + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMMAND** | `C + M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMMENT** | `C + M + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCEDE** | `C + N + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCISE** | `C + N + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONNECT** | `C + N + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSIST** | `C + N + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONSUME** | `C + N + S + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONTAIN** | `C + N + T + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CORNER** | `C + R + N + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COUNTER** | `C + N + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CURRENT** | `C + R + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CURTAIN** | `C + R / T + N` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **DECENT** | `D + C + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DEMAND** | `D + M + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DEPEND** | `D + P + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DIAMOND** | `D + M + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCEPT** | `C + N + C + P + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCERN** | `C + N + C + R + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCERT** | `C + N + C + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCORD** | `C + N + C + R / D` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCRETE** | `C + N + C + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONDUCT** | `C + N + D + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONSENT** | `C + N + S + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONTACT** | `C + N + T + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONTENT** | `C + N + T + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONTEST** | `C + N + T + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISCERN** | `D + S + C + R + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **CONSUME** | `C + N + S + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONTAIN** | `C + N + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CORNER** | `C + R + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUNTER** | `C + N + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CURRENT** | `C + R + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CURTAIN** | `C + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECENT** | `D + C + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEMAND** | `D + M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEPEND** | `D + P + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DIAMOND** | `D + M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCEPT** | `C + N + C + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCERN** | `C + N + C + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCERT** | `C + N + C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCORD** | `C + N + C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCRETE** | `C + N + C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONDUCT** | `C + N + D + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONSENT** | `C + N + S + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONTACT** | `C + N + T + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONTENT** | `C + N + T + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONTEST** | `C + N + T + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISCERN** | `D + S + C + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISCOUNT** | `D + S + C + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISTANT** | `D + S + T + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DOCTRINE** | `D + C + T + R + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DOCUMENT** | `D + C + M + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DISTANT** | `D + S + T + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DOCTRINE** | `D + C + T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DOCUMENT** | `D + C + M + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 11: `W` (on · Brief: "WE") — Unlocks 13 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
-| **WAIT** | `W + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **WAIT** | `W + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WITH-ME** | `W + M` | Continuous | 2 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **WITH-THE** | `W + TH` | Continuous | 2 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **NEWS** | `N + W + S` | Continuous | 2 | ✓ | Butler p. 25 |
-| **WEST** | `W + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **WORD** | `W + R / D` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **WATER** | `W + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **POWER** | `P + W + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DAWN** | `D + W + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CROWD** | `C + R + W + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CROWN** | `C + R + W + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DRAWER** | `D + R + W + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DROWN** | `D + R + W + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **WEST** | `W + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WORD** | `W + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (curated outline) |
+| **WATER** | `W + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **POWER** | `P + W + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DAWN** | `D + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CROWD** | `C + R + W + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CROWN** | `C + R + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DRAWER** | `D + R + W + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DROWN** | `D + R + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 12: `SH` (on) — Unlocks 10 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
-| **SHIP** | `SH + P` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **SHOP** | `SH + P` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **SHOT** | `SH + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **SHOW** | `SH + W` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **SHARE** | `SH + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CASH** | `C + SH` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **SHORT** | `SH + R / T` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRUSH** | `C + R + SH` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CUSHION** | `C + SH + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DASHED** | `D + SH + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **SHIP** | `SH + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SHOP** | `SH + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SHOT** | `SH + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SHOW** | `SH + W` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SHARE** | `SH + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CASH** | `C + SH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SHORT** | `SH + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRUSH** | `C + R + SH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CUSHION** | `C + SH + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DASHED** | `D + SH + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 13: `L` (on · Brief: "LETTER") — Unlocks 87 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
-| **CALL** | `C + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **CALL** | `C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WE-WILL** | `W + L` | Continuous | 2 | Pending | Butler Ch. 6 word group (auto-composed) |
-| **LINE** | `L + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **LATE** | `L + T` | Continuous | 2 | Pending | Butler p. 12 (auto-composed) |
+| **LINE** | `L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LATE** | `L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SHALL** | `SH + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DUAL** | `D + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DUAL** | `D + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LOCAL** | `L + C + L` | Continuous | 2 | ✓ | Teeline Gold |
 | **POLICE** | `P + L + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **LATER** | `L + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **LATER** | `L + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLASS** | `C + L + S` | Continuous | 2 | ✓ | Butler p. 21 & Ex. 8 |
-| **PLAN** | `P + L + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **LAND** | `L + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **LIST** | `L + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **LAST** | `L + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **LETTER** | `L + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COLD** | `C + L + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLAIM** | `C + L + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLEAR** | `C + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLOSE** | `C + L + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **PLAN** | `P + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LAND** | `L + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LIST** | `L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LAST** | `L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LETTER** | `L + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COLD** | `C + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLAIM** | `C + L + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLEAR** | `C + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLOSE** | `C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PLACE** | `P + L + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **TRIAL** | `T + R + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CALLED** | `C + L + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CALM** | `C + L + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CANAL** | `C + N + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CASUAL** | `C + S + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CELLAR** | `C + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CEREAL** | `C + R + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLASH** | `C + L + SH` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLAUSE** | `C + L + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLEAN** | `C + L + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLICK** | `C + L + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **TRIAL** | `T + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CALLED** | `C + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CALM** | `C + L + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CANAL** | `C + N + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CASUAL** | `C + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CELLAR** | `C + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CEREAL** | `C + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLASH** | `C + L + SH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLAUSE** | `C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLEAN** | `C + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLICK** | `C + L + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLIMB** | `C + L + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLOCK** | `C + L + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLOTH** | `C + L + TH` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLOUD** | `C + L + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COLLAR** | `C + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COLOUR** | `C + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COOLER** | `C + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CORAL** | `C + R + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COUPLE** | `C + P + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DEALER** | `D + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DELETE** | `D + L + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DELIGHT** | `D + L + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **CLOCK** | `C + L + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLOTH** | `C + L + TH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLOUD** | `C + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COLLAR** | `C + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COLOUR** | `C + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COOLER** | `C + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CORAL** | `C + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUPLE** | `C + P + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEALER** | `D + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DELETE** | `D + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DELIGHT** | `D + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DELTA** | `D + L + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DENIAL** | `D + N + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DETAIL** | `D + T + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DIESEL** | `D + S + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DENIAL** | `D + N + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETAIL** | `D + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DIESEL** | `D + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DILEMMA** | `D + L + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DILUTE** | `D + L + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DOLLAR** | `D + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DRILL** | `D + R + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DWELL** | `D + W + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DILUTE** | `D + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DOLLAR** | `D + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DRILL** | `D + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DWELL** | `D + W + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WORLD** | `W + R + L + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **PLANT** | `P + L + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CANCEL** | `C + N + C + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CANDLE** | `C + N + D + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CAPITAL** | `C + P + T + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CASTLE** | `C + S + T + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CIRCLE** | `C + R + C + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLAMP** | `C + L + M + P` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLASP** | `C + L + S + P` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLASSIC** | `C + L + S + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLIENT** | `C + L + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLIMATE** | `C + L + M + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLINIC** | `C + L + N + C` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLOSET** | `C + L + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COLLECT** | `C + L + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COLUMN** | `C + L + M + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPEL** | `C + M + P + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COMPILE** | `C + M + P + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCEAL** | `C + N + C + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONSOLE** | `C + N + S + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **COUNSEL** | `C + N + S + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRAWL** | `C + R + W + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CRUCIAL** | `C + R + C + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CULTURE** | `C + L + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DECLARE** | `D + C + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DECLINE** | `D + C + L + N` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DENTAL** | `D + N + T + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DIALECT** | `D + L + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **PLANT** | `P + L + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CANCEL** | `C + N + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CANDLE** | `C + N + D + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CAPITAL** | `C + P + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CASTLE** | `C + S + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CIRCLE** | `C + R + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLAMP** | `C + L + M + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLASP** | `C + L + S + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLASSIC** | `C + L + S + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLIENT** | `C + L + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLIMATE** | `C + L + M + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLINIC** | `C + L + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLOSET** | `C + L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COLLECT** | `C + L + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COLUMN** | `C + L + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPEL** | `C + M + P + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMPILE** | `C + M + P + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCEAL** | `C + N + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONSOLE** | `C + N + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUNSEL** | `C + N + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRAWL** | `C + R + W + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRUCIAL** | `C + R + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CULTURE** | `C + L + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECLARE** | `D + C + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECLINE** | `D + C + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DENTAL** | `D + N + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DIALECT** | `D + L + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DIPLOMA** | `D + P + L + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISTIL** | `D + S + T + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CLUSTER** | `C + L + S + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONCLUDE** | `C + N + C + L + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONSULT** | `C + N + S + L + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **CONTROL** | `C + N + T + R + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **DISCLOSE** | `D + S + C + L + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **DISTIL** | `D + S + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CLUSTER** | `C + L + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONCLUDE** | `C + N + C + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONSULT** | `C + N + S + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CONTROL** | `C + N + T + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISCLOSE** | `D + S + C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 14: `B` (on · Brief: "BE") — Unlocks 89 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **BAD** | `B + D` | Continuous | 3 | ✓ | Butler Ex. 3 |
-| **BACK** | `B + C` | Continuous | 3 | Pending | Butler p. 6 (auto-composed) |
-| **BASE** | `B + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BEAT** | `B + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BILL** | `B + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOAT** | `B + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOTH** | `B + TH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BACK** | `B + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BASE** | `B + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BEAT** | `B + T` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **BILL** | `B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOAT** | `B + T` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **BOTH** | `B + TH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **NUMBER** | `N + B` | Continuous | 3 | Pending | Butler Appendix 1 Special Form (auto-composed) |
 | **TO-BE** | `T + B` | Continuous | 3 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **BY-THE** | `B + TH` | Continuous | 3 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **BARRIER** | `B + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **BASIS** | `B + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOOTH** | `B + TH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOUGHT** | `B + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BOOTH** | `B + TH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOUGHT** | `B + T` | Continuous | 3 | ✓ | teeline.online (curated outline) |
 | **BUBBLE** | `B + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **BUREAU** | `B + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **BLACK** | `B + L + C` | Continuous | 3 | ✓ | Butler p. 6 |
-| **BEST** | `B + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BIRD** | `B + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOARD** | `B + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOND** | `B + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BORN** | `B + R + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BROAD** | `B + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BUILD** | `B + L + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BEST** | `B + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BIRD** | `B + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOARD** | `B + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOND** | `B + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BORN** | `B + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BROAD** | `B + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUILD** | `B + L + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CLUB** | `C + L + B` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BACKUP** | `B + C + P` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BALLOT** | `B + L + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BANNER** | `B + N + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BARREL** | `B + R + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BASED** | `B + S + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BASIC** | `B + S + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BASIN** | `B + S + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BEACON** | `B + C + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BELOW** | `B + L + W` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BESIDE** | `B + S + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BETTER** | `B + T + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BILLION** | `B + L + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BISHOP** | `B + SH + P` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BITTER** | `B + T + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BLAME** | `B + L + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BLESS** | `B + L + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BLOCK** | `B + L + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BLOOM** | `B + L + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOAST** | `B + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BONUS** | `B + N + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOOST** | `B + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BORROW** | `B + R + W` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOTHER** | `B + TH + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOTTLE** | `B + T + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOTTOM** | `B + T + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOUNCE** | `B + N + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BOUND** | `B + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BREAD** | `B + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BREATH** | `B + R + TH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRICK** | `B + R + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRIGHT** | `B + R / T` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BROUGHT** | `B + R / T` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRUSH** | `B + R + SH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BUCKET** | `B + C + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BUILT** | `B + L + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BUTTER** | `B + T + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BUTTON** | `B + T + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CABIN** | `C + B + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CABLE** | `C + B + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BACKUP** | `B + C + P` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BALLOT** | `B + L + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BANNER** | `B + N + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BARREL** | `B + R + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BASED** | `B + S + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BASIC** | `B + S + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BASIN** | `B + S + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BEACON** | `B + C + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BELOW** | `B + L + W` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BESIDE** | `B + S + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BETTER** | `B + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BILLION** | `B + L + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BISHOP** | `B + SH + P` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BITTER** | `B + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BLAME** | `B + L + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BLESS** | `B + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BLOCK** | `B + L + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BLOOM** | `B + L + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOAST** | `B + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BONUS** | `B + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOOST** | `B + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BORROW** | `B + R + W` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOTHER** | `B + TH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOTTLE** | `B + T + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOTTOM** | `B + T + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOUNCE** | `B + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BOUND** | `B + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BREAD** | `B + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BREATH** | `B + R + TH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BRICK** | `B + R + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BRIGHT** | `B + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BROUGHT** | `B + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BRUSH** | `B + R + SH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUCKET** | `B + C + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUILT** | `B + L + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUTTER** | `B + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUTTON** | `B + T + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CABIN** | `C + B + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CABLE** | `C + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **COBRA** | `C + B + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEBATE** | `D + B + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DOUBLE** | `D + B + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DOUBT** | `D + B + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **DEBATE** | `D + B + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DOUBLE** | `D + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DOUBT** | `D + B + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PUBLIC** | `P + B + L + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BALANCE** | `B + L + N + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BEHIND** | `B + H + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BLEND** | `B + L + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BORDER** | `B + R / D + R` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRAND** | `B + R + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BROTHER** | `B + R + TH + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BROWN** | `B + R + W + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BUNDLE** | `B + N + D + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BURDEN** | `B + R / D + N` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **BURST** | `B + R + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CAPABLE** | `C + P + B + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CARBON** | `C + R + B + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COMBAT** | `C + M + B + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COMBINE** | `C + M + B + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DATABASE** | `D + T + B + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEBRIS** | `D + B + R + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEBTOR** | `D + B + T + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DISABLE** | `D + S + B + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CUPBOARD** | `C + P + B + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **DISTURB** | `D + S + T + R + B` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BALANCE** | `B + L + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BEHIND** | `B + H + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BLEND** | `B + L + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BORDER** | `B + R / D + R` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BRAND** | `B + R + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BROTHER** | `B + R + TH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BROWN** | `B + R + W + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUNDLE** | `B + N + D + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BURDEN** | `B + R / D + N` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BURST** | `B + R + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CAPABLE** | `C + P + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CARBON** | `C + R + B + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **COMBAT** | `C + M + B + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **COMBINE** | `C + M + B + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DATABASE** | `D + T + B + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEBRIS** | `D + B + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEBTOR** | `D + B + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DISABLE** | `D + S + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CUPBOARD** | `C + P + B + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DISTURB** | `D + S + T + R + B` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 15: `F` (on · Brief: "FOR") — Unlocks 57 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **FOR** | `F + R` | Continuous | 3 | ✓ | Butler / Teeline Gold |
 | **FROM-THE** | `F + TH` | Continuous | 3 | Pending | Butler Ch. 6 word group (auto-composed) |
-| **FAIR** | `F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FALL** | `F + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FEAR** | `F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FILE** | `F + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FINE** | `F + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FOOD** | `F + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FOOT** | `F + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **FAIR** | `F + R` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **FALL** | `F + L` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **FEAR** | `F + R` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **FILE** | `F + L` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **FINE** | `F + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FOOD** | `F + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FOOT** | `F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **IF-THE** | `F + TH` | Continuous | 3 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **IF-WE** | `F + W` | Continuous | 3 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **COFFEE** | `C + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRIEF** | `B + R + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FIND** | `F + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BRIEF** | `B + R + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FIND** | `F + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FACT** | `F + C + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FARM** | `F + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FAST** | `F + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FILM** | `F + L + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **FARM** | `F + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FAST** | `F + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FILM** | `F + L + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FINANCE** | `F + N + S` | Continuous | 3 | Pending | Butler Appendix 1 (auto-composed) |
-| **FIRM** | `F + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FLAT** | `F + L + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FLOOR** | `F + L + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **FIRM** | `F + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FLAT** | `F + L + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FLOOR** | `F + L + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FORCE** | `F + R + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FORM** | `F + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FRESH** | `F + R + SH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **STAFF** | `S + T + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BELIEF** | `B + L + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BUFFER** | `B + F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CLIFF** | `C + L + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEFEAT** | `D + F + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEFER** | `D + F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEFINE** | `D + F + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DIFFER** | `D + F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FIRST** | `F + R + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FRIEND** | `F + R + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FRONT** | `F + R + N + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **FORM** | `F + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FRESH** | `F + R + SH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **STAFF** | `S + T + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BELIEF** | `B + L + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUFFER** | `B + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CLIFF** | `C + L + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEFEAT** | `D + F + T` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **DEFER** | `D + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEFINE** | `D + F + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DIFFER** | `D + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FIRST** | `F + R + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FRIEND** | `F + R + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FRONT** | `F + R + N + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **INFORM** | `N + F + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BEHALF** | `B + H + L + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BENEFIT** | `B + N + F + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CAREFUL** | `C + R + F + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CONFER** | `C + N + F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CONFESS** | `C + N + F + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CONFIDE** | `C + N + F + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CONFUSE** | `C + N + F + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CRAFT** | `C + R + F + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CROFT** | `C + R + F + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CURFEW** | `C + R + F + W` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEFECT** | `D + F + C + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEFENCE** | `D + F + N + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DEFEND** | `D + F + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BEHALF** | `B + H + L + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BENEFIT** | `B + N + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CAREFUL** | `C + R + F + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CONFER** | `C + N + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CONFESS** | `C + N + F + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CONFIDE** | `C + N + F + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CONFUSE** | `C + N + F + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CRAFT** | `C + R + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CROFT** | `C + R + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CURFEW** | `C + R + F + W` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEFECT** | `D + F + C + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEFENCE** | `D + F + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEFEND** | `D + F + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DOLPHIN** | `D + L + F + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DRAFT** | `D + R + F + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DRIFT** | `D + R + F + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DWARF** | `D + W + R + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COMFORT** | `C + M + F + R / T` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **CONFIRM** | `C + N + F + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CONFORM** | `C + N + F + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **DRAFT** | `D + R + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DRIFT** | `D + R + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DWARF** | `D + W + R + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **COMFORT** | `C + M + F + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CONFIRM** | `C + N + F + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CONFORM** | `C + N + F + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 16: `G` (through · Brief: "GO") — Unlocks 47 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **DOG** | `D + G` | Continuous | 3 | ✓ | Butler Ex. 8 |
-| **GOOD** | `G + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GAME** | `G + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GATE** | `G + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GOAL** | `G + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **GOOD** | `G + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GAME** | `G + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GATE** | `G + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GOAL** | `G + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BADGE** | `B + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **STAGE** | `S + T + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **STAGE** | `S + T + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRIDGE** | `B + R + G` | Continuous | 3 | Pending | Butler p. 6 (auto-composed) |
-| **FLAG** | `F + L + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GIRL** | `G + R + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GLAD** | `G + L + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GOLD** | `G + L + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GREAT** | `G + R / T` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **GREEN** | `G + R + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GROUP** | `G + R + P` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GUARD** | `G + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **GUEST** | `G + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **FLAG** | `F + L + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GIRL** | `G + R + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GLAD** | `G + L + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GOLD** | `G + L + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GREAT** | `G + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GREEN** | `G + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GROUP** | `G + R + P` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GUARD** | `G + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GUEST** | `G + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BEGAN** | `B + G + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **BEGIN** | `B + G + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BIGGER** | `B + G + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BIGGER** | `B + G + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUDGET** | `B + G + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **CARGO** | `C + R + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COLLEGE** | `C + L + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COTTAGE** | `C + T + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COURAGE** | `C + R + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DAMAGE** | `D + M + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **COLLEGE** | `C + L + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **COTTAGE** | `C + T + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **COURAGE** | `C + R + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DAMAGE** | `D + M + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DEGREE** | `D + G + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **DIALOGUE** | `D + L + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **DINING** | `D + N + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DOSAGE** | `D + S + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **DOSAGE** | `D + S + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GENERAL** | `G + N + R + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GRAND** | `G + R + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **GRANT** | `G + R + N + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BARGAIN** | `B + R + G + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BELONG** | `B + L + N + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRING** | `B + R + N + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **GRAND** | `G + R + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GRANT** | `G + R + N + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BARGAIN** | `B + R + G + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BELONG** | `B + L + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BRING** | `B + R + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CATALOGUE** | `C + T + L + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CEILING** | `C + L + N + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DANGER** | `D + N + G + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DARING** | `D + R + N + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DESIGN** | `D + S + G + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DIAGRAM** | `D + G + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DIGEST** | `D + G + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DIGITAL** | `D + G + T + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DISGUISE** | `D + S + G + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DRAGON** | `D + R + G + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DURING** | `D + R + N + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **CEILING** | `C + L + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DANGER** | `D + N + G + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DARING** | `D + R + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DESIGN** | `D + S + G + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DIAGRAM** | `D + G + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DIGEST** | `D + G + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DIGITAL** | `D + G + T + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DISGUISE** | `D + S + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DRAGON** | `D + R + G + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DURING** | `D + R + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 17: `J` (through · Brief: "JUST") — Unlocks 6 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **JUDGE** | `J + G` | Continuous | 3 | ✓ | Butler p. 6 |
 | **JOB** | `J + B` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **JOIN** | `J + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **JOIN** | `J + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **JURY** | `J + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **JOINT** | `J + N + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **JUST** | `J + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **JOINT** | `J + N + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **JUST** | `J + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 18: `Q` (through · Brief: "QUITE") — Unlocks 5 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **QUITE** | `Q + T` | Continuous | 3 | ✓ | Butler p. 8 |
-| **QUOTE** | `Q + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **QUICK** | `Q + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **QUEEN** | `Q + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **QUARTER** | `Q + R + T + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **QUOTE** | `Q + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **QUICK** | `Q + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **QUEEN** | `Q + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **QUARTER** | `Q + R + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 19: `Z` (through) — Unlocks 7 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **ZERO** | `Z + R` | Continuous | 3 | ✓ | Butler / Teeline Gold |
-| **ZONE** | `Z + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BREEZE** | `B + R + Z` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DOZEN** | `D + Z + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRONZE** | `B + R + N + Z` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CITIZEN** | `C + T + Z + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DRIZZLE** | `D + R + Z + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **ZONE** | `Z + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BREEZE** | `B + R + Z` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DOZEN** | `D + Z + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BRONZE** | `B + R + N + Z` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CITIZEN** | `C + T + Z + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DRIZZLE** | `D + R + Z + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 20: `CH` (on) — Unlocks 46 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **CHECK** | `CH + C` | Continuous | 3 | ✓ | Butler / Teeline Gold |
-| **CHEAP** | `CH + P` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHIEF** | `CH + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **CHEAP** | `CH + P` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHIEF** | `CH + F` | Continuous | 3 | ✓ | teeline.online (curated outline) |
 | **CHOICE** | `CH + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **CHAIRMAN** | `CH + M` | Continuous | 3 | Pending | Butler Appendix 1 Special Form (auto-composed) |
 | **MUCH** | `M + CH` | Continuous | 3 | Pending | Butler Appendix 1 (auto-composed) |
 | **WATCH** | `W + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BEACH** | `B + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CACHE** | `C + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHAIN** | `CH + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHAIR** | `CH + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHAOS** | `CH + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHASE** | `CH + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHEAT** | `CH + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHEER** | `CH + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHEESE** | `CH + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHEF** | `CH + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHILL** | `CH + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BEACH** | `B + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CACHE** | `C + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHAIN** | `CH + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHAIR** | `CH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHAOS** | `CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHASE** | `CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHEAT** | `CH + T` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **CHEER** | `CH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHEESE** | `CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHEF** | `CH + F` | Continuous | 3 | ✓ | teeline.online (curated outline) |
+| **CHILL** | `CH + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHINA** | `CH + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHOOSE** | `CH + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COACH** | `C + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **COUCH** | `C + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHANGE** | `CH + N + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHARGE** | `CH + R + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHART** | `CH + R / T` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
+| **CHOOSE** | `CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **COACH** | `C + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **COUCH** | `C + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHANGE** | `CH + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHARGE** | `CH + R + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHART** | `CH + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHILD** | `CH + L + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **CHURCH** | `CH + R + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BATCH** | `B + T + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BENCH** | `B + N + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CATCH** | `C + T + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHANCE** | `CH + N + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHANNEL** | `CH + N + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHARM** | `CH + R + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHEST** | `CH + S + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHICKEN** | `CH + C + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHORD** | `CH + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHORUS** | `CH + R + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHOSEN** | `CH + S + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DITCH** | `D + T + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DUCHESS** | `D + CH + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **DUTCH** | `D + T + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **BRANCH** | `B + R + N + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHAMBER** | `CH + M + B + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHAPTER** | `CH + P + T + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHARTER** | `CH + R / T + R` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
-| **CHRONIC** | `CH + R + N + C` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BATCH** | `B + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BENCH** | `B + N + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CATCH** | `C + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHANCE** | `CH + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHANNEL** | `CH + N + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHARM** | `CH + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHEST** | `CH + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHICKEN** | `CH + C + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHORD** | `CH + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHORUS** | `CH + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHOSEN** | `CH + S + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DITCH** | `D + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DUCHESS** | `D + CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DUTCH** | `D + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BRANCH** | `B + R + N + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHAMBER** | `CH + M + B + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHAPTER** | `CH + P + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHARTER** | `CH + R / T + R` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHRONIC** | `CH + R + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 21: `WH` (on) — Unlocks 6 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -717,7 +717,7 @@
 | **RAY** | `R + A` | Continuous | 4 | ✓ | Butler p. 17 |
 | **AT-THE** | `A + TH` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **DAY** | `D + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **MAY** | `M + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **MAY** | `M + A` | Continuous | 4 | ✓ | teeline.online (curated outline) |
 | **WAY** | `W + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **SAY** | `S + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **PAY** | `P + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
@@ -725,168 +725,168 @@
 | **STAY** | `S + T + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **PLAY** | `P + L + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **AREA** | `A + R + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ABOUT** | `A + B + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ACCESS** | `A + C + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AFFAIR** | `A + F + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AGAIN** | `A + G + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ABOUT** | `A + B + T` | Continuous | 4 | ✓ | teeline.online (curated outline) |
+| **ACCESS** | `A + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AFFAIR** | `A + F + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AGAIN** | `A + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AGREE** | `A + G + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AHEAD** | `A + H + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AIMED** | `A + M + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALLOW** | `A + L + W` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALONE** | `A + L + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ANNUAL** | `A + N + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **APPEAL** | `A + P + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **APPEAR** | `A + P + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **APPLE** | `A + P + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **AHEAD** | `A + H + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AIMED** | `A + M + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALLOW** | `A + L + W` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALONE** | `A + L + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ANNUAL** | `A + N + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APPEAL** | `A + P + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APPEAR** | `A + P + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APPLE** | `A + P + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARGUE** | `A + R + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ARISE** | `A + R + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ASIDE** | `A + S + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ASSET** | `A + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ARISE** | `A + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASIDE** | `A + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASSET** | `A + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSIST** | `A + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ASSUME** | `A + S + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ATTACH** | `A + T + CH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ATTAIN** | `A + T + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AUTHOR** | `A + TH + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AWARE** | `A + W + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ASSUME** | `A + S + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ATTACH** | `A + T + CH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ATTAIN** | `A + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AUTHOR** | `A + TH + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AWARE** | `A + W + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACCOUNT** | `A + C + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ACROSS** | `A + C + R + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ACTION** | `A + C + T + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ACTOR** | `A + C + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ACTUAL** | `A + C + T + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ADMIT** | `A + D + M + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ADOPT** | `A + D + P + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ADULT** | `A + D + L + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ACROSS** | `A + C + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACTION** | `A + C + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACTOR** | `A + C + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACTUAL** | `A + C + T + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADMIT** | `A + D + M + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADOPT** | `A + D + P + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADULT** | `A + D + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AFTER** | `A + F + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AGENT** | `A + G + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALARM** | `A + L + R + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALBUM** | `A + L + B + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALERT** | `A + L + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALONG** | `A + L + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALTER** | `A + L + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AMONG** | `A + M + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **AGENT** | `A + G + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALARM** | `A + L + R + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALBUM** | `A + L + B + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALERT** | `A + L + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALONG** | `A + L + N + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALTER** | `A + L + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AMONG** | `A + M + N + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AMOUNT** | `A + M + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ANGLE** | `A + N + G + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **APART** | `A + P + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
+| **ANGLE** | `A + N + G + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APART** | `A + P + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APRIL** | `A + P + R + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ARMED** | `A + R + M + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ARMED** | `A + R + M + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARRANGE** | `A + R + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ASSIGN** | `A + S + G + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ATTEND** | `A + T + N + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ASSIGN** | `A + S + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ATTEND** | `A + T + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUGUST** | `A + G + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AUTUMN** | `A + T + M + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AWARD** | `A + W + R / D` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **ANSWER** | `A + N + S + W + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ARTICLE** | `A + R / T + C + L` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **ARTIST** | `A + R / T + S + T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **ASPECT** | `A + S + P + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **AUTUMN** | `A + T + M + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AWARD** | `A + W + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ANSWER** | `A + N + S + W + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ARTICLE** | `A + R / T + C + L` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ARTIST** | `A + R / T + S + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASPECT** | `A + S + P + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 23: `E` (on) — Unlocks 97 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **TEA** | `T + E` | Continuous | 4 | ✓ | Butler p. 17 |
-| **SEE** | `S + E` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EIGHT** | `E + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EIGHTH** | `E + TH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **SEE** | `S + E` | Continuous | 4 | ✓ | teeline.online (curated outline) |
+| **EIGHT** | `E + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EIGHTH** | `E + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENOUGH** | `E + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ERROR** | `E + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **FREE** | `F + R + E` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **TREE** | `T + R + E` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EAGER** | `E + G + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EAGLE** | `E + G + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EARTH** | `E + R + TH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EASEL** | `E + S + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EITHER** | `E + TH + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELITE** | `E + L + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELM** | `E + L + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMIT** | `E + M + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **FREE** | `F + R + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TREE** | `T + R + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EAGER** | `E + G + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EAGLE** | `E + G + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EARTH** | `E + R + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EASEL** | `E + S + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EITHER** | `E + TH + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELITE** | `E + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELM** | `E + L + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMIT** | `E + M + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENGAGE** | `E + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ENSUE** | `E + N + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EPOCH** | `E + P + CH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EPOCH** | `E + P + CH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EQUAL** | `E + Q + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EQUATE** | `E + Q + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EQUIP** | `E + Q + P` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ERASE** | `E + R + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ERODE** | `E + R / D` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
+| **EQUATE** | `E + Q + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EQUIP** | `E + Q + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ERASE** | `E + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ERODE** | `E + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ESTATE** | `E + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ETHIC** | `E + TH + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ETHOS** | `E + TH + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EDIBLE** | `E + D + B + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EDICT** | `E + D + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EDIFICE** | `E + D + F + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EDITION** | `E + D + T + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EDITOR** | `E + D + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EDUCATE** | `E + D + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EFFECT** | `E + F + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EFFORT** | `E + F + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELAPSE** | `E + L + P + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELBOW** | `E + L + B + W` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELDER** | `E + L + D + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELECT** | `E + L + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELICIT** | `E + L + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMBED** | `E + M + B + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMBER** | `E + M + B + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMERGE** | `E + M + R + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ETHIC** | `E + TH + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ETHOS** | `E + TH + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDIBLE** | `E + D + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDICT** | `E + D + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDIFICE** | `E + D + F + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDITION** | `E + D + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDITOR** | `E + D + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDUCATE** | `E + D + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EFFECT** | `E + F + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EFFORT** | `E + F + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELAPSE** | `E + L + P + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELBOW** | `E + L + B + W` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELDER** | `E + L + D + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELECT** | `E + L + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELICIT** | `E + L + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBED** | `E + M + B + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBER** | `E + M + B + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMERGE** | `E + M + R + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMINENT** | `E + M + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMOTION** | `E + M + T + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EMOTION** | `E + M + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMPEROR** | `E + M + P + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMPIRE** | `E + M + P + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENABLE** | `E + N + B + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENACT** | `E + N + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENAMEL** | `E + N + M + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENCODE** | `E + N + C + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENCORE** | `E + N + C + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENDOW** | `E + N + D + W` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENDURE** | `E + N + D + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENGINE** | `E + N + G + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EMPIRE** | `E + M + P + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENABLE** | `E + N + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENACT** | `E + N + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENAMEL** | `E + N + M + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENCODE** | `E + N + C + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENCORE** | `E + N + C + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENDOW** | `E + N + D + W` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENDURE** | `E + N + D + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENGINE** | `E + N + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENIGMA** | `E + N + G + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENQUIRE** | `E + N + Q + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENRICH** | `E + N + R + CH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENROL** | `E + N + R + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENSURE** | `E + N + S + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENTAIL** | `E + N + T + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENTER** | `E + N + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENTICE** | `E + N + T + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENTIRE** | `E + N + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ENQUIRE** | `E + N + Q + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENRICH** | `E + N + R + CH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENROL** | `E + N + R + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENSURE** | `E + N + S + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTAIL** | `E + N + T + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTER** | `E + N + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTICE** | `E + N + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTIRE** | `E + N + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENTREE** | `E + N + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EPISODE** | `E + P + S + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EQUATOR** | `E + Q + T + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ERECT** | `E + R + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ERRAND** | `E + R + N + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ERRATIC** | `E + R / T + C` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **ESCAPE** | `E + S + C + P` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ESSENCE** | `E + S + N + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ESTEEM** | `E + S + T + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EARNEST** | `E + R + N + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EASTERN** | `E + S + T + R + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ECLIPSE** | `E + C + L + P + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELASTIC** | `E + L + S + T + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELEGANT** | `E + L + G + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELEMENT** | `E + L + M + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELIGIBLE** | `E + L + G + B + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELOQUENT** | `E + L + Q + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMBLEM** | `E + M + B + L + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMBRACE** | `E + M + B + R + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMERALD** | `E + M + R + L + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMPOWER** | `E + M + P + W + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENCHANT** | `E + N + CH + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EPISODE** | `E + P + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EQUATOR** | `E + Q + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ERECT** | `E + R + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ERRAND** | `E + R + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ERRATIC** | `E + R / T + C` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESCAPE** | `E + S + C + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESSENCE** | `E + S + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESTEEM** | `E + S + T + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EARNEST** | `E + R + N + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EASTERN** | `E + S + T + R + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ECLIPSE** | `E + C + L + P + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELASTIC** | `E + L + S + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELEGANT** | `E + L + G + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELEMENT** | `E + L + M + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELIGIBLE** | `E + L + G + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELOQUENT** | `E + L + Q + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBLEM** | `E + M + B + L + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBRACE** | `E + M + B + R + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMERALD** | `E + M + R + L + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMPOWER** | `E + M + P + W + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENCHANT** | `E + N + CH + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENCLOSE** | `E + N + C + L + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENDLESS** | `E + N + D + L + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENDORSE** | `E + N + D + R + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENFORCE** | `E + N + F + R + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENHANCE** | `E + N + H + N + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENLARGE** | `E + N + L + R + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENLIST** | `E + N + L + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENSIGN** | `E + N + S + G + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ESCORT** | `E + S + C + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **ESPECIAL** | `E + S + P + C + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ETERNAL** | `E + T + R + N + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ENDLESS** | `E + N + D + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENDORSE** | `E + N + D + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENFORCE** | `E + N + F + R + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENHANCE** | `E + N + H + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENLARGE** | `E + N + L + R + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENLIST** | `E + N + L + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENSIGN** | `E + N + S + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESCORT** | `E + S + C + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESPECIAL** | `E + S + P + C + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ETERNAL** | `E + T + R + N + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 24: `I` (on · Brief: "I / EYE") — Unlocks 3 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **I-WILL** | `I + L` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **I-AM** | `I + M` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
-| **IDEA** | `I + D + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **IDEA** | `I + D + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 25: `O` (on · Brief: "OF (O)") — Unlocks 8 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -894,11 +894,11 @@
 | **ON** | `O + N` | Continuous | 4 | ✓ | Butler / Teeline Gold |
 | **OF-THE** | `O + TH` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **OFFICE** | `O + F + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **OPEN** | `O + P + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **OPEN** | `O + P + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ONLY** | `O + N + L` | Continuous | 4 | Pending | Butler Appendix 1 (auto-composed) |
-| **OFFER** | `O + F + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **OFFER** | `O + F + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ON-THE** | `O + N + TH` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
-| **ORDER** | `O + R + D + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ORDER** | `O + R + D + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 26: `U` (on · Brief: "YOU") — Unlocks 6 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -906,241 +906,241 @@
 | **UP** | `U + P` | Continuous | 4 | ✓ | Butler p. 22 |
 | **DO-YOU** | `D + U` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **IF-YOU** | `F + U` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
-| **UNIT** | `U + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **UNION** | `U + N + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **UNDER** | `U + N + D + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **UNIT** | `U + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UNION** | `U + N + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UNDER** | `U + N + D + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 27: `K` (on · Brief: "LIKE") — Unlocks 41 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **TAKE** | `T + K` | Continuous | 4 | ✓ | Butler Ex. 8 |
 | **BOOK** | `B + K` | Continuous | 4 | ✓ | Butler Ex. 8 |
-| **KEEP** | `K + P` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **WEEK** | `W + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **LOOK** | `L + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **MAKE** | `M + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **KEEP** | `K + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **WEEK** | `W + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **LOOK** | `L + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **MAKE** | `M + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **KEY** | `K + E` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CHEEK** | `CH + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **CHEEK** | `CH + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COOKIE** | `C + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **WORK** | `W + R + K` | Continuous | 4 | ✓ | Butler / Teeline Gold |
 | **KIND** | `K + N + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **KING** | `K + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **WALK** | `W + L + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **TALK** | `T + L + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **MARK** | `M + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DARK** | `D + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **PARK** | `P + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **TASK** | `T + S + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **RISK** | `R + S + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DESK** | `D + S + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **LINK** | `L + N + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **SPEAK** | `S + P + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BREAK** | `B + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BANK** | `B + N + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALIKE** | `A + L + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AWAKE** | `A + W + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BROOK** | `B + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CHALK** | `CH + L + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CREEK** | `C + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **MARKET** | `M + R + K + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ASKED** | `A + S + K + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BASKET** | `B + S + K + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BLANK** | `B + L + N + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BROKEN** | `B + R + K + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BROKER** | `B + R + K + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CLERK** | `C + L + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DARKER** | `D + R + K + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DRINK** | `D + R + N + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BLANKET** | `B + L + N + K + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DESKTOP** | `D + S + K + T + P` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMBARK** | `E + M + B + R + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **KING** | `K + N + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **WALK** | `W + L + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TALK** | `T + L + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **MARK** | `M + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DARK** | `D + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **PARK** | `P + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TASK** | `T + S + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **RISK** | `R + S + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DESK** | `D + S + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **LINK** | `L + N + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **SPEAK** | `S + P + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BREAK** | `B + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BANK** | `B + N + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALIKE** | `A + L + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AWAKE** | `A + W + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BROOK** | `B + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CHALK** | `CH + L + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CREEK** | `C + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **MARKET** | `M + R + K + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASKED** | `A + S + K + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BASKET** | `B + S + K + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BLANK** | `B + L + N + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BROKEN** | `B + R + K + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BROKER** | `B + R + K + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CLERK** | `C + L + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DARKER** | `D + R + K + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DRINK** | `D + R + N + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BLANKET** | `B + L + N + K + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DESKTOP** | `D + S + K + T + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBARK** | `E + M + B + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 28: `V` (on · Brief: "VERY") — Unlocks 70 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
-| **GOVERNMENT** | `G + V` | Continuous | 4 | Pending | Butler Appendix 1 Special Form (auto-composed) |
+| **GOVERNMENT** | `G + V` | Continuous | 4 | ✓ | teeline.online (curated outline) |
 | **WE-HAVE** | `W + V` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **VERY** | `V + R` | Continuous | 4 | ✓ | Butler / Teeline Gold |
-| **VIEW** | `V + W` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **VOTE** | `V + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **VIEW** | `V + W` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **VOTE** | `V + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VOICE** | `V + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **MOVE** | `M + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **LOVE** | `L + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **LIVE** | `L + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **GIVE** | `G + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **HAVE** | `H + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **SAVE** | `S + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **MOVE** | `M + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **LOVE** | `L + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **LIVE** | `L + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **GIVE** | `G + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **HAVE** | `H + V` | Continuous | 4 | ✓ | teeline.online (curated outline) |
+| **SAVE** | `S + V` | Continuous | 4 | ✓ | teeline.online (curated outline) |
 | **I-HAVE** | `I + V` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
 | **HAVE-YOU** | `V + U` | Continuous | 4 | Pending | Butler Ch. 6 word group (auto-composed) |
-| **OVER** | `O + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **VALUE** | `V + L + U` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **VISIT** | `V + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **OVER** | `O + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **VALUE** | `V + L + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **VISIT** | `V + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EVERY** | `E + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **SERVE** | `S + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DRIVE** | `D + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **PROVE** | `P + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **SEVEN** | `S + V + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ABOVE** | `A + B + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ALIVE** | `A + L + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ARRIVE** | `A + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **SERVE** | `S + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DRIVE** | `D + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **PROVE** | `P + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **SEVEN** | `S + V + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ABOVE** | `A + B + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALIVE** | `A + L + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ARRIVE** | `A + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AVENUE** | `A + V + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **AVOID** | `A + V + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BEHAVE** | `B + H + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BRAVE** | `B + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CARVE** | `C + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CIVIC** | `C + V + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CIVIL** | `C + V + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **COVER** | `C + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CRAVE** | `C + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CURVE** | `C + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DECEIVE** | `D + C + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DERIVE** | `D + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DEVICE** | `D + V + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DEVISE** | `D + V + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DEVOTE** | `D + V + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIVIDE** | `D + V + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIVINE** | `D + V + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DROVE** | `D + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EVADE** | `E + V + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EVOKE** | `E + V + K` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EVENT** | `E + V + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ACTIVE** | `A + C + T + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ADVICE** | `A + D + V + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ADVISE** | `A + D + V + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ARCHIVE** | `A + R + CH + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CANVAS** | `C + N + V + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CLEVER** | `C + L + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CLOVER** | `C + L + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **COVERT** | `C + V + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **DELIVER** | `D + L + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DESERVE** | `D + S + R + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **AVOID** | `A + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BEHAVE** | `B + H + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BRAVE** | `B + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CARVE** | `C + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CIVIC** | `C + V + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CIVIL** | `C + V + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **COVER** | `C + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CRAVE** | `C + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CURVE** | `C + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DECEIVE** | `D + C + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DERIVE** | `D + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEVICE** | `D + V + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEVISE** | `D + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEVOTE** | `D + V + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIVIDE** | `D + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIVINE** | `D + V + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DROVE** | `D + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EVADE** | `E + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EVOKE** | `E + V + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EVENT** | `E + V + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACTIVE** | `A + C + T + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADVICE** | `A + D + V + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADVISE** | `A + D + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ARCHIVE** | `A + R + CH + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CANVAS** | `C + N + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CLEVER** | `C + L + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CLOVER** | `C + L + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **COVERT** | `C + V + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DELIVER** | `D + L + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DESERVE** | `D + S + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DEVELOP** | `D + V + L + P` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIVERSE** | `D + V + R + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIVERT** | `D + V + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIVING** | `D + V + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DRIVER** | `D + R + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELEVATE** | `E + L + V + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ELEVEN** | `E + L + V + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EVALUATE** | `E + V + L + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **DIVERSE** | `D + V + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIVERT** | `D + V + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIVING** | `D + V + N + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DRIVER** | `D + R + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELEVATE** | `E + L + V + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELEVEN** | `E + L + V + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EVALUATE** | `E + V + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EVENING** | `E + V + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EVOLVE** | `E + V + L + V` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CONVERT** | `C + N + V + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **DISCOVER** | `D + S + C + V + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENVELOPE** | `E + N + V + L + P` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EVOLVE** | `E + V + L + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CONVERT** | `C + N + V + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DISCOVER** | `D + S + C + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENVELOPE** | `E + N + V + L + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EVIDENT** | `E + V + D + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 
 ### Step 29: `Y` (on) — Unlocks 73 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
-| **YEAR** | `Y + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **YET** | `Y + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **YES** | `Y + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **YOUNG** | `Y + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BUYER** | `B + Y + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CARRY** | `C + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CHERRY** | `CH + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CURRY** | `C + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DAILY** | `D + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DAIRY** | `D + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DAISY** | `D + S + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DECAY** | `D + C + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DELAY** | `D + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIARY** | `D + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIZZY** | `D + Z + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DULY** | `D + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DUMMY** | `D + M + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DUTY** | `D + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EIGHTY** | `E + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ESSAY** | `E + S + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ANYONE** | `A + N + Y + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **APPLY** | `A + P + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BAKERY** | `B + K + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BEYOND** | `B + Y + N + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BINARY** | `B + N + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CHARITY** | `CH + R / T + Y` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **CHIMNEY** | `CH + M + N + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **COMEDY** | `C + M + D + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CONVEY** | `C + N + V + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **YEAR** | `Y + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **YET** | `Y + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **YES** | `Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **YOUNG** | `Y + N + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BUYER** | `B + Y + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CARRY** | `C + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CHERRY** | `CH + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CURRY** | `C + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DAILY** | `D + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DAIRY** | `D + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DAISY** | `D + S + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DECAY** | `D + C + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DELAY** | `D + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIARY** | `D + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIZZY** | `D + Z + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DULY** | `D + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DUMMY** | `D + M + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DUTY** | `D + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EIGHTY** | `E + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESSAY** | `E + S + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ANYONE** | `A + N + Y + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APPLY** | `A + P + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BAKERY** | `B + K + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BEYOND** | `B + Y + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BINARY** | `B + N + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CHARITY** | `CH + R / T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CHIMNEY** | `CH + M + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **COMEDY** | `C + M + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CONVEY** | `C + N + V + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COUNTY** | `C + N + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CRAZY** | `C + R + Z + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CYCLE** | `C + Y + C + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DAYLIGHT** | `D + Y + L + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DEARLY** | `D + R + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DEPLOY** | `D + P + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DEPUTY** | `D + P + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DERBY** | `D + R + B + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIMLY** | `D + M + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIRTY** | `D + R / T + Y` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **DISMAY** | `D + S + M + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DONKEY** | `D + N + K + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DOORWAY** | `D + R + W + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DRYER** | `D + R + Y + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DUSTY** | `D + S + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EARLY** | `E + R + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EASILY** | `E + S + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EATERY** | `E + T + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENJOY** | `E + N + J + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **CRAZY** | `C + R + Z + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CYCLE** | `C + Y + C + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DAYLIGHT** | `D + Y + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEARLY** | `D + R + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEPLOY** | `D + P + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEPUTY** | `D + P + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DERBY** | `D + R + B + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIMLY** | `D + M + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIRTY** | `D + R / T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DISMAY** | `D + S + M + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DONKEY** | `D + N + K + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DOORWAY** | `D + R + W + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DRYER** | `D + R + Y + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DUSTY** | `D + S + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EARLY** | `E + R + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EASILY** | `E + S + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EATERY** | `E + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENJOY** | `E + N + J + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENTITY** | `E + N + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENVOY** | `E + N + V + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EQUITY** | `E + Q + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EULOGY** | `E + L + G + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **BICYCLE** | `B + C + Y + C + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CENTURY** | `C + N + T + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ENVOY** | `E + N + V + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EQUITY** | `E + Q + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EULOGY** | `E + L + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **BICYCLE** | `B + C + Y + C + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CENTURY** | `C + N + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COMPANY** | `C + M + P + N + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **COMPLY** | `C + M + P + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **COMPLY** | `C + M + P + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COUNTRY** | `C + N + T + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CUSTODY** | `C + S + T + D + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DESTINY** | `D + S + T + N + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DIGNITY** | `D + G + N + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DISPLAY** | `D + S + P + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **DYNAMIC** | `D + Y + N + M + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ECOLOGY** | `E + C + L + G + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ECONOMY** | `E + C + N + M + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMBASSY** | `E + M + B + S + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMBODY** | `E + M + B + D + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMPATHY** | `E + M + P + TH + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **CUSTODY** | `C + S + T + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DESTINY** | `D + S + T + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIGNITY** | `D + G + N + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DISPLAY** | `D + S + P + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DYNAMIC** | `D + Y + N + M + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ECOLOGY** | `E + C + L + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ECONOMY** | `E + C + N + M + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBASSY** | `E + M + B + S + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBODY** | `E + M + B + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMPATHY** | `E + M + P + TH + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMPLOY** | `E + M + P + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EMPTY** | `E + M + P + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENERGY** | `E + N + R + G + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENTRY** | `E + N + T + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ENZYME** | `E + N + Z + Y + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **ESTUARY** | `E + S + T + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EMPTY** | `E + M + P + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENERGY** | `E + N + R + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTRY** | `E + N + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENZYME** | `E + N + Z + Y + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESTUARY** | `E + S + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 30: `X` (on) — Unlocks 32 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **BOX** | `B / X` | Disjoined (2-stroke) | 4 | ✓ | Butler Ex. 9 |
-| **TAX** | `T + X` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **FIX** | `F + X` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **SIX** | `S + X` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **TAX** | `T + X` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **FIX** | `F + X` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **SIX** | `S + X` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXAM** | `X + M` | Continuous | 4 | Pending | Butler Appendix 1 (auto-composed) |
 | **EXACT** | `X + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **EXTRA** | `X + T + R` | Disjoined (2-stroke) | 4 | ✓ | Butler p. 14 |
-| **TEXT** | `T + X + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **TEXT** | `T + X + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NEXT** | `N + X + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXILE** | `E + X + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EXILE** | `E + X + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPERT** | `X + P + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCEED** | `E + X + C + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCEL** | `E + X + C + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCESS** | `E + X + C + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCITE** | `E + X + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCUSE** | `E + X + C + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXECUTE** | `E + X + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXERT** | `E + X + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXHALE** | `E + X + H + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EXCEED** | `E + X + C + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXCEL** | `E + X + C + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXCESS** | `E + X + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXCITE** | `E + X + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXCUSE** | `E + X + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXECUTE** | `E + X + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXERT** | `E + X + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXHALE** | `E + X + H + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXIST** | `E + X + S + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXODUS** | `E + X + D + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXOTIC** | `E + X + T + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **COMPLEX** | `C + M + P + L + X` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CONTEXT** | `C + N + T + X + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCEPT** | `E + X + C + P + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **EXODUS** | `E + X + D + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXOTIC** | `E + X + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **COMPLEX** | `C + M + P + L + X` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CONTEXT** | `C + N + T + X + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXCEPT** | `E + X + C + P + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCHANGE** | `E + X + CH + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCLAIM** | `E + X + C + L + M` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCLUDE** | `E + X + C + L + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXEMPT** | `E + X + M + P + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXERCISE** | `E + X + R + C + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXHIBIT** | `E + X + H + B + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXHORT** | `E + X + H + R / T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
+| **EXCLAIM** | `E + X + C + L + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXCLUDE** | `E + X + C + L + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXEMPT** | `E + X + M + P + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXERCISE** | `E + X + R + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXHIBIT** | `E + X + H + B + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXHORT** | `E + X + H + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ## Homograph Outline Families (Context-Disambiguated)
 These English words intentionally share one UK Teeline outline because middle vowels are omitted:
