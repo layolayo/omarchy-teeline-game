@@ -8,11 +8,11 @@ import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS, UN
 import { getConstructGroupsForWorld, getBossSpec, BLIND_EXAM_MIN_ACC } from './learning-engine.js';
 
 export const SPEED_TIERS = [
-  { id: 0, code: 'CUB',       rank: 'Cub',        label: 'Cub (Untimed)',            short: 'Cub',           targetWpm: 0,   speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
-  { id: 1, code: 'JUNIOR',    rank: 'Junior',     label: '★ Junior · 20 WPM',        short: '★ 20 WPM',      targetWpm: 20,  speedMult: 0.65, timed: true,  minAcc: 80, stars: 1 },
-  { id: 2, code: 'STRINGER',  rank: 'Stringer',   label: '★★ Stringer · 40 WPM',     short: '★★ 40 WPM',     targetWpm: 40,  speedMult: 0.85, timed: true,  minAcc: 82, stars: 2 },
-  { id: 3, code: 'BYLINE',    rank: 'Byline',     label: '★★★ Byline · 60 WPM',      short: '★★★ 60 WPM',    targetWpm: 60,  speedMult: 1.05, timed: true,  minAcc: 85, stars: 3 },
-  { id: 4, code: 'SCOOP',     rank: 'Scoop',      label: '★★★★ Scoop · 80 WPM',      short: '★★★★ 80 WPM',   targetWpm: 80,  speedMult: 1.35, timed: true,  minAcc: 90, stars: 4 },
+  { id: 0, code: 'DRAFT',     rank: 'Draft',      label: 'Draft (Untimed)',            short: 'Draft',         targetWpm: 0,   speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
+  { id: 1, code: 'BRIEF',     rank: 'Brief',      label: '★ Brief · 20 WPM',           short: '★ 20 WPM',      targetWpm: 20,  speedMult: 0.65, timed: true,  minAcc: 80, stars: 1 },
+  { id: 2, code: 'COLUMN',    rank: 'Column',     label: '★★ Column · 40 WPM',         short: '★★ 40 WPM',     targetWpm: 40,  speedMult: 0.85, timed: true,  minAcc: 82, stars: 2 },
+  { id: 3, code: 'BYLINE',    rank: 'Byline',     label: '★★★ Byline · 60 WPM',        short: '★★★ 60 WPM',    targetWpm: 60,  speedMult: 1.05, timed: true,  minAcc: 85, stars: 3 },
+  { id: 4, code: 'SCOOP',     rank: 'Scoop',      label: '★★★★ Scoop · 80 WPM',        short: '★★★★ 80 WPM',   targetWpm: 80,  speedMult: 1.35, timed: true,  minAcc: 90, stars: 4 },
   { id: 5, code: 'FRONTPAGE', rank: 'Front Page', label: '★★★★★ Front Page · 100 WPM', short: '★★★★★ 100 WPM', targetWpm: 100, speedMult: 1.75, timed: true,  minAcc: 95, stars: 5 },
 ];
 
@@ -756,7 +756,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   const bestTier = SPEED_TIERS[bestStars] || SPEED_TIERS[0];
   const starMeter = (!isSideQuest && !selLocked)
     ? `<div class="speed-tier-bar" aria-label="Floor Reporter Rank">
-        <span class="st-pill${bestStars > 0 ? ' earned' : ''}" title="Floor rank equals the lowest star earned across all 4 rooms (Cub → ★ Junior 20 → ★★ Stringer 40 → ★★★ Byline 60 → ★★★★ Scoop 80 → ★★★★★ Front Page 100 WPM)">${'★'.repeat(bestStars)}${'☆'.repeat(5 - bestStars)} · ${bestTier.rank}${bestStars > 0 ? ` (${bestTier.targetWpm} WPM)` : ''}</span>
+        <span class="st-pill${bestStars > 0 ? ' earned' : ''}" title="Floor copy grade equals the lowest star earned across all 4 rooms (Draft → ★ Brief 20 → ★★ Column 40 → ★★★ Byline 60 → ★★★★ Scoop 80 → ★★★★★ Front Page 100 WPM)">${'★'.repeat(bestStars)}${'☆'.repeat(5 - bestStars)} · ${bestTier.rank}${bestStars > 0 ? ` (${bestTier.targetWpm} WPM)` : ''}</span>
       </div>`
     : '';
 

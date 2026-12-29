@@ -4861,7 +4861,7 @@ function update(dt) {
   const targetWpm = isEndlessMode ? 100 : (activeTierObj.targetWpm || 0);
   $('wpm-text').textContent = targetWpm > 0 ? `${wpm} / ${targetWpm} WPM` : `${wpm} WPM`;
   // Update 3D Brass Pocket Watch live WPM Speedometer dial & sweeping needle!
-  const watchLabel = activeBossSpec ? 'BOSS' : (activeTierObj.rank ? activeTierObj.rank.toUpperCase() : 'CUB');
+  const watchLabel = activeBossSpec ? 'BOSS' : (activeTierObj.rank ? activeTierObj.rank.toUpperCase() : 'DRAFT');
   const watchCol = activeBossSpec ? PALETTE.red : (targetWpm > 0 ? PALETTE.yellow : PALETTE.cyan);
   redrawPressClockDial(wpm, watchLabel, watchCol);
   if (clockHandMesh) {
@@ -4872,7 +4872,7 @@ function update(dt) {
   $('wire-speed-text').textContent = directorFrozen
     ? 'DIRECTOR · PAUSED'
     : studioHold
-      ? 'CUB · UNTIMED'
+      ? 'DRAFT · UNTIMED'
       : activeTierObj.stars > 0
         ? `${activeTierObj.rank.toUpperCase()} · ${(wireSpeed / 0.64).toFixed(1)}×`
         : `WIRE ${(wireSpeed / 0.64).toFixed(1)}×`;
@@ -5119,7 +5119,7 @@ function openModuleLauncher() {
       ? `${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).label} Auto-Flow Challenge · Need ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).minAcc}%+ accuracy`
       : (!isSide && tierObj.stars > 0)
         ? `${tierObj.label} Auto-Flow Challenge · Ramps smoothly up to target WPM · Need ${tierObj.minAcc}%+ accuracy`
-        : 'Cub Rank (Untimed Form Practice · Learning Engine guides)';
+        : 'Draft Mode (Untimed Form Practice · Learning Engine guides)';
   const goalLine = isEndlessMode ? 'Survive as long as possible' : `${totalEditionCards} quotes in this shift`;
   $('intro-meta').textContent = `${paceLine} · ${goalLine}`;
 
