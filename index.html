@@ -4656,7 +4656,7 @@ function disposeWireBlock(block) {
 }
 
 function refreshWireBlockVisual(block) {
-  if (!block || block.card.mode === 'read') return;
+  if (!block || block.card.mode === 'read' || block.card.blindBoss || activeBossSpec) return;
   const liveReps = getSkill(block.card.id).reps;
   const studioHold = !isEndlessMode && progress.paceMode === 'studio' && (progress.selectedSpeedTier === 0 || !!activeSideQuest);
   const nextGuided = block.card.intuition || studioHold || (block.card.mode !== 'brief' && !block.card.urgent && liveReps <= SAFE_ACQUISITION_REPS);
@@ -5593,14 +5593,15 @@ function setActiveBlock(block) {
     return;
   }
 
-  // Strictly NO guide lines on Gold Brief, Blind Intuition, Urgent, or Mastered cards!
+  // Strictly NO guide lines on Senior Editor Sign-Offs, Gold Brief, Blind Intuition, Urgent, or Mastered cards!
   const target = getTargetReps(card.id);
-  const forceBlind = !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= target;
+  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= target;
   if (forceBlind) {
     showGhost = false;
     showDemoOrb = false;
     ghostOpacityTarget = 0;
     startOpacityTarget = 0;
+    flashGhostTimer = 0;
   } else {
     // Proportional dimming curve across 0..targetReps until guide disappears completely!
     const fadeT = 1 - reps / target;
@@ -6118,7 +6119,7 @@ function makeRibbonMesh(pts2d, radius, mat, yOff = 0.015) {
 
 function rebuildGhostGuide() {
   clearGroup(ghostGroup);
-  if (!activeBlock || activeBlock.card.mode === 'read') {
+  if (!activeBlock || activeBlock.card.mode === 'read' || activeBlock.card.blindBoss || activeBossSpec) {
     startBeadMesh.visible = false;
     demoOrbMesh.visible = false;
     return;
@@ -7022,6 +7023,7 @@ function finishActiveStroke() {
 }
 
 function enterCoachingHold(block) {
+  if (block.card.blindBoss || activeBossSpec) return;
   // No-Fail Coaching Moment: hold the card safely at the bell, illuminate the guide & Director, and reiterate cleanly!
   const card = block.card;
   card.coachingHold = true;
@@ -7366,27 +7368,29 @@ function update(dt) {
   const directorFrozen = (tipOpen && !directorPinned && !activeClearingChute) || !!bluePencilState;
   if (!directorFrozen) {
     elapsedShift += dt;
-    for (let i = 0; i < wireBlocks.length; i++) {
-      const b = wireBlocks[i];
-      let stepSpeed = activeClearingChute ? 3.8 : (wireSpeed * b.speedMult * slowFactor);
+    if (!activeBossSpec) {
+      for (let i = 0; i < wireBlocks.length; i++) {
+        const b = wireBlocks[i];
+        let stepSpeed = activeClearingChute ? 3.8 : (wireSpeed * b.speedMult * slowFactor);
 
-      // Fairness: Studio (untimed) mode, safe-acquisition cards (reps 0..5), coaching holds & first-time briefings wait safely ahead of the bell!
-      const holdSafe = studioHold || b.card.guided || b.card.coachingHold || (i === 0 && directorHoldingCard);
-      let targetX = b.x - stepSpeed * dt;
-      if (holdSafe && targetX < RAIL_BELL_X + 1.35) {
-        targetX = RAIL_BELL_X + 1.35;
+        // Fairness: Studio (untimed) mode, safe-acquisition cards (reps 0..5), coaching holds & first-time briefings wait safely ahead of the bell!
+        const holdSafe = studioHold || b.card.guided || b.card.coachingHold || (i === 0 && directorHoldingCard);
+        let targetX = b.x - stepSpeed * dt;
+        if (holdSafe && targetX < RAIL_BELL_X + 1.35) {
+          targetX = RAIL_BELL_X + 1.35;
+        }
+        if (i > 0) {
+          const ahead = wireBlocks[i - 1];
+          targetX = Math.max(targetX, ahead.x + RAIL_MIN_GAP);
+        }
+        b.x = targetX;
+        b.mesh.position.x = b.x;
       }
-      if (i > 0) {
-        const ahead = wireBlocks[i - 1];
-        targetX = Math.max(targetX, ahead.x + RAIL_MIN_GAP);
-      }
-      b.x = targetX;
-      b.mesh.position.x = b.x;
     }
   }
 
-  // Frontmost block reached the Bell: never triggers in Studio (untimed), while Director pauses, or during safe acquisition!
-  if (!studioHold && !directorFrozen && wireBlocks.length > 0 && !wireBlocks[0].card.guided && !wireBlocks[0].card.coachingHold && !directorHoldingCard && wireBlocks[0].x <= RAIL_BELL_X + 0.55) {
+  // Frontmost block reached the Bell: never triggers during Sign-Offs, Studio (untimed), while Director pauses, or during safe acquisition!
+  if (!activeBossSpec && !studioHold && !directorFrozen && wireBlocks.length > 0 && !wireBlocks[0].card.guided && !wireBlocks[0].card.coachingHold && !directorHoldingCard && wireBlocks[0].x <= RAIL_BELL_X + 0.55) {
     handleDeadlineHit(wireBlocks[0]);
     if (state !== 'playing') return;
   }
