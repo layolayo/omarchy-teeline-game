@@ -783,6 +783,9 @@
     backdrop-filter: blur(10px);
   }
   body.desk-read #transcription-tray.show { display: flex; }
+  body.desk-read #transcription-tray.tray-centred {
+    bottom: auto; top: 52%; transform: translate(-50%, -50%);
+  }
   .tray-head {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
@@ -1016,7 +1019,8 @@
   #tray-match-wrap.show { display: grid; }
   .tm-col { display: flex; flex-direction: column; gap: 8px; }
   .tm-slug {
-    display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; gap: 10px; height: 64px; box-sizing: border-box;
+    padding: 6px 12px; border-radius: 10px; cursor: pointer;
     background: linear-gradient(180deg, #faf4e6, #efe4ca); border: 2px solid #c2ab7e; color: #1b2a4a;
     transition: transform 0.12s, border-color 0.14s, opacity 0.18s;
   }
@@ -1024,10 +1028,12 @@
   .tm-slug.selected { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
   .tm-slug.matched { opacity: 0.25; border-color: #10b981; pointer-events: none; }
   .tm-slug.wrong { border-color: #ef4444; animation: bossHitShake 0.28s ease; }
-  .tm-slug canvas { width: 120px; height: 48px; display: block; flex-shrink: 0; }
+  .tm-slug canvas { width: 136px; height: 48px; display: block; flex-shrink: 0; }
   .tm-word-btn {
-    display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; gap: 10px; height: 64px; box-sizing: border-box;
+    padding: 0 16px; border-radius: 10px; cursor: pointer;
     font: inherit; font-size: 16px; font-weight: 800; text-align: left;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     background: rgba(15, 23, 42, 0.85); border: 2px solid rgba(251, 191, 36, 0.45); color: #f8fafc;
     transition: transform 0.12s, border-color 0.14s, opacity 0.18s;
   }
@@ -3859,6 +3865,11 @@ function renderReadChoices(card) {
 
   if (tmWrap) tmWrap.classList.remove('show');
   if (clWrap) clWrap.classList.remove('show');
+  // Modes that render their own multi-outline canvases (Typesetter's Tray & Proofreader's Red Pen)
+  // hide the single-outline notebook above and centre cleanly on the desk — zero mixed screens!
+  const selfContainedVisual = (readSubMode === 'tray' && !isPassage) || (readSubMode === 'redpen' && isPassage);
+  $('reading-desk').classList.toggle('show', !selfContainedVisual);
+  if (tray) tray.classList.toggle('tray-centred', selfContainedVisual);
 
   if (readSubMode === 'tray' && !isPassage && tmWrap) {
     const signs = getUnlockedSigns();
