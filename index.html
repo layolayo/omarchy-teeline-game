@@ -868,13 +868,20 @@ function noise(seconds = 0.15, volume = 0.2, tone = 2000) {
 
 const $ = id => document.getElementById(id);
 let state = 'title', score = 0, best = saved.get('best', null), shake = 0;
-let _helpFrom = 'title', pauseFocusIdx = 0;
+let _helpFrom = 'title', pauseFocusIdx = 0, introFocusIdx = 0;
 
 function updatePauseButtons() {
   const r = $('btn-resume'), m = $('btn-pause-map');
   if (!r || !m) return;
   r.className = pauseFocusIdx === 0 ? 'primary-btn' : 'tool-btn';
   m.className = pauseFocusIdx === 1 ? 'primary-btn' : 'tool-btn';
+}
+
+function updateIntroButtons() {
+  const g = $('btn-intro-go'), m = $('btn-intro-map');
+  if (!g || !m) return;
+  g.className = introFocusIdx === 0 ? 'primary-btn' : 'tool-btn';
+  m.className = introFocusIdx === 1 ? 'primary-btn' : 'tool-btn';
 }
 
 // =============================================================================
@@ -4460,6 +4467,8 @@ function openModuleLauncher() {
   const goalLine = isEndlessMode ? 'Survive as long as possible' : `${totalEditionCards} quotes in this shift`;
   $('intro-meta').textContent = `${paceLine} · ${goalLine}`;
 
+  introFocusIdx = 0;
+  updateIntroButtons();
   _stepPressed.clear();
   _stepClicks.clear();
   show('intro');
@@ -4505,8 +4514,16 @@ function frame() {
   } else if ((state === 'title' || state === 'over' || state === 'won') && wasPressed('pause') && history.length > 1) {
     history.back();
   } else if (state === 'intro') {
-    if (wasPressed('action') || _pressed.has('Enter')) beginPlayingFromIntro();
-    else if (wasPressed('pause') || _pressed.has('w') || _pressed.has('W')) show('title');
+    if (wasPressed('left') || wasPressed('right')) {
+      introFocusIdx = 1 - introFocusIdx;
+      updateIntroButtons();
+      sound(560 + introFocusIdx * 100, 0.05, 'triangle', 640 + introFocusIdx * 100, 0.08);
+    } else if (wasPressed('action') || _pressed.has('Enter')) {
+      if (introFocusIdx === 0) beginPlayingFromIntro();
+      else show('title');
+    } else if (wasPressed('pause') || _pressed.has('w') || _pressed.has('W')) {
+      show('title');
+    }
   } else if (state === 'title' || state === 'over' || state === 'won') {
     const kept = typeof screenInput === 'function' && [..._pressed].some(key => screenInput(key));
     if (!kept && (wasPressed('action') || wasClicked(0))) openModuleLauncher();
