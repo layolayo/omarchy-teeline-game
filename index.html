@@ -398,6 +398,9 @@ import {
   CURRICULUM,
   OUTLINES,
   SIGN_ORDER,
+  MINIMAL_PAIRS,
+  getMinimalPairFor,
+  getHomographWords,
   isSameTeelineOutline,
   READ_PASSAGES,
   getUnlockedPassages,
@@ -633,6 +636,7 @@ let progress = {
   skills: {},
   paceMode: 'studio',
   intuitionMode: 'off',
+  completedContrasts: [],
   seenTips: [],
   readStats: { singles: 0, statements: 0, sentences: 0 },
 };
@@ -747,6 +751,7 @@ function loadProgress() {
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
     if (['studio', 'wire'].includes(st.paceMode)) progress.paceMode = st.paceMode;
     if (['words', 'all', 'off'].includes(st.intuitionMode)) progress.intuitionMode = st.intuitionMode;
+    progress.completedContrasts = Array.isArray(st.completedContrasts) ? st.completedContrasts : [];
     progress.seenTips = Array.isArray(st.seenTips) ? st.seenTips : [];
     progress.readStats = {
       singles: Number(st.readStats?.singles) || 0,
@@ -773,6 +778,7 @@ function clearProgress() {
     skills: {},
     paceMode: 'studio',
     intuitionMode: 'off',
+    completedContrasts: [],
     seenTips: [],
     readStats: { singles: 0, statements: 0, sentences: 0 },
   };
@@ -1851,6 +1857,9 @@ function updateActivePromptHUD() {
   if (card.mode === 'read') {
     modeEl.textContent = card.passage ? (card.passage.kind === 'sentence' ? 'READ SENTENCE' : 'READ STATEMENT') : 'READ-BACK';
     modeEl.className = 'badge green';
+  } else if (card.contrastPair) {
+    modeEl.textContent = `CONTRAST · ${card.contrastPair.pair[0]}↔${card.contrastPair.pair[1]}`;
+    modeEl.className = 'badge gold';
   } else if (card.intuition) {
     modeEl.textContent = '★ INTUITION 2.5×';
     modeEl.className = 'badge intuition';
@@ -1871,6 +1880,9 @@ function updateActivePromptHUD() {
   const posEl = $('pos-tag');
   if (card.mode === 'read') {
     posEl.textContent = 'PICK 1–4 OR CLICK';
+  } else if (card.contrastPair) {
+    modeEl.textContent = `CONTRAST · ${card.contrastPair.pair[0]}↔${card.contrastPair.pair[1]}`;
+    modeEl.className = 'badge gold';
   } else if (card.intuition) {
     posEl.textContent = 'TRY BLIND · SAFE';
   } else if (card.mode === 'brief' || sk.reps >= MASTER_REPS) {
@@ -1887,6 +1899,9 @@ function updateActivePromptHUD() {
     $('prompt-brief').textContent = card.passage?.kind === 'sentence'
       ? 'Note Butler\'s tall upward full-stop slash (/) at the end of the sentence!'
       : 'Check shape and line position (T-line, baseline, or through the line), then pick 1–4.';
+  } else if (card.contrastPair) {
+    modeEl.textContent = `CONTRAST · ${card.contrastPair.pair[0]}↔${card.contrastPair.pair[1]}`;
+    modeEl.className = 'badge gold';
   } else if (card.intuition) {
     $('prompt-letter').textContent = o.label;
     $('prompt-rule').textContent = 'Intuition Challenge — try writing it from your Teeline rules! (2.5× bonus)';
@@ -2497,7 +2512,40 @@ function maybeShowFirstTimeTip(card, force = false) {
         force,
       });
     }
+    if (!card.passage && !progress.seenTips.includes('homograph')) {
+      const fam = getHomographWords(card.id);
+      if (fam.length >= 2) {
+        const skel = CURRICULUM.getSkeletonBreakdown(card.id);
+        return showMechanicTip('homograph', {
+          badge: 'DIRECTOR · CONTEXT READING',
+          badgeClass: 'green',
+          title: 'ONE OUTLINE, SEVERAL WORDS',
+          body: `Because Teeline omits middle vowels, <strong>${skel ? skel.formula : card.id}</strong> can read as <strong>${fam.slice(0, 4).join(', ')}</strong>. In real notes, <strong>sentence context</strong> always tells you which word it is.`,
+          sub: 'Single Read-Back cards never pit homographs against each other.',
+          btnText: 'Got It (Space)',
+          demo: { mode: 'passage', outlines: [card.id], hasStop: false },
+          caption: `${fam.slice(0, 4).join(' / ')} share one Teeline outline`,
+          force,
+        });
+      }
+    }
     return;
+  }
+
+  // 1b) Minimal-Pair Contrast Micro-Drill (#5)
+  if (card.contrastPair && (force || !progress.seenTips.includes('contrast:' + card.contrastPair.id))) {
+    const mp = card.contrastPair;
+    return showMechanicTip('contrast:' + mp.id, {
+      badge: `DIRECTOR · CONTRAST DRILL (${mp.pair[0]} ↔ ${mp.pair[1]})`,
+      badgeClass: 'gold',
+      title: mp.title,
+      body: mp.cue,
+      sub: '4 alternating cards to lock in the difference before moving on.',
+      btnText: `Drill ${mp.pair[0]} ↔ ${mp.pair[1]} (Space)`,
+      demo: { mode: 'formula', parts: mp.pair, targetLabel: `${mp.pair[0]} vs ${mp.pair[1]}` },
+      caption: `Compare ${mp.pair[0]} and ${mp.pair[1]} side-by-side`,
+      force,
+    });
   }
 
   // 2) Brand-new Teeline Sign Lesson (explains ONLY this letter + animates its stroke!)
@@ -2728,12 +2776,16 @@ function makeReadCard(id) {
   const knownSigns = signs.filter(s => getSkill(s).reps >= (readModeOnly ? 1 : 2));
   const knownWords = getReadyWords(signs).filter(w => getSkill(w).reps >= (readModeOnly ? 1 : 2));
   const isWord = CURRICULUM.isWord(id);
-  // Build 4 confusable choices strictly from outlines the player has actually learned first!
+  // Build 4 confusable choices strictly from outlines the player has actually learned first —
+  // NEVER pitting two homographs of the same Teeline outline against each other (#6)!
   let distractorPool = isWord && knownWords.length >= 4
     ? knownWords
     : [...new Set([...knownSigns, ...knownWords, ...signs])];
-  if (distractorPool.length < 4) distractorPool = [...new Set([...distractorPool, ...SIGN_ORDER.slice(0, 6)])];
-  const distractors = distractorPool.filter(x => x !== id);
+  let distractors = distractorPool.filter(x => x !== id && !isSameTeelineOutline(x, id));
+  if (distractors.length < 3) {
+    const fallbackPool = [...new Set([...knownSigns, ...signs, ...SIGN_ORDER.slice(0, 6)])];
+    distractors = [...new Set([...distractors, ...fallbackPool.filter(x => x !== id && !isSameTeelineOutline(x, id))])];
+  }
   // Shuffle distractors deterministically with random()
   for (let i = distractors.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -3338,6 +3390,36 @@ function appendStrokePoint(wx, wz) {
   }
 }
 
+function maybeQueueMinimalPairContrast(signId, { isRefresher = false } = {}) {
+  if (isEndlessMode || readModeOnly || !CURRICULUM.isSign(signId)) return false;
+  const unlocked = new Set(getUnlockedSigns());
+  const alreadyQueuedContrast = upcomingQueue.some(c => c.contrastPair);
+  if (alreadyQueuedContrast) return false;
+
+  if (isRefresher) {
+    const mp = getMinimalPairFor(signId);
+    if (!mp || !mp.pair.every(s => unlocked.has(s))) return false;
+    const twin = mp.pair[0] === signId ? mp.pair[1] : mp.pair[0];
+    const makeContrastCard = id => ({ ...makeCardForId(id), contrastPair: mp, phraseTag: 'CONTRAST', guided: true });
+    upcomingQueue.unshift(makeContrastCard(twin), makeContrastCard(signId));
+    return mp;
+  }
+
+  // Trigger initial 4-card alternating Contrast Micro-Drill when the second sign of a pair reaches 2 clean reps
+  for (const mp of MINIMAL_PAIRS) {
+    if (mp.pair[1] !== signId) continue;
+    if (progress.completedContrasts.includes(mp.id)) continue;
+    if (!mp.pair.every(s => unlocked.has(s) && getSkill(s).reps >= 2)) continue;
+    progress.completedContrasts.push(mp.id);
+    saveProgress();
+    const [a, b] = mp.pair;
+    const makeContrastCard = id => ({ ...makeCardForId(id), contrastPair: mp, phraseTag: 'CONTRAST', guided: true });
+    upcomingQueue.unshift(makeContrastCard(a), makeContrastCard(b), makeContrastCard(a), makeContrastCard(b));
+    return mp;
+  }
+  return false;
+}
+
 function finishActiveStroke() {
   if (!activeStroke || !activeBlock) { activeStroke = null; return; }
   const finished = activeStroke;
@@ -3407,6 +3489,7 @@ function finishActiveStroke() {
     clearReiterateIfClean(card);
     const sk = getSkill(card.id);
     const unlocked = checkGradientUnlock();
+    const contrastTriggered = !card.hadMiss ? maybeQueueMinimalPairContrast(card.id) : false;
     renderMasteryShelf();
 
     capturedWords.push(card.briefPrompt || outline.label);
@@ -3430,6 +3513,8 @@ function finishActiveStroke() {
       setFeedback(`★ NEW SIGN UNLOCKED: ${unlocked.newSign}${joinMsg}`, 'gold', 3.4);
     } else if (newlyMastered.length) {
       setFeedback(`★ MASTERED ${newlyMastered.join(', ')} (20/20) — moved to Mastered shelf!`, 'gold', 3.0);
+    } else if (contrastTriggered) {
+      setFeedback(`★ CONTRAST DRILL QUEUED: ${contrastTriggered.pair[0]} ↔ ${contrastTriggered.pair[1]} (4 alternating cards)`, 'gold', 2.8);
     } else {
       const tag = card.urgent ? '⚡ URGENT SCOOP' : fastWire ? '⚡ FAST WIRE' : result.gold ? '★ GOLD' : '✓ PRINTED';
       const creditNote = !card.hadMiss && CURRICULUM.isWord(card.id)
@@ -3476,6 +3561,7 @@ function finishActiveStroke() {
       markForReiterate(card);
       syncActiveBlockGuideFromReps();
       queueRetrySoon(card.id, false);
+      if (!card.contrastPair) maybeQueueMinimalPairContrast(card.id, { isRefresher: true });
     }
     rebuildPlayerInkMeshes(failInkMat);
     shake = 0.16;

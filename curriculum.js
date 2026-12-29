@@ -1494,6 +1494,26 @@ const CURRICULUM = buildCurriculumEngine(
 const OUTLINES = CURRICULUM.byId;
 const SIGN_ORDER = CURRICULUM.signOrder;
 
+// Minimal-pair contrast sets for near-twin Teeline signs (#5)
+const MINIMAL_PAIRS = [
+  { id: 'T_D', pair: ['T', 'D'], title: 'T (ABOVE) vs D (ON BASELINE)', cue: 'Same horizontal dash — height is everything: <strong>T</strong> sits high on the T-line, <strong>D</strong> rests right on the baseline.' },
+  { id: 'H_P', pair: ['H', 'P'], title: 'H (ON LINE) vs P (THROUGH LINE)', cue: 'Same vertical downstroke — <strong>H</strong> stops cleanly on the baseline, <strong>P</strong> slices straight through below it.' },
+  { id: 'M_W', pair: ['M', 'W'], title: 'M (ARCH) vs W (BOWL)', cue: 'Exact mirror images on the baseline: <strong>M</strong> arches up like a hill, <strong>W</strong> dips down like a shallow bowl.' },
+  { id: 'C_L', pair: ['C', 'L'], title: 'C (SHORT CRESCENT) vs L (TALL SWEEP)', cue: '<strong>C</strong> is a compact crescent on the baseline; <strong>L</strong> starts twice as high and sweeps boldly down-left.' },
+  { id: 'R_L', pair: ['R', 'L'], title: 'R (UPWARDS) vs L (DOWNWARDS)', cue: 'Direction separates them: <strong>R</strong> always sweeps upwards from the baseline, <strong>L</strong> always sweeps downwards.' },
+  { id: 'O_U', pair: ['O', 'U'], title: 'O (SHALLOW CURVE) vs U (NARROW CUP)', cue: '<strong>O</strong> is a short, wide shallow dip; <strong>U</strong> drops straight down into a tight narrow cup and straight back up.' },
+  { id: 'I_V', pair: ['I', 'V'], title: 'I (SMALL TICK) vs V (TALL SHARP V)', cue: 'Both are angled ticks on the line — <strong>I</strong> is compact and sloped, <strong>V</strong> is taller and sharply upright.' },
+];
+
+function getMinimalPairFor(signId) {
+  return MINIMAL_PAIRS.find(mp => mp.pair[1] === signId) || MINIMAL_PAIRS.find(mp => mp.pair[0] === signId) || null;
+}
+
+function getHomographWords(id) {
+  const fam = CURRICULUM.getFamily(id);
+  return fam.length >= 2 ? fam.map(w => w.word) : [];
+}
+
 function isSameTeelineOutline(a, b) {
   if (a === b) return true;
   const oa = CURRICULUM.get(a), ob = CURRICULUM.get(b);
@@ -1507,6 +1527,7 @@ function isSameTeelineOutline(a, b) {
 const READ_PASSAGES = [
   // Tier 1: Short Statements (Beat 1 Core: T D H P R TH)
   { id: 'P_HER_HAT', kind: 'statement', outlines: ['HER', 'RED', 'HAT'], text: 'Her red hat', distractors: ['Her right hat', 'He had a hat', 'Her hard path'] },
+  { id: 'S_HE_HAD_HAT', kind: 'sentence', outlines: ['H', 'HAD', 'TH', 'RED', 'HAT'], text: 'He had the red hat.', distractors: ['He hit the right road.', 'Her hard path to top.', 'He hid the red pot.'] },
   { id: 'P_READ_PAPER', kind: 'statement', outlines: ['READ', 'TH', 'PAPER'], text: 'Read the paper', distractors: ['Write the report', 'Read the part', 'Put the paper'] },
   { id: 'P_TO_TOP', kind: 'statement', outlines: ['TO-THE', 'TOP'], text: 'To the top', distractors: ['To the port', 'To do the trip', 'To the path'] },
   { id: 'P_WRITE_REP', kind: 'statement', outlines: ['WRITE', 'TH', 'REPORT'], text: 'Write the report', distractors: ['Read the paper', 'Right to the port', 'Write the third part'] },
@@ -1622,6 +1643,9 @@ export {
   CURRICULUM,
   OUTLINES,
   SIGN_ORDER,
+  MINIMAL_PAIRS,
+  getMinimalPairFor,
+  getHomographWords,
   isSameTeelineOutline,
   READ_PASSAGES,
   getUnlockedPassages,
