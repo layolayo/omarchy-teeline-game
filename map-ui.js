@@ -753,26 +753,9 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   const selTitle = isSideQuest ? sel.name : sel.name;
   const selLocked = !isNodeUnlocked(sel, getSkill, progress);
   const bestStars = !isSideQuest ? (progress.worldMedals?.[sel.id] || 0) : 0;
-  const maxUnlockedSpeed = !isSideQuest ? getMaxUnlockedSpeedTier(sel.id, getSkill, progress) : 0;
-  const effectiveSpeedTier = Math.min(selectedSpeedTier, maxUnlockedSpeed);
-
-  const speedButtons = (!isSideQuest && !selLocked)
-    ? `<div class="speed-tier-bar" role="group" aria-label="Speed Tier">
-        ${SPEED_TIERS.map(t => {
-          const unlockedSpeed = t.id <= maxUnlockedSpeed;
-          const earned = t.stars > 0 && bestStars >= t.stars;
-          const clearedCount = t.stars > 0 ? getClearedSubLevelsForSpeed(sel.id, t.id, progress).length : 0;
-          const active = effectiveSpeedTier === t.id;
-          const prevTier = t.id > 0 ? SPEED_TIERS[t.id - 1] : null;
-          const lockHint = t.id <= 1
-            ? `Clear Floor ${sel.num} Boss in Studio first to unlock ${t.short}`
-            : `Clear all 4 stages of Floor ${sel.num} at ${prevTier ? prevTier.short : 'previous tier'} first`;
-          const tip = unlockedSpeed
-            ? (t.timed ? `Timed ${t.speedMult}× wire · Clear all 4 stages at ${t.minAcc}%+ accuracy (${clearedCount}/4 done)` : 'Untimed form practice')
-            : lockHint;
-          const suffix = earned ? ' ✓' : (unlockedSpeed && t.stars > 0 && clearedCount > 0 ? ` ${clearedCount}/4` : '');
-          return `<button type="button" class="st-pill${active ? ' active' : ''}${earned ? ' earned' : ''}${unlockedSpeed ? '' : ' locked'}" data-speed="${t.id}"${unlockedSpeed ? '' : ' disabled'} title="${tip}">${unlockedSpeed ? '' : '🔒 '}${t.short}${suffix}</button>`;
-        }).join('')}
+  const starMeter = (!isSideQuest && !selLocked)
+    ? `<div class="speed-tier-bar" aria-label="Floor Speed Rating">
+        <span class="st-pill${bestStars > 0 ? ' earned' : ''}" title="Floor rating equals the lowest WPM star earned across all 4 office rooms (★ 20 · ★★ 40 · ★★★ 60 · ★★★★ 80 · ★★★★★ 100 WPM)">${'★'.repeat(bestStars)}${'☆'.repeat(5 - bestStars)}${bestStars > 0 ? ` · ${SPEED_TIERS[bestStars].targetWpm} WPM` : ' · Studio'}</span>
       </div>`
     : '';
 
@@ -798,7 +781,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
         <strong class="mi-title">${selTitle}</strong>
         <span class="mi-sub">${sel.sub}</span>
       </div>
-      ${selLocked ? '<span class="badge warn">LOCKED · DEFEAT PREVIOUS FLOOR BOSS</span>' : speedButtons}
+      ${selLocked ? '<span class="badge warn">LOCKED · DEFEAT PREVIOUS FLOOR BOSS</span>' : starMeter}
     </div>
   `;
 
