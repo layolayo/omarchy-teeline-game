@@ -1355,6 +1355,57 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     .filter(w => w.disjoinOrder !== null)
     .sort((a, b) => a.disjoinOrder - b.disjoinOrder);
 
+  function buildSkeletonBreakdown(entry) {
+    if (!entry || entry.kind !== 'word') return null;
+    const rawTokens = entry.tokens || [];
+    const cleanTokens = rawTokens.filter(t => t !== '/');
+    const formula = rawTokens
+      .reduce((acc, tok) => {
+        if (tok === '/') return acc ? `${acc} / ` : '/';
+        if (!acc) return tok;
+        return acc.endsWith('/ ') ? `${acc}${tok}` : `${acc} + ${tok}`;
+      }, '');
+
+    const wordUpper = entry.word.toUpperCase();
+    const segments = [];
+    let cursor = 0;
+
+    const pushSeg = (text, kept) => {
+      if (!text) return;
+      const last = segments[segments.length - 1];
+      if (last && last.kept === kept) last.text += text;
+      else segments.push({ text, kept });
+    };
+
+    for (const tok of cleanTokens) {
+      let matchIdx = -1;
+      let matchLen = tok.length;
+      const patterns = [tok];
+      if (tok === 'C') patterns.push('CK', 'K');
+      else if (tok === 'F') patterns.push('PH', 'GH');
+      else if (tok === 'Q') patterns.push('QU');
+      else if (tok === 'G') patterns.push('DG');
+      else if (tok === 'S') patterns.push('SS', 'Z');
+
+      for (const pat of patterns) {
+        const idx = wordUpper.indexOf(pat, cursor);
+        if (idx !== -1 && (matchIdx === -1 || idx < matchIdx)) {
+          matchIdx = idx;
+          matchLen = pat.length;
+        }
+      }
+
+      if (matchIdx !== -1) {
+        if (matchIdx > cursor) pushSeg(wordUpper.slice(cursor, matchIdx).toLowerCase(), false);
+        pushSeg(wordUpper.slice(matchIdx, matchIdx + matchLen), true);
+        cursor = matchIdx + matchLen;
+      }
+    }
+    if (cursor < wordUpper.length) pushSeg(wordUpper.slice(cursor).toLowerCase(), false);
+
+    return { segments, formula };
+  }
+
   return {
     entries,
     signs,
@@ -1370,6 +1421,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     getReqs(id) { return byId[id]?.reqs || []; },
     getTokenCount(id) { return byId[id]?.tokenCount ?? 3; },
     getBriefPrompt(id) { return byId[id]?.briefPrompt || null; },
+    getSkeletonBreakdown(id) { return buildSkeletonBreakdown(byId[id]); },
     getFamily(id) {
       const entry = byId[id];
       if (!entry) return [];
@@ -1501,11 +1553,14 @@ function getUnlockedPassages(signs) {
   return READ_PASSAGES.filter(p => p.reqs.every(r => set.has(r)));
 }
 
-const MASTER_REPS = 20;     // Smooth dimming 0..20 reps until guide & start dot disappear completely!
-const WORD_READY_REPS = 3;  // Clean reps required on EVERY component letter before words/passages using it spawn
-const BRIEF_MIN_REPS = 6;   // Clean reps before a sign promotes to no-guide Gold Brief recall
-const UNLOCK_REPS = 6;      // Clean reps per active Working sign to unlock the next sign in Cumulative Course
-const MAX_WORKING = 6;      // Cap active unmastered Working letters — master one (20/20★) to open a slot for the next!
+const MASTER_REPS = 20;         // Smooth dimming 0..20 reps until guide & start dot disappear completely!
+const WORD_READY_REPS = 3;      // Clean reps required on EVERY component letter before words/passages using it spawn
+const SAFE_ACQUISITION_REPS = 5;// Clean reps during which cards wait safely ahead of the bell (form before speed)
+const SKELETON_FADE_REPS = 4;   // Word-skeleton breakdown visible on reps 0-1 (full) and 2-3 (muted), hidden at 4+
+const BRIEF_MIN_REPS = 14;      // Clean reps before a sign promotes to no-guide Gold Brief recall
+const URGENT_MIN_REPS = 16;     // Clean reps before Red Urgent 2x speed cards appear (timed Press Wire / Endless only)
+const UNLOCK_REPS = 6;          // Clean reps per active Working sign to unlock the next sign in Cumulative Course
+const MAX_WORKING = 6;          // Cap active unmastered Working letters — master one (20/20★) to open a slot for the next!
 
 const STAGES = [
   { id: 0, code: 'GRADIENT', name: 'Cumulative Course', sub: 'Write + Read-Back · 20-rep fade', poolCap: null, shiftGoal: 24, readOnly: false, endless: false },
@@ -1572,7 +1627,10 @@ export {
   getUnlockedPassages,
   MASTER_REPS,
   WORD_READY_REPS,
+  SAFE_ACQUISITION_REPS,
+  SKELETON_FADE_REPS,
   BRIEF_MIN_REPS,
+  URGENT_MIN_REPS,
   UNLOCK_REPS,
   MAX_WORKING,
   STAGES,
