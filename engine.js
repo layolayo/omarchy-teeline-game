@@ -570,7 +570,7 @@ export function buildRedPenPuzzle(card, { outlines = OUTLINES, minimalPairs = MI
 
   const items = oids.map((id, idx) => ({
     id,
-    label: outlines[id]?.label || id,
+    label: CURRICULUM.getBriefPrompt(id) || outlines[id]?.label || id,
     strokes: idx === faultIdx ? faultStrokes : outlines[id].strokes,
     correctStrokes: outlines[id].strokes,
     isFault: idx === faultIdx,
