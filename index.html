@@ -410,6 +410,8 @@
   }
   .st-pill:hover { border-color: var(--yellow); color: var(--foreground); }
   .st-pill.earned { border-color: color-mix(in srgb, var(--green) 45%, transparent); color: var(--green); }
+  .st-pill.locked { opacity: 0.42; cursor: not-allowed; border-style: dashed; }
+  .st-pill.locked:hover { border-color: rgba(148, 163, 184, 0.28); color: var(--dim); }
   .st-pill.active { color: var(--background); background: var(--yellow); border-color: var(--yellow); }
 
   .beats-strip {
@@ -472,7 +474,10 @@
   .submap-step.done { border-color: rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.10); }
   .submap-step.active { border-color: rgba(251, 191, 36, 0.65); background: rgba(251, 191, 36, 0.10); }
   .submap-step.locked { opacity: 0.68; }
-  .submap-tip { display: none; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: 250px; padding: 10px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(122, 162, 247, 0.55); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); color: #e2e8f0; font-size: 11.5px; line-height: 1.45; z-index: 40; pointer-events: none; text-align: left; }
+  .submap-step.locked:hover, .submap-step.locked:focus-visible { opacity: 1; }
+  .submap-stars { font-size: 10px; color: #fbbf24; letter-spacing: 1px; }
+  .submap-step.speed-next { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.7); }
+  .submap-tip { display: none; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: 256px; padding: 11px 13px; border-radius: 10px; background: #0f172a; opacity: 1; border: 1.5px solid #7aa2f7; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78); color: #e2e8f0; font-size: 11.5px; line-height: 1.45; z-index: 60; pointer-events: none; text-align: left; }
   .submap-step:hover .submap-tip, .submap-step:focus-visible .submap-tip { display: block; }
   .submap-tip-title { font-size: 12px; font-weight: 800; color: #f8fafc; margin-bottom: 5px; }
   .submap-tip-row { margin-top: 4px; color: #cbd5e1; }
@@ -715,6 +720,9 @@ import {
   SPEED_TIERS,
   getMapNodeById,
   getWorldProgress,
+  getMaxUnlockedSpeedTier,
+  getNextSubLevelForSpeed,
+  recordSubLevelSpeedClear,
   isNodeUnlocked,
   renderInkTrailMap,
   renderWorldSubMap,
@@ -960,6 +968,7 @@ let progress = {
   selectedNodeId: 'w1',
   selectedSpeedTier: 0,
   worldMedals: {},
+  subLevelMedals: {},
   unlockedCount: 2,
   completedStages: [],
   skills: {},
@@ -1036,6 +1045,7 @@ function loadProgress() {
     if (typeof st.selectedNodeId === 'string') progress.selectedNodeId = st.selectedNodeId;
     progress.selectedSpeedTier = Math.max(0, Math.min(SPEED_TIERS.length - 1, Number(st.selectedSpeedTier) || 0));
     progress.worldMedals = (st.worldMedals && typeof st.worldMedals === 'object') ? st.worldMedals : {};
+    progress.subLevelMedals = (st.subLevelMedals && typeof st.subLevelMedals === 'object') ? st.subLevelMedals : {};
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
@@ -1075,6 +1085,7 @@ function clearProgress() {
     selectedNodeId: 'w1',
     selectedSpeedTier: 0,
     worldMedals: {},
+    subLevelMedals: {},
     unlockedCount: 2,
     completedStages: [],
     skills: {},
@@ -3872,16 +3883,19 @@ function finishShiftWin() {
   const avgAcc = Math.round(totalAccuracy / Math.max(1, capturedCount));
   const wpm = Math.round(capturedCount / Math.max(0.1, elapsedShift / 60));
 
-  // Award NCTJ Speed Tier Medals (★ Bronze / ★★ Silver / ★★★ Gold) on World clears (#29)
+  // Award per-sub-level speed clears; all 4 sub-levels at a speed earn the World Medal & unlock next speed (#29, #43)
   let medalBanner = '';
   const selNode = getMapNodeById(progress.selectedNodeId);
   const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
-  const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
+  const maxSpeed = isWorldNode ? getMaxUnlockedSpeedTier(selNode.id, getSkill, progress) : 0;
+  const tierObj = SPEED_TIERS[Math.min(progress.selectedSpeedTier, maxSpeed)] || SPEED_TIERS[0];
   if (isWorldNode && tierObj.stars > 0) {
     if (avgAcc >= tierObj.minAcc) {
-      if (!progress.worldMedals) progress.worldMedals = {};
-      progress.worldMedals[selNode.id] = Math.max(progress.worldMedals[selNode.id] || 0, tierObj.stars);
-      medalBanner = ` · ${tierObj.label} MEDAL EARNED!`;
+      const targetSub = getNextSubLevelForSpeed(selNode.id, tierObj.id, progress);
+      const res = recordSubLevelSpeedClear(progress, selNode.id, tierObj.id, targetSub);
+      medalBanner = res.allCleared
+        ? ` · ${tierObj.label} WORLD MEDAL EARNED (4/4 Sub-Levels)!`
+        : ` · Step ${targetSub} cleared at ${tierObj.short} (${res.clearedCount}/4 Sub-Levels)`;
     } else {
       medalBanner = ` · Need ${tierObj.minAcc}%+ accuracy for ${tierObj.label}`;
     }
@@ -4637,6 +4651,10 @@ function openModuleLauncher() {
   }
   const node = getMapNodeById(progress.selectedNodeId);
   const isSide = SIDE_QUESTS.some(sq => sq.id === node.id) || SPECIALIST_BEATS.some(b => b.id === node.id);
+  if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
+    const maxSpeed = getMaxUnlockedSpeedTier(node.id, getSkill, progress);
+    if (progress.selectedSpeedTier > maxSpeed) progress.selectedSpeedTier = maxSpeed;
+  }
   const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
 
   reset();

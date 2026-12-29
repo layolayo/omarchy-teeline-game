@@ -6,7 +6,13 @@
 
 import assert from 'node:assert/strict';
 import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE } from '../curriculum.js';
-import { WORLD_NODES, getWorldProgress, getWorldSubMap } from '../map-ui.js';
+import {
+  WORLD_NODES,
+  getWorldProgress,
+  getWorldSubMap,
+  getMaxUnlockedSpeedTier,
+  recordSubLevelSpeedClear,
+} from '../map-ui.js';
 import {
   createMemoryNode,
   recordChannelReview,
@@ -267,6 +273,29 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
   // Adaptive WPM ramps up on high accuracy and backs off on low accuracy
   assert.ok(computeAdaptiveWpm({ rollingAccuracy: 0.94, avgStrokeMs: 1100, currentWpm: 60 }) > 60);
   assert.ok(computeAdaptiveWpm({ rollingAccuracy: 0.65, avgStrokeMs: 1800, currentWpm: 60 }) < 60);
+});
+
+test('World speed tiers unlock sequentially and require all 4 sub-levels cleared at each speed (#43)', () => {
+  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: {}, writePhraseStats: {} };
+  const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
+  assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete World 1 must stay in Studio only');
+
+  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 12);
+  const passedMap = { T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 };
+  for (const w of tier1Words) passedMap[w.id] = 2;
+  const passedW1 = makeSkillMap(passedMap);
+  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, 'Passing World 1 in Studio unlocks ★ 60 WPM only');
+
+  recordSubLevelSpeedClear(prog, 'w1', 1, 1);
+  recordSubLevelSpeedClear(prog, 'w1', 1, 2);
+  const after3 = recordSubLevelSpeedClear(prog, 'w1', 1, 3);
+  assert.equal(after3.allCleared, false);
+  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, '★★ 80 WPM stays locked until all 4 sub-levels pass 60 WPM');
+
+  const after4 = recordSubLevelSpeedClear(prog, 'w1', 1, 4);
+  assert.equal(after4.allCleared, true);
+  assert.equal(after4.newWorldMedal, true);
+  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 2, 'Clearing 4/4 sub-levels at 60 WPM unlocks ★★ 80 WPM');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

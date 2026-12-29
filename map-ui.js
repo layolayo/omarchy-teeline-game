@@ -271,20 +271,80 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   return { wp, steps };
 }
 
+export function getSubLevelEarnedStars(worldId, subLevelNum, progress) {
+  const rec = progress?.subLevelMedals?.[worldId];
+  if (!rec) return 0;
+  let best = 0;
+  for (const tierId of [1, 2, 3]) {
+    if (Array.isArray(rec[tierId]) && rec[tierId].includes(subLevelNum)) best = tierId;
+  }
+  return best;
+}
+
+export function getClearedSubLevelsForSpeed(worldId, speedTierId, progress) {
+  const arr = progress?.subLevelMedals?.[worldId]?.[speedTierId];
+  return Array.isArray(arr) ? arr : [];
+}
+
+export function getNextSubLevelForSpeed(worldId, speedTierId, progress) {
+  const cleared = getClearedSubLevelsForSpeed(worldId, speedTierId, progress);
+  for (const n of [1, 2, 3, 4]) {
+    if (!cleared.includes(n)) return n;
+  }
+  return 1;
+}
+
+// Speed tiers must be earned sequentially (#43):
+// Studio (0) -> Pass World in Studio -> ★ 60 WPM (1) -> All 4 sub-levels at 60 WPM -> ★★ 80 WPM (2) -> All 4 at 80 WPM -> ★★★ 100 WPM (3)
+export function getMaxUnlockedSpeedTier(worldId, getSkill, progress) {
+  const wp = getWorldProgress(worldId, getSkill, progress);
+  if (!wp.isComplete) return 0;
+  const earnedMedal = progress?.worldMedals?.[worldId] || 0;
+  return Math.min(3, earnedMedal + 1);
+}
+
+export function recordSubLevelSpeedClear(progress, worldId, speedTierId, subLevelNum) {
+  if (!progress.subLevelMedals || typeof progress.subLevelMedals !== 'object') progress.subLevelMedals = {};
+  if (!progress.subLevelMedals[worldId] || typeof progress.subLevelMedals[worldId] !== 'object') progress.subLevelMedals[worldId] = {};
+  const existing = Array.isArray(progress.subLevelMedals[worldId][speedTierId]) ? progress.subLevelMedals[worldId][speedTierId] : [];
+  if (!existing.includes(subLevelNum)) existing.push(subLevelNum);
+  existing.sort((a, b) => a - b);
+  progress.subLevelMedals[worldId][speedTierId] = existing;
+  const allCleared = [1, 2, 3, 4].every(n => existing.includes(n));
+  let newWorldMedal = false;
+  if (allCleared) {
+    if (!progress.worldMedals || typeof progress.worldMedals !== 'object') progress.worldMedals = {};
+    if ((progress.worldMedals[worldId] || 0) < speedTierId) {
+      progress.worldMedals[worldId] = speedTierId;
+      newWorldMedal = true;
+    }
+  }
+  return { clearedCount: existing.length, allCleared, newWorldMedal };
+}
+
 export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) {
   if (!containerEl) return;
   const { wp, steps } = getWorldSubMap(worldId, getSkill, progress);
+  const speedId = Math.min(progress?.selectedSpeedTier || 0, getMaxUnlockedSpeedTier(worldId, getSkill, progress));
+  const tierObj = SPEED_TIERS[speedId] || SPEED_TIERS[0];
+  const clearedAtSpeed = speedId > 0 ? getClearedSubLevelsForSpeed(worldId, speedId, progress) : [];
+  const nextSub = speedId > 0 ? getNextSubLevelForSpeed(worldId, speedId, progress) : null;
+
   const cards = steps.map((s, idx) => {
     const pct = Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
     const badge = s.status === 'done' ? '✓' : s.status === 'active' ? `${s.num}` : '🔒';
+    const subStars = getSubLevelEarnedStars(worldId, s.num, progress);
+    const starBadge = subStars > 0 ? `<span class="submap-stars">${'★'.repeat(subStars)}</span>` : '';
+    const isSpeedTarget = speedId > 0 && nextSub === s.num && !clearedAtSpeed.includes(s.num);
     const conn = idx < steps.length - 1
       ? `<div class="submap-conn ${s.status === 'done' ? 'done' : s.status === 'active' ? 'active' : ''}"></div>`
       : '';
     return `
-      <div class="submap-step ${s.status}" tabindex="0">
+      <div class="submap-step ${s.status}${isSpeedTarget ? ' speed-next' : ''}" tabindex="0">
         <div class="submap-head">
           <span class="submap-dot">${badge}</span>
           <span class="submap-title">${s.title}</span>
+          ${starBadge}
           <span class="submap-count">${s.done}/${s.target}</span>
         </div>
         <div class="submap-bar"><i style="width:${pct}%"></i></div>
@@ -297,9 +357,11 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
       </div>${conn}`;
   }).join('');
 
-  const gateMsg = wp.isComplete
-    ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> is unlocked!`
-    : `To pass World ${wp.worldNum}: <strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} words</strong> (hover any step for details)`;
+  const gateMsg = speedId > 0
+    ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 sub-levels</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Step ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
+    : wp.isComplete
+      ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
+      : `To pass World ${wp.worldNum}: <strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} words</strong> (hover any step for details)`;
 
   containerEl.innerHTML = `
     <div class="submap-label">WORLD ${wp.worldNum} · ${wp.pct}%</div>
@@ -417,13 +479,24 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   const selTitle = isSideQuest ? sel.name : `World ${sel.num}: ${sel.name}`;
   const selLocked = !isNodeUnlocked(sel, getSkill, progress);
   const bestStars = !isSideQuest ? (progress.worldMedals?.[sel.id] || 0) : 0;
+  const maxUnlockedSpeed = !isSideQuest ? getMaxUnlockedSpeedTier(sel.id, getSkill, progress) : 0;
+  const effectiveSpeedTier = Math.min(selectedSpeedTier, maxUnlockedSpeed);
 
   const speedButtons = (!isSideQuest && !selLocked)
     ? `<div class="speed-tier-bar" role="group" aria-label="Speed Tier">
         ${SPEED_TIERS.map(t => {
+          const unlockedSpeed = t.id <= maxUnlockedSpeed;
           const earned = t.stars > 0 && bestStars >= t.stars;
-          const active = selectedSpeedTier === t.id;
-          return `<button type="button" class="st-pill${active ? ' active' : ''}${earned ? ' earned' : ''}" data-speed="${t.id}" title="${t.timed ? `Timed ${t.speedMult}× wire · Need ${t.minAcc}%+ accuracy` : 'Untimed form practice'}">${t.short}${earned ? ' ✓' : ''}</button>`;
+          const clearedCount = t.stars > 0 ? getClearedSubLevelsForSpeed(sel.id, t.id, progress).length : 0;
+          const active = effectiveSpeedTier === t.id;
+          const lockHint = t.id === 1
+            ? `Pass World ${sel.num} in Studio first to unlock ${t.short}`
+            : `Clear all 4 sub-levels of World ${sel.num} at ${SPEED_TIERS[t.id - 1].short} first`;
+          const tip = unlockedSpeed
+            ? (t.timed ? `Timed ${t.speedMult}× wire · Clear all 4 sub-levels at ${t.minAcc}%+ accuracy (${clearedCount}/4 done)` : 'Untimed form practice')
+            : lockHint;
+          const suffix = earned ? ' ✓' : (unlockedSpeed && t.stars > 0 && clearedCount > 0 ? ` ${clearedCount}/4` : '');
+          return `<button type="button" class="st-pill${active ? ' active' : ''}${earned ? ' earned' : ''}${unlockedSpeed ? '' : ' locked'}" data-speed="${t.id}"${unlockedSpeed ? '' : ' disabled'} title="${tip}">${unlockedSpeed ? '' : '🔒 '}${t.short}${suffix}</button>`;
         }).join('')}
       </div>`
     : '';
@@ -453,7 +526,9 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   containerEl.querySelectorAll('[data-speed]').forEach(btn => {
     btn.addEventListener('click', ev => {
       ev.stopPropagation();
-      if (onSelectSpeedTier) onSelectSpeedTier(Number(btn.getAttribute('data-speed')));
+      if (btn.disabled) return;
+      const tid = Number(btn.getAttribute('data-speed'));
+      if (tid <= maxUnlockedSpeed && onSelectSpeedTier) onSelectSpeedTier(tid);
     });
   });
 
