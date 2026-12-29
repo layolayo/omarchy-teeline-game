@@ -579,6 +579,13 @@
   .setting-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
   .setting-val { font-size: 12px; font-weight: 800; color: #fbbf24; }
   .setting-desc { font-size: 10.5px; line-height: 1.35; color: #94a3b8; }
+  .profile-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .profile-select {
+    font: inherit; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+    color: var(--foreground); cursor: pointer; pointer-events: auto;
+  }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -700,7 +707,12 @@
   <div id="mastery-strip" class="mastery-strip"></div>
 
   <div class="launch-actions">
-    <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
+    <div class="profile-bar">
+      <label class="dim" for="profile-select" style="font-size:11px;font-weight:700">Reporter:</label>
+      <select id="profile-select" class="profile-select" aria-label="Select reporter profile"></select>
+      <button id="btn-new-profile" class="tool-btn" type="button">+ New Player</button>
+      <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
+    </div>
   </div>
   <p class="launch-foot">Click any unlocked <span class="key">Floor</span> or <span class="key">Office Room</span> on the building map to begin · <span class="key">Space</span> quick-launch · <span class="key">1–4</span> read-back · <span class="key">?</span> help</p>
 </div></div>
@@ -1128,9 +1140,79 @@ function getPlayerGradientTier() {
   return computePlayerGradientTier(getUnlockedSigns(), { readModeOnly, readStats: progress.readStats, getSkill });
 }
 
+// Multi-player Reporter Profile storage (#50+)
+let activeProfileId = 'default';
+let profilesList = [{ id: 'default', name: 'Reporter 1' }];
+
+function loadProfileIndex() {
+  if (FIXED_SEED) return;
+  const idx = saved.get('profiles', null);
+  if (idx && Array.isArray(idx.list) && idx.list.length > 0) {
+    profilesList = idx.list;
+    activeProfileId = idx.active || idx.list[0].id;
+  }
+}
+function saveProfileIndex() {
+  if (FIXED_SEED) return;
+  saved.set('profiles', { active: activeProfileId, list: profilesList });
+}
+function getProfileStateKey() {
+  return activeProfileId === 'default' ? 'state' : `state_${activeProfileId}`;
+}
+function makeEmptyProgress() {
+  return {
+    selectedStage: 0,
+    selectedNodeId: 'w1',
+    selectedSpeedTier: 0,
+    worldMedals: {},
+    subLevelMedals: {},
+    miniBosses: {},
+    blindExams: {},
+    completedBeats: [],
+    unlockedCount: 2,
+    completedStages: [],
+    skills: {},
+    memory: {},
+    paceMode: 'studio',
+    intuitionMode: 'off',
+    completedContrasts: [],
+    seenBriefs: [],
+    seenTips: [],
+    reiterate: {},
+    readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
+    writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
+  };
+}
+function renderProfileSelector() {
+  const sel = $('profile-select');
+  if (!sel) return;
+  sel.innerHTML = profilesList
+    .map(p => `<option value="${p.id}"${p.id === activeProfileId ? ' selected' : ''}>${p.name}</option>`)
+    .join('');
+}
+function switchProfile(nextId) {
+  if (!profilesList.some(p => p.id === nextId)) return;
+  saveProgress();
+  activeProfileId = nextId;
+  saveProfileIndex();
+  progress = makeEmptyProgress();
+  reiterateIds = new Set();
+  reiterateRemaining = new Map();
+  loadProgress();
+  renderProfileSelector();
+  renderStageGrid();
+}
+function createNewProfile() {
+  const num = profilesList.length + 1;
+  const id = `p${Date.now().toString(36)}`;
+  profilesList.push({ id, name: `Reporter ${num}` });
+  switchProfile(id);
+}
+
 function loadProgress() {
   if (FIXED_SEED) return;
-  const st = saved.get('state', null);
+  loadProfileIndex();
+  const st = saved.get(getProfileStateKey(), null);
   if (st && typeof st === 'object') {
     progress.selectedStage = Math.max(0, Math.min(STAGES.length - 1, Number(st.selectedStage) || 0));
     if (typeof st.selectedNodeId === 'string') progress.selectedNodeId = st.selectedNodeId;
@@ -1171,34 +1253,13 @@ function loadProgress() {
 }
 function saveProgress() {
   if (FIXED_SEED) return;
-  saved.set('state', progress);
+  saved.set(getProfileStateKey(), progress);
 }
 function clearProgress() {
-  progress = {
-    selectedStage: 0,
-    selectedNodeId: 'w1',
-    selectedSpeedTier: 0,
-    worldMedals: {},
-    subLevelMedals: {},
-    miniBosses: {},
-    blindExams: {},
-    completedBeats: [],
-    unlockedCount: 2,
-    completedStages: [],
-    skills: {},
-    memory: {},
-    paceMode: 'studio',
-    intuitionMode: 'off',
-    completedContrasts: [],
-    seenBriefs: [],
-    seenTips: [],
-    reiterate: {},
-    readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
-    writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
-  };
+  progress = makeEmptyProgress();
   reiterateIds = new Set();
   reiterateRemaining = new Map();
-  if (!FIXED_SEED) saved.remove('state');
+  if (!FIXED_SEED) saved.remove(getProfileStateKey());
   renderStageGrid();
 }
 
@@ -1845,7 +1906,24 @@ function build() {
 
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
   $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') show('title'); });
-  $('btn-reset-save').addEventListener('click', () => clearProgress());
+  $('profile-select').addEventListener('change', e => switchProfile(e.target.value));
+  $('btn-new-profile').addEventListener('click', () => createNewProfile());
+  let resetConfirmTimer = null;
+  $('btn-reset-save').addEventListener('click', () => {
+    const btn = $('btn-reset-save');
+    if (btn.dataset.armed === '1') {
+      btn.dataset.armed = '';
+      btn.textContent = 'Fresh Career';
+      if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+      clearProgress();
+    } else {
+      btn.dataset.armed = '1';
+      btn.textContent = 'Confirm Reset?';
+      if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'Fresh Career'; }, 4000);
+    }
+  });
+  renderProfileSelector();
   $('btn-resume').addEventListener('click', () => { if (state === 'paused') show('playing'); });
   $('btn-pause-map').addEventListener('click', () => { if (state === 'paused') { renderStageGrid(); show('title'); } });
   $('btn-again').addEventListener('click', () => { if (state === 'over' || state === 'won') startRound(); });

@@ -94,6 +94,10 @@ test('Butler p. 12 TO-DO (TD), TODAY (stepped T/D), and full-stop slash (/) grad
   assert.equal(gradeAttempt(OUTLINES.TODAY.strokes, OUTLINES.TODAY).passed, true);
   assert.equal(gradeAttempt(OUTLINES.WANTED.strokes, OUTLINES.WANTED).passed, true);
   assert.equal(OUTLINES.WANTED.strokes.length, 2, 'WANTED (W+N+T+D) must step down for final D');
+  assert.equal(OUTLINES.HOPE.strokes.length, 2, 'HOPE (H+P) must step right as 2 vertical strokes, never one long line');
+  assert.equal(gradeAttempt(OUTLINES.HOPE.strokes, OUTLINES.HOPE).passed, true);
+  assert.equal(OUTLINES.HAPPY.strokes.length, 2, 'HAPPY (H+P+Y) must step right between H and P');
+  assert.equal(gradeAttempt(OUTLINES.HAPPY.strokes, OUTLINES.HAPPY).passed, true);
   assert.equal(gradeAttempt(FULL_STOP_OUTLINE.strokes, FULL_STOP_OUTLINE).passed, true);
 });
 

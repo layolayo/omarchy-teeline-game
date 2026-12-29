@@ -874,9 +874,15 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
       }
       lastAddedTok = tok;
     } else {
-      if ((lastAddedTok === 'T' && tok === 'D') || (lastAddedTok === 'D' && tok === 'T')) {
+      const sameHorizontal = (lastAddedTok === 'T' && tok === 'D') || (lastAddedTok === 'D' && tok === 'T');
+      const sameVertical = (lastAddedTok === 'H' || lastAddedTok === 'P') && (tok === 'H' || tok === 'P');
+      const sameDiagR = lastAddedTok === 'R' && tok === 'R';
+      if (sameHorizontal) {
         groups.push([tok]);
         groupModes.push(tok === 'D' ? 'step_down_d' : 'step_up_t');
+      } else if (sameVertical || sameDiagR) {
+        groups.push([tok]);
+        groupModes.push('step_right');
       } else {
         groups[groups.length - 1].push(tok);
       }
@@ -907,6 +913,10 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
         // Horizontal D -> lift & step closely UP for T (DAUGHTER / DUTY / CREDIT)
         cx = prevEnd[0] - 0.14;
         cy = prevEnd[1] + 0.46;
+      } else if (mode === 'step_right') {
+        // Same-direction vertical (H+P, P+P) or diagonal (R+R): step slightly right as a 2nd stroke (HOPE / HAPPY / PERHAPS)
+        cx = prevEnd[0] + 0.34;
+        cy = 0.0;
       } else {
         // Disjoined second stroke (e.g. Butler's T high or D low after R!)
         cx = prevEnd[0] + 0.16;
