@@ -764,6 +764,20 @@ function sortWordsByGradient(words) {
   return CURRICULUM.sortWords(words);
 }
 
+const REITERATE_WORD_STREAK = 3; // 3 clean hits in a row to clear a missed word (#25)
+const REITERATE_SIGN_STREAK = 5; // 5 clean hits in a row to clear a missed base symbol (#25)
+
+function getTargetReps(id) {
+  if (!CURRICULUM.isWord(id)) return MASTER_REPS; // Base signs stay at 20/20★ muscle memory
+  const entry = CURRICULUM.get(id);
+  if (!entry) return 5;
+  if (entry.disjoined || entry.specialHint) return 6;
+  const fam = CURRICULUM.getFamily(id);
+  if (fam.some(w => w.id !== id && getSkill(w.id).reps >= 3)) return 2;
+  const allGrooved = entry.reqs.every(r => getSkill(r).reps >= 12);
+  return allGrooved ? 3 : 5;
+}
+
 function getSkill(id) {
   if (!progress.skills[id]) {
     progress.skills[id] = { level: 0, reps: 0, streak: 0, dueAt: 0, lastSeen: -99 };
@@ -1151,6 +1165,7 @@ let combo = 0, bestCombo = 0, capturedCount = 0, missedCount = 0, totalAccuracy 
 let isEndlessMode = false;
 let wireSpeed = 0.68, adaptivePace = 1.0, slowWireTimer = 0, bellWobble = 0;
 let reiterateIds = new Set(); // Missed/shaky outlines that pause new unlocks until cleanly re-grooved!
+let reiterateRemaining = new Map(); // id -> remaining consecutive clean hits required (3 for words, 5 for signs)
 let pointerDown = false, pointerMoved = false, keyDrawing = false, drawSource = null;
 let penTargetPos = new THREE.Vector3(0, PAD_TOP_Y + 0.48, BASELINE_Z);
 let penCurrentPos = new THREE.Vector3(0, PAD_TOP_Y + 0.48, BASELINE_Z);
@@ -1291,12 +1306,13 @@ function redrawPaperTexture() {
 
 function getCardAccentHex(card) {
   const reps = card.repsSnapshot ?? getSkill(card.id).reps;
+  const target = getTargetReps(card.id);
   if (card.mode === 'read') return PALETTE.green;
   if (card.writePhrase) return PALETTE.magenta;
   if (card.intuition) return PALETTE.magenta;
   if (card.urgent) return PALETTE.red;
-  if (card.mode === 'brief' || reps >= MASTER_REPS) return PALETTE.yellow; // Gold/Amber = STRICTLY NO-GUIDE (Blind Brief or 20/20 Mastered!)
-  return PALETTE.cyan;                                                     // Cyan = Still showing a dimming guide (100% -> 5%)
+  if (card.mode === 'brief' || reps >= target) return PALETTE.yellow; // Gold/Amber = STRICTLY NO-GUIDE (Blind Brief or Mastered!)
+  return PALETTE.cyan;                                                // Cyan = Still showing a dimming guide
 }
 
 function makeQuoteCardTexture(card) {
@@ -1305,6 +1321,7 @@ function makeQuoteCardTexture(card) {
   const ctx = c.getContext('2d');
   const o = getOutline(card.id);
   const reps = card.repsSnapshot ?? getSkill(card.id).reps;
+  const target = getTargetReps(card.id);
   const accentHex = getCardAccentHex(card);
   const bg = _light
     ? mixCol(PALETTE.background, '#ffffff', 0.72)
@@ -1321,13 +1338,13 @@ function makeQuoteCardTexture(card) {
   ctx.fillStyle = PALETTE.background;
   ctx.font = 'bold 16px ui-monospace, monospace';
   ctx.textAlign = 'center';
-  const pct = Math.max(0, Math.round((1 - Math.min(MASTER_REPS, reps) / MASTER_REPS) * 100));
+  const pct = Math.max(0, Math.round((1 - Math.min(target, reps) / target) * 100));
   const tag = card.mode === 'read' ? (card.passage ? (card.passage.kind === 'sentence' ? 'SENTENCE' : card.passage.kind === 'pair' ? '2-WORD READ' : 'STATEMENT') : 'READ-BACK')
     : card.writePhrase ? `WRITE ${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
     : card.intuition ? '★ INTUITION 2.5×'
     : card.urgent ? 'URGENT 2×'
     : card.mode === 'brief' ? 'BLIND BRIEF'
-    : reps >= MASTER_REPS ? '★ MASTERED'
+    : reps >= target ? '★ MASTERED'
     : `GUIDE ${pct}%`;
   ctx.fillText(tag, 128, 21);
 
@@ -1345,8 +1362,8 @@ function makeQuoteCardTexture(card) {
     : card.intuition ? 'TRY BLIND FIRST!'
     : card.urgent ? 'FAST WIRE · +INK'
     : card.mode === 'brief' ? 'NO GUIDE · BRIEF'
-    : reps >= MASTER_REPS ? 'NO GUIDE · 20/20'
-    : `FADING · ${reps}/${MASTER_REPS}`;
+    : reps >= target ? `NO GUIDE · ${target}/${target}`
+    : `FADING · ${reps}/${target}`;
   ctx.fillText(sub, 128, 112);
 
   const tex = new THREE.CanvasTexture(c);
@@ -2054,16 +2071,17 @@ function updateActivePromptHUD() {
   const card = activeBlock.card;
   const o = card.passage ? null : getOutline(card.id);
   const sk = getSkill(card.id);
+  const target = getTargetReps(card.id);
   const st = STAGES[progress.selectedStage];
-  const repsClamped = Math.min(MASTER_REPS, sk.reps);
-  const guidePct = Math.round((1 - repsClamped / MASTER_REPS) * 100);
+  const repsClamped = Math.min(target, sk.reps);
+  const guidePct = Math.round((1 - repsClamped / target) * 100);
 
   $('stage-tag').textContent = card.mode === 'read' ? 'SUB-EDITOR' : (card.phraseTag || st.code);
   $('fade-meter').textContent = card.mode === 'read'
     ? (card.passage ? `${card.passage.outlines.length} WORDS` : 'DECODE')
     : card.writePhrase
       ? `${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
-      : (sk.reps >= MASTER_REPS ? '20/20 ★' : `${sk.reps}/${MASTER_REPS}`);
+      : (sk.reps >= target ? `${target}/${target} ★` : `${sk.reps}/${target}`);
 
   const modeEl = $('mode-tag');
   if (card.mode === 'read') {
@@ -2096,7 +2114,7 @@ function updateActivePromptHUD() {
   } else if (card.mode === 'brief') {
     modeEl.textContent = 'BLIND BRIEF';
     modeEl.className = 'badge gold';
-  } else if (sk.reps >= MASTER_REPS) {
+  } else if (sk.reps >= target) {
     modeEl.textContent = '★ PURE MEMORY';
     modeEl.className = 'badge green';
   } else {
@@ -2123,7 +2141,7 @@ function updateActivePromptHUD() {
     $('prompt-brief').textContent = `Writing "${wp.text}" (${card.stepIdx + 1}/${wp.outlines.length})`;
   } else if (card.intuition) {
     posEl.textContent = 'TRY BLIND · SAFE';
-  } else if (card.mode === 'brief' || sk.reps >= MASTER_REPS) {
+  } else if (card.mode === 'brief' || sk.reps >= target) {
     posEl.textContent = 'NO GUIDE · H PEEK';
   } else {
     posEl.textContent = o.pos === 'above' ? 'ABOVE LINE' : o.pos === 'through' ? 'THROUGH LINE' : 'ON BASELINE';
@@ -2159,9 +2177,10 @@ function updateActivePromptHUD() {
     $('prompt-letter').textContent = `"${card.briefPrompt}"`;
     $('prompt-rule').textContent = 'Write the UK Teeline Special Form completely blind!';
     $('prompt-brief').textContent = 'No guide shown on Brief cards · press H to peek';
-  } else if (sk.reps >= MASTER_REPS) {
+  } else if (sk.reps >= target) {
+    $('prompt-letter').className = '';
     $('prompt-letter').textContent = o.label;
-    $('prompt-rule').textContent = card.urgent ? 'Urgent fast wire: 2× points + restores 1 ink!' : '20/20 Muscle Memory — guide completely gone!';
+    $('prompt-rule').textContent = card.urgent ? 'Urgent fast wire: 2× points + restores 1 ink!' : `${target}/${target} Mastered — guide completely gone!`;
     $('prompt-brief').textContent = o.brief;
   } else {
     const showInlineSkel = CURRICULUM.isWord(card.id) && sk.reps < SKELETON_FADE_REPS;
@@ -2285,18 +2304,20 @@ function syncActiveBlockGuideFromReps() {
   refreshWireBlockVisual(activeBlock);
   const card = activeBlock.card;
   const reps = getSkill(card.id).reps;
-  const forceBlind = !!card.intuition || card.mode === 'brief' || !!card.urgent || reps >= MASTER_REPS;
+  const target = getTargetReps(card.id);
+  const forceBlind = !!card.intuition || card.mode === 'brief' || !!card.urgent || reps >= target;
   if (forceBlind) {
     showGhost = false;
     showDemoOrb = false;
     ghostOpacityTarget = 0;
     startOpacityTarget = 0;
   } else {
-    const fadeT = 1 - reps / MASTER_REPS;
+    const fadeT = 1 - reps / target;
     showGhost = true;
     showDemoOrb = reps <= 1;
     ghostOpacityTarget = 0.06 + fadeT * (_light ? 0.50 : 0.58);
-    startOpacityTarget = reps <= 10 ? 0.95 : 0.14 + (1 - (reps - 10) / (MASTER_REPS - 10)) * 0.81;
+    const halfT = target * 0.5;
+    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, target - halfT)) * 0.81;
   }
   rebuildGhostGuide();
   updateActivePromptHUD();
@@ -3039,21 +3060,22 @@ function setActiveBlock(block) {
     return;
   }
 
-  // Strictly NO guide lines on Gold Brief, Blind Intuition, Urgent, or 20/20 Mastered cards!
-  const forceBlind = !!card.intuition || card.mode === 'brief' || !!card.urgent || reps >= MASTER_REPS;
+  // Strictly NO guide lines on Gold Brief, Blind Intuition, Urgent, or Mastered cards!
+  const target = getTargetReps(card.id);
+  const forceBlind = !!card.intuition || card.mode === 'brief' || !!card.urgent || reps >= target;
   if (forceBlind) {
     showGhost = false;
     showDemoOrb = false;
     ghostOpacityTarget = 0;
     startOpacityTarget = 0;
   } else {
-    // Smooth 20-rep dimming curve: gets dimmer every single clean rep until 20/20 disappears completely!
-    const fadeT = 1 - reps / MASTER_REPS; // 1.0 at rep 0 -> 0.05 at rep 19
+    // Proportional dimming curve across 0..targetReps until guide disappears completely!
+    const fadeT = 1 - reps / target;
     showGhost = true;
     showDemoOrb = reps <= 1; // Moving demo nib for the first 2 reps only
     ghostOpacityTarget = 0.06 + fadeT * (_light ? 0.50 : 0.58);
-    // Start dot stays visible and gently dims from rep 10..19 before disappearing at rep 20!
-    startOpacityTarget = reps <= 10 ? 0.95 : 0.14 + (1 - (reps - 10) / (MASTER_REPS - 10)) * 0.81;
+    const halfT = target * 0.5;
+    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, target - halfT)) * 0.81;
   }
 
   directorHoldingCard = false;
@@ -3145,18 +3167,22 @@ function pickReadCardFromPool(excludeId = null) {
 function markForReiterate(card) {
   if (isEndlessMode || !card) return;
   adaptivePace = Math.max(0.58, adaptivePace - 0.16);
+  const addReit = id => {
+    reiterateIds.add(id);
+    reiterateRemaining.set(id, CURRICULUM.isWord(id) ? REITERATE_WORD_STREAK : REITERATE_SIGN_STREAK);
+  };
   if (card.passage) {
     // Re-groove the weakest outline inside a missed phrase/sentence
     const weakest = [...card.passage.outlines].sort((a, b) => getSkill(a).reps - getSkill(b).reps)[0];
-    if (weakest) reiterateIds.add(weakest);
+    if (weakest) addReit(weakest);
   } else {
-    reiterateIds.add(card.id);
+    addReit(card.id);
     if (CURRICULUM.isWord(card.id)) {
       // Also check if a component letter is shaky (< 6 reps) so we reinforce the building block!
       const weakLetter = CURRICULUM.getReqs(card.id)
         .filter(s => getSkill(s).reps < UNLOCK_REPS)
         .sort((a, b) => getSkill(a).reps - getSkill(b).reps)[0];
-      if (weakLetter) reiterateIds.add(weakLetter);
+      if (weakLetter) addReit(weakLetter);
     }
   }
   renderInkBlots();
@@ -3168,13 +3194,23 @@ function clearReiterateIfClean(card) {
   if (!card.hadMiss && !card.coachingHold) {
     adaptivePace = Math.min(1.18, adaptivePace + 0.04);
     const hadAny = reiterateIds.size > 0;
-    if (card.passage) {
-      for (const oid of card.passage.outlines) reiterateIds.delete(oid);
-    } else {
-      reiterateIds.delete(card.id);
+    const ids = card.passage ? card.passage.outlines : [card.id];
+    let stillLeft = 0;
+    for (const oid of ids) {
+      if (!reiterateIds.has(oid)) continue;
+      const left = (reiterateRemaining.get(oid) ?? 1) - 1;
+      if (left <= 0) {
+        reiterateIds.delete(oid);
+        reiterateRemaining.delete(oid);
+      } else {
+        reiterateRemaining.set(oid, left);
+        stillLeft = Math.max(stillLeft, left);
+      }
     }
     if (hadAny && reiterateIds.size === 0) {
       setFeedback('✓ Back on track — resuming new letters & words!', 'ok', 2.4);
+    } else if (stillLeft > 0 && !card.passage) {
+      setFeedback(`✓ Clean! ${stillLeft} more in a row to lock in ${card.id}`, 'info', 2.0);
     }
   }
   renderInkBlots();
