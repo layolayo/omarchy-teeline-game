@@ -67,7 +67,7 @@ export const WORLD_NODES = [
     num: 5,
     name: 'Fleet Street Press Room',
     shortName: 'Press Room',
-    sub: 'Blends, Suffixes/Prefixes & NCTJ Special Outlines across 12,000+ words',
+    sub: 'Blends, Suffixes/Prefixes & NCTJ Special Outlines across the full lexicon',
     signs: SIGN_ORDER,
     stageIdx: 0,
     x: 642, y: 156,
@@ -123,7 +123,7 @@ export const SIDE_QUESTS = [
     badge: 'SIDE-QUEST · ARCADE',
     name: '100 WPM Press Wire',
     shortName: '100 WPM Wire',
-    sub: 'Endless timed speed-run across all 30 signs & 12,000+ outlines',
+    sub: 'Endless timed speed-run across all 30 signs & full vocabulary',
     stageIdx: 5,
     x: 618, y: 46,
     colourVar: '--red',
@@ -131,12 +131,13 @@ export const SIDE_QUESTS = [
   },
 ];
 
-// Specialist Newsroom Beat Side-Quests branching off World 5 (#33)
+// Specialist Newsroom Beat Side-Quests branching off World 5 (#33, unlocked only once World 5 is reached)
 export const SPECIALIST_BEATS = [
-  { id: 'beat_court',    domain: 'court',    kind: 'beat_court',    badge: 'NEWSROOM BEAT · COURT',    name: 'Court & Law Beat',        shortName: 'Court & Law',    sub: 'Magistrate, defendant, verdict, prosecution, custody & distinguishing pairs', stageIdx: 5 },
-  { id: 'beat_council',  domain: 'council',  kind: 'beat_council',  badge: 'NEWSROOM BEAT · COUNCIL',  name: 'Council & Parliament',    shortName: 'Council',        sub: 'Committee, parliament, minister, budget, election & civic reporting',        stageIdx: 5 },
-  { id: 'beat_business', domain: 'business', kind: 'beat_business', badge: 'NEWSROOM BEAT · BUSINESS', name: 'Business & Finance',      shortName: 'Business',       sub: 'Account, company, profit, revenue, merger, audit & corporate briefs',        stageIdx: 5 },
-  { id: 'beat_science',  domain: 'science',  kind: 'beat_science',  badge: 'NEWSROOM BEAT · SCIENCE',  name: 'Science, Tech & Sport',   shortName: 'Science & Sport',sub: 'Climate, energy, virus, radar, stadium, league & championship vocabulary',   stageIdx: 5 },
+  { id: 'beat_court',    parentId: 'w5', domain: 'court',    kind: 'beat_court',    badge: 'NEWSROOM BEAT · COURT',    name: 'Court & Law Beat',        shortName: 'Court & Law',    sub: 'Magistrate, defendant, verdict, prosecution, custody & distinguishing pairs', stageIdx: 5 },
+  { id: 'beat_council',  parentId: 'w5', domain: 'council',  kind: 'beat_council',  badge: 'NEWSROOM BEAT · COUNCIL',  name: 'Council & Parliament',    shortName: 'Council',        sub: 'Committee, parliament, minister, budget, election & civic reporting',        stageIdx: 5 },
+  { id: 'beat_business', parentId: 'w5', domain: 'business', kind: 'beat_business', badge: 'NEWSROOM BEAT · BUSINESS', name: 'Business & Finance',      shortName: 'Business',       sub: 'Account, company, profit, revenue, merger, audit & corporate briefs',        stageIdx: 5 },
+  { id: 'beat_science',  parentId: 'w5', domain: 'science',  kind: 'beat_science',  badge: 'NEWSROOM BEAT · SCIENCE',  name: 'Science & Tech Beat',     shortName: 'Science & Tech', sub: 'Climate, energy, virus, radar, software, research & digital reporting',      stageIdx: 5 },
+  { id: 'beat_sport',    parentId: 'w5', domain: 'sport',    kind: 'beat_sport',    badge: 'NEWSROOM BEAT · SPORT',    name: 'Sport Desk Beat',         shortName: 'Sport',          sub: 'Match, league, stadium, tournament, captain, trophy & championship copy',    stageIdx: 5 },
 ];
 
 export function getAllMapNodes() {
@@ -502,14 +503,17 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       </div>`
     : '';
 
-  const beatsStrip = `
+  const w5Unlocked = WORLD_NODES[4].isUnlocked(getSkill, progress);
+  const beatsStrip = w5Unlocked
+    ? `
     <div class="beats-strip" role="group" aria-label="Specialist Newsroom Beats">
-      <span class="beats-lbl">NEWSROOM BEATS (12K):</span>
+      <span class="beats-lbl">NEWSROOM BEATS:</span>
       ${SPECIALIST_BEATS.map(b =>
         `<button type="button" class="beat-pill${selectedNodeId === b.id ? ' active' : ''}" data-node="${b.id}">${b.shortName}</button>`
       ).join('')}
     </div>
-  `;
+  `
+    : '';
 
   containerEl.innerHTML = `
     ${svgParts.join('')}

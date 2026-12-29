@@ -1322,6 +1322,20 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
       return this.entries.length;
     },
     getDomainWords(domain) {
+      const SPORT_SET = new Set([
+        'SPORT', 'SPORTS', 'FOOTBALL', 'CRICKET', 'RUGBY', 'TENNIS', 'GOLF', 'BOXING', 'RACING', 'CYCLING',
+        'STADIUM', 'LEAGUE', 'MATCH', 'TEAM', 'PLAYER', 'PLAYERS', 'COACH', 'GOAL', 'GOALS', 'SCORE',
+        'TITLE', 'CUP', 'FINAL', 'FINALS', 'CHAMPION', 'CHAMPIONS', 'CHAMPIONSHIP', 'SEASON', 'TOURNAMENT',
+        'REFEREE', 'MANAGER', 'CAPTAIN', 'CLUB', 'MEDAL', 'RACE', 'TRACK', 'PITCH', 'ATHLETE', 'OLYMPIC',
+        'OLYMPICS', 'DERBY', 'STRIKER', 'VICTORY', 'DEFEAT', 'TROPHY', 'SQUAD', 'FIXTURE', 'PENALTY',
+        'KEEPER', 'WINGER', 'DEFENDER', 'MIDFIELD', 'INNINGS', 'WICKET', 'MARATHON', 'SWIMMING', 'GYM',
+      ]);
+      if (domain === 'sport') {
+        return words.filter(w => w.domain === 'sport' || SPORT_SET.has(w.id)).sort((a, b) => a.frequencyRank - b.frequencyRank);
+      }
+      if (domain === 'science') {
+        return words.filter(w => w.domain === 'science' && !SPORT_SET.has(w.id)).sort((a, b) => a.frequencyRank - b.frequencyRank);
+      }
       return words.filter(w => w.domain === domain).sort((a, b) => a.frequencyRank - b.frequencyRank);
     },
     getFamily(id) {

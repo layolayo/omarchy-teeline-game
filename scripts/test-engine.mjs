@@ -202,9 +202,9 @@ test('Distinguishing outlines (ACCEPT/EXCEPT, ADAPT/ADOPT, AFFECT/EFFECT, FORM/F
 });
 
 const totalAfterExt = await CURRICULUM.loadExtended();
-test('Sharded extended lexicon hydrates cleanly to 12,000+ outlines with domain beats (#30, #31, #33)', () => {
+test('Sharded extended lexicon hydrates cleanly to 12,000+ outlines with 5 domain beats (#30, #31, #33)', () => {
   assert.ok(totalAfterExt >= 12000, `Expected 12,000+ outlines, got ${totalAfterExt}`);
-  for (const dom of ['court', 'council', 'business', 'science']) {
+  for (const dom of ['court', 'council', 'business', 'science', 'sport']) {
     const list = CURRICULUM.getDomainWords(dom);
     assert.ok(list.length >= 15, `Expected 15+ words for ${dom} beat, got ${list.length}`);
   }
