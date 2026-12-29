@@ -230,29 +230,82 @@
   .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
   .tool-btn:active { transform: translateY(1px); }
 
-  .screen { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--background) 48%, transparent); z-index: 20; }
+  .screen { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--background) 52%, transparent); z-index: 20; }
   .screen.show { display: grid; }
-  .screen > div { padding: 24px 36px; border-radius: 16px; max-width: 700px; width: min(92vw, 700px); box-sizing: border-box; background: color-mix(in srgb, var(--background) 92%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); backdrop-filter: blur(10px); }
+  .screen > div { padding: 24px 32px; border-radius: 16px; max-width: 780px; width: min(94vw, 780px); box-sizing: border-box; background: color-mix(in srgb, var(--background) 93%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); backdrop-filter: blur(12px); }
   .screen button, .screen [data-click] { pointer-events: auto; }
-  .screen h1 { margin: 0 0 8px; font-size: 48px; letter-spacing: 3px; color: var(--accent); }
+  .screen h1 { margin: 0 0 6px; font-size: 44px; letter-spacing: 3px; color: var(--accent); }
   .screen h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1.5px; color: var(--accent); }
-  .screen p { margin: 6px 0; font-size: 15px; line-height: 1.45; }
+  .screen p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
   .key { color: var(--accent); font-weight: 700; }
   .dim { color: color-mix(in srgb, var(--foreground) 58%, var(--background)); }
 
-  .stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 12px; }
-  .stage-btn {
-    cursor: pointer; font: inherit; text-align: left; padding: 9px 11px; border-radius: 10px;
-    background: color-mix(in srgb, var(--foreground) 5%, var(--background));
-    border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
-    color: var(--foreground); transition: border-color 0.15s, background 0.15s;
+  /* Editorial Launch Screen & Learning Path (#10) */
+  #title > div { text-align: left; padding: 22px 28px 20px; }
+  .launch-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
   }
-  .stage-btn:hover { border-color: var(--accent); }
-  .stage-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--background)); box-shadow: 0 0 0 1px var(--accent) inset; }
-  .stage-btn .st-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
-  .stage-btn .st-name { font-size: 13px; font-weight: 700; display: block; margin-bottom: 2px; }
+  .launch-brand h1 { margin: 0; font-size: 32px; line-height: 1; letter-spacing: 2.5px; color: var(--accent); }
+  .launch-sub { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: color-mix(in srgb, var(--foreground) 68%, var(--background)); }
+  .launch-stats { display: flex; gap: 6px; flex-shrink: 0; }
+  .stat-pill {
+    display: flex; flex-direction: column; align-items: flex-end; padding: 5px 9px; border-radius: 9px;
+    background: color-mix(in srgb, var(--foreground) 5%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+    min-width: 60px;
+  }
+  .stat-pill .sp-val { font-size: 15px; font-weight: 800; color: var(--foreground); line-height: 1.1; }
+  .stat-pill .sp-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.9px; color: color-mix(in srgb, var(--foreground) 52%, var(--background)); text-transform: uppercase; }
+
+  .course-path {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;
+    margin: 12px 0 10px;
+  }
+  .path-step {
+    position: relative; padding: 6px 7px; border-radius: 8px; text-align: left;
+    background: color-mix(in srgb, var(--foreground) 3%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .path-step .ps-num { font-size: 9px; font-weight: 800; letter-spacing: 0.7px; color: color-mix(in srgb, var(--foreground) 45%, var(--background)); display: block; }
+  .path-step .ps-name { font-size: 11px; font-weight: 700; color: color-mix(in srgb, var(--foreground) 55%, var(--background)); display: block; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .path-step.done { border-color: color-mix(in srgb, var(--green) 42%, transparent); background: color-mix(in srgb, var(--green) 10%, var(--background)); }
+  .path-step.done .ps-num { color: var(--green); }
+  .path-step.done .ps-name { color: var(--foreground); }
+  .path-step.current { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--background)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent) inset; }
+  .path-step.current .ps-num { color: var(--accent); }
+  .path-step.current .ps-name { color: var(--foreground); }
+
+  .launch-section-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 10px 0 6px; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; color: color-mix(in srgb, var(--foreground) 55%, var(--background));
+  }
+  .mastery-strip { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; margin: 0 0 10px; }
+  .mastery-strip .m-chip { text-align: center; padding: 3px 2px; }
+
+  .stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 14px; }
+  .stage-btn {
+    cursor: pointer; font: inherit; text-align: left; padding: 10px 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+    border-left: 3px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+    color: var(--foreground); transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .stage-btn:hover { border-color: var(--accent); border-left-color: var(--accent); transform: translateY(-1px); }
+  .stage-btn.active { border-color: var(--accent); border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--background)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent) inset; }
+  .stage-btn .st-head { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.7px; color: var(--accent); margin-bottom: 3px; }
+  .stage-btn .st-name { font-size: 13px; font-weight: 800; display: block; margin-bottom: 2px; }
   .stage-btn .st-sub { font-size: 11px; color: color-mix(in srgb, var(--foreground) 62%, var(--background)); display: block; }
   .stage-btn .st-star { color: var(--yellow); }
+
+  .launch-actions {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  }
+  .launch-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .launch-foot { margin: 10px 0 0 !important; font-size: 11px !important; color: color-mix(in srgb, var(--foreground) 55%, var(--background)); text-align: center; }
 
   .title-actions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
   .primary-btn {
@@ -343,18 +396,44 @@
 </div>
 
 <div id="title" class="screen show"><div>
-  <h1>TEELINE PRESS</h1>
-  <p>Cumulative UK Teeline muscle-memory trainer: start with <strong>T &amp; D</strong>, fade the guides as your hand learns, and unlock new signs &amp; joined words onto the live wire.</p>
-  <div id="mastery-summary" class="dim" style="font-size:12px"></div>
-  <div id="mastery-strip" class="mastery-strip"></div>
-  <div id="stage-grid" class="stage-grid"></div>
-  <div class="title-actions">
-    <button id="btn-start" class="primary-btn" type="button">Go On Shift (Space)</button>
-    <button id="btn-pace" class="tool-btn" type="button">Pace: Studio (Untimed)</button>
-    <button id="btn-intuition" class="tool-btn" type="button">Intuition: Off (Trace)</button>
-    <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
+  <div class="launch-head">
+    <div class="launch-brand">
+      <h1>TEELINE PRESS</h1>
+      <div class="launch-sub">
+        <span id="launch-tier-pill" class="badge">TIER 1 · CORE LETTERS</span>
+        <span>UK Teeline Shorthand · Form Before Speed</span>
+      </div>
+    </div>
+    <div class="launch-stats">
+      <div class="stat-pill"><span id="stat-signs" class="sp-val">2/30</span><span class="sp-lbl">Signs</span></div>
+      <div class="stat-pill"><span id="stat-words" class="sp-val">0/321</span><span class="sp-lbl">Words</span></div>
+      <div class="stat-pill"><span id="stat-phrases" class="sp-val">0/19</span><span class="sp-lbl">Phrases</span></div>
+    </div>
   </div>
-  <p style="font-size:13px; margin-top:10px"><span class="key">Mouse drag</span> or <span class="key">Arrows/WASD</span> + <span class="key">Space</span> write · <span class="key">1–4</span> read-back choices · <span class="key">H</span> peek · <span class="key">?</span> help</p>
+
+  <div id="course-path" class="course-path" aria-label="Learning Path"></div>
+
+  <div class="launch-section-head">
+    <span>30-Sign Muscle Memory</span>
+    <span id="mastery-summary">Starts with T &amp; D</span>
+  </div>
+  <div id="mastery-strip" class="mastery-strip"></div>
+
+  <div class="launch-section-head">
+    <span>Select Desk Mode</span>
+    <span>Keys 1–6</span>
+  </div>
+  <div id="stage-grid" class="stage-grid"></div>
+
+  <div class="launch-actions">
+    <button id="btn-start" class="primary-btn" type="button">Start Lesson 1 (Space)</button>
+    <div class="launch-controls">
+      <button id="btn-pace" class="tool-btn" type="button">Pace: Studio (Untimed)</button>
+      <button id="btn-intuition" class="tool-btn" type="button">Intuition: Off (Trace)</button>
+      <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
+    </div>
+  </div>
+  <p class="launch-foot"><span class="key">Drag</span> or <span class="key">Arrows + Space</span> draw · <span class="key">1–4</span> read-back · <span class="key">I</span> director · <span class="key">H</span> peek · <span class="key">?</span> help</p>
 </div></div>
 
 <div id="paused" class="screen"><div>
@@ -1616,12 +1695,44 @@ function renderStageGrid() {
 
   const signs = getUnlockedSigns(0);
   const words = getUnlockedWords(signs);
+  const provenWords = CURRICULUM.wordIds.filter(w => getSkill(w).reps >= 2).length;
   const totalWords = CURRICULUM.wordIds.length;
   const masteredSigns = SIGN_ORDER.filter(id => getSkill(id).reps >= MASTER_REPS).length;
   const trainedAny = Object.values(progress.skills).some(s => s.reps > 0);
+  const ws = progress.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
+  const totalPhrasesDone = ws.pairs + ws.clauses + ws.sentences;
+  const gradTier = getPlayerGradientTier();
+
+  $('launch-tier-pill').textContent = gradTier.label;
+  $('stat-signs').textContent = `${signs.length}/${SIGN_ORDER.length}`;
+  $('stat-words').textContent = `${provenWords}/${totalWords}`;
+  $('stat-phrases').textContent = `${totalPhrasesDone}/${WRITE_PHRASES.length}`;
   $('mastery-summary').textContent = trainedAny
-    ? `Active Pool: ${signs.length}/30 signs · ${words.length}/${totalWords} words · ${masteredSigns} fully blind (20/20★)`
-    : 'Starts with T & D — guides dim smoothly over 20 reps until gone, with Read-Back rounds between writing.';
+    ? `${words.length} unlocked · ${masteredSigns} blind (20/20★)`
+    : 'Starts with T & D · 20-rep smooth guide fade';
+  $('btn-start').textContent = trainedAny
+    ? (progress.selectedStage === 0 ? 'Continue Course (Space)' : `Start ${STAGES[progress.selectedStage].code} (Space)`)
+    : 'Start Lesson 1 (Space)';
+
+  // Render 6-step Visual Learning Path (#10)
+  const pathEl = $('course-path');
+  if (pathEl) {
+    const pathSteps = [
+      { n: '01', name: 'Letters & Pairs', done: signs.filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 3 },
+      { n: '02', name: '1-Stroke Joins', done: isContinuousJoiningEstablished() },
+      { n: '03', name: 'Disjoined Rules', done: CURRICULUM.words.some(w => w.disjoined && getSkill(w.id).reps >= DISJOIN_STEP_REPS) },
+      { n: '04', name: '2-Word Phrases', done: ws.pairs >= 2 },
+      { n: '05', name: 'Clauses', done: ws.clauses >= 2 },
+      { n: '06', name: 'Sentences (/)', done: ws.sentences >= 1 },
+    ];
+    let currentMarked = false;
+    pathEl.innerHTML = pathSteps.map(step => {
+      let cls = 'path-step';
+      if (step.done) cls += ' done';
+      else if (!currentMarked) { cls += ' current'; currentMarked = true; }
+      return `<div class="${cls}"><span class="ps-num">${step.done ? '✓ ' : ''}${step.n}</span><span class="ps-name">${step.name}</span></div>`;
+    }).join('');
+  }
 
   const intLabels = { off: 'Intuition: Off (Trace)', words: 'Intuition: Words 2.5×', all: 'Intuition: ALL Blind 2.5×' };
   $('btn-intuition').textContent = intLabels[progress.intuitionMode] || intLabels.off;
@@ -1633,9 +1744,11 @@ function renderStageGrid() {
   SIGN_ORDER.forEach((id, i) => {
     const unlocked = i < progress.unlockedCount;
     const r = getSkill(id).reps;
+    const brief = CURRICULUM.getBriefPrompt(id);
     const chip = document.createElement('span');
     chip.className = 'm-chip' + (r >= MASTER_REPS ? ' lv4' : r >= 12 ? ' lv3' : r >= 4 ? ' lv2' : (unlocked || r >= 1) ? ' lv1' : '');
     chip.textContent = r >= MASTER_REPS ? `${id}★` : id;
+    chip.title = `${id}: ${r}/${MASTER_REPS} reps${brief ? ` · Brief "${brief}"` : ''}`;
     strip.appendChild(chip);
   });
 
