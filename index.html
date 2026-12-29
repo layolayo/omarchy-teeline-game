@@ -285,7 +285,7 @@
   .dim { color: color-mix(in srgb, var(--foreground) 58%, var(--background)); }
 
   /* Editorial Launch Screen & Learning Path (#10) */
-  #title > div { text-align: left; padding: 22px 28px 20px; }
+  #title > div { width: min(820px, 94vw); box-sizing: border-box; text-align: left; padding: 22px 28px 20px; }
   .launch-head {
     display: flex; justify-content: space-between; align-items: center; gap: 14px;
     padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
@@ -327,7 +327,7 @@
     text-transform: uppercase; color: color-mix(in srgb, var(--foreground) 55%, var(--background));
   }
   .mastery-strip { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; margin: 0 0 10px; }
-  .mastery-strip .m-chip { text-align: center; padding: 3px 2px; }
+  .mastery-strip .m-chip { text-align: center; padding: 2px 1px; height: 22px; line-height: 16px; white-space: nowrap; overflow: hidden; box-sizing: border-box; font-variant-numeric: tabular-nums; }
 
   .stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 14px; }
   .stage-btn {
@@ -450,6 +450,7 @@
 
   .map-inspector {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    min-height: 54px; box-sizing: border-box;
     margin-top: 8px; padding: 8px 12px; border-radius: 10px;
     background: color-mix(in srgb, var(--foreground) 5%, var(--background));
     border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
@@ -501,7 +502,7 @@
   .dict-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-decoration: none; transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
   .dict-link:hover { background: rgba(56, 189, 248, 0.22); border-color: #7dd3fc; color: #f8fafc; transform: translateY(-1px); }
   .setting-strip { display: flex; align-items: stretch; justify-content: center; gap: 10px; flex-wrap: wrap; width: 100%; }
-  .setting-card { flex: 1 1 240px; max-width: 310px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 8px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24); color: var(--foreground); cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+  .setting-card { flex: 1 1 280px; max-width: 340px; min-height: 60px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; text-align: left; padding: 8px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24); color: var(--foreground); cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
   .setting-card:hover { border-color: var(--accent); background: rgba(30, 41, 59, 0.8); }
   .setting-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
   .setting-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
