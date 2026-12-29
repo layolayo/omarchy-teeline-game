@@ -627,13 +627,21 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   const svgParts = [];
   svgParts.push(`<svg class="ink-map-svg building-map-svg" viewBox="0 0 720 264" role="img" aria-label="Fleet Street Five-Floor Newspaper Office Map">`);
 
-  // Art-Deco Fleet Street Rooftop Pediment & Building Frame
+  // Art-Deco Fleet Street Press House Crown (stepped parapet, brass flutes & masthead cornice — #47)
   svgParts.push(`
     <g class="bldg-frame">
-      <path d="M 18 26 L 360 6 L 702 26 Z" class="bldg-roof" />
-      <text x="360" y="21" text-anchor="middle" class="bldg-sign">THE DAILY PRESS · FLEET STREET</text>
-      <rect x="22" y="26" width="676" height="232" rx="8" class="bldg-shell" />
-      <rect x="54" y="30" width="44" height="224" rx="5" class="bldg-shaft" />
+      <line x1="360" y1="2" x2="360" y2="8" class="bldg-spire" />
+      <rect x="210" y="7" width="300" height="17" rx="3" class="bldg-crown" />
+      <rect x="78" y="15" width="564" height="11" rx="2" class="bldg-parapet" />
+      <rect x="18" y="23" width="684" height="5" rx="2" class="bldg-cornice" />
+      <g class="bldg-flutes">
+        <line x1="104" y1="17" x2="104" y2="23" /><line x1="112" y1="17" x2="112" y2="23" /><line x1="120" y1="17" x2="120" y2="23" />
+        <line x1="600" y1="17" x2="600" y2="23" /><line x1="608" y1="17" x2="608" y2="23" /><line x1="616" y1="17" x2="616" y2="23" />
+      </g>
+      <text x="360" y="19.5" text-anchor="middle" class="bldg-sign">THE DAILY PRESS · FLEET STREET</text>
+      <rect x="22" y="28" width="676" height="228" rx="4" class="bldg-shell" />
+      <rect x="18" y="254" width="684" height="6" rx="2" class="bldg-plinth" />
+      <rect x="54" y="32" width="44" height="220" rx="4" class="bldg-shaft" />
     </g>
   `);
 
