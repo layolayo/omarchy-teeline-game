@@ -2232,7 +2232,7 @@ function makeQuoteCardTexture(card) {
   ctx.fillText(tag, 128, 21);
 
   const mainText = card.mode === 'read' ? (card.passage ? '? DECODE ?' : '? READ ?')
-    : card.writePhrase ? (o ? o.label : card.id)
+    : card.writePhrase ? (card.id === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(card.id) || (o ? o.label : card.id)))
     : (card.mode === 'brief' && card.briefPrompt ? card.briefPrompt : o.label);
   ctx.fillStyle = _light ? PALETTE.foreground : '#ffffff';
   ctx.font = mainText.length > 6 ? 'bold 30px ui-monospace, monospace' : mainText.length > 4 ? 'bold 38px ui-monospace, monospace' : 'bold 48px ui-monospace, monospace';
@@ -5295,7 +5295,8 @@ function setActiveBlock(block) {
       relStrip.innerHTML = `<span style="color:#92400e;margin-right:4px">✎ “${card.writePhrase.text}”</span>` +
         card.writePhrase.outlines.map((tok, i) => {
           const cls = i < idx ? 'done' : i === idx ? 'cur' : '';
-          return `<span class="relay-tok ${cls}">${i < idx ? '✓ ' : ''}${tok === '/' ? '/ STOP' : tok}</span>`;
+          const wordLbl = tok === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(tok) || tok);
+          return `<span class="relay-tok ${cls}">${i < idx ? '✓ ' : ''}${wordLbl}</span>`;
         }).join('');
       relStrip.classList.add('show');
     }
