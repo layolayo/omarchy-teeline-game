@@ -728,7 +728,7 @@
   @media (max-width: 1180px) { body.desk-read #desk-tray { display: none !important; } }
 
   #reading-desk {
-    display: none; position: fixed; left: 50%; top: 142px; transform: translateX(-50%);
+    display: none; position: fixed; left: 50%; top: 164px; transform: translateX(-50%);
     width: min(760px, 90vw); z-index: 13; pointer-events: none;
     flex-direction: column; align-items: stretch;
   }
@@ -2045,6 +2045,7 @@ let deskMode = 'write';   // 'write' | 'read'
 let activeReadCard = null;
 let readCardElapsed = 0, readCardTimeLimit = 0, readHintLevel = 0, readStrokeAnimT = 1;
 let readHistory = [];     // Last 3 decoded items for green pencil ticks on the notebook
+let readRecentIds = [];   // Sliding window of recently served read IDs so passages/words never repeat back-to-back!
 let readAdvanceTimer = 0;
 let remingtonUserToggle = null; // null = Floor auto-unlock, 'cards' | 'tray' | 'cutpaste' | 'redpen' | 'cloze' | 'type'
 let remingtonActive = false;
@@ -5496,20 +5497,28 @@ function pickReadCardFromPool(excludeId = null) {
     if (!fam || !fam.length) return getSkill(id).reps;
     return Math.max(getSkill(id).reps, ...fam.map(m => getSkill(m.id).reps));
   };
+  const recentSet = new Set([...readRecentIds, ...(excludeId ? [excludeId] : [])]);
   const knownSigns = signs.filter(id => canServeRead(id, { mem: getMemory(id), writeReps: getSkill(id).reps }));
   const readySigns = knownSigns.length >= 2 ? knownSigns : signs.filter(id => getSkill(id).reps >= 1);
   const knownWords = getReadyWords(signs).filter(w => canServeRead(w, { mem: getMemory(w), writeReps: familyMaxWriteReps(w) }));
-  const passages = getReadyPassages(signs).filter(p => p.id !== excludeId);
+  const allPassages = getReadyPassages(signs);
+  const freshPassages = allPassages.filter(p => !recentSet.has(p.id));
+  const passages = freshPassages.length > 0 ? freshPassages : allPassages.filter(p => p.id !== excludeId);
+
+  const rememberRead = id => {
+    readRecentIds.push(id);
+    if (readRecentIds.length > 8) readRecentIds.shift();
+  };
 
   // COACHING PRIORITY (#39): Reiterate any failed Read-Back passage or outline until solid again!
   if (reiterateIds.size > 0) {
     const failedPassage = passages.find(p => reiterateIds.has(p.id));
-    if (failedPassage) return makePassageReadCard(failedPassage);
+    if (failedPassage) { rememberRead(failedPassage.id); return makePassageReadCard(failedPassage); }
     const failedOutline = [...readySigns, ...knownWords].find(id => id !== excludeId && reiterateIds.has(id));
-    if (failedOutline) return makeReadCard(failedOutline);
+    if (failedOutline) { rememberRead(failedOutline); return makeReadCard(failedOutline); }
   }
 
-  // Sliding window (#39): 1-Word Singles (5+) -> 2-Word Pairs (8+) -> 3-Word Statements (8+) -> 4+ Word Sentences (2-word drops away!)
+  // Sliding window (#39): sort by READ-channel reps & lastTurn (not write reps!) so every passage rotates freshly!
   if (passages.length > 0 && random() < 0.56) {
     const pairs = passages.filter(p => p.kind === 'pair');
     const statements = passages.filter(p => p.kind === 'statement');
@@ -5517,15 +5526,26 @@ function pickReadCardFromPool(excludeId = null) {
     const pool = (sentences.length > 0 && random() < 0.45) ? sentences
       : (statements.length > 0 && random() < 0.55) ? statements
       : (pairs.length > 0 ? pairs : passages);
-    const chosen = pool.sort((a, b) => getSkill(a.id).reps - getSkill(b.id).reps)[Math.floor(random() * Math.min(3, pool.length))];
-    if (chosen) return makePassageReadCard(chosen);
+    const ranked = [...pool].sort((a, b) => {
+      const ma = getMemory(a.id).read, mb = getMemory(b.id).read;
+      return (ma.reps - mb.reps) || (ma.lastTurn - mb.lastTurn);
+    });
+    const chosen = ranked[Math.floor(random() * Math.min(6, ranked.length))];
+    if (chosen) { rememberRead(chosen.id); return makePassageReadCard(chosen); }
   }
 
   const activePool = [...readySigns, ...knownWords];
-  const filtered = activePool.filter(id => id !== excludeId && (!excludeId || !isSameTeelineOutline(id, excludeId)));
+  const freshPool = activePool.filter(id => !recentSet.has(id) && (!excludeId || !isSameTeelineOutline(id, excludeId)));
+  const filtered = freshPool.length > 0 ? freshPool : activePool.filter(id => id !== excludeId && (!excludeId || !isSameTeelineOutline(id, excludeId)));
   const fallback = signs.slice(0, Math.min(2, signs.length));
   const src = filtered.length > 0 ? filtered : (activePool.length > 0 ? activePool : fallback);
-  return makeReadCard(src[Math.floor(random() * src.length)]);
+  const rankedWords = [...src].sort((a, b) => {
+    const ma = getMemory(a).read, mb = getMemory(b).read;
+    return (ma.reps - mb.reps) || (ma.lastTurn - mb.lastTurn);
+  });
+  const picked = rankedWords[Math.floor(random() * Math.min(8, rankedWords.length))];
+  rememberRead(picked);
+  return makeReadCard(picked);
 }
 
 function markForReiterate(card) {
@@ -6844,6 +6864,7 @@ function reset() {
   activeBlock = null;
   activeReadCard = null;
   readHistory = [];
+  readRecentIds = [];
   bluePencilState = null;
   bluePencilSeen = new Set();
   $('blue-pencil-bar').classList.remove('show');
@@ -7629,12 +7650,20 @@ reset();
   const qaMode = QA_MODE;
   if (!qaMode) return;
   progress.selectedSpeedTier = 0;
-  // Give QA sandbox clean baseline skill reps so all words/passages are eligible without touching real save
-  const qaSamplePassages = READ_PASSAGES.filter(x => x.outlines.length >= 2);
+  // Give QA sandbox a broad shuffled pool of passages & words so every QA run has rich variety!
+  const qaShuffle = arr => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const qaSamplePassages = qaShuffle(READ_PASSAGES.filter(x => x.outlines.length >= 2));
+  const qaSampleWords = qaShuffle(CURRICULUM.wordIds.slice(0, 60));
   const ensureSampleReadCard = (asPassage = false, offset = 0) => {
     const p = qaSamplePassages[offset % qaSamplePassages.length] || READ_PASSAGES[0];
-    const sampleWords = ['HAT', 'TOP', 'HER', 'REPORT', 'LOCAL', 'NEWS'];
-    return asPassage ? makePassageReadCard(p) : makeReadCard(sampleWords[offset % sampleWords.length]);
+    return asPassage ? makePassageReadCard(p) : makeReadCard(qaSampleWords[offset % qaSampleWords.length] || 'HAT');
   };
   if (qaMode === 'write_signs') {
     progress.selectedNodeId = 'w1'; activeRoomNum = 1; activeBossSpec = null;
