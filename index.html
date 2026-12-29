@@ -520,6 +520,7 @@
   .submap-label { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 8px; text-align: center; }
   .submap-track { display: flex; align-items: stretch; gap: 4px; }
   .fp-room { border-radius: 7px; border-width: 1.5px; }
+  .fp-room.clickable { cursor: pointer; }
   .fp-room.locked { opacity: 0.45; border-style: dashed; background: repeating-linear-gradient(-45deg, rgba(15,23,42,0.85), rgba(15,23,42,0.85) 6px, rgba(30,41,59,0.55) 6px, rgba(30,41,59,0.55) 12px); }
   .fp-room.boss-waiting { border-color: #f87171; box-shadow: 0 0 12px rgba(248, 113, 113, 0.35); }
   .fp-room.corner-office:not(.locked) { border-color: #facc15; }
@@ -825,6 +826,7 @@ import {
   accuracyToRating,
   diagnoseFailure,
   canServeBlind,
+  getBossSpec,
   buildBossEncounterQueue,
   BLIND_EXAM_MIN_ACC,
 } from './learning-engine.js';
@@ -2083,8 +2085,9 @@ function updateEditionBar() {
       bossHp = nextHp;
       const livesMax = activeBossSpec.lives || 3;
       const hearts = `${'♥'.repeat(Math.max(0, inkBlots))}${'♡'.repeat(Math.max(0, livesMax - inkBlots))}`;
+      const speedBadge = activeBossSpec.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
       bossHud.classList.add('show');
-      $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name} · ${hearts}`;
+      $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge} · ${hearts}`;
       $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} HP`;
       $('boss-hp-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
       const hpRatio = bossHp / Math.max(1, bossMaxHp);
@@ -4040,11 +4043,19 @@ function finishShiftWin() {
   const avgAcc = Math.round(totalAccuracy / Math.max(1, capturedCount));
   const wpm = Math.round(capturedCount / Math.max(0.1, elapsedShift / 60));
 
-  // Stage Mini-Boss (1-3) or Floor Boss (4 -> Editor-in-Chief) completion (#45, #46)!
+  // Stage Mini-Boss (1-3) or Floor Boss (4 -> Editor-in-Chief) completion (#45, #46, #49)!
   if (activeBossSpec && isWorldNode && selNode.id === activeBossSpec.worldId) {
     const spec = activeBossSpec;
-    const passedBoss = avgAcc >= BLIND_EXAM_MIN_ACC;
-    if (spec.isWorldBoss) {
+    const speedTierObj = spec.speedTierId > 0 ? (SPEED_TIERS[spec.speedTierId] || SPEED_TIERS[1]) : null;
+    const minAccNeeded = speedTierObj ? speedTierObj.minAcc : BLIND_EXAM_MIN_ACC;
+    const passedBoss = avgAcc >= minAccNeeded;
+    let starMsg = '';
+    if (passedBoss && speedTierObj) {
+      const res = recordSubLevelSpeedClear(progress, selNode.id, speedTierObj.id, spec.stageNum);
+      starMsg = res.allCleared
+        ? ` · ${speedTierObj.label} FLOOR MEDAL EARNED (4/4 Rooms)!`
+        : ` · ${speedTierObj.short} earned on Room ${spec.stageNum} (${res.clearedCount}/4 Rooms)!`;
+    } else if (spec.isWorldBoss) {
       if (!progress.blindExams || typeof progress.blindExams !== 'object') progress.blindExams = {};
       const prev = progress.blindExams[selNode.id] || { passed: false, bestAcc: 0 };
       progress.blindExams[selNode.id] = {
@@ -4063,21 +4074,23 @@ function finishShiftWin() {
     const readiness = checkStageReadiness(selNode.id, getSkill, progress);
     const reviewNote = !passedBoss && readiness.needsReview ? ` · Review: ${readiness.reviewItems.join(', ')}` : '';
     const nextFloor = WORLD_NODES.find(w => w.num === spec.worldNum + 1);
-    const doorUnlockMsg = spec.isWorldBoss
-      ? (nextFloor
-          ? `Well done! You can now take the lift up to ${nextFloor.name}!`
-          : `You’re now a Fleet Street professional — take the lift to Floor 6 to specialise!`)
-      : spec.stageNum === 1
-        ? `Door opened to Stage 2: Constructs!`
-        : spec.stageNum === 2
-          ? `Door opened to Stage 3: Cold-Read Fluency!`
-          : `Door opened to the Floor ${spec.worldNum} Boss's Office!`;
+    const doorUnlockMsg = speedTierObj
+      ? starMsg.replace(/^\s*·\s*/, '')
+      : spec.isWorldBoss
+        ? (nextFloor
+            ? `Well done! You can now take the lift up to ${nextFloor.name}!`
+            : `You’re now a Fleet Street professional — take the lift to Floor 6 to specialise!`)
+        : spec.stageNum === 1
+          ? `Door opened to Stage 2: Constructs!`
+          : spec.stageNum === 2
+            ? `Door opened to Stage 3: Cold-Read Fluency!`
+            : `Door opened to the Floor ${spec.worldNum} Boss's Office!`;
     sound(passedBoss ? 523 : 240, 0.16, 'triangle', passedBoss ? 1046 : 180, 0.18);
     endRound(passedBoss, {
       title: passedBoss ? `${spec.icon} ${spec.name.toUpperCase()} DEFEATED!` : `${spec.icon} ${spec.name.toUpperCase()} HELD THE DESK (${avgAcc}%)`,
       detail: passedBoss
         ? `“${spec.defeatQuip}” · ${doorUnlockMsg} (${capturedCount} hits · ${avgAcc}% · ${wpm} WPM)`
-        : `Need ${BLIND_EXAM_MIN_ACC}%+ accuracy to defeat ${spec.name}${reviewNote}`,
+        : `Need ${minAccNeeded}%+ accuracy to defeat ${spec.name}${reviewNote}`,
     });
     return;
   }
@@ -4624,7 +4637,10 @@ function update(dt) {
     ? Math.min(1.6, capturedCount / 22)
     : capturedCount / Math.max(1, totalEditionCards);
   const baseSpeed = (isEndlessMode ? 0.78 : 0.54) + progressRatio * (isEndlessMode ? 0.85 : 0.36);
-  const activeTierObj = (!isEndlessMode && !activeSideQuest) ? (SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0]) : SPEED_TIERS[0];
+  const bossTierId = activeBossSpec?.speedTierId || 0;
+  const activeTierObj = bossTierId > 0
+    ? (SPEED_TIERS[bossTierId] || SPEED_TIERS[0])
+    : ((!isEndlessMode && !activeSideQuest) ? (SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0]) : SPEED_TIERS[0]);
   wireSpeed = baseSpeed * (isEndlessMode ? 1.0 : adaptivePace) * activeTierObj.speedMult;
 
   // Move Quote Blocks along the Brass Conveyor Rail (preserving spacing!)
@@ -4930,13 +4946,29 @@ function openModuleLauncher() {
   activeBossSpec = null;
   if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
     submapEl.style.display = 'block';
-    renderWorldSubMap(submapEl, node.id, { getSkill, progress });
     const wp = getWorldProgress(node.id, getSkill, progress);
+    renderWorldSubMap(submapEl, node.id, {
+      getSkill,
+      progress,
+      onSelectRoom: (roomNum, roomSpeed) => {
+        if (roomSpeed > 0) {
+          activeBossSpec = { ...getBossSpec(node.num, roomNum), worldId: node.id, speedTierId: roomSpeed };
+          beginPlayingFromIntro();
+        } else {
+          if (wp.nextBoss && wp.nextBoss.stageNum === roomNum) activeBossSpec = wp.nextBoss;
+          beginPlayingFromIntro();
+        }
+      },
+    });
     if (wp.nextBoss && progress.selectedSpeedTier === 0) {
       activeBossSpec = wp.nextBoss;
+    } else if (wp.isComplete && progress.selectedSpeedTier > 0) {
+      const nextSub = getNextSubLevelForSpeed(node.id, progress.selectedSpeedTier, progress);
+      activeBossSpec = { ...getBossSpec(node.num, nextSub), worldId: node.id, speedTierId: progress.selectedSpeedTier };
     }
+    const speedLabel = activeBossSpec?.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
     $('btn-intro-go').textContent = activeBossSpec
-      ? `⚔ Challenge ${activeBossSpec.name} (${activeBossSpec.hp} HP · Space)`
+      ? `⚔ Challenge ${activeBossSpec.name}${speedLabel} (${activeBossSpec.hp} HP · Space)`
       : 'Begin Shift (Space)';
   } else {
     submapEl.style.display = 'none';

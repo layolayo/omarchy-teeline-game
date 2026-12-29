@@ -394,6 +394,13 @@ export function getNextSubLevelForSpeed(worldId, speedTierId, progress) {
   return 1;
 }
 
+// Per-room auto-upgrade (#49): once a room is cleared in Studio, replaying it auto-steps ★ 60 -> ★★ 80 -> ★★★ 100 WPM!
+export function getNextRoomSpeedTier(worldId, roomNum, isRoomDone, progress) {
+  if (!isRoomDone) return 0;
+  const stars = getSubLevelEarnedStars(worldId, roomNum, progress);
+  return Math.min(3, stars + 1);
+}
+
 // Speed tiers must be earned sequentially (#43):
 // Studio (0) -> Pass World in Studio -> ★ 60 WPM (1) -> All 4 sub-levels at 60 WPM -> ★★ 80 WPM (2) -> All 4 at 80 WPM -> ★★★ 100 WPM (3)
 export function getMaxUnlockedSpeedTier(worldId, getSkill, progress) {
@@ -488,7 +495,7 @@ export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false,
   </svg>`;
 }
 
-export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) {
+export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, onSelectRoom = null }) {
   if (!containerEl) return;
   const { wp, steps } = getWorldSubMap(worldId, getSkill, progress);
   const speedId = Math.min(progress?.selectedSpeedTier || 0, getMaxUnlockedSpeedTier(worldId, getSkill, progress));
@@ -498,26 +505,32 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
 
   const cards = steps.map((s, idx) => {
     const isLocked = s.status === 'locked';
+    const isDone = s.status === 'done';
     const pct = isLocked ? 0 : Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
-    const badge = s.status === 'done' ? '✓' : s.status === 'active' ? `${s.num}` : '🔒';
+    const badge = isDone ? '✓' : s.status === 'active' ? `${s.num}` : '🔒';
     const subStars = getSubLevelEarnedStars(worldId, s.num, progress);
+    const nextRoomSpeed = getNextRoomSpeedTier(worldId, s.num, isDone, progress);
+    const nextRoomTier = SPEED_TIERS[nextRoomSpeed] || SPEED_TIERS[0];
     const starBadge = subStars > 0 ? `<span class="submap-stars">${'★'.repeat(subStars)}</span>` : '';
     const isSpeedTarget = speedId > 0 && nextSub === s.num && !clearedAtSpeed.includes(s.num);
-    const bossTag = s.bossDefeated
-      ? `<span class="fp-boss-status done">✓ Beat</span>`
+    const bossTag = isDone
+      ? `<span class="fp-boss-status done">${subStars >= 3 ? '★★★' : nextRoomTier.short}</span>`
       : s.bossReady
         ? `<span class="fp-boss-status ready">⚔ READY</span>`
         : isLocked
           ? `<span class="fp-boss-status locked">🔒</span>`
           : `<span class="fp-boss-status">${s.boss.hp} HP</span>`;
     const bossShort = s.num === 4 ? s.boss.name.split(' ').slice(-1)[0] : s.boss.name.replace(/^The\s+/i, '');
-    const doorState = s.status === 'done' ? 'open' : (s.bossReady ? 'ready' : 'closed');
+    const doorState = isDone ? 'open' : (s.bossReady ? 'ready' : 'closed');
     const doorIcon = doorState === 'open' ? '→' : doorState === 'ready' ? '⚔' : '🔒';
     const door = idx < steps.length - 1
       ? `<div class="fp-door ${doorState}" title="${doorState === 'open' ? 'Door open' : doorState === 'ready' ? `Defeat ${s.boss.name} to open door` : 'Locked door'}"><span>${doorIcon}</span></div>`
       : '';
+    const replayHint = isDone
+      ? (subStars >= 3 ? 'Triple-starred! Click to replay at ★★★ 100 WPM.' : `Click to challenge ${s.boss.name} at ${nextRoomTier.short} (${nextRoomTier.minAcc}%+ accuracy)`)
+      : s.passReq;
     return `
-      <div class="submap-step fp-room ${s.status}${s.num === 4 ? ' corner-office' : ''}${s.bossReady ? ' boss-waiting' : ''}${isSpeedTarget ? ' speed-next' : ''}" tabindex="0">
+      <div class="submap-step fp-room ${s.status}${s.num === 4 ? ' corner-office' : ''}${s.bossReady ? ' boss-waiting' : ''}${isSpeedTarget ? ' speed-next' : ''}${!isLocked ? ' clickable' : ''}" data-room="${s.num}" data-room-speed="${nextRoomSpeed}" tabindex="${isLocked ? '-1' : '0'}">
         <div class="submap-head">
           <span class="submap-dot">${badge}</span>
           <span class="submap-title">${s.title}</span>
@@ -536,7 +549,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
             <div class="submap-tip-title">${s.roomLabel} · ${s.fullTitle}</div>
           </div>
           <div class="submap-tip-row"><strong>Learns:</strong> ${s.learns}</div>
-          <div class="submap-tip-row"><strong>To open next door:</strong> ${s.passReq}</div>
+          <div class="submap-tip-row"><strong>${isDone ? 'Star Challenge:' : 'To open next door:'}</strong> ${replayHint}</div>
         </div>
       </div>${door}`;
   }).join('');
@@ -546,10 +559,10 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
     : speedId > 0
       ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
       : wp.isComplete
-        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — Lift open to <strong>${wp.nextWorldName}</strong>!`
+        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — Click any room to earn <strong>★ 60 → ★★ 80 → ★★★ 100 WPM</strong>!`
         : wp.nextBoss
           ? `⚔ <strong>${wp.nextBoss.isWorldBoss ? 'FLOOR BOSS' : `ROOM ${wp.nextBoss.stageNum} MINI-BOSS`} AT THE DOOR:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} HP · ${wp.nextBoss.lives} ♥)`
-          : `Complete each office room &amp; defeat its Mini-Boss to unlock the next door`;
+          : `Complete each office room &amp; defeat its Mini-Boss to unlock the next door (click cleared rooms to earn ★ WPM stars)`;
 
   containerEl.innerHTML = `
     <div class="floorplan-shell">
@@ -558,6 +571,16 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
       <div class="submap-gate ${wp.readiness?.needsReview ? 'warn' : wp.isComplete ? 'done' : ''}">${gateMsg}</div>
     </div>
   `;
+
+  if (onSelectRoom) {
+    containerEl.querySelectorAll('.fp-room.clickable').forEach(el => {
+      el.addEventListener('click', () => {
+        const rNum = Number(el.getAttribute('data-room'));
+        const rSpeed = Number(el.getAttribute('data-room-speed')) || 0;
+        onSelectRoom(rNum, rSpeed);
+      });
+    });
+  }
 }
 
 export function isNodeUnlocked(node, getSkill, progress) {

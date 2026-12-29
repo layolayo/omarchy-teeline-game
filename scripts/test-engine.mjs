@@ -12,6 +12,7 @@ import {
   getWorldSubMap,
   checkStageReadiness,
   getMaxUnlockedSpeedTier,
+  getNextRoomSpeedTier,
   recordSubLevelSpeedClear,
 } from '../map-ui.js';
 import {
@@ -329,6 +330,15 @@ test('World speed tiers unlock sequentially and require all 4 sub-levels cleared
   assert.equal(after4.allCleared, true);
   assert.equal(after4.newWorldMedal, true);
   assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 2, 'Clearing 4/4 sub-levels at 60 WPM unlocks ★★ 80 WPM');
+
+  // Per-room auto-upgrade (#49): Room 1 steps Studio -> ★ 60 -> ★★ 80 -> ★★★ 100 WPM independently!
+  const rProg = { subLevelMedals: {} };
+  assert.equal(getNextRoomSpeedTier('w1', 1, false, rProg), 0);
+  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 1, 'Completed Room 1 auto-upgrades to ★ 60 WPM');
+  recordSubLevelSpeedClear(rProg, 'w1', 1, 1);
+  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 2, 'After 60 WPM star, Room 1 auto-upgrades to ★★ 80 WPM');
+  recordSubLevelSpeedClear(rProg, 'w1', 2, 1);
+  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 3, 'After 80 WPM star, Room 1 auto-upgrades to ★★★ 100 WPM');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);
