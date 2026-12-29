@@ -1803,7 +1803,10 @@ function getMemory(id) {
   return ensureMemoryNode(progress.memory, id);
 }
 
+const QA_MODE = new URLSearchParams(location.search).get('qa') || '';
+
 function getUnlockedSigns(stageIdx = progress.selectedStage) {
+  if (QA_MODE) return SIGN_ORDER.slice();
   const st = STAGES[stageIdx];
   const count = st.poolCap !== null ? st.poolCap : Math.max(2, Math.min(SIGN_ORDER.length, progress.unlockedCount));
   return SIGN_ORDER.slice(0, count);
@@ -1952,7 +1955,7 @@ function loadProgress() {
   }
 }
 function saveProgress() {
-  if (FIXED_SEED) return;
+  if (FIXED_SEED || QA_MODE) return;
   saved.set(getProfileStateKey(), progress);
 }
 function clearProgress() {
@@ -7577,23 +7580,27 @@ build();
 if (typeof resized === 'function') resized();
 reset();
 
-// Standalone QA URL Jump Harness (?qa=<mode>) — invisible in normal gameplay, launched from qa.html!
+// Standalone QA URL Jump Harness (?qa=<mode>) — invisible in normal gameplay, isolated from your saved profile!
 (function launchQaJumpIfRequested() {
-  const qaMode = new URLSearchParams(location.search).get('qa');
+  const qaMode = QA_MODE;
   if (!qaMode) return;
-  const ensureSampleReadCard = (asPassage = false) => {
-    const p = READ_PASSAGES.find(x => x.outlines.length >= 3) || READ_PASSAGES[0];
-    return asPassage ? makePassageReadCard(p) : makeReadCard('HAT');
+  progress.selectedSpeedTier = 0;
+  // Give QA sandbox clean baseline skill reps so all words/passages are eligible without touching real save
+  const qaSamplePassages = READ_PASSAGES.filter(x => x.outlines.length >= 2);
+  const ensureSampleReadCard = (asPassage = false, offset = 0) => {
+    const p = qaSamplePassages[offset % qaSamplePassages.length] || READ_PASSAGES[0];
+    const sampleWords = ['HAT', 'TOP', 'HER', 'REPORT', 'LOCAL', 'NEWS'];
+    return asPassage ? makePassageReadCard(p) : makeReadCard(sampleWords[offset % sampleWords.length]);
   };
   if (qaMode === 'write_signs') {
     progress.selectedNodeId = 'w1'; activeRoomNum = 1; activeBossSpec = null;
     reset(); show('playing');
   } else if (qaMode === 'blue_pencil') {
-    progress.selectedNodeId = 'w1'; progress.selectedSpeedTier = 0; activeRoomNum = 2; activeBossSpec = null;
+    progress.selectedNodeId = 'w1'; activeRoomNum = 2; activeBossSpec = null;
     reset();
     for (const b of wireBlocks) disposeWireBlock(b);
     wireBlocks = [];
-    ['REPORT', 'PAPER', 'LOCAL', 'STREET'].forEach((id, i) => {
+    ['REPORT', 'PAPER', 'LOCAL', 'STREET', 'COUNCIL', 'COURT'].forEach((id, i) => {
       spawnWireBlock({ ...makeCardForId(id), guided: true, forceBluePencil: true }, 1.2 + i * 2.1);
     });
     setActiveBlock(wireBlocks[0]);
@@ -7611,9 +7618,9 @@ reset();
     setActiveBlock(wireBlocks[0]);
     show('playing');
   } else if (qaMode === 'stop_press') {
-    progress.selectedNodeId = 'w1'; activeRoomNum = 1; activeBossSpec = null;
+    progress.selectedNodeId = 'w5'; activeRoomNum = 1; activeBossSpec = null;
     reset();
-    const briefs = pickStopPressBriefs(SIGN_ORDER.slice(0, 6), { count: 3 });
+    const briefs = pickStopPressBriefs(SIGN_ORDER, { count: 4 });
     for (const b of wireBlocks) disposeWireBlock(b);
     wireBlocks = [];
     briefs.forEach((br, i) => {
@@ -7630,11 +7637,11 @@ reset();
     setActiveBlock(wireBlocks[0]);
     show('playing');
   } else if (qaMode === 'dictation_wire') {
-    progress.selectedNodeId = 'w1'; activeRoomNum = 2; activeBossSpec = null;
+    progress.selectedNodeId = 'w2'; activeRoomNum = 2; activeBossSpec = null;
     reset();
     for (const b of wireBlocks) disposeWireBlock(b);
     wireBlocks = [];
-    ['HAT', 'TOP', 'REPORT'].forEach((id, i) => {
+    ['HAT', 'TOP', 'REPORT', 'LOCAL', 'NEWS'].forEach((id, i) => {
       spawnWireBlock({
         ...makeCardForId(id),
         mode: 'brief',
@@ -7648,12 +7655,15 @@ reset();
     setActiveBlock(wireBlocks[0]);
     show('playing');
   } else if (['read_cards', 'read_tray', 'read_cutpaste', 'read_redpen', 'read_cloze', 'read_remington'].includes(qaMode)) {
-    progress.selectedNodeId = 'w1'; activeRoomNum = 3; activeBossSpec = null;
+    progress.selectedNodeId = 'w3'; activeRoomNum = 3; activeBossSpec = null;
     const modeMap = { read_cards: 'cards', read_tray: 'tray', read_cutpaste: 'cutpaste', read_redpen: 'redpen', read_cloze: 'cloze', read_remington: 'type' };
     remingtonUserToggle = modeMap[qaMode];
     reset();
     const wantsPassage = qaMode === 'read_cutpaste' || qaMode === 'read_redpen';
-    upcomingQueue.unshift(ensureSampleReadCard(wantsPassage), ensureSampleReadCard(true), ensureSampleReadCard(false));
+    upcomingQueue = [];
+    for (let i = 0; i < 8; i++) {
+      upcomingQueue.push(ensureSampleReadCard(wantsPassage ? true : (qaMode === 'read_remington' ? i % 2 === 1 : false), i));
+    }
     advanceReadCard();
     show('playing');
   } else if (qaMode === 'signoff_typesetter') {
