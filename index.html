@@ -4002,9 +4002,11 @@ function checkGradientUnlock() {
 
 function refillWireBlocks() {
   // Keep up to 3 blocks visible on the conveyor!
-  const remainingNeeded = isEndlessMode ? 99 : Math.max(0, totalEditionCards - capturedCount - wireBlocks.length);
+  // Only Boss battles & Side-Rooms have a fixed totalEditionCards cap; normal Floor rooms run until the Room goal triggers the Mini-Boss!
+  const isFixedLength = !isEndlessMode && !!(activeBossSpec || activeSideQuest);
+  const remainingNeeded = isFixedLength ? Math.max(0, totalEditionCards - capturedCount - wireBlocks.length) : 99;
   while (wireBlocks.length < 3 && (upcomingQueue.length > 0 || remainingNeeded > 0)) {
-    if (!isEndlessMode && (capturedCount + wireBlocks.length) >= totalEditionCards) break;
+    if (isFixedLength && (capturedCount + wireBlocks.length) >= totalEditionCards) break;
     const rightmostX = wireBlocks.length > 0 ? Math.max(...wireBlocks.map(b => b.x)) : -99;
     if (rightmostX > RAIL_START_X - RAIL_MIN_GAP) break;
     let nextCard;
