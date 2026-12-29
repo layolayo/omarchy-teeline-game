@@ -1071,13 +1071,24 @@
   .relay-tok.cur { background: rgba(251, 191, 36, 0.34); color: #78350f; border: 1.5px solid #d97706; }
 
   #dictation-pill {
-    display: none; position: fixed; left: 50%; top: 146px; transform: translateX(-50%);
-    z-index: 16; pointer-events: auto; align-items: center; gap: 10px;
-    padding: 8px 16px; border-radius: 999px;
+    display: none; position: fixed; left: 50%; top: 142px; transform: translateX(-50%);
+    z-index: 16; pointer-events: auto; align-items: center; gap: 14px;
+    padding: 12px 22px; border-radius: 14px; max-width: min(560px, 90vw);
     background: rgba(15, 23, 42, 0.94); border: 1.5px solid #fbbf24;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); color: #fef3c7; font-size: 13px; font-weight: 800;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(251, 191, 36, 0.18);
+    color: #fef3c7; font-size: 13.5px; font-weight: 800; backdrop-filter: blur(8px);
   }
   #dictation-pill.show { display: inline-flex; }
+  .dw-wave { display: inline-flex; align-items: center; gap: 3px; height: 20px; }
+  .dw-wave i {
+    display: block; width: 3.5px; height: 8px; border-radius: 2px; background: #fbbf24;
+    animation: dwPulse 0.85s ease-in-out infinite alternate;
+  }
+  .dw-wave i:nth-child(2) { animation-delay: 0.15s; height: 16px; }
+  .dw-wave i:nth-child(3) { animation-delay: 0.30s; height: 20px; }
+  .dw-wave i:nth-child(4) { animation-delay: 0.45s; height: 13px; }
+  .dw-wave i:nth-child(5) { animation-delay: 0.60s; height: 9px; }
+  @keyframes dwPulse { from { transform: scaleY(0.45); opacity: 0.6; } to { transform: scaleY(1.15); opacity: 1; } }
   #stop-press-pill {
     display: none; position: fixed; left: 50%; top: 146px; transform: translateX(-50%);
     z-index: 15; pointer-events: none; align-items: center; gap: 8px;
@@ -1159,8 +1170,9 @@
 <div id="relay-strip" aria-live="polite"></div>
 <div id="stop-press-pill" aria-live="polite">★ STOP PRESS! GOLDEN BRIEF · 2× POINTS</div>
 <div id="dictation-pill" aria-live="polite">
-  <span>☎ DICTATION WIRE · LISTEN &amp; DRAW</span>
-  <button id="btn-dictation-replay" class="tool-btn" type="button" style="font-size:11px;padding:3px 10px">🔊 Replay</button>
+  <span class="dw-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span id="dw-label">☎ DICTATION WIRE · LISTEN &amp; WRITE ON THE PAD</span>
+  <button id="btn-dictation-replay" class="tool-btn" type="button" style="font-size:11.5px;padding:4px 12px">🔊 Replay</button>
 </div>
 
 <!-- ON-TABLE LEFT WING: Big Working & Mastered Letter Tiles resting on the desk -->
@@ -5305,11 +5317,18 @@ function setActiveBlock(block) {
       spPill.textContent = `★ STOP PRESS! GOLDEN BRIEF: "${card.briefPrompt || card.id}" · 2× POINTS`;
       spPill.classList.add('show');
     }
-    // The Dictation Wire (Ear-First en-GB Audio) (#56)
+    // The Dictation Wire (Ear-First en-GB Audio) (#56) — hide the conveyor so you write purely by ear!
     if (card.dictationWire && dicPill) {
       activeDictationText = card.dictationText || card.briefPrompt || card.id;
+      const lbl = $('dw-label');
+      if (lbl) lbl.textContent = `☎ DICTATION WIRE · LISTEN & WRITE (${capturedCount + 1}/${Math.max(capturedCount + 1, wireBlocks.length + upcomingQueue.length + capturedCount)})`;
       dicPill.classList.add('show');
+      if (conveyorGroup) conveyorGroup.visible = false;
+      for (const b of wireBlocks) if (b.mesh) b.mesh.visible = false;
       speakDictationWord(activeDictationText);
+    } else if (deskMode === 'write') {
+      if (conveyorGroup) conveyorGroup.visible = true;
+      for (const b of wireBlocks) if (b.mesh) b.mesh.visible = true;
     }
   }
 
