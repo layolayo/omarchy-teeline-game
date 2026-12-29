@@ -58,11 +58,11 @@
   .fh-role { color: var(--yellow); padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--yellow) 14%, transparent); border: 1px solid color-mix(in srgb, var(--yellow) 38%, transparent); }
 
   #world-hud-progress {
-    display: none; flex-direction: column; gap: 4px;
-    padding: 6px 14px; border-radius: 10px; width: min(560px, 88vw);
-    background: color-mix(in srgb, var(--background) 88%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32); backdrop-filter: blur(6px);
+    display: none; flex-direction: column; gap: 3px;
+    padding: 5px 12px; border-radius: 9px; width: min(440px, 78vw);
+    background: color-mix(in srgb, var(--background) 84%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    backdrop-filter: blur(6px);
   }
   #world-hud-progress.show { display: flex; }
   .whp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.07em; color: var(--foreground); }
@@ -650,6 +650,11 @@
         <span id="fh-role" class="fh-role">DRAFT</span>
       </div>
     </div>
+    <div id="world-hud-progress" aria-label="Office progress">
+      <div class="whp-head"><span id="whp-label">OFFICE 1 · SIGNS</span><span id="whp-pct">0%</span></div>
+      <div class="whp-bar"><div id="whp-fill" class="whp-fill"></div></div>
+      <div id="whp-signs" class="whp-signs"></div>
+    </div>
     <div id="prompt-card">
       <span id="prompt-letter">T</span>
       <span id="prompt-rule">Horizontal dash ABOVE the line</span>
@@ -716,11 +721,6 @@
       <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
       <div id="boss-hp-quip" class="boss-hp-quip"></div>
     </div>
-  </div>
-  <div id="world-hud-progress" aria-label="Room progress">
-    <div class="whp-head"><span id="whp-label">OFFICE 1 · SIGNS</span><span id="whp-pct">0%</span></div>
-    <div class="whp-bar"><div id="whp-fill" class="whp-fill"></div></div>
-    <div id="whp-signs" class="whp-signs"></div>
   </div>
   <div id="read-choices" aria-label="Read shorthand choices"></div>
   <div id="controls-strip">
