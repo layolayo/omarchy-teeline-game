@@ -745,7 +745,7 @@
   <p id="over-best" class="key"></p>
   <div class="title-actions">
     <button id="btn-again" class="primary-btn" type="button">Next Shift (Space)</button>
-    <button id="btn-menu" class="tool-btn" type="button">World Map</button>
+    <button id="btn-menu" class="tool-btn" type="button">Building Map</button>
   </div>
 </div></div>
 
@@ -2231,21 +2231,41 @@ function updateEditionBar() {
     }
   }
 
-  // Live World Progress Meter (#37) so players always know how far through their current World they are!
+  // Live Room Progress Meter (#37, #53): shows exact progress toward the active Room's Mini-Boss!
   const whp = $('world-hud-progress');
   const isWorld = WORLD_NODES.some(w => w.id === progress.selectedNodeId);
   if (whp) {
-    if (state === 'playing' && isWorld) {
+    if (state === 'playing' && isWorld && !activeBossSpec) {
       const wp = getWorldProgress(progress.selectedNodeId, getSkill, progress);
       whp.classList.add('show');
-      $('whp-label').textContent = wp.isComplete
-        ? `FLOOR ${wp.worldNum} CLEARED ★`
-        : `F${wp.worldNum} · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneConstructs}/${wp.neededConstructs}C`;
-      $('whp-pct').textContent = `${wp.pct}%`;
-      $('whp-fill').style.width = `${wp.pct}%`;
-      $('whp-signs').innerHTML = wp.signStates.length <= 12
-        ? wp.signStates.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ''}</span>`).join('')
-        : `<span class="whp-s done">${wp.doneSigns}/${wp.totalSigns} signs grooved</span>`;
+      if (wp.doneSigns < wp.neededSigns) {
+        const roomPct = Math.round((wp.doneSigns / Math.max(1, wp.neededSigns)) * 100);
+        $('whp-label').textContent = `ROOM 1 · SIGNS (${wp.doneSigns}/${wp.neededSigns})`;
+        $('whp-pct').textContent = `${roomPct}%`;
+        $('whp-fill').style.width = `${roomPct}%`;
+        $('whp-signs').innerHTML = wp.signStates.length <= 12
+          ? wp.signStates.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ` ${Math.min(s.reps, wp.reqSignReps)}/${wp.reqSignReps}`}</span>`).join('')
+          : `<span class="whp-s done">${wp.doneSigns}/${wp.totalSigns} signs</span>`;
+      } else if (wp.doneConstructs < wp.neededConstructs) {
+        const roomPct = Math.round((wp.doneConstructs / Math.max(1, wp.neededConstructs)) * 100);
+        $('whp-label').textContent = `ROOM 2 · CONSTRUCTS (${wp.doneConstructs}/${wp.neededConstructs})`;
+        $('whp-pct').textContent = `${roomPct}%`;
+        $('whp-fill').style.width = `${roomPct}%`;
+        $('whp-signs').innerHTML = wp.constructs.map(c =>
+          `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}</span>`
+        ).join('');
+      } else if (wp.doneFluency < wp.neededFluency) {
+        const roomPct = Math.round((wp.doneFluency / Math.max(1, wp.neededFluency)) * 100);
+        $('whp-label').textContent = `ROOM 3 · FLUENCY (${wp.doneFluency}/${wp.neededFluency})`;
+        $('whp-pct').textContent = `${roomPct}%`;
+        $('whp-fill').style.width = `${roomPct}%`;
+        $('whp-signs').innerHTML = `<span class="whp-s">Multi-word target: ${wp.doneFluency}/${wp.neededFluency}</span>`;
+      } else {
+        $('whp-label').textContent = wp.isComplete ? `FLOOR ${wp.worldNum} CLEARED ★` : `⚔ BOSS READY!`;
+        $('whp-pct').textContent = `${wp.pct}%`;
+        $('whp-fill').style.width = `${wp.pct}%`;
+        $('whp-signs').innerHTML = `<span class="whp-s done">${wp.nextBoss ? wp.nextBoss.name : 'All rooms clear'}</span>`;
+      }
     } else {
       whp.classList.remove('show');
     }
@@ -4116,7 +4136,7 @@ function handleReadChoice(choiceIdx) {
     for (const b of wireBlocks) b.x = Math.min(RAIL_START_X, b.x + 0.35);
     updateEditionBar();
 
-    if (!isEndlessMode && capturedCount >= totalEditionCards) {
+    if (shouldFinishCurrentShift()) {
       finishShiftWin();
       return;
     }
@@ -4161,6 +4181,18 @@ function handleReadChoice(choiceIdx) {
     const wrongLabel = isPassage ? picked : OUTLINES[picked].label;
     setFeedback(`Not "${wrongLabel}" (-2) — read the strokes left → right! (coming back soon)`, 'err', 2.2);
   }
+}
+
+// Goal-driven shift completion (#53): normal Floor rooms finish when the Room goal triggers a Mini-Boss/Boss!
+function shouldFinishCurrentShift() {
+  if (isEndlessMode) return false;
+  if (activeBossSpec || activeSideQuest) return capturedCount >= totalEditionCards;
+  const selNode = getMapNodeById(progress.selectedNodeId);
+  if (WORLD_NODES.some(w => w.id === selNode.id)) {
+    const wp = getWorldProgress(selNode.id, getSkill, progress);
+    return !!wp.nextBoss;
+  }
+  return capturedCount >= totalEditionCards;
 }
 
 function finishShiftWin() {
@@ -4227,6 +4259,7 @@ function finishShiftWin() {
             ? `Door opened to Stage 3: Cold-Read Fluency!`
             : `Door opened to the Floor ${spec.worldNum} Boss's Office!`;
     sound(passedBoss ? 523 : 240, 0.16, 'triangle', passedBoss ? 1046 : 180, 0.18);
+    $('btn-again').textContent = passedBoss ? 'Next Room (Space)' : 'Review & Retry (Space)';
     endRound(passedBoss, {
       title: passedBoss ? `${spec.icon} ${spec.name.toUpperCase()} DEFEATED!` : `${spec.icon} ${spec.name.toUpperCase()} HELD THE DESK (${avgAcc}%)`,
       detail: passedBoss
@@ -4269,8 +4302,21 @@ function finishShiftWin() {
   const reviewNote = readiness.needsReview
     ? ` · Review needed next shift: ${readiness.reviewItems.join(', ')}`
     : '';
+  const wpAfter = isWorldNode ? getWorldProgress(selNode.id, getSkill, progress) : null;
+  const readyBoss = (wpAfter && wpAfter.nextBoss) ? wpAfter.nextBoss : null;
+  if (readyBoss) {
+    activeBossSpec = readyBoss;
+    $('btn-again').textContent = `⚔ Fight ${readyBoss.name} (${readyBoss.hp} HP · Space)`;
+    endRound(true, {
+      title: `ROOM ${readyBoss.stageNum} READY · ${readyBoss.icon} ${readyBoss.name.toUpperCase()}!`,
+      detail: `Room goal reached! Defeat ${readyBoss.name} (${readyBoss.hp} HP · ${readyBoss.lives} ♥) to open the next office door · ${avgAcc}% · ${wpm} WPM`,
+    });
+    return;
+  }
+
+  $('btn-again').textContent = 'Continue (Space)';
   endRound(true, {
-    title: medalBanner.includes('EARNED') ? `${tierObj.label} MEDAL!` : `${isWorldNode ? `WORLD ${selNode.num}` : STAGES[stIdx].code} SHIFT COMPLETE!`,
+    title: medalBanner.includes('EARNED') ? `${tierObj.label} MEDAL!` : `${isWorldNode ? `FLOOR ${selNode.num}` : STAGES[stIdx].code} SHIFT COMPLETE!`,
     detail: `${capturedCount} quotes printed · ${avgAcc}% accuracy · ${wpm} WPM${medalBanner}${reviewNote}`,
   });
 }
@@ -4476,7 +4522,7 @@ function finishActiveStroke() {
     for (const b of wireBlocks) b.x = Math.min(RAIL_START_X, b.x + 0.35);
     updateEditionBar();
 
-    if (!isEndlessMode && capturedCount >= totalEditionCards) {
+    if (shouldFinishCurrentShift()) {
       finishShiftWin();
       return;
     }
@@ -5152,6 +5198,10 @@ function beginPlayingFromIntro() {
 }
 
 function startRound() {
+  if (activeBossSpec) {
+    beginPlayingFromIntro();
+    return;
+  }
   openModuleLauncher();
 }
 
