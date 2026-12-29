@@ -1,0 +1,4440 @@
+{
+  "generatedAt": "2026-12-29",
+  "summary": {
+    "totalEntries": 351,
+    "signs": 30,
+    "verifiedSigns": 30,
+    "words": 321,
+    "verifiedWords": 41,
+    "unverifiedWords": 280,
+    "homographFamilies": 40,
+    "passages": 25
+  },
+  "verificationSources": [
+    "teeline.online — Interactive stroke-animated UK Teeline dictionary",
+    "Let's Love Teeline Together (letsloveteelinetogether.com) — NCTJ theory, distinguishing outlines & word groupings",
+    "Teeline Gold Word List & Professional Teeline Dictionary — NCTJ 12,000+ outline standard reference",
+    "Harry Butler, Teeline (original UK reference)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "sign": "T",
+      "briefPrompt": "TO",
+      "pos": "above",
+      "tier": 1,
+      "unlockedWords": [
+        {
+          "id": "TIGHT",
+          "word": "TIGHT",
+          "formula": "T / T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 8,
+          "familyRoot": "TIGHT",
+          "verified": true,
+          "source": "Butler p. 12"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "sign": "D",
+      "briefPrompt": "DO / DAY",
+      "pos": "on",
+      "tier": 1,
+      "unlockedWords": [
+        {
+          "id": "TO-DO",
+          "word": "TO-DO",
+          "formula": "T / D",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 5,
+          "familyRoot": "TO-DO",
+          "verified": true,
+          "source": "Butler p. 12"
+        },
+        {
+          "id": "DATE",
+          "word": "DATE",
+          "formula": "D / T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 6,
+          "familyRoot": "DATE",
+          "verified": true,
+          "source": "Butler p. 12"
+        },
+        {
+          "id": "DID",
+          "word": "DID",
+          "formula": "D / D",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 7,
+          "familyRoot": "DID",
+          "verified": true,
+          "source": "Butler p. 12"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "sign": "H",
+      "briefPrompt": "HE",
+      "pos": "on",
+      "tier": 1,
+      "unlockedWords": [
+        {
+          "id": "HAT",
+          "word": "HAT",
+          "formula": "H + T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 1,
+          "familyRoot": "HAT",
+          "verified": true,
+          "source": "Butler p. 12"
+        },
+        {
+          "id": "HAD",
+          "word": "HAD",
+          "formula": "H + D",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 15,
+          "familyRoot": "HAT",
+          "verified": false,
+          "source": "Butler p. 12 (auto-composed)"
+        },
+        {
+          "id": "HIT",
+          "word": "HIT",
+          "formula": "H + T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 24,
+          "familyRoot": "HAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "HOT",
+          "word": "HOT",
+          "formula": "H + T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 25,
+          "familyRoot": "HAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "HEAD",
+          "word": "HEAD",
+          "formula": "H + D",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 103,
+          "familyRoot": "HAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "sign": "P",
+      "briefPrompt": "PEOPLE",
+      "pos": "through",
+      "tier": 1,
+      "unlockedWords": [
+        {
+          "id": "TOP",
+          "word": "TOP",
+          "formula": "T + P",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 2,
+          "familyRoot": "TOP",
+          "verified": true,
+          "source": "Butler Ex. 4"
+        },
+        {
+          "id": "PUT",
+          "word": "PUT",
+          "formula": "P + T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 11,
+          "familyRoot": "PUT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PET",
+          "word": "PET",
+          "formula": "P + T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 26,
+          "familyRoot": "PUT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PAT",
+          "word": "PAT",
+          "formula": "P + T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 27,
+          "familyRoot": "PUT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TAP",
+          "word": "TAP",
+          "formula": "T + P",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 28,
+          "familyRoot": "TOP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TIP",
+          "word": "TIP",
+          "formula": "T + P",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 29,
+          "familyRoot": "TOP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "DIP",
+          "word": "DIP",
+          "formula": "D + P",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 30,
+          "familyRoot": "DIP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "DEEP",
+          "word": "DEEP",
+          "formula": "D + P",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 31,
+          "familyRoot": "DIP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "sign": "R",
+      "briefPrompt": "ARE",
+      "pos": "on",
+      "tier": 1,
+      "unlockedWords": [
+        {
+          "id": "HER",
+          "word": "HER",
+          "formula": "H + R",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 3,
+          "familyRoot": "HER",
+          "verified": true,
+          "source": "Butler p. 8"
+        },
+        {
+          "id": "RIGHT",
+          "word": "RIGHT",
+          "formula": "R / T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 9,
+          "familyRoot": "RIGHT",
+          "verified": true,
+          "source": "Butler p. 12"
+        },
+        {
+          "id": "RED",
+          "word": "RED",
+          "formula": "R / D",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 10,
+          "familyRoot": "RED",
+          "verified": true,
+          "source": "Butler p. 12"
+        },
+        {
+          "id": "READ",
+          "word": "READ",
+          "formula": "R / D",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 17,
+          "familyRoot": "RED",
+          "verified": false,
+          "source": "Butler p. 12 (auto-composed)"
+        },
+        {
+          "id": "WRITE",
+          "word": "WRITE",
+          "formula": "R / T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 18,
+          "familyRoot": "RIGHT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "ROAD",
+          "word": "ROAD",
+          "formula": "R / D",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 23,
+          "familyRoot": "RED",
+          "verified": false,
+          "source": "Butler p. 12 (auto-composed)"
+        },
+        {
+          "id": "RATE",
+          "word": "RATE",
+          "formula": "R / T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 35,
+          "familyRoot": "RIGHT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PAPER",
+          "word": "PAPER",
+          "formula": "P + P + R",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 16,
+          "familyRoot": "PAPER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "HARD",
+          "word": "HARD",
+          "formula": "H + R / D",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 19,
+          "familyRoot": "HARD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PART",
+          "word": "PART",
+          "formula": "P + R / T",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 21,
+          "familyRoot": "PART",
+          "verified": true,
+          "source": "Butler p. 25"
+        },
+        {
+          "id": "PORT",
+          "word": "PORT",
+          "formula": "P + R / T",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 22,
+          "familyRoot": "PART",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "HEARD",
+          "word": "HEARD",
+          "formula": "H + R / D",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 36,
+          "familyRoot": "HARD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TRIP",
+          "word": "TRIP",
+          "formula": "T + R + P",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 37,
+          "familyRoot": "TRIP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "DROP",
+          "word": "DROP",
+          "formula": "D + R + P",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 38,
+          "familyRoot": "DROP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "DRIP",
+          "word": "DRIP",
+          "formula": "D + R + P",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 39,
+          "familyRoot": "DROP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TRADE",
+          "word": "TRADE",
+          "formula": "T + R / D",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 160,
+          "familyRoot": "TRADE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "REPORT",
+          "word": "REPORT",
+          "formula": "R + P + R / T",
+          "tier": 1,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 20,
+          "familyRoot": "REPORT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "sign": "TH",
+      "briefPrompt": "THE",
+      "pos": "on",
+      "tier": 1,
+      "unlockedWords": [
+        {
+          "id": "TO-THE",
+          "word": "TO-THE",
+          "formula": "T + TH",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 4,
+          "familyRoot": "TO-THE",
+          "verified": true,
+          "source": "Butler p. 19 & Teeline Gold Unit 5"
+        },
+        {
+          "id": "PATH",
+          "word": "PATH",
+          "formula": "P + TH",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 12,
+          "familyRoot": "PATH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "THAT",
+          "word": "THAT",
+          "formula": "TH + T",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 13,
+          "familyRoot": "THAT",
+          "verified": false,
+          "source": "Butler Ch. 6 (auto-composed)"
+        },
+        {
+          "id": "THERE",
+          "word": "THERE",
+          "formula": "TH + R",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 14,
+          "familyRoot": "THERE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "THEIR",
+          "word": "THEIR",
+          "formula": "TH + R",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 32,
+          "familyRoot": "THERE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "THREE",
+          "word": "THREE",
+          "formula": "TH + R",
+          "tier": 1,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 33,
+          "familyRoot": "THERE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "THIRD",
+          "word": "THIRD",
+          "formula": "TH + R / D",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 34,
+          "familyRoot": "THIRD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TRUTH",
+          "word": "TRUTH",
+          "formula": "T + R + TH",
+          "tier": 1,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 68,
+          "familyRoot": "TRUTH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "sign": "C",
+      "briefPrompt": "CAN",
+      "pos": "on",
+      "tier": 2,
+      "unlockedWords": [
+        {
+          "id": "CAT",
+          "word": "CAT",
+          "formula": "C + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 40,
+          "familyRoot": "CAT",
+          "verified": true,
+          "source": "Butler Ex. 4"
+        },
+        {
+          "id": "CAR",
+          "word": "CAR",
+          "formula": "C + R",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 41,
+          "familyRoot": "CAR",
+          "verified": true,
+          "source": "Butler Ex. 9"
+        },
+        {
+          "id": "CITY",
+          "word": "CITY",
+          "formula": "C + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 56,
+          "familyRoot": "CAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CARE",
+          "word": "CARE",
+          "formula": "C + R",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 135,
+          "familyRoot": "CAR",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "COAT",
+          "word": "COAT",
+          "formula": "C + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 140,
+          "familyRoot": "CAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CODE",
+          "word": "CODE",
+          "formula": "C + D",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 141,
+          "familyRoot": "CODE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "COURT",
+          "word": "COURT",
+          "formula": "C + R / T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 50,
+          "familyRoot": "COURT",
+          "verified": true,
+          "source": "Butler p. 25"
+        },
+        {
+          "id": "CARD",
+          "word": "CARD",
+          "formula": "C + R / D",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 134,
+          "familyRoot": "CARD",
+          "verified": false,
+          "source": "Butler p. 25 (auto-composed)"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "sign": "S",
+      "briefPrompt": "IS / SO",
+      "pos": "on",
+      "tier": 2,
+      "unlockedWords": [
+        {
+          "id": "HOUSE",
+          "word": "HOUSE",
+          "formula": "H + S",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 101,
+          "familyRoot": "HOUSE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CASE",
+          "word": "CASE",
+          "formula": "C + S",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 132,
+          "familyRoot": "CASE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PRESS",
+          "word": "PRESS",
+          "formula": "P + R + S",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 48,
+          "familyRoot": "PRESS",
+          "verified": true,
+          "source": "Butler p. 8 & 11"
+        },
+        {
+          "id": "STORY",
+          "word": "STORY",
+          "formula": "S + T + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 49,
+          "familyRoot": "STORY",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "POST",
+          "word": "POST",
+          "formula": "P + S + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 58,
+          "familyRoot": "POST",
+          "verified": true,
+          "source": "Butler p. 12"
+        },
+        {
+          "id": "STATE",
+          "word": "STATE",
+          "formula": "S + T + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 128,
+          "familyRoot": "STATE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "COST",
+          "word": "COST",
+          "formula": "C + S + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 131,
+          "familyRoot": "COST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PRICE",
+          "word": "PRICE",
+          "formula": "P + R + S",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 153,
+          "familyRoot": "PRESS",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SPOT",
+          "word": "SPOT",
+          "formula": "S + P + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 156,
+          "familyRoot": "SPOT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STORE",
+          "word": "STORE",
+          "formula": "S + T + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 157,
+          "familyRoot": "STORY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SORT",
+          "word": "SORT",
+          "formula": "S + R / T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 163,
+          "familyRoot": "SORT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "START",
+          "word": "START",
+          "formula": "S + T + R / T",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 59,
+          "familyRoot": "START",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STREET",
+          "word": "STREET",
+          "formula": "S + T + R / T",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 60,
+          "familyRoot": "START",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SPORT",
+          "word": "SPORT",
+          "formula": "S + P + R / T",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 155,
+          "familyRoot": "SPORT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TRUST",
+          "word": "TRUST",
+          "formula": "T + R + S + T",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 162,
+          "familyRoot": "TRUST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "sign": "M",
+      "briefPrompt": "ME",
+      "pos": "on",
+      "tier": 2,
+      "unlockedWords": [
+        {
+          "id": "SAME",
+          "word": "SAME",
+          "formula": "S + M",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 42,
+          "familyRoot": "SAME",
+          "verified": true,
+          "source": "Butler p. 11"
+        },
+        {
+          "id": "MEET",
+          "word": "MEET",
+          "formula": "M + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 52,
+          "familyRoot": "MEET",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MORE",
+          "word": "MORE",
+          "formula": "M + R",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 83,
+          "familyRoot": "MORE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TIME",
+          "word": "TIME",
+          "formula": "T + M",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 85,
+          "familyRoot": "TIME",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TEAM",
+          "word": "TEAM",
+          "formula": "T + M",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 98,
+          "familyRoot": "TIME",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "HOME",
+          "word": "HOME",
+          "formula": "H + M",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 100,
+          "familyRoot": "HOME",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MEMBER",
+          "word": "MEMBER",
+          "formula": "M + M",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 111,
+          "familyRoot": "MEMBER",
+          "verified": false,
+          "source": "Butler Appendix 1 Special Form (auto-composed)"
+        },
+        {
+          "id": "MATTER",
+          "word": "MATTER",
+          "formula": "M + T + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 110,
+          "familyRoot": "MATTER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MOST",
+          "word": "MOST",
+          "formula": "M + S + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 114,
+          "familyRoot": "MOST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STORM",
+          "word": "STORM",
+          "formula": "S + T + R + M",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 158,
+          "familyRoot": "STORM",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "sign": "N",
+      "briefPrompt": "IN",
+      "pos": "on",
+      "tier": 2,
+      "unlockedWords": [
+        {
+          "id": "MAN",
+          "word": "MAN",
+          "formula": "M + N",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 43,
+          "familyRoot": "MAN",
+          "verified": true,
+          "source": "Butler p. 15"
+        },
+        {
+          "id": "COUNCIL",
+          "word": "COUNCIL",
+          "formula": "C + N",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 46,
+          "familyRoot": "COUNCIL",
+          "verified": false,
+          "source": "Butler Appendix 1 Special Form (auto-composed)"
+        },
+        {
+          "id": "IN-THE",
+          "word": "IN-THE",
+          "formula": "N + TH",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 55,
+          "familyRoot": "IN-THE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "NORTH",
+          "word": "NORTH",
+          "formula": "N + TH",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 69,
+          "familyRoot": "IN-THE",
+          "verified": false,
+          "source": "Butler Appendix 1 Special Form (auto-composed)"
+        },
+        {
+          "id": "NAME",
+          "word": "NAME",
+          "formula": "N + M",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 99,
+          "familyRoot": "NAME",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MAIN",
+          "word": "MAIN",
+          "formula": "M + N",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 115,
+          "familyRoot": "MAN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MEAN",
+          "word": "MEAN",
+          "formula": "M + N",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 116,
+          "familyRoot": "MAN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "NINE",
+          "word": "NINE",
+          "formula": "N + N",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 142,
+          "familyRoot": "NINE",
+          "verified": false,
+          "source": "Butler Ch. 6 Special Form (auto-composed)"
+        },
+        {
+          "id": "NOTE",
+          "word": "NOTE",
+          "formula": "N + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 143,
+          "familyRoot": "NOTE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "NEED",
+          "word": "NEED",
+          "formula": "N + D",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 144,
+          "familyRoot": "NOTE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "NICE",
+          "word": "NICE",
+          "formula": "N + S",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 145,
+          "familyRoot": "NICE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "NIGHT",
+          "word": "NIGHT",
+          "formula": "N + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 146,
+          "familyRoot": "NOTE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "HAND",
+          "word": "HAND",
+          "formula": "H + N + D",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 102,
+          "familyRoot": "HAND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MIND",
+          "word": "MIND",
+          "formula": "M + N + D",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 112,
+          "familyRoot": "MIND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MONTH",
+          "word": "MONTH",
+          "formula": "M + N + TH",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 113,
+          "familyRoot": "MONTH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "POINT",
+          "word": "POINT",
+          "formula": "P + N + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 151,
+          "familyRoot": "POINT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TRAIN",
+          "word": "TRAIN",
+          "formula": "T + R + N",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 159,
+          "familyRoot": "TRAIN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STAND",
+          "word": "STAND",
+          "formula": "S + T + N + D",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 129,
+          "familyRoot": "STAND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PRINT",
+          "word": "PRINT",
+          "formula": "P + R + N + T",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 154,
+          "familyRoot": "PRINT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "sign": "W",
+      "briefPrompt": "WE",
+      "pos": "on",
+      "tier": 2,
+      "unlockedWords": [
+        {
+          "id": "WAIT",
+          "word": "WAIT",
+          "formula": "W + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 120,
+          "familyRoot": "WAIT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WITH-ME",
+          "word": "WITH-ME",
+          "formula": "W + M",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 147,
+          "familyRoot": "WITH-ME",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "WITH-THE",
+          "word": "WITH-THE",
+          "formula": "W + TH",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 148,
+          "familyRoot": "WITH-THE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "NEWS",
+          "word": "NEWS",
+          "formula": "N + W + S",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 44,
+          "familyRoot": "NEWS",
+          "verified": true,
+          "source": "Butler p. 25"
+        },
+        {
+          "id": "WEST",
+          "word": "WEST",
+          "formula": "W + S + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 70,
+          "familyRoot": "WEST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WORD",
+          "word": "WORD",
+          "formula": "W + R / D",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 117,
+          "familyRoot": "WORD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WATER",
+          "word": "WATER",
+          "formula": "W + T + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 119,
+          "familyRoot": "WATER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "POWER",
+          "word": "POWER",
+          "formula": "P + W + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 152,
+          "familyRoot": "POWER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "sign": "SH",
+      "briefPrompt": null,
+      "pos": "on",
+      "tier": 2,
+      "unlockedWords": [
+        {
+          "id": "SHIP",
+          "word": "SHIP",
+          "formula": "SH + P",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 121,
+          "familyRoot": "SHIP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SHOP",
+          "word": "SHOP",
+          "formula": "SH + P",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 122,
+          "familyRoot": "SHIP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SHOT",
+          "word": "SHOT",
+          "formula": "SH + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 123,
+          "familyRoot": "SHOT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SHOW",
+          "word": "SHOW",
+          "formula": "SH + W",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 124,
+          "familyRoot": "SHOW",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SHARE",
+          "word": "SHARE",
+          "formula": "SH + R",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 127,
+          "familyRoot": "SHARE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CASH",
+          "word": "CASH",
+          "formula": "C + SH",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 136,
+          "familyRoot": "CASH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SHORT",
+          "word": "SHORT",
+          "formula": "SH + R / T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 125,
+          "familyRoot": "SHORT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "sign": "L",
+      "briefPrompt": "LETTER",
+      "pos": "on",
+      "tier": 2,
+      "unlockedWords": [
+        {
+          "id": "CALL",
+          "word": "CALL",
+          "formula": "C + L",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 51,
+          "familyRoot": "CALL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WE-WILL",
+          "word": "WE-WILL",
+          "formula": "W + L",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 54,
+          "familyRoot": "WE-WILL",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "LINE",
+          "word": "LINE",
+          "formula": "L + N",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 105,
+          "familyRoot": "LINE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LATE",
+          "word": "LATE",
+          "formula": "L + T",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 108,
+          "familyRoot": "LATE",
+          "verified": false,
+          "source": "Butler p. 12 (auto-composed)"
+        },
+        {
+          "id": "SHALL",
+          "word": "SHALL",
+          "formula": "SH + L",
+          "tier": 2,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 126,
+          "familyRoot": "SHALL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LOCAL",
+          "word": "LOCAL",
+          "formula": "L + C + L",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 45,
+          "familyRoot": "LOCAL",
+          "verified": true,
+          "source": "Teeline Gold"
+        },
+        {
+          "id": "POLICE",
+          "word": "POLICE",
+          "formula": "P + L + S",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 47,
+          "familyRoot": "POLICE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LATER",
+          "word": "LATER",
+          "formula": "L + T + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 53,
+          "familyRoot": "LATER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CLASS",
+          "word": "CLASS",
+          "formula": "C + L + S",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 57,
+          "familyRoot": "CLASS",
+          "verified": true,
+          "source": "Butler p. 21 & Ex. 8"
+        },
+        {
+          "id": "PLAN",
+          "word": "PLAN",
+          "formula": "P + L + N",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 82,
+          "familyRoot": "PLAN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LAND",
+          "word": "LAND",
+          "formula": "L + N + D",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 104,
+          "familyRoot": "LAND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LIST",
+          "word": "LIST",
+          "formula": "L + S + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 106,
+          "familyRoot": "LIST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LAST",
+          "word": "LAST",
+          "formula": "L + S + T",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 107,
+          "familyRoot": "LIST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LETTER",
+          "word": "LETTER",
+          "formula": "L + T + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 109,
+          "familyRoot": "LATER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "COLD",
+          "word": "COLD",
+          "formula": "C + L + D",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 133,
+          "familyRoot": "COLD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CLAIM",
+          "word": "CLAIM",
+          "formula": "C + L + M",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 137,
+          "familyRoot": "CLAIM",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CLEAR",
+          "word": "CLEAR",
+          "formula": "C + L + R",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 138,
+          "familyRoot": "CLEAR",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CLOSE",
+          "word": "CLOSE",
+          "formula": "C + L + S",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 139,
+          "familyRoot": "CLASS",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PLACE",
+          "word": "PLACE",
+          "formula": "P + L + S",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 149,
+          "familyRoot": "POLICE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TRIAL",
+          "word": "TRIAL",
+          "formula": "T + R + L",
+          "tier": 2,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 161,
+          "familyRoot": "TRIAL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WORLD",
+          "word": "WORLD",
+          "formula": "W + R + L + D",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 118,
+          "familyRoot": "WORLD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PLANT",
+          "word": "PLANT",
+          "formula": "P + L + N + T",
+          "tier": 2,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 150,
+          "familyRoot": "PLANT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "sign": "B",
+      "briefPrompt": "BE",
+      "pos": "on",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "BAD",
+          "word": "BAD",
+          "formula": "B + D",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 62,
+          "familyRoot": "BAD",
+          "verified": true,
+          "source": "Butler Ex. 3"
+        },
+        {
+          "id": "BACK",
+          "word": "BACK",
+          "formula": "B + C",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 164,
+          "familyRoot": "BACK",
+          "verified": false,
+          "source": "Butler p. 6 (auto-composed)"
+        },
+        {
+          "id": "BASE",
+          "word": "BASE",
+          "formula": "B + S",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 165,
+          "familyRoot": "BASE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BEAT",
+          "word": "BEAT",
+          "formula": "B + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 166,
+          "familyRoot": "BAD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BILL",
+          "word": "BILL",
+          "formula": "B + L",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 168,
+          "familyRoot": "BILL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BOAT",
+          "word": "BOAT",
+          "formula": "B + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 171,
+          "familyRoot": "BAD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BOTH",
+          "word": "BOTH",
+          "formula": "B + TH",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 174,
+          "familyRoot": "BOTH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "NUMBER",
+          "word": "NUMBER",
+          "formula": "N + B",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 180,
+          "familyRoot": "NUMBER",
+          "verified": false,
+          "source": "Butler Appendix 1 Special Form (auto-composed)"
+        },
+        {
+          "id": "TO-BE",
+          "word": "TO-BE",
+          "formula": "T + B",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 245,
+          "familyRoot": "TO-BE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "BY-THE",
+          "word": "BY-THE",
+          "formula": "B + TH",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 246,
+          "familyRoot": "BOTH",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "BLACK",
+          "word": "BLACK",
+          "formula": "B + L + C",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 64,
+          "familyRoot": "BLACK",
+          "verified": true,
+          "source": "Butler p. 6"
+        },
+        {
+          "id": "BEST",
+          "word": "BEST",
+          "formula": "B + S + T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 167,
+          "familyRoot": "BEST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BIRD",
+          "word": "BIRD",
+          "formula": "B + R / D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 169,
+          "familyRoot": "BIRD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BOARD",
+          "word": "BOARD",
+          "formula": "B + R / D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 170,
+          "familyRoot": "BIRD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BOND",
+          "word": "BOND",
+          "formula": "B + N + D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 172,
+          "familyRoot": "BOND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BORN",
+          "word": "BORN",
+          "formula": "B + R + N",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 173,
+          "familyRoot": "BORN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BROAD",
+          "word": "BROAD",
+          "formula": "B + R / D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 176,
+          "familyRoot": "BIRD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BUILD",
+          "word": "BUILD",
+          "formula": "B + L + D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 177,
+          "familyRoot": "BUILD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CLUB",
+          "word": "CLUB",
+          "formula": "C + L + B",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 179,
+          "familyRoot": "CLUB",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PUBLIC",
+          "word": "PUBLIC",
+          "formula": "P + B + L + C",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 178,
+          "familyRoot": "PUBLIC",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "sign": "F",
+      "briefPrompt": "FOR",
+      "pos": "on",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "FOR",
+          "word": "FOR",
+          "formula": "F + R",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 63,
+          "familyRoot": "FOR",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "FROM-THE",
+          "word": "FROM-THE",
+          "formula": "F + TH",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 71,
+          "familyRoot": "FROM-THE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "FAIR",
+          "word": "FAIR",
+          "formula": "F + R",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 182,
+          "familyRoot": "FOR",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FALL",
+          "word": "FALL",
+          "formula": "F + L",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 183,
+          "familyRoot": "FALL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FEAR",
+          "word": "FEAR",
+          "formula": "F + R",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 186,
+          "familyRoot": "FOR",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FILE",
+          "word": "FILE",
+          "formula": "F + L",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 187,
+          "familyRoot": "FALL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FINE",
+          "word": "FINE",
+          "formula": "F + N",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 189,
+          "familyRoot": "FINE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FOOD",
+          "word": "FOOD",
+          "formula": "F + D",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 196,
+          "familyRoot": "FOOD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FOOT",
+          "word": "FOOT",
+          "formula": "F + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 197,
+          "familyRoot": "FOOD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "IF-THE",
+          "word": "IF-THE",
+          "formula": "F + TH",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 247,
+          "familyRoot": "FROM-THE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "IF-WE",
+          "word": "IF-WE",
+          "formula": "F + W",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 248,
+          "familyRoot": "IF-WE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "BRIEF",
+          "word": "BRIEF",
+          "formula": "B + R + F",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 66,
+          "familyRoot": "BRIEF",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FIND",
+          "word": "FIND",
+          "formula": "F + N + D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 67,
+          "familyRoot": "FIND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FACT",
+          "word": "FACT",
+          "formula": "F + C + T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 181,
+          "familyRoot": "FACT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FARM",
+          "word": "FARM",
+          "formula": "F + R + M",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 184,
+          "familyRoot": "FARM",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FAST",
+          "word": "FAST",
+          "formula": "F + S + T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 185,
+          "familyRoot": "FAST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FILM",
+          "word": "FILM",
+          "formula": "F + L + M",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 188,
+          "familyRoot": "FILM",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FINANCE",
+          "word": "FINANCE",
+          "formula": "F + N + S",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 190,
+          "familyRoot": "FINANCE",
+          "verified": false,
+          "source": "Butler Appendix 1 (auto-composed)"
+        },
+        {
+          "id": "FIRM",
+          "word": "FIRM",
+          "formula": "F + R + M",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 191,
+          "familyRoot": "FARM",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FLAT",
+          "word": "FLAT",
+          "formula": "F + L + T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 194,
+          "familyRoot": "FLAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FLOOR",
+          "word": "FLOOR",
+          "formula": "F + L + R",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 195,
+          "familyRoot": "FLOOR",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FORCE",
+          "word": "FORCE",
+          "formula": "F + R + S",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 198,
+          "familyRoot": "FORCE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FORM",
+          "word": "FORM",
+          "formula": "F + R + M",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 199,
+          "familyRoot": "FARM",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FRESH",
+          "word": "FRESH",
+          "formula": "F + R + SH",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 200,
+          "familyRoot": "FRESH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STAFF",
+          "word": "STAFF",
+          "formula": "S + T + F",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 204,
+          "familyRoot": "STAFF",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FIRST",
+          "word": "FIRST",
+          "formula": "F + R + S + T",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 192,
+          "familyRoot": "FIRST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FRIEND",
+          "word": "FRIEND",
+          "formula": "F + R + N + D",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 201,
+          "familyRoot": "FRIEND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FRONT",
+          "word": "FRONT",
+          "formula": "F + R + N + T",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 202,
+          "familyRoot": "FRIEND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "INFORM",
+          "word": "INFORM",
+          "formula": "N + F + R + M",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 203,
+          "familyRoot": "INFORM",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "sign": "G",
+      "briefPrompt": "GO",
+      "pos": "through",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "DOG",
+          "word": "DOG",
+          "formula": "D + G",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 61,
+          "familyRoot": "DOG",
+          "verified": true,
+          "source": "Butler Ex. 8"
+        },
+        {
+          "id": "GOOD",
+          "word": "GOOD",
+          "formula": "G + D",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 80,
+          "familyRoot": "GOOD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GAME",
+          "word": "GAME",
+          "formula": "G + M",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 205,
+          "familyRoot": "GAME",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GATE",
+          "word": "GATE",
+          "formula": "G + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 206,
+          "familyRoot": "GOOD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GOAL",
+          "word": "GOAL",
+          "formula": "G + L",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 210,
+          "familyRoot": "GOAL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STAGE",
+          "word": "STAGE",
+          "formula": "S + T + G",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 130,
+          "familyRoot": "STAGE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BRIDGE",
+          "word": "BRIDGE",
+          "formula": "B + R + G",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 175,
+          "familyRoot": "BRIDGE",
+          "verified": false,
+          "source": "Butler p. 6 (auto-composed)"
+        },
+        {
+          "id": "FLAG",
+          "word": "FLAG",
+          "formula": "F + L + G",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 193,
+          "familyRoot": "FLAG",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GIRL",
+          "word": "GIRL",
+          "formula": "G + R + L",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 208,
+          "familyRoot": "GIRL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GLAD",
+          "word": "GLAD",
+          "formula": "G + L + D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 209,
+          "familyRoot": "GLAD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GOLD",
+          "word": "GOLD",
+          "formula": "G + L + D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 211,
+          "familyRoot": "GLAD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GREAT",
+          "word": "GREAT",
+          "formula": "G + R / T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 214,
+          "familyRoot": "GREAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GREEN",
+          "word": "GREEN",
+          "formula": "G + R + N",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 215,
+          "familyRoot": "GREEN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GROUP",
+          "word": "GROUP",
+          "formula": "G + R + P",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 216,
+          "familyRoot": "GROUP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GUARD",
+          "word": "GUARD",
+          "formula": "G + R / D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 217,
+          "familyRoot": "GUARD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GUEST",
+          "word": "GUEST",
+          "formula": "G + S + T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 218,
+          "familyRoot": "GUEST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GENERAL",
+          "word": "GENERAL",
+          "formula": "G + N + R + L",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 207,
+          "familyRoot": "GENERAL",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GRAND",
+          "word": "GRAND",
+          "formula": "G + R + N + D",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 212,
+          "familyRoot": "GRAND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GRANT",
+          "word": "GRANT",
+          "formula": "G + R + N + T",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 213,
+          "familyRoot": "GRAND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "sign": "J",
+      "briefPrompt": "JUST",
+      "pos": "through",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "JUDGE",
+          "word": "JUDGE",
+          "formula": "J + G",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 65,
+          "familyRoot": "JUDGE",
+          "verified": true,
+          "source": "Butler p. 6"
+        },
+        {
+          "id": "JOB",
+          "word": "JOB",
+          "formula": "J + B",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 219,
+          "familyRoot": "JOB",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "JOIN",
+          "word": "JOIN",
+          "formula": "J + N",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 220,
+          "familyRoot": "JOIN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "JURY",
+          "word": "JURY",
+          "formula": "J + R",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 223,
+          "familyRoot": "JURY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "JOINT",
+          "word": "JOINT",
+          "formula": "J + N + T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 221,
+          "familyRoot": "JOINT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "JUST",
+          "word": "JUST",
+          "formula": "J + S + T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 222,
+          "familyRoot": "JUST",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "sign": "Q",
+      "briefPrompt": "QUITE",
+      "pos": "through",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "QUITE",
+          "word": "QUITE",
+          "formula": "Q + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 93,
+          "familyRoot": "QUITE",
+          "verified": true,
+          "source": "Butler p. 8"
+        },
+        {
+          "id": "QUOTE",
+          "word": "QUOTE",
+          "formula": "Q + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 240,
+          "familyRoot": "QUITE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "QUICK",
+          "word": "QUICK",
+          "formula": "Q + C",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 241,
+          "familyRoot": "QUICK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "QUEEN",
+          "word": "QUEEN",
+          "formula": "Q + N",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 242,
+          "familyRoot": "QUEEN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "QUARTER",
+          "word": "QUARTER",
+          "formula": "Q + R + T + R",
+          "tier": 3,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 243,
+          "familyRoot": "QUARTER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "sign": "Z",
+      "briefPrompt": null,
+      "pos": "through",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "ZERO",
+          "word": "ZERO",
+          "formula": "Z + R",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 94,
+          "familyRoot": "ZERO",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "ZONE",
+          "word": "ZONE",
+          "formula": "Z + N",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 244,
+          "familyRoot": "ZONE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 20,
+      "sign": "CH",
+      "briefPrompt": null,
+      "pos": "on",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "CHECK",
+          "word": "CHECK",
+          "formula": "CH + C",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 91,
+          "familyRoot": "CHECK",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "CHEAP",
+          "word": "CHEAP",
+          "formula": "CH + P",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 227,
+          "familyRoot": "CHEAP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHIEF",
+          "word": "CHIEF",
+          "formula": "CH + F",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 228,
+          "familyRoot": "CHIEF",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHOICE",
+          "word": "CHOICE",
+          "formula": "CH + S",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 230,
+          "familyRoot": "CHOICE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHAIRMAN",
+          "word": "CHAIRMAN",
+          "formula": "CH + M",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 232,
+          "familyRoot": "CHAIRMAN",
+          "verified": false,
+          "source": "Butler Appendix 1 Special Form (auto-composed)"
+        },
+        {
+          "id": "MUCH",
+          "word": "MUCH",
+          "formula": "M + CH",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 233,
+          "familyRoot": "MUCH",
+          "verified": false,
+          "source": "Butler Appendix 1 (auto-composed)"
+        },
+        {
+          "id": "WATCH",
+          "word": "WATCH",
+          "formula": "W + CH",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 234,
+          "familyRoot": "WATCH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHANGE",
+          "word": "CHANGE",
+          "formula": "CH + N + G",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 224,
+          "familyRoot": "CHANGE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHARGE",
+          "word": "CHARGE",
+          "formula": "CH + R + G",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 225,
+          "familyRoot": "CHARGE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHART",
+          "word": "CHART",
+          "formula": "CH + R / T",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 226,
+          "familyRoot": "CHART",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHILD",
+          "word": "CHILD",
+          "formula": "CH + L + D",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 229,
+          "familyRoot": "CHILD",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "CHURCH",
+          "word": "CHURCH",
+          "formula": "CH + R + CH",
+          "tier": 3,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 231,
+          "familyRoot": "CHURCH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 21,
+      "sign": "WH",
+      "briefPrompt": null,
+      "pos": "on",
+      "tier": 3,
+      "unlockedWords": [
+        {
+          "id": "WHAT",
+          "word": "WHAT",
+          "formula": "WH + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 92,
+          "familyRoot": "WHAT",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "WHEN",
+          "word": "WHEN",
+          "formula": "WH + N",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 235,
+          "familyRoot": "WHEN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WHERE",
+          "word": "WHERE",
+          "formula": "WH + R",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 236,
+          "familyRoot": "WHERE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WHICH",
+          "word": "WHICH",
+          "formula": "WH + CH",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 237,
+          "familyRoot": "WHICH",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WHILE",
+          "word": "WHILE",
+          "formula": "WH + L",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 238,
+          "familyRoot": "WHILE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WHITE",
+          "word": "WHITE",
+          "formula": "WH + T",
+          "tier": 3,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 239,
+          "familyRoot": "WHAT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 22,
+      "sign": "A",
+      "briefPrompt": null,
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "RAY",
+          "word": "RAY",
+          "formula": "R + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 76,
+          "familyRoot": "RAY",
+          "verified": true,
+          "source": "Butler p. 17"
+        },
+        {
+          "id": "AT-THE",
+          "word": "AT-THE",
+          "formula": "A + TH",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 88,
+          "familyRoot": "AT-THE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "DAY",
+          "word": "DAY",
+          "formula": "D + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 249,
+          "familyRoot": "DAY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MAY",
+          "word": "MAY",
+          "formula": "M + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 250,
+          "familyRoot": "MAY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WAY",
+          "word": "WAY",
+          "formula": "W + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 251,
+          "familyRoot": "WAY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SAY",
+          "word": "SAY",
+          "formula": "S + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 252,
+          "familyRoot": "SAY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PAY",
+          "word": "PAY",
+          "formula": "P + A",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 253,
+          "familyRoot": "PAY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "STAY",
+          "word": "STAY",
+          "formula": "S + T + A",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 254,
+          "familyRoot": "STAY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PLAY",
+          "word": "PLAY",
+          "formula": "P + L + A",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 255,
+          "familyRoot": "PLAY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "AREA",
+          "word": "AREA",
+          "formula": "A + R + A",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 258,
+          "familyRoot": "AREA",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 23,
+      "sign": "E",
+      "briefPrompt": null,
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "TEA",
+          "word": "TEA",
+          "formula": "T + E",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 75,
+          "familyRoot": "TEA",
+          "verified": true,
+          "source": "Butler p. 17"
+        },
+        {
+          "id": "SEE",
+          "word": "SEE",
+          "formula": "S + E",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 86,
+          "familyRoot": "SEE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FREE",
+          "word": "FREE",
+          "formula": "F + R + E",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 256,
+          "familyRoot": "FREE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TREE",
+          "word": "TREE",
+          "formula": "T + R + E",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 257,
+          "familyRoot": "TREE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 24,
+      "sign": "I",
+      "briefPrompt": "I / EYE",
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "I-WILL",
+          "word": "I-WILL",
+          "formula": "I + L",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 87,
+          "familyRoot": "I-WILL",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "I-AM",
+          "word": "I-AM",
+          "formula": "I + M",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 316,
+          "familyRoot": "I-AM",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "IDEA",
+          "word": "IDEA",
+          "formula": "I + D + A",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 259,
+          "familyRoot": "IDEA",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 25,
+      "sign": "O",
+      "briefPrompt": "OF (O)",
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "ON",
+          "word": "ON",
+          "formula": "O + N",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 77,
+          "familyRoot": "ON",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "OF-THE",
+          "word": "OF-THE",
+          "formula": "O + TH",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 320,
+          "familyRoot": "OF-THE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "OFFICE",
+          "word": "OFFICE",
+          "formula": "O + F + S",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 79,
+          "familyRoot": "OFFICE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "OPEN",
+          "word": "OPEN",
+          "formula": "O + P + N",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 260,
+          "familyRoot": "OPEN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "ONLY",
+          "word": "ONLY",
+          "formula": "O + N + L",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 262,
+          "familyRoot": "ONLY",
+          "verified": false,
+          "source": "Butler Appendix 1 (auto-composed)"
+        },
+        {
+          "id": "OFFER",
+          "word": "OFFER",
+          "formula": "O + F + R",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 264,
+          "familyRoot": "OFFER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "ON-THE",
+          "word": "ON-THE",
+          "formula": "O + N + TH",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 319,
+          "familyRoot": "ON-THE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "ORDER",
+          "word": "ORDER",
+          "formula": "O + R + D + R",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 263,
+          "familyRoot": "ORDER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 26,
+      "sign": "U",
+      "briefPrompt": "YOU",
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "UP",
+          "word": "UP",
+          "formula": "U + P",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 78,
+          "familyRoot": "UP",
+          "verified": true,
+          "source": "Butler p. 22"
+        },
+        {
+          "id": "DO-YOU",
+          "word": "DO-YOU",
+          "formula": "D + U",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 90,
+          "familyRoot": "DO-YOU",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "IF-YOU",
+          "word": "IF-YOU",
+          "formula": "F + U",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 321,
+          "familyRoot": "IF-YOU",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "UNIT",
+          "word": "UNIT",
+          "formula": "U + N + T",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 266,
+          "familyRoot": "UNIT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "UNION",
+          "word": "UNION",
+          "formula": "U + N + N",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 267,
+          "familyRoot": "UNION",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "UNDER",
+          "word": "UNDER",
+          "formula": "U + N + D + R",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 265,
+          "familyRoot": "UNDER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 27,
+      "sign": "K",
+      "briefPrompt": "LIKE",
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "TAKE",
+          "word": "TAKE",
+          "formula": "T + K",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 72,
+          "familyRoot": "TAKE",
+          "verified": true,
+          "source": "Butler Ex. 8"
+        },
+        {
+          "id": "BOOK",
+          "word": "BOOK",
+          "formula": "B + K",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 73,
+          "familyRoot": "BOOK",
+          "verified": true,
+          "source": "Butler Ex. 8"
+        },
+        {
+          "id": "KEEP",
+          "word": "KEEP",
+          "formula": "K + P",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 268,
+          "familyRoot": "KEEP",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WEEK",
+          "word": "WEEK",
+          "formula": "W + K",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 271,
+          "familyRoot": "WEEK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LOOK",
+          "word": "LOOK",
+          "formula": "L + K",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 282,
+          "familyRoot": "LOOK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MAKE",
+          "word": "MAKE",
+          "formula": "M + K",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 283,
+          "familyRoot": "MAKE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "KEY",
+          "word": "KEY",
+          "formula": "K + E",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 308,
+          "familyRoot": "KEY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WORK",
+          "word": "WORK",
+          "formula": "W + R + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 74,
+          "familyRoot": "WORK",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "KIND",
+          "word": "KIND",
+          "formula": "K + N + D",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 269,
+          "familyRoot": "KIND",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "KING",
+          "word": "KING",
+          "formula": "K + N + G",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 270,
+          "familyRoot": "KING",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "WALK",
+          "word": "WALK",
+          "formula": "W + L + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 272,
+          "familyRoot": "WALK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TALK",
+          "word": "TALK",
+          "formula": "T + L + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 273,
+          "familyRoot": "TALK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MARK",
+          "word": "MARK",
+          "formula": "M + R + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 274,
+          "familyRoot": "MARK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "DARK",
+          "word": "DARK",
+          "formula": "D + R + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 276,
+          "familyRoot": "DARK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PARK",
+          "word": "PARK",
+          "formula": "P + R + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 277,
+          "familyRoot": "PARK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "TASK",
+          "word": "TASK",
+          "formula": "T + S + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 278,
+          "familyRoot": "TASK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "RISK",
+          "word": "RISK",
+          "formula": "R + S + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 279,
+          "familyRoot": "RISK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "DESK",
+          "word": "DESK",
+          "formula": "D + S + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 280,
+          "familyRoot": "DESK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LINK",
+          "word": "LINK",
+          "formula": "L + N + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 281,
+          "familyRoot": "LINK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SPEAK",
+          "word": "SPEAK",
+          "formula": "S + P + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 284,
+          "familyRoot": "SPEAK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BREAK",
+          "word": "BREAK",
+          "formula": "B + R + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 285,
+          "familyRoot": "BREAK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "BANK",
+          "word": "BANK",
+          "formula": "B + N + K",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 286,
+          "familyRoot": "BANK",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MARKET",
+          "word": "MARKET",
+          "formula": "M + R + K + T",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 275,
+          "familyRoot": "MARKET",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 28,
+      "sign": "V",
+      "briefPrompt": "VERY",
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "GOVERNMENT",
+          "word": "GOVERNMENT",
+          "formula": "G + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 81,
+          "familyRoot": "GOVERNMENT",
+          "verified": false,
+          "source": "Butler Appendix 1 Special Form (auto-composed)"
+        },
+        {
+          "id": "WE-HAVE",
+          "word": "WE-HAVE",
+          "formula": "W + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 89,
+          "familyRoot": "WE-HAVE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "VERY",
+          "word": "VERY",
+          "formula": "V + R",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 95,
+          "familyRoot": "VERY",
+          "verified": true,
+          "source": "Butler / Teeline Gold"
+        },
+        {
+          "id": "VIEW",
+          "word": "VIEW",
+          "formula": "V + W",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 288,
+          "familyRoot": "VIEW",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "VOTE",
+          "word": "VOTE",
+          "formula": "V + T",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 289,
+          "familyRoot": "VOTE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "VOICE",
+          "word": "VOICE",
+          "formula": "V + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 290,
+          "familyRoot": "VOICE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "MOVE",
+          "word": "MOVE",
+          "formula": "M + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 294,
+          "familyRoot": "MOVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LOVE",
+          "word": "LOVE",
+          "formula": "L + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 295,
+          "familyRoot": "LOVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "LIVE",
+          "word": "LIVE",
+          "formula": "L + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 296,
+          "familyRoot": "LOVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "GIVE",
+          "word": "GIVE",
+          "formula": "G + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 297,
+          "familyRoot": "GOVERNMENT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "HAVE",
+          "word": "HAVE",
+          "formula": "H + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 298,
+          "familyRoot": "HAVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SAVE",
+          "word": "SAVE",
+          "formula": "S + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 299,
+          "familyRoot": "SAVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "I-HAVE",
+          "word": "I-HAVE",
+          "formula": "I + V",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 317,
+          "familyRoot": "I-HAVE",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "HAVE-YOU",
+          "word": "HAVE-YOU",
+          "formula": "V + U",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 318,
+          "familyRoot": "HAVE-YOU",
+          "verified": false,
+          "source": "Butler Ch. 6 word group (auto-composed)"
+        },
+        {
+          "id": "OVER",
+          "word": "OVER",
+          "formula": "O + V + R",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 261,
+          "familyRoot": "OVER",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "VALUE",
+          "word": "VALUE",
+          "formula": "V + L + U",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 287,
+          "familyRoot": "VALUE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "VISIT",
+          "word": "VISIT",
+          "formula": "V + S + T",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 291,
+          "familyRoot": "VISIT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "EVERY",
+          "word": "EVERY",
+          "formula": "E + V + R",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 293,
+          "familyRoot": "EVERY",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SERVE",
+          "word": "SERVE",
+          "formula": "S + R + V",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 300,
+          "familyRoot": "SERVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "DRIVE",
+          "word": "DRIVE",
+          "formula": "D + R + V",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 301,
+          "familyRoot": "DRIVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "PROVE",
+          "word": "PROVE",
+          "formula": "P + R + V",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 302,
+          "familyRoot": "PROVE",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SEVEN",
+          "word": "SEVEN",
+          "formula": "S + V + N",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 303,
+          "familyRoot": "SEVEN",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "EVENT",
+          "word": "EVENT",
+          "formula": "E + V + N + T",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": false,
+          "frequencyRank": 292,
+          "familyRoot": "EVENT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 29,
+      "sign": "Y",
+      "briefPrompt": null,
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "YEAR",
+          "word": "YEAR",
+          "formula": "Y + R",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 304,
+          "familyRoot": "YEAR",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "YET",
+          "word": "YET",
+          "formula": "Y + T",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 306,
+          "familyRoot": "YET",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "YES",
+          "word": "YES",
+          "formula": "Y + S",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 307,
+          "familyRoot": "YES",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "YOUNG",
+          "word": "YOUNG",
+          "formula": "Y + N + G",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 305,
+          "familyRoot": "YOUNG",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    },
+    {
+      "step": 30,
+      "sign": "X",
+      "briefPrompt": null,
+      "pos": "on",
+      "tier": 4,
+      "unlockedWords": [
+        {
+          "id": "BOX",
+          "word": "BOX",
+          "formula": "B / X",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 96,
+          "familyRoot": "BOX",
+          "verified": true,
+          "source": "Butler Ex. 9"
+        },
+        {
+          "id": "TAX",
+          "word": "TAX",
+          "formula": "T + X",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 309,
+          "familyRoot": "TAX",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "FIX",
+          "word": "FIX",
+          "formula": "F + X",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 312,
+          "familyRoot": "FIX",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "SIX",
+          "word": "SIX",
+          "formula": "S + X",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 313,
+          "familyRoot": "SIX",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "EXAM",
+          "word": "EXAM",
+          "formula": "X + M",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": false,
+          "frequencyRank": 314,
+          "familyRoot": "EXAM",
+          "verified": false,
+          "source": "Butler Appendix 1 (auto-composed)"
+        },
+        {
+          "id": "EXACT",
+          "word": "EXACT",
+          "formula": "X + C + T",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 84,
+          "familyRoot": "EXACT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "EXTRA",
+          "word": "EXTRA",
+          "formula": "X + T + R",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": true,
+          "frequencyRank": 97,
+          "familyRoot": "EXTRA",
+          "verified": true,
+          "source": "Butler p. 14"
+        },
+        {
+          "id": "TEXT",
+          "word": "TEXT",
+          "formula": "T + X + T",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 310,
+          "familyRoot": "TEXT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "NEXT",
+          "word": "NEXT",
+          "formula": "N + X + T",
+          "tier": 4,
+          "tokenCount": 3,
+          "disjoined": false,
+          "frequencyRank": 311,
+          "familyRoot": "NEXT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        },
+        {
+          "id": "EXPERT",
+          "word": "EXPERT",
+          "formula": "X + P + R / T",
+          "tier": 4,
+          "tokenCount": 4,
+          "disjoined": true,
+          "frequencyRank": 315,
+          "familyRoot": "EXPERT",
+          "verified": false,
+          "source": "Auto-composed (Teeline rules)"
+        }
+      ]
+    }
+  ],
+  "homographFamilies": [
+    {
+      "equivKey": "on:H+TD",
+      "words": [
+        "HAT",
+        "HAD",
+        "HIT",
+        "HOT",
+        "HEAD"
+      ]
+    },
+    {
+      "equivKey": "above:C+TD",
+      "words": [
+        "CAT",
+        "CITY",
+        "COAT"
+      ]
+    },
+    {
+      "equivKey": "on:B+R+/+D",
+      "words": [
+        "BIRD",
+        "BOARD",
+        "BROAD"
+      ]
+    },
+    {
+      "equivKey": "on:B+TD",
+      "words": [
+        "BAD",
+        "BEAT",
+        "BOAT"
+      ]
+    },
+    {
+      "equivKey": "on:F+R",
+      "words": [
+        "FOR",
+        "FAIR",
+        "FEAR"
+      ]
+    },
+    {
+      "equivKey": "on:F+R+M",
+      "words": [
+        "FARM",
+        "FIRM",
+        "FORM"
+      ]
+    },
+    {
+      "equivKey": "on:M+N",
+      "words": [
+        "MAN",
+        "MAIN",
+        "MEAN"
+      ]
+    },
+    {
+      "equivKey": "on:N+TD",
+      "words": [
+        "NOTE",
+        "NEED",
+        "NIGHT"
+      ]
+    },
+    {
+      "equivKey": "on:R+/+D",
+      "words": [
+        "RED",
+        "READ",
+        "ROAD"
+      ]
+    },
+    {
+      "equivKey": "on:R+/+T",
+      "words": [
+        "RIGHT",
+        "RATE",
+        "WRITE"
+      ]
+    },
+    {
+      "equivKey": "on:TH+R",
+      "words": [
+        "THERE",
+        "THEIR",
+        "THREE"
+      ]
+    },
+    {
+      "equivKey": "through:P+TD",
+      "words": [
+        "PET",
+        "PUT",
+        "PAT"
+      ]
+    },
+    {
+      "equivKey": "through:T+P",
+      "words": [
+        "TOP",
+        "TAP",
+        "TIP"
+      ]
+    },
+    {
+      "equivKey": "above:T+M",
+      "words": [
+        "TIME",
+        "TEAM"
+      ]
+    },
+    {
+      "equivKey": "on:B+TH",
+      "words": [
+        "BOTH",
+        "BY-THE"
+      ]
+    },
+    {
+      "equivKey": "on:C+L+S",
+      "words": [
+        "CLASS",
+        "CLOSE"
+      ]
+    },
+    {
+      "equivKey": "on:C+R",
+      "words": [
+        "CAR",
+        "CARE"
+      ]
+    },
+    {
+      "equivKey": "on:F+L",
+      "words": [
+        "FALL",
+        "FILE"
+      ]
+    },
+    {
+      "equivKey": "on:F+R+N+TD",
+      "words": [
+        "FRIEND",
+        "FRONT"
+      ]
+    },
+    {
+      "equivKey": "on:F+TD",
+      "words": [
+        "FOOD",
+        "FOOT"
+      ]
+    },
+    {
+      "equivKey": "on:F+TH",
+      "words": [
+        "FROM-THE",
+        "IF-THE"
+      ]
+    },
+    {
+      "equivKey": "on:H+R+/+D",
+      "words": [
+        "HARD",
+        "HEARD"
+      ]
+    },
+    {
+      "equivKey": "on:L+S+TD",
+      "words": [
+        "LIST",
+        "LAST"
+      ]
+    },
+    {
+      "equivKey": "on:L+TD+R",
+      "words": [
+        "LETTER",
+        "LATER"
+      ]
+    },
+    {
+      "equivKey": "on:L+V",
+      "words": [
+        "LOVE",
+        "LIVE"
+      ]
+    },
+    {
+      "equivKey": "on:N+TH",
+      "words": [
+        "NORTH",
+        "IN-THE"
+      ]
+    },
+    {
+      "equivKey": "on:S+TD+R",
+      "words": [
+        "STORY",
+        "STORE"
+      ]
+    },
+    {
+      "equivKey": "on:S+TD+R+/+T",
+      "words": [
+        "START",
+        "STREET"
+      ]
+    },
+    {
+      "equivKey": "on:WH+TD",
+      "words": [
+        "WHAT",
+        "WHITE"
+      ]
+    },
+    {
+      "equivKey": "through:D+P",
+      "words": [
+        "DIP",
+        "DEEP"
+      ]
+    },
+    {
+      "equivKey": "through:D+R+P",
+      "words": [
+        "DROP",
+        "DRIP"
+      ]
+    },
+    {
+      "equivKey": "through:G+L+TD",
+      "words": [
+        "GLAD",
+        "GOLD"
+      ]
+    },
+    {
+      "equivKey": "through:G+R+N+TD",
+      "words": [
+        "GRAND",
+        "GRANT"
+      ]
+    },
+    {
+      "equivKey": "through:G+TD",
+      "words": [
+        "GATE",
+        "GOOD"
+      ]
+    },
+    {
+      "equivKey": "through:G+V",
+      "words": [
+        "GIVE",
+        "GOVERNMENT"
+      ]
+    },
+    {
+      "equivKey": "through:P+L+S",
+      "words": [
+        "POLICE",
+        "PLACE"
+      ]
+    },
+    {
+      "equivKey": "through:P+R+/+T",
+      "words": [
+        "PART",
+        "PORT"
+      ]
+    },
+    {
+      "equivKey": "through:P+R+S",
+      "words": [
+        "PRESS",
+        "PRICE"
+      ]
+    },
+    {
+      "equivKey": "through:Q+TD",
+      "words": [
+        "QUITE",
+        "QUOTE"
+      ]
+    },
+    {
+      "equivKey": "through:SH+P",
+      "words": [
+        "SHIP",
+        "SHOP"
+      ]
+    }
+  ]
+}
