@@ -30,9 +30,9 @@ export const WORLD_NODES = [
   {
     id: 'w2',
     num: 2,
-    name: 'Floor 2 · Newsroom Bullpen',
+    name: 'Floor 2 · Junior Reporters',
     shortName: 'Floor 2',
-    sub: '+ C · S · M · N · W · SH · L — Bullpen · Boss: Evelyn Vance',
+    sub: '+ C · S · M · N · W · SH · L — Curves & Arches · Boss: Evelyn Vance',
     signs: SIGN_ORDER.slice(6, 13),
     stageIdx: 2,
     x: 222, y: 92,
@@ -42,9 +42,9 @@ export const WORLD_NODES = [
   {
     id: 'w3',
     num: 3,
-    name: 'Floor 3 · Courts & Crime',
+    name: 'Floor 3 · Features & News',
     shortName: 'Floor 3',
-    sub: '+ B · F · G · J · Q · Z · CH · WH — Courts Desk · Boss: H. Grimshaw',
+    sub: '+ B · F · G · J · Q · Z · CH · WH — Loops & Digraphs · Boss: H. Grimshaw',
     signs: SIGN_ORDER.slice(13, 21),
     stageIdx: 3,
     x: 372, y: 162,
@@ -54,9 +54,9 @@ export const WORLD_NODES = [
   {
     id: 'w4',
     num: 4,
-    name: 'Floor 4 · Westminster',
+    name: 'Floor 4 · Chief Sub’s Floor',
     shortName: 'Floor 4',
-    sub: '+ A · E · I · O · U · K · V · X · Y — Managing Floor · Boss: Sir Nigel Sterling',
+    sub: '+ A · E · I · O · U · K · V · X · Y — Full Alphabet · Boss: Sir Nigel Sterling',
     signs: SIGN_ORDER.slice(21, 30),
     stageIdx: 0,
     x: 516, y: 94,
@@ -650,7 +650,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       svgParts.push(`
         <g class="bldg-decor">
           <rect x="490" y="${y + 8}" width="194" height="24" rx="6" class="bldg-plaque" />
-          <text x="587" y="${cy + 4}" text-anchor="middle" class="bldg-plaque-txt">WESTMINSTER ARCHIVE</text>
+          <text x="587" y="${cy + 4}" text-anchor="middle" class="bldg-plaque-txt">PRESS ARCHIVE</text>
         </g>
       `);
     }
