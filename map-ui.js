@@ -5,7 +5,7 @@
 // =============================================================================
 
 import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS, UNLOCK_REPS } from './curriculum.js';
-import { getConstructGroupsForWorld, BLIND_EXAM_LENGTH, BLIND_EXAM_MIN_ACC } from './learning-engine.js';
+import { getConstructGroupsForWorld, getBossSpec, BLIND_EXAM_MIN_ACC } from './learning-engine.js';
 
 export const SPEED_TIERS = [
   { id: 0, code: 'STUDIO', label: 'Studio',       short: 'Studio',     speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
@@ -18,9 +18,9 @@ export const WORLD_NODES = [
   {
     id: 'w1',
     num: 1,
-    name: 'The Core Desk',
-    shortName: 'Core Desk',
-    sub: 'T · D · H · P · R · TH — 1-stroke joins, disjoined pairs & first sentences',
+    name: 'Floor 1 · Copy Desk',
+    shortName: 'Floor 1',
+    sub: 'T · D · H · P · R · TH — Basement Copy Desk · Boss: Arthur "Red-Pen" Pendelton',
     signs: SIGN_ORDER.slice(0, 6),
     stageIdx: 0, // Cumulative Course (starts with Beat 1)
     x: 84, y: 158,
@@ -30,9 +30,9 @@ export const WORLD_NODES = [
   {
     id: 'w2',
     num: 2,
-    name: 'Curves & Arches',
-    shortName: 'Curves',
-    sub: '+ C · S · M · N · W · SH · L — sweeping arches & newsroom statements',
+    name: 'Floor 2 · Newsroom Bullpen',
+    shortName: 'Floor 2',
+    sub: '+ C · S · M · N · W · SH · L — Bullpen · Boss: Evelyn Vance',
     signs: SIGN_ORDER.slice(6, 13),
     stageIdx: 2,
     x: 222, y: 92,
@@ -42,9 +42,9 @@ export const WORLD_NODES = [
   {
     id: 'w3',
     num: 3,
-    name: 'Loops & Through-Lines',
-    shortName: 'Loops',
-    sub: '+ B · F · G · J · Q · Z · CH · WH — descenders & H-digraphs',
+    name: 'Floor 3 · Courts & Crime',
+    shortName: 'Floor 3',
+    sub: '+ B · F · G · J · Q · Z · CH · WH — Courts Desk · Boss: H. Grimshaw',
     signs: SIGN_ORDER.slice(13, 21),
     stageIdx: 3,
     x: 372, y: 162,
@@ -54,9 +54,9 @@ export const WORLD_NODES = [
   {
     id: 'w4',
     num: 4,
-    name: 'Vowels & Rare Signs',
-    shortName: 'Vowels',
-    sub: '+ A · E · I · O · U · K · V · X · Y — full 30-sign alphabet mastery',
+    name: 'Floor 4 · Westminster',
+    shortName: 'Floor 4',
+    sub: '+ A · E · I · O · U · K · V · X · Y — Managing Floor · Boss: Sir Nigel Sterling',
     signs: SIGN_ORDER.slice(21, 30),
     stageIdx: 0,
     x: 516, y: 94,
@@ -66,9 +66,9 @@ export const WORLD_NODES = [
   {
     id: 'w5',
     num: 5,
-    name: 'Fleet Street Press Room',
-    shortName: 'Press Room',
-    sub: 'Blends, Suffixes/Prefixes & NCTJ Special Outlines across the full lexicon',
+    name: 'Floor 5 · Editor’s Office',
+    shortName: 'Top Floor',
+    sub: 'Blends, Affixes & Specials — Penthouse Corner Office · Boss: The Editor-in-Chief',
     signs: SIGN_ORDER,
     stageIdx: 0,
     x: 642, y: 156,
@@ -230,16 +230,26 @@ export function getWorldProgress(worldId, getSkill, progress) {
   // Stage 3: Multi-Word Fluency (#44)
   const fluency = getWorldFluencySpec(w.num, progress);
 
-  // Stage 4: All-Blind Boss Exam (#45 — defeat the boss to pass the World!)
+  // Stage Mini-Bosses (1-3) & Floor Boss (4 -> up to The Editor-in-Chief!) (#45, #46)
   const readiness = checkStageReadiness(w.id, getSkill, progress);
+  const miniCleared = Array.isArray(progress?.miniBosses?.[w.id]) ? progress.miniBosses[w.id] : [];
   const stage1Done = doneSigns >= neededSigns;
   const stage2Done = doneConstructs >= neededConstructs;
   const stage3Done = fluency.done >= fluency.target;
-  const bossReady = stage1Done && stage2Done && stage3Done && readiness.ready;
   const bossDefeated = !!progress?.blindExams?.[w.id]?.passed;
   const bossBestAcc = progress?.blindExams?.[w.id]?.bestAcc || 0;
 
-  const complete = bossReady && bossDefeated;
+  let nextBoss = null;
+  if (readiness.ready && !bossDefeated) {
+    if (stage1Done && !miniCleared.includes(1)) nextBoss = { ...getBossSpec(w.num, 1), worldId: w.id };
+    else if (stage2Done && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id };
+    else if (stage3Done && !miniCleared.includes(3)) nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id };
+    else if (stage1Done && stage2Done && stage3Done && miniCleared.includes(1) && miniCleared.includes(2) && miniCleared.includes(3)) {
+      nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id };
+    }
+  }
+  const bossReady = !!(nextBoss && nextBoss.isWorldBoss);
+  const complete = stage1Done && stage2Done && stage3Done && readiness.ready && bossDefeated;
   const p1 = Math.min(1, doneSigns / Math.max(1, neededSigns));
   const p2 = Math.min(1, doneConstructs / Math.max(1, neededConstructs));
   const p3 = Math.min(1, fluency.done / Math.max(1, fluency.target));
@@ -260,13 +270,15 @@ export function getWorldProgress(worldId, getSkill, progress) {
     neededWords: neededConstructs,
     doneFluency: Math.min(fluency.done, fluency.target),
     neededFluency: fluency.target,
+    miniCleared,
+    nextBoss,
     bossReady,
     bossDefeated,
     bossBestAcc,
     pct,
     signStates,
     readiness,
-    nextWorldName: nextW ? `World ${nextW.num}: ${nextW.shortName}` : 'Full Mastery',
+    nextWorldName: nextW ? `Floor ${nextW.num}: ${nextW.shortName}` : 'Front-Page Byline',
     isComplete: complete,
   };
 }
@@ -275,65 +287,67 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const wp = getWorldProgress(worldId, getSkill, progress);
   const w = WORLD_NODES.find(n => n.id === worldId) || WORLD_NODES[0];
   const fluency = getWorldFluencySpec(w.num, progress);
+  const fb = getBossSpec(w.num, 4);
+  const mb1 = getBossSpec(w.num, 1);
+  const mb2 = getBossSpec(w.num, 2);
+  const mb3 = getBossSpec(w.num, 3);
 
   const constructSummary = wp.constructs
     .map(c => `${c.done ? '✓' : '·'} ${c.name} (${c.proven}/${c.target})`)
     .join(' · ');
   const constructShort = wp.constructs.slice(0, 2).map(c => c.name.split(' ')[0]).join(' · ') + (wp.constructs.length > 2 ? ' …' : '');
 
-  const step1Done = wp.doneSigns >= wp.neededSigns;
-  const step2Done = wp.doneConstructs >= wp.neededConstructs;
-  const step3Done = wp.doneFluency >= wp.neededFluency;
+  const step1Done = wp.doneSigns >= wp.neededSigns && wp.miniCleared.includes(1);
+  const step2Done = wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2);
+  const step3Done = wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
   const step4Done = wp.bossDefeated;
 
   const steps = [
     {
       num: 1,
       title: 'Signs',
-      fullTitle: `Base Signs (${w.signs.length})`,
+      fullTitle: `Base Signs + ${mb1.name} (${mb1.hp} HP)`,
       done: wp.doneSigns,
       target: wp.neededSigns,
-      sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
+      sub: wp.doneSigns >= wp.neededSigns && !wp.miniCleared.includes(1) ? `⚔ ${mb1.name} ready!` : w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
       learns: w.signs.join(', '),
-      passReq: w.num === 5
-        ? `Master ${wp.neededSigns} signs (${wp.reqSignReps}+ clean reps each)`
-        : `Draw all ${wp.neededSigns} signs cleanly ${wp.reqSignReps}+ times each`,
+      passReq: `Draw ${wp.neededSigns} signs (${wp.reqSignReps}+ reps), then defeat ${mb1.name} (${mb1.hp} HP blind)`,
       status: step1Done ? 'done' : 'active',
       required: true,
     },
     {
       num: 2,
       title: 'Constructs',
-      fullTitle: `World ${w.num} Construct Groups`,
+      fullTitle: `Constructs + ${mb2.name} (${mb2.hp} HP)`,
       done: wp.doneConstructs,
       target: wp.neededConstructs,
-      sub: constructShort,
+      sub: wp.doneConstructs >= wp.neededConstructs && !wp.miniCleared.includes(2) ? `⚔ ${mb2.name} ready!` : constructShort,
       learns: constructSummary,
-      passReq: `Prove all ${wp.neededConstructs} construct groups (2–3 representative words each, ${WORD_READY_REPS}+ reps)`,
+      passReq: `Prove all ${wp.neededConstructs} construct groups, then defeat ${mb2.name} (${mb2.hp} HP blind)`,
       status: step2Done ? 'done' : (wp.doneSigns >= 3 ? 'active' : 'locked'),
       required: true,
     },
     {
       num: 3,
       title: fluency.short,
-      fullTitle: fluency.full,
+      fullTitle: `${fluency.full} + ${mb3.name} (${mb3.hp} HP)`,
       done: wp.doneFluency,
       target: wp.neededFluency,
-      sub: fluency.sub,
+      sub: wp.doneFluency >= wp.neededFluency && !wp.miniCleared.includes(3) ? `⚔ ${mb3.name} ready!` : fluency.sub,
       learns: fluency.detail,
-      passReq: fluency.passReq,
+      passReq: `${fluency.passReq}, then defeat ${mb3.name} (${mb3.hp} HP cold-read)`,
       status: step3Done ? 'done' : (wp.doneConstructs >= 2 ? 'active' : 'locked'),
       required: true,
     },
     {
       num: 4,
-      title: '⚔ Boss',
-      fullTitle: `World ${w.num} All-Blind Boss`,
+      title: w.num === 5 ? '⚔ Editor' : '⚔ Boss',
+      fullTitle: `${fb.name} (${fb.hp} HP · ${fb.lives} ♥)`,
       done: step4Done ? 1 : 0,
       target: 1,
-      sub: step4Done ? `Defeated (${wp.bossBestAcc}%)` : (wp.bossReady ? 'Ready to challenge!' : `${BLIND_EXAM_LENGTH} blind cards`),
-      learns: `Novel words drawn from your proven World ${w.num} constructs — zero guide lines!`,
-      passReq: `Score ${BLIND_EXAM_MIN_ACC}%+ across ${BLIND_EXAM_LENGTH} blind outlines to defeat the Boss & unlock ${wp.nextWorldName}`,
+      sub: step4Done ? `Defeated (${wp.bossBestAcc}%)` : (wp.bossReady ? 'Ready to challenge!' : `${fb.hp} HP blind`),
+      learns: `${fb.role} — novel words from all Floor ${w.num} constructs, zero guide lines!`,
+      passReq: `Defeat ${fb.name} (${fb.hp} HP, ${BLIND_EXAM_MIN_ACC}%+ accuracy) to take the lift to ${wp.nextWorldName}`,
       status: step4Done ? 'done' : (wp.bossReady ? 'active' : 'locked'),
       required: true,
     },
@@ -432,10 +446,10 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
     : speedId > 0
       ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
       : wp.isComplete
-        ? `✓ World ${wp.worldNum} Boss Defeated (${wp.bossBestAcc}%) — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
-        : wp.bossReady
-          ? `⚔ <strong>BOSS READY!</strong> Pass the ${BLIND_EXAM_LENGTH}-card All-Blind Boss Exam (${BLIND_EXAM_MIN_ACC}%+ accuracy) to clear World ${wp.worldNum}!`
-          : `Prove Stages 1–3 to unlock the <strong>World ${wp.worldNum} All-Blind Boss</strong>`;
+        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
+        : wp.nextBoss
+          ? `⚔ <strong>${wp.nextBoss.isWorldBoss ? 'FLOOR BOSS' : `STAGE ${wp.nextBoss.stageNum} MINI-BOSS`} READY:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} HP · ${wp.nextBoss.lives} ♥)`
+          : `Clear Stages 1–3 &amp; their Mini-Bosses to face the <strong>Floor ${wp.worldNum} Boss</strong>`;
 
   containerEl.innerHTML = `
     <div class="submap-label">WORLD ${wp.worldNum} · ${wp.pct}%</div>

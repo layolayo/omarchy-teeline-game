@@ -23,6 +23,8 @@ import {
   computeAdaptiveWpm,
   getConstructGroupsForWorld,
   buildBlindMasteryQueue,
+  buildBossEncounterQueue,
+  getBossSpec,
 } from '../learning-engine.js';
 import {
   gradeAttempt,
@@ -235,25 +237,31 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
     for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
   }
   const constructed = makeSkillMap(passedMap);
-  const preBossProg = { unlockedCount: 6, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, blindExams: {} };
+  const preBossProg = { unlockedCount: 6, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: {} };
   const wpPre = getWorldProgress('w1', constructed, preBossProg);
   assert.equal(wpPre.doneConstructs, 5, 'All 5 World 1 Construct Groups should be proven via representative words');
-  assert.equal(wpPre.bossReady, true, 'All-Blind Boss should unlock once Stages 1-3 are proven');
-  assert.equal(wpPre.isComplete, false, 'World 1 must stay locked until Boss is actually defeated');
+  assert.equal(wpPre.bossReady, true, 'Floor 1 Boss should unlock once Stages 1-3 and their Mini-Bosses are defeated');
+  assert.equal(wpPre.isComplete, false, 'Floor 1 must stay locked until Floor Boss is actually defeated');
 
-  // Blind Mastery Queue pulls 12 novel transfer cards
-  const bossQ = buildBlindMasteryQueue(1, constructed);
-  assert.equal(bossQ.length, 12, 'Blind Boss Exam should build 12 transfer cards');
+  // Scaled HP: Floor 1 Mini-Bosses (12/16/12 HP) & Floor 1 Boss (24 HP) -> Floor 5 Editor-in-Chief (40 HP, 4 lives)
+  assert.equal(buildBossEncounterQueue(1, 1, constructed).items.length, 12, 'Stage 1 Typesetter should have 12 HP');
+  assert.equal(buildBossEncounterQueue(1, 2, constructed).items.length, 16, 'Stage 2 Sub-Editor should have 16 HP');
+  assert.equal(buildBossEncounterQueue(1, 3, constructed).items.length, 12, 'Stage 3 Proofreader should have 12 HP');
+  assert.equal(buildBossEncounterQueue(1, 4, constructed).items.length, 24, 'Floor 1 Boss should have 24 HP');
+  const editor = getBossSpec(5, 4);
+  assert.equal(editor.name, 'The Editor-in-Chief');
+  assert.equal(editor.hp, 40);
+  assert.equal(editor.lives, 4);
 
-  // Defeating the Boss passes World 1 and unlocks World 2!
+  // Defeating the Floor Boss clears Floor 1 and unlocks Floor 2!
   const postBossProg = { ...preBossProg, blindExams: { w1: { passed: true, bestAcc: 92 } } };
-  assert.equal(getWorldProgress('w1', constructed, postBossProg).isComplete, true, 'World 1 passes once Boss is defeated');
-  assert.equal(w2.isUnlocked(constructed, postBossProg), true, 'World 2 unlocks once World 1 Boss is defeated');
+  assert.equal(getWorldProgress('w1', constructed, postBossProg).isComplete, true, 'Floor 1 passes once Boss is defeated');
+  assert.equal(w2.isUnlocked(constructed, postBossProg), true, 'Floor 2 unlocks once Floor 1 Boss is defeated');
 
   // Stage Readiness review gate blocks completion while a World 1 sign is in reiterate!
   const withReview = { ...postBossProg, reiterate: { R: 3 } };
   assert.equal(checkStageReadiness('w1', constructed, withReview).needsReview, true, 'Pending lapse on R must trigger review needed');
-  assert.equal(getWorldProgress('w1', constructed, withReview).isComplete, false, 'World 1 must stay held for review while R has active lapse');
+  assert.equal(getWorldProgress('w1', constructed, withReview).isComplete, false, 'Floor 1 must stay held for review while R has active lapse');
 
   const sub = getWorldSubMap('w1', constructed, postBossProg);
   assert.equal(sub.steps.length, 4, 'Sub-map should expose 4 stages');

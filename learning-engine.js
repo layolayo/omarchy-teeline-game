@@ -4,7 +4,7 @@
 // prerequisite error attribution, blind-card gating, and adaptive WPM.
 // =============================================================================
 
-import { CURRICULUM, OUTLINES, BRIEF_MIN_REPS, UNLOCK_REPS } from './curriculum.js';
+import { CURRICULUM, OUTLINES, SIGN_ORDER, READ_PASSAGES, BRIEF_MIN_REPS, UNLOCK_REPS } from './curriculum.js';
 
 // FSRS-4.5 power-law forgetting curve: R(t, S) = (1 + t / (9 * S))^-1
 export const FSRS_DECAY_FACTOR = 9;
@@ -208,8 +208,126 @@ export function rankCandidatesByRetrievability(ids, { nowTurn, channel = 'write'
 // CONSTRUCT GROUP MASTERY & ALL-BLIND WORLD MASTERY EXAM (#45)
 // Prove 2-3 representative words per structural construct -> whole group proven!
 // =============================================================================
-export const BLIND_EXAM_LENGTH = 12;
+export const BLIND_EXAM_LENGTH = 24;
 export const BLIND_EXAM_MIN_ACC = 85;
+
+// =============================================================================
+// FLEET STREET OFFICE FLOORS: STAGE MINI-BOSSES & FLOOR BOSSES (#46)
+// Climb from Floor 1 (Basement Copy Desk) up to Floor 5 (The Editor-in-Chief)!
+// =============================================================================
+export const FLOOR_BOSSES = {
+  1: {
+    floor: 'Floor 1 · Basement Copy Desk',
+    name: 'Arthur "Red-Pen" Pendelton',
+    role: 'Copy Desk Chief',
+    hp: 24,
+    lives: 3,
+    icon: '✒',
+    introQuip: 'Let’s see if your strokes survive without training wheels.',
+    lowHpQuip: 'Blimey — clean heights! Hold the front page!',
+    defeatQuip: 'Right then. Take the lift to Floor 2, cub reporter.',
+  },
+  2: {
+    floor: 'Floor 2 · Newsroom Bullpen',
+    name: 'Evelyn Vance',
+    role: 'Night News Editor',
+    hp: 28,
+    lives: 3,
+    icon: '⏱',
+    introQuip: 'Curves, arches, and zero hesitation. Show me your notebook.',
+    lowHpQuip: 'Not a single smudge on the S-circles… impressive.',
+    defeatQuip: 'Clean copy! You’ve earned your desk on Floor 3.',
+  },
+  3: {
+    floor: 'Floor 3 · Courts & Crime Desk',
+    name: 'H. Grimshaw',
+    role: 'Senior Court Correspondent',
+    hp: 30,
+    lives: 3,
+    icon: '⚖',
+    introQuip: 'No tape recorders in the Old Bailey. Take this down blind.',
+    lowHpQuip: 'Steady hand through every descender… almost got me!',
+    defeatQuip: 'Verdict: guilty of crisp shorthand. Up to Floor 4.',
+  },
+  4: {
+    floor: 'Floor 4 · Westminster Floor',
+    name: 'Sir Nigel Sterling',
+    role: 'Managing Editor',
+    hp: 32,
+    lives: 3,
+    icon: '🔔',
+    introQuip: 'Full alphabet, vowels, and rare signs — no mercy.',
+    lowHpQuip: 'Good heavens, even the X-crossings are spotless!',
+    defeatQuip: 'The Editor-in-Chief will see you now. Top floor.',
+  },
+  5: {
+    floor: 'Floor 5 · Penthouse Corner Office',
+    name: 'The Editor-in-Chief',
+    role: 'Editor of The Daily Press',
+    hp: 40,
+    lives: 4,
+    icon: '📰',
+    introQuip: 'Forty blind outlines. Pass this and the front page is yours.',
+    lowHpQuip: 'Stop the presses — we’ve got a genuine Fleet Street star!',
+    defeatQuip: 'PRINT IT! Welcome to the front page, Chief Reporter.',
+  },
+};
+
+export const STAGE_MINIBOSSES = {
+  1: {
+    name: 'The Typesetter',
+    role: 'Stage 1 Mini-Boss · Blind Signs',
+    hpByWorld: { 1: 12, 2: 14, 3: 16, 4: 18, 5: 18 },
+    lives: 3,
+    icon: '✒',
+    introQuip: 'Every height and stroke direction — blind!',
+    lowHpQuip: 'Crisp lead type… you’ve grooved these signs!',
+    defeatQuip: 'Letters locked in! Ready for word constructs.',
+  },
+  2: {
+    name: 'The Sub-Editor',
+    role: 'Stage 2 Mini-Boss · Blind Constructs',
+    hpByWorld: { 1: 16, 2: 18, 3: 20, 4: 20, 5: 22 },
+    lives: 3,
+    icon: '✂',
+    introQuip: 'Show me you know the rules — not just memorised words.',
+    lowHpQuip: 'My red pen has nothing left to slash!',
+    defeatQuip: 'Clean joins across every construct. Pass to Proofreading.',
+  },
+  3: {
+    name: 'The Proofreader',
+    role: 'Stage 3 Mini-Boss · Cold-Read Gauntlet',
+    hpByWorld: { 1: 12, 2: 14, 3: 14, 4: 16, 5: 16 },
+    lives: 3,
+    icon: '🔍',
+    introQuip: 'Writing’s only half the job — read this back cold!',
+    lowHpQuip: 'Sharp eyes — barely a pause between outlines!',
+    defeatQuip: 'Cold-reading cleared! The Floor Boss awaits.',
+  },
+};
+
+export function getBossSpec(worldNum, stageNum = 4) {
+  if (stageNum >= 4) {
+    const fb = FLOOR_BOSSES[worldNum] || FLOOR_BOSSES[1];
+    return { ...fb, worldNum, stageNum: 4, isWorldBoss: true };
+  }
+  const mb = STAGE_MINIBOSSES[stageNum] || STAGE_MINIBOSSES[1];
+  const hp = mb.hpByWorld[worldNum] || 12;
+  return {
+    floor: (FLOOR_BOSSES[worldNum] || FLOOR_BOSSES[1]).floor,
+    name: mb.name,
+    role: mb.role,
+    hp,
+    lives: mb.lives,
+    icon: mb.icon,
+    introQuip: mb.introQuip,
+    lowHpQuip: mb.lowHpQuip,
+    defeatQuip: mb.defeatQuip,
+    worldNum,
+    stageNum,
+    isWorldBoss: false,
+  };
+}
 
 const DISTINGUISHING_IDS = new Set([
   'ACCEPT', 'EXCEPT', 'ADAPT', 'ADOPT', 'AFFECT', 'EFFECT',
@@ -311,4 +429,54 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
     }
   }
   return chosen;
+}
+
+// Build an encounter queue for any Stage Mini-Boss (1-3) or Floor Boss (4) (#46)
+export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns = null) {
+  const spec = getBossSpec(worldNum, stageNum);
+  const count = spec.hp;
+
+  if (stageNum === 1) {
+    // Stage 1 Mini-Boss (The Typesetter): blind base signs for this Floor, cycling evenly to spec.hp
+    const baseSigns = worldSigns && worldSigns.length > 0
+      ? worldSigns
+      : (worldNum === 1 ? SIGN_ORDER.slice(0, 6)
+        : worldNum === 2 ? SIGN_ORDER.slice(6, 13)
+          : worldNum === 3 ? SIGN_ORDER.slice(13, 21)
+            : worldNum === 4 ? SIGN_ORDER.slice(21, 30)
+              : SIGN_ORDER);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      out.push({ id: baseSigns[i % baseSigns.length], kind: 'write', blindBoss: true });
+    }
+    return { spec, items: out };
+  }
+
+  if (stageNum === 2) {
+    // Stage 2 Mini-Boss (The Sub-Editor): blind words spanning all Construct Groups for this Floor
+    const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
+    return { spec, items };
+  }
+
+  if (stageNum === 3) {
+    // Stage 3 Mini-Boss (The Proofreader): cold-read passages + cold-read words for this Floor
+    const unlockedCount = worldNum === 1 ? 6 : worldNum === 2 ? 13 : worldNum === 3 ? 21 : 30;
+    const signSet = new Set(SIGN_ORDER.slice(0, unlockedCount));
+    const passages = READ_PASSAGES.filter(p => p.reqs.every(r => signSet.has(r)));
+    const items = [];
+    for (let i = 0; i < Math.min(passages.length, count); i++) {
+      items.push({ id: passages[i].id, passage: passages[i], kind: 'read', blindBoss: true });
+    }
+    if (items.length < count) {
+      const readWords = buildBlindMasteryQueue(worldNum, getSkill, count - items.length);
+      for (const w of readWords) {
+        items.push({ id: w.id, kind: 'read', blindBoss: true });
+      }
+    }
+    return { spec, items: items.slice(0, count) };
+  }
+
+  // Stage 4 Floor Boss (up to The Editor-in-Chief): full 24-40 HP All-Blind Mastery Exam!
+  const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
+  return { spec, items };
 }

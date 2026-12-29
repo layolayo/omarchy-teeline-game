@@ -28,7 +28,8 @@
     70% { transform: translateX(-4px) scale(1.01); }
     100% { transform: translateX(0) scale(1); }
   }
-  .boss-hp-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: #fca5a5; }
+  .boss-hp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 900; letter-spacing: 0.06em; color: #fca5a5; }
+  .boss-hp-quip { font-size: 10px; font-style: italic; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .boss-hp-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
   .boss-hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b); border-radius: 999px; transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
   #world-hud-progress {
@@ -553,8 +554,9 @@
 
   <div class="hud-center">
     <div id="boss-hp-hud" aria-label="Boss Health">
-      <div class="boss-hp-head"><span id="boss-hp-name">⚔ WORLD 1 BOSS</span><span id="boss-hp-val">12 / 12 HP</span></div>
+      <div class="boss-hp-head"><span id="boss-hp-name">⚔ FLOOR 1 BOSS</span><span id="boss-hp-val">24 / 24 HP</span></div>
       <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
+      <div id="boss-hp-quip" class="boss-hp-quip"></div>
     </div>
     <div id="prompt-card">
       <span id="prompt-letter">T</span>
@@ -776,7 +778,7 @@ import {
   accuracyToRating,
   diagnoseFailure,
   canServeBlind,
-  buildBlindMasteryQueue,
+  buildBossEncounterQueue,
   BLIND_EXAM_MIN_ACC,
 } from './learning-engine.js';
 
@@ -1013,6 +1015,7 @@ let progress = {
   selectedSpeedTier: 0,
   worldMedals: {},
   subLevelMedals: {},
+  miniBosses: {},
   blindExams: {},
   unlockedCount: 2,
   completedStages: [],
@@ -1091,6 +1094,7 @@ function loadProgress() {
     progress.selectedSpeedTier = Math.max(0, Math.min(SPEED_TIERS.length - 1, Number(st.selectedSpeedTier) || 0));
     progress.worldMedals = (st.worldMedals && typeof st.worldMedals === 'object') ? st.worldMedals : {};
     progress.subLevelMedals = (st.subLevelMedals && typeof st.subLevelMedals === 'object') ? st.subLevelMedals : {};
+    progress.miniBosses = (st.miniBosses && typeof st.miniBosses === 'object') ? st.miniBosses : {};
     progress.blindExams = (st.blindExams && typeof st.blindExams === 'object') ? st.blindExams : {};
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
@@ -1132,6 +1136,7 @@ function clearProgress() {
     selectedSpeedTier: 0,
     worldMedals: {},
     subLevelMedals: {},
+    miniBosses: {},
     blindExams: {},
     unlockedCount: 2,
     completedStages: [],
@@ -1198,8 +1203,8 @@ let upcomingQueue = [], totalEditionCards = 24, turnCounter = 0, lastSpawnedId =
 let ghostOpacityTarget = 0.64, startOpacityTarget = 0.95, showDemoOrb = true;
 let readModeOnly = false, tipOpen = false, directorPinned = false, directorHoldingCard = false;
 let activeSideQuest = null;
-let activeBossWorldId = null;
-let bossMaxHp = 12, bossHp = 12;
+let activeBossSpec = null;
+let bossMaxHp = 24, bossHp = 24;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
 let wireBlocks = [];       // active 3D Quote Blocks moving on the conveyor!
 let activeBlock = null;    // frontmost block targeted by the player
@@ -2019,18 +2024,21 @@ function updateEditionBar() {
   const latest = capturedWords.slice(-5).join(' · ');
   $('headline-ticker').textContent = latest ? `WIRE: ${latest}` : `POOL: ${signs.slice(-4).join(' ')}`;
 
-  // Live Boss HP Bar (#45): knock down boss health with every clean blind answer!
+  // Live Boss HP Bar (#45, #46): knock down Floor Boss / Stage Mini-Boss health with every clean answer!
   const bossHud = $('boss-hp-hud');
   if (bossHud) {
-    if (state === 'playing' && activeBossWorldId) {
+    if (state === 'playing' && activeBossSpec) {
       const nextHp = Math.max(0, bossMaxHp - capturedCount);
       const tookHit = nextHp < bossHp;
       bossHp = nextHp;
-      const wNum = WORLD_NODES.find(w => w.id === activeBossWorldId)?.num || 1;
+      const livesMax = activeBossSpec.lives || 3;
+      const hearts = `${'♥'.repeat(Math.max(0, inkBlots))}${'♡'.repeat(Math.max(0, livesMax - inkBlots))}`;
       bossHud.classList.add('show');
-      $('boss-hp-name').textContent = `⚔ WORLD ${wNum} BOSS · ${'♥'.repeat(Math.max(0, inkBlots))}${'♡'.repeat(Math.max(0, 3 - inkBlots))}`;
+      $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name} · ${hearts}`;
       $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} HP`;
       $('boss-hp-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
+      const hpRatio = bossHp / Math.max(1, bossMaxHp);
+      $('boss-hp-quip').textContent = hpRatio <= 0.35 ? `“${activeBossSpec.lowHpQuip}”` : `“${activeBossSpec.introQuip}”`;
       if (tookHit) {
         bossHud.classList.remove('hit');
         void bossHud.offsetWidth;
@@ -3938,7 +3946,28 @@ function handleReadChoice(choiceIdx) {
       card.hadMiss = true;
       applyLetterScoreDelta(card, -2); // Wrong pick drops double (-2)!
       markForReiterate(card);
-      queueRetrySoon(card.id, true, card.passage || null);
+      if (activeBossSpec) {
+        inkBlots = Math.max(0, inkBlots - 1);
+        updateEditionBar();
+        if (inkBlots <= 0) {
+          for (const b of wireBlocks) disposeWireBlock(b);
+          wireBlocks = [];
+          setActiveBlock(null);
+          const bossName = activeBossSpec.name;
+          const livesMax = activeBossSpec.lives || 3;
+          activeBossSpec = null;
+          saveProgress();
+          const diagList = [...reiterateIds].slice(0, 4).join(', ');
+          sound(190, 0.25, 'sawtooth', 110, 0.16);
+          endRound(false, {
+            title: `⚔ KNOCKED OUT BY ${bossName.toUpperCase()}!`,
+            detail: `Out of lives (0/${livesMax} ♥) — Learning Engine logged ${diagList || card.id} for Studio review!`,
+          });
+          return;
+        }
+      } else {
+        queueRetrySoon(card.id, true, card.passage || null);
+      }
     }
     card.missCount = (card.missCount || 0) + 1;
     if (!isEndlessMode && card.missCount >= 2) maybeShowFirstTimeTip(card, true);
@@ -3959,26 +3988,34 @@ function finishShiftWin() {
   const avgAcc = Math.round(totalAccuracy / Math.max(1, capturedCount));
   const wpm = Math.round(capturedCount / Math.max(0.1, elapsedShift / 60));
 
-  // All-Blind Boss Exam completion (#45): score 85%+ across 12 blind cards to defeat the Boss!
-  if (activeBossWorldId && isWorldNode && selNode.id === activeBossWorldId) {
+  // Stage Mini-Boss (1-3) or Floor Boss (4 -> Editor-in-Chief) completion (#45, #46)!
+  if (activeBossSpec && isWorldNode && selNode.id === activeBossSpec.worldId) {
+    const spec = activeBossSpec;
     const passedBoss = avgAcc >= BLIND_EXAM_MIN_ACC;
-    if (!progress.blindExams || typeof progress.blindExams !== 'object') progress.blindExams = {};
-    const prev = progress.blindExams[selNode.id] || { passed: false, bestAcc: 0 };
-    progress.blindExams[selNode.id] = {
-      passed: prev.passed || passedBoss,
-      bestAcc: Math.max(prev.bestAcc || 0, avgAcc),
-    };
-    activeBossWorldId = null;
+    if (spec.isWorldBoss) {
+      if (!progress.blindExams || typeof progress.blindExams !== 'object') progress.blindExams = {};
+      const prev = progress.blindExams[selNode.id] || { passed: false, bestAcc: 0 };
+      progress.blindExams[selNode.id] = {
+        passed: prev.passed || passedBoss,
+        bestAcc: Math.max(prev.bestAcc || 0, avgAcc),
+      };
+    } else if (passedBoss) {
+      if (!progress.miniBosses || typeof progress.miniBosses !== 'object') progress.miniBosses = {};
+      const arr = Array.isArray(progress.miniBosses[selNode.id]) ? progress.miniBosses[selNode.id] : [];
+      if (!arr.includes(spec.stageNum)) arr.push(spec.stageNum);
+      progress.miniBosses[selNode.id] = arr;
+    }
+    activeBossSpec = null;
     saveProgress();
     renderStageGrid();
     const readiness = checkStageReadiness(selNode.id, getSkill, progress);
     const reviewNote = !passedBoss && readiness.needsReview ? ` · Review: ${readiness.reviewItems.join(', ')}` : '';
     sound(passedBoss ? 523 : 240, 0.16, 'triangle', passedBoss ? 1046 : 180, 0.18);
     endRound(passedBoss, {
-      title: passedBoss ? `⚔ WORLD ${selNode.num} BOSS DEFEATED!` : `⚔ BOSS HELD THE DESK (${avgAcc}%)`,
+      title: passedBoss ? `${spec.icon} ${spec.name.toUpperCase()} DEFEATED!` : `${spec.icon} ${spec.name.toUpperCase()} HELD THE DESK (${avgAcc}%)`,
       detail: passedBoss
-        ? `${capturedCount} blind outlines · ${avgAcc}% accuracy · ${wpm} WPM · Next World & ★ 60 WPM unlocked!`
-        : `Need ${BLIND_EXAM_MIN_ACC}%+ accuracy across all blind outlines to defeat the Boss${reviewNote}`,
+        ? `“${spec.defeatQuip}” · ${capturedCount} hits · ${avgAcc}% accuracy · ${wpm} WPM`
+        : `Need ${BLIND_EXAM_MIN_ACC}%+ accuracy to defeat ${spec.name}${reviewNote}`,
     });
     return;
   }
@@ -4250,21 +4287,22 @@ function finishActiveStroke() {
       applyLetterScoreDelta(card, -2); // Getting it wrong drops double (-2)!
       markForReiterate(card);
       syncActiveBlockGuideFromReps();
-      if (activeBossWorldId) {
+      if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
         updateEditionBar();
         if (inkBlots <= 0) {
           for (const b of wireBlocks) disposeWireBlock(b);
           wireBlocks = [];
           setActiveBlock(null);
-          const missedWorld = activeBossWorldId;
-          activeBossWorldId = null;
+          const bossName = activeBossSpec.name;
+          const livesMax = activeBossSpec.lives || 3;
+          activeBossSpec = null;
           saveProgress();
           const diagList = [...reiterateIds].slice(0, 4).join(', ');
           sound(190, 0.25, 'sawtooth', 110, 0.16);
           endRound(false, {
-            title: '⚔ KNOCKED OUT BY THE BOSS!',
-            detail: `Out of lives (0/3 ♥) — Learning Engine logged ${diagList || card.id} for review in Studio!`,
+            title: `⚔ KNOCKED OUT BY ${bossName.toUpperCase()}!`,
+            detail: `Out of lives (0/${livesMax} ♥) — Learning Engine logged ${diagList || card.id} for Studio review!`,
           });
           return;
         }
@@ -4422,26 +4460,31 @@ function reset() {
   isEndlessMode = st.endless;
   readModeOnly = !!st.readOnly;
   upcomingQueue = [];
-  // If an All-Blind World Boss Exam is active (#45), queue 12 zero-guide novel transfer cards!
-  if (activeBossWorldId) {
-    const bossWorld = WORLD_NODES.find(w => w.id === activeBossWorldId);
-    const bossItems = buildBlindMasteryQueue(bossWorld ? bossWorld.num : 1, getSkill);
-    if (bossItems.length > 0) {
-      bossMaxHp = bossItems.length;
-      bossHp = bossItems.length;
-      totalEditionCards = bossItems.length;
-      upcomingQueue = bossItems.map(item => ({
-        id: item.id,
-        repsSnapshot: 20,
-        guided: false,
-        intuition: false,
-        urgent: false,
-        briefIntro: false,
-        blindBoss: true,
-        mode: 'brief',
-        briefPrompt: item.id,
-        phraseTag: '⚔ BOSS · BLIND',
-      }));
+  // If a Stage Mini-Boss (1-3) or Floor Boss (4) is active (#45, #46), build its scaled encounter queue!
+  if (activeBossSpec) {
+    const bossWorld = WORLD_NODES.find(w => w.id === activeBossSpec.worldId);
+    const { spec, items } = buildBossEncounterQueue(activeBossSpec.worldNum, activeBossSpec.stageNum, getSkill, bossWorld?.signs);
+    if (items.length > 0) {
+      bossMaxHp = items.length;
+      bossHp = items.length;
+      totalEditionCards = items.length;
+      upcomingQueue = items.map(item => {
+        if (item.kind === 'read') {
+          return item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
+        }
+        return {
+          id: item.id,
+          repsSnapshot: 20,
+          guided: false,
+          intuition: false,
+          urgent: false,
+          briefIntro: false,
+          blindBoss: true,
+          mode: 'brief',
+          briefPrompt: item.id,
+          phraseTag: spec.isWorldBoss ? '⚔ FLOOR BOSS' : `⚔ MINI-BOSS`,
+        };
+      });
     }
   } else if (activeSideQuest === 'contrast_dojo' || activeSideQuest === 'homograph_hunter' || (activeSideQuest && activeSideQuest.startsWith('beat_'))) {
     const sqItems = buildSideQuestQueue(activeSideQuest, getUnlockedSigns(), getSkill);
@@ -4471,7 +4514,7 @@ function reset() {
   adaptivePace = 1.0;
   hydrateReiterateFromProgress();
   slowWireTimer = 0; bellWobble = 0;
-  maxInkBlots = (isEndlessMode || activeBossWorldId) ? 3 : 4;
+  maxInkBlots = activeBossSpec ? (activeBossSpec.lives || 3) : (isEndlessMode ? 3 : 4);
   inkBlots = maxInkBlots;
   pointerDown = false; keyDrawing = false; drawSource = null; tipOpen = false; directorPinned = false; directorHoldingCard = false;
   $('director-panel').classList.remove('show');
@@ -4809,15 +4852,17 @@ function openModuleLauncher() {
   $('intro-title').textContent = node.name.toUpperCase();
   $('intro-sub').textContent = node.sub;
   const submapEl = $('intro-submap');
-  activeBossWorldId = null;
+  activeBossSpec = null;
   if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
     submapEl.style.display = 'block';
     renderWorldSubMap(submapEl, node.id, { getSkill, progress });
     const wp = getWorldProgress(node.id, getSkill, progress);
-    if (wp.bossReady && !wp.bossDefeated && progress.selectedSpeedTier === 0) {
-      activeBossWorldId = node.id;
+    if (wp.nextBoss && progress.selectedSpeedTier === 0) {
+      activeBossSpec = wp.nextBoss;
     }
-    $('btn-intro-go').textContent = activeBossWorldId ? '⚔ Challenge Boss (Space)' : 'Begin Shift (Space)';
+    $('btn-intro-go').textContent = activeBossSpec
+      ? `⚔ Challenge ${activeBossSpec.name} (${activeBossSpec.hp} HP · Space)`
+      : 'Begin Shift (Space)';
   } else {
     submapEl.style.display = 'none';
     submapEl.innerHTML = '';
