@@ -337,6 +337,67 @@
   .launch-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .launch-foot { margin: 10px 0 0 !important; font-size: 11px !important; color: color-mix(in srgb, var(--foreground) 55%, var(--background)); text-align: center; }
 
+  /* Ink-Trail Game World Map & Side-Quests (#27) */
+  #world-map-wrap { margin: 8px 0 12px; }
+  .ink-map-svg {
+    width: 100%; height: auto; display: block; border-radius: 12px;
+    background: color-mix(in srgb, var(--foreground) 3%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+    user-select: none;
+  }
+  .map-rules line { stroke: color-mix(in srgb, var(--foreground) 6%, transparent); stroke-width: 1; }
+  .trail-seg { fill: none; stroke-linecap: round; transition: stroke 0.25s; }
+  .trail-seg.done { stroke: var(--green); stroke-width: 4.5; opacity: 0.92; }
+  .trail-seg.active {
+    stroke: var(--accent); stroke-width: 4; stroke-dasharray: 10 8;
+    animation: inkFlow 1.6s linear infinite;
+  }
+  .trail-seg.locked { stroke: color-mix(in srgb, var(--foreground) 18%, transparent); stroke-width: 2.5; stroke-dasharray: 3 7; }
+  @keyframes inkFlow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+
+  .trail-branch { fill: none; stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; opacity: 0.72; }
+  .trail-branch.locked { opacity: 0.18; }
+
+  .map-world { cursor: pointer; outline: none; }
+  .map-world.locked { cursor: not-allowed; opacity: 0.45; }
+  .map-world .node-ring {
+    fill: color-mix(in srgb, var(--background) 88%, var(--accent) 12%);
+    stroke: color-mix(in srgb, var(--foreground) 26%, transparent);
+    stroke-width: 2.5; transition: transform 0.15s, stroke 0.15s, fill 0.15s;
+  }
+  .map-world.unlocked .node-ring { stroke: var(--accent); }
+  .map-world.done .node-ring { stroke: var(--green); fill: color-mix(in srgb, var(--green) 22%, var(--background)); }
+  .map-world.selected .node-ring { stroke: var(--yellow); stroke-width: 3.5; fill: color-mix(in srgb, var(--accent) 26%, var(--background)); }
+  .map-world .node-pulse {
+    fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0.42;
+    animation: nodePulse 2s ease-in-out infinite;
+  }
+  @keyframes nodePulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.65; } }
+  .map-world .node-num { fill: var(--foreground); font-size: 14px; font-weight: 900; pointer-events: none; }
+  .map-world.done .node-num { fill: var(--green); }
+  .map-world .node-lbl { fill: var(--foreground); font-size: 11px; font-weight: 800; pointer-events: none; }
+  .map-world .node-sub { fill: color-mix(in srgb, var(--foreground) 58%, var(--background)); font-size: 9.5px; font-weight: 700; pointer-events: none; }
+
+  .map-sq { cursor: pointer; outline: none; }
+  .map-sq.locked { cursor: not-allowed; opacity: 0.36; }
+  .map-sq rect {
+    fill: color-mix(in srgb, var(--node-col) 16%, var(--background));
+    stroke: var(--node-col); stroke-width: 2;
+  }
+  .map-sq.selected rect { stroke-width: 3.2; fill: color-mix(in srgb, var(--node-col) 30%, var(--background)); }
+  .map-sq .sq-icon { fill: var(--foreground); font-size: 11px; font-weight: 900; pointer-events: none; }
+  .map-sq .sq-lbl { fill: color-mix(in srgb, var(--foreground) 80%, var(--background)); font-size: 10px; font-weight: 800; pointer-events: none; }
+
+  .map-inspector {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 8px; padding: 8px 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--foreground) 5%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  }
+  .mi-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mi-title { font-size: 13px; color: var(--foreground); }
+  .mi-sub { font-size: 11px; color: color-mix(in srgb, var(--foreground) 65%, var(--background)); }
+
   .title-actions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
   .primary-btn {
     cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; padding: 10px 24px; border-radius: 10px;
@@ -444,7 +505,7 @@
     </div>
   </div>
 
-  <div id="course-path" class="course-path" aria-label="Learning Path"></div>
+  <div id="world-map-wrap" aria-label="Ink-Trail World Map"></div>
 
   <div class="launch-section-head">
     <span>30-Sign Muscle Memory</span>
@@ -452,14 +513,8 @@
   </div>
   <div id="mastery-strip" class="mastery-strip"></div>
 
-  <div class="launch-section-head">
-    <span>Select Desk Mode</span>
-    <span>Keys 1–6</span>
-  </div>
-  <div id="stage-grid" class="stage-grid"></div>
-
   <div class="launch-actions">
-    <button id="btn-start" class="primary-btn" type="button">Start Lesson 1 (Space)</button>
+    <button id="btn-start" class="primary-btn" type="button">Play World 1 (Space)</button>
     <div class="launch-controls">
       <button id="btn-pace" class="tool-btn" type="button">Pace: Studio (Untimed)</button>
       <button id="btn-intuition" class="tool-btn" type="button">Intuition: Off (Trace)</button>
@@ -545,6 +600,13 @@ import {
   computeReadyWritePhrases,
   computePlayerGradientTier,
 } from './engine.js';
+import {
+  WORLD_NODES,
+  SIDE_QUESTS,
+  getMapNodeById,
+  renderInkTrailMap,
+  buildSideQuestQueue,
+} from './map-ui.js';
 
 // =============================================================================
 // SETTINGS
@@ -761,6 +823,7 @@ const getOutline = id => (id === '/' ? FULL_STOP_OUTLINE : OUTLINES[id]);
 // intuitionMode: 'off' (trace first, default) | 'words' (blind-first on newly unlocked continuous words) | 'all' (blind-first on EVERY new sign/word)
 let progress = {
   selectedStage: 0,
+  selectedNodeId: 'w1',
   unlockedCount: 2,
   completedStages: [],
   skills: {},
@@ -826,6 +889,7 @@ function loadProgress() {
   const st = saved.get('state', null);
   if (st && typeof st === 'object') {
     progress.selectedStage = Math.max(0, Math.min(STAGES.length - 1, Number(st.selectedStage) || 0));
+    if (typeof st.selectedNodeId === 'string') progress.selectedNodeId = st.selectedNodeId;
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
@@ -859,6 +923,7 @@ function saveProgress() {
 function clearProgress() {
   progress = {
     selectedStage: 0,
+    selectedNodeId: 'w1',
     unlockedCount: 2,
     completedStages: [],
     skills: {},
@@ -918,6 +983,7 @@ let paperCanvas, paperCtx, paperTexture;
 let upcomingQueue = [], totalEditionCards = 24, turnCounter = 0, lastSpawnedId = null, writesSinceRead = 0, writesSincePhrase = 0;
 let ghostOpacityTarget = 0.64, startOpacityTarget = 0.95, showDemoOrb = true;
 let readModeOnly = false, tipOpen = false, directorPinned = false, directorHoldingCard = false;
+let activeSideQuest = null;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
 let wireBlocks = [];       // active 3D Quote Blocks moving on the conveyor!
 let activeBlock = null;    // frontmost block targeted by the player
@@ -1517,24 +1583,25 @@ function updatePaceButtons() {
   }
 }
 
+function selectMapNode(node) {
+  progress.selectedNodeId = node.id;
+  progress.selectedStage = node.stageIdx;
+  activeSideQuest = SIDE_QUESTS.some(sq => sq.id === node.id) ? node.kind : null;
+  saveProgress();
+  renderStageGrid();
+  sound(540 + (node.num || 3) * 40, 0.06, 'triangle', 640 + (node.num || 3) * 40, 0.08);
+}
+
 function renderStageGrid() {
-  const grid = $('stage-grid');
-  grid.innerHTML = '';
-  STAGES.forEach((st, idx) => {
-    const done = progress.completedStages.includes(idx);
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'stage-btn' + (progress.selectedStage === idx ? ' active' : '');
-    btn.innerHTML = `
-      <span class="st-head"><span>${idx + 1}. ${st.code}</span><span class="st-star">${done ? '★' : ''}</span></span>
-      <span class="st-name">${st.name}</span>
-      <span class="st-sub">${st.sub}</span>
-    `;
-    btn.addEventListener('click', () => {
-      progress.selectedStage = idx; saveProgress(); renderStageGrid();
-      sound(520 + idx * 45, 0.06, 'triangle', 600 + idx * 45, 0.08);
-    });
-    grid.appendChild(btn);
+  const selNode = getMapNodeById(progress.selectedNodeId);
+  progress.selectedStage = selNode.stageIdx;
+  activeSideQuest = SIDE_QUESTS.some(sq => sq.id === selNode.id) ? selNode.kind : null;
+
+  renderInkTrailMap($('world-map-wrap'), {
+    progress,
+    getSkill,
+    selectedNodeId: selNode.id,
+    onSelectNode: selectMapNode,
   });
 
   const signs = getUnlockedSigns(0);
@@ -1554,29 +1621,10 @@ function renderStageGrid() {
   $('mastery-summary').textContent = trainedAny
     ? `${words.length} unlocked · ${masteredSigns} blind (20/20★)`
     : 'Starts with T & D · 20-rep smooth guide fade';
-  $('btn-start').textContent = trainedAny
-    ? (progress.selectedStage === 0 ? 'Continue Course (Space)' : `Start ${STAGES[progress.selectedStage].code} (Space)`)
-    : 'Start Lesson 1 (Space)';
-
-  // Render 6-step Visual Learning Path (#10)
-  const pathEl = $('course-path');
-  if (pathEl) {
-    const pathSteps = [
-      { n: '01', name: 'Letters & Pairs', done: signs.filter(s => getSkill(s).reps >= WORD_READY_REPS).length >= 3 },
-      { n: '02', name: '1-Stroke Joins', done: isContinuousJoiningEstablished() },
-      { n: '03', name: 'Disjoined Rules', done: CURRICULUM.words.some(w => w.disjoined && getSkill(w.id).reps >= DISJOIN_STEP_REPS) },
-      { n: '04', name: '2-Word Phrases', done: ws.pairs >= 2 },
-      { n: '05', name: 'Clauses', done: ws.clauses >= 2 },
-      { n: '06', name: 'Sentences (/)', done: ws.sentences >= 1 },
-    ];
-    let currentMarked = false;
-    pathEl.innerHTML = pathSteps.map(step => {
-      let cls = 'path-step';
-      if (step.done) cls += ' done';
-      else if (!currentMarked) { cls += ' current'; currentMarked = true; }
-      return `<div class="${cls}"><span class="ps-num">${step.done ? '✓ ' : ''}${step.n}</span><span class="ps-name">${step.name}</span></div>`;
-    }).join('');
-  }
+  const isSide = SIDE_QUESTS.some(sq => sq.id === selNode.id);
+  $('btn-start').textContent = isSide
+    ? `Play ${selNode.shortName} (Space)`
+    : `Play World ${selNode.num}: ${selNode.shortName} (Space)`;
 
   const intLabels = { off: 'Intuition: Off (Trace)', words: 'Intuition: Words 2.5×', all: 'Intuition: ALL Blind 2.5×' };
   $('btn-intuition').textContent = intLabels[progress.intuitionMode] || intLabels.off;
@@ -3887,6 +3935,18 @@ function reset() {
   isEndlessMode = st.endless;
   readModeOnly = !!st.readOnly;
   upcomingQueue = [];
+  if (activeSideQuest === 'contrast_dojo' || activeSideQuest === 'homograph_hunter') {
+    const sqItems = buildSideQuestQueue(activeSideQuest, getUnlockedSigns(), getSkill);
+    for (const item of sqItems) {
+      upcomingQueue.push({
+        ...makeCardForId(item.id),
+        contrastPair: item.contrastPair || null,
+        phraseTag: item.phraseTag || (item.contrastPair ? 'CONTRAST' : 'SIDE-QUEST'),
+        guided: true,
+      });
+    }
+    if (upcomingQueue.length > 0) totalEditionCards = upcomingQueue.length;
+  }
   turnCounter = 0;
   lastSpawnedId = null;
   writesSinceRead = 0;

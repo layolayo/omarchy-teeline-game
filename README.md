@@ -11,7 +11,8 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 ```
 
 ## Features & Files
-- **`index.html`** — 3D Fleet Street desk, Launch Screen Course Map, untimed **Studio** vs timed **Press Wire** modes, and Lesson Director.
+- **`index.html`** — 3D Fleet Street desk, conveyor, audio, untimed **Studio** vs timed **Press Wire** modes, and Lesson Director.
+- **`map-ui.js`** — Interactive **Ink-Trail Game World Map** with 5 connected progression Worlds and 4 branching Side-Quests (*Contrast Dojo*, *Sub-Editor Read-Back*, *Homograph Hunter*, and *100 WPM Press Wire*).
 - **`engine.js`** — Zero-DOM / zero-Three.js stroke recogniser (`gradeAttempt`) and progression/spaced-repetition rules (`computeTargetReps`, `computeActiveWordPool`, `computeReadyPassages`, `computeReadyWritePhrases`).
 - **`curriculum.js`** & **`curriculum/lexicon.js`** — Standalone zero-dependency ES modules with lazy stroke synthesis containing **4,071 frequency-ranked outlines** (30 base signs + 4,041 UK English words), 7 minimal pairs, 33 Read-Back passages, and 19 multi-word write phrases.
 - **`dictionary.html`** — Clean search-first shorthand dictionary with instant lookup, live "Type Any Word" rule-generated outline previews, animated stroke playback, homograph links, and per-outline provenance badges.
