@@ -4181,11 +4181,19 @@ function finishShiftWin() {
         passed: prev.passed || passedBoss,
         bestAcc: Math.max(prev.bestAcc || 0, avgAcc),
       };
+      if (passedBoss && wpm >= 20 && avgAcc >= 80) {
+        const bonusRes = recordSubLevelSpeedClear(progress, selNode.id, 0, spec.stageNum, { achievedWpm: wpm, avgAcc });
+        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(SPEED_TIERS[bonusRes.highestCredited] || SPEED_TIERS[1]).label} earned!`;
+      }
     } else if (passedBoss) {
       if (!progress.miniBosses || typeof progress.miniBosses !== 'object') progress.miniBosses = {};
       const arr = Array.isArray(progress.miniBosses[selNode.id]) ? progress.miniBosses[selNode.id] : [];
       if (!arr.includes(spec.stageNum)) arr.push(spec.stageNum);
       progress.miniBosses[selNode.id] = arr;
+      if (wpm >= 20 && avgAcc >= 80) {
+        const bonusRes = recordSubLevelSpeedClear(progress, selNode.id, 0, spec.stageNum, { achievedWpm: wpm, avgAcc });
+        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(SPEED_TIERS[bonusRes.highestCredited] || SPEED_TIERS[1]).label} earned!`;
+      }
     }
     activeBossSpec = null;
     saveProgress();
@@ -4208,7 +4216,7 @@ function finishShiftWin() {
     endRound(passedBoss, {
       title: passedBoss ? `${spec.icon} ${spec.name.toUpperCase()} DEFEATED!` : `${spec.icon} ${spec.name.toUpperCase()} HELD THE DESK (${avgAcc}%)`,
       detail: passedBoss
-        ? `“${spec.defeatQuip}” · ${doorUnlockMsg} (${capturedCount} hits · ${avgAcc}% · ${wpm} WPM)`
+        ? `“${spec.defeatQuip}” · ${doorUnlockMsg}${!speedTierObj ? starMsg : ''} (${capturedCount} hits · ${avgAcc}% · ${wpm} WPM)`
         : `Need ${minAccNeeded}%+ accuracy to defeat ${spec.name}${reviewNote}`,
     });
     return;
