@@ -7018,7 +7018,7 @@ function update(dt) {
 
   // Let a newly promoted card glide completely out of the right dispenser chute before freezing for Director tips (#35)
   const activeClearingChute = !!(tipOpen && !directorPinned && activeBlock && activeBlock.x > RAIL_START_X - 1.55);
-  const directorFrozen = tipOpen && !directorPinned && !activeClearingChute;
+  const directorFrozen = (tipOpen && !directorPinned && !activeClearingChute) || !!bluePencilState;
   if (!directorFrozen) {
     elapsedShift += dt;
     for (let i = 0; i < wireBlocks.length; i++) {
@@ -7110,9 +7110,11 @@ function update(dt) {
     const targetRot = THREE.MathUtils.degToRad(135 - (clampedWpm / 100) * 270);
     clockHandMesh.rotation.y += (targetRot - clockHandMesh.rotation.y) * Math.min(1, dt * 6);
   }
-  $('wire-speed-text').textContent = directorFrozen
-    ? 'DIRECTOR · PAUSED'
-    : studioHold
+  $('wire-speed-text').textContent = bluePencilState
+    ? 'BLUE PENCIL · PAUSED'
+    : directorFrozen
+      ? 'DIRECTOR · PAUSED'
+      : studioHold
       ? 'DRAFT · UNTIMED'
       : activeTierObj.stars > 0
         ? `${activeTierObj.rank.toUpperCase()} · ${(wireSpeed / 0.64).toFixed(1)}×`
@@ -7177,8 +7179,8 @@ function draw(dt) {
   if (playing && tipOpen) drawDirectorDemo(dt);
   if (state === 'paused') return;
 
-  // Scroll conveyor belt chevrons smoothly left
-  if (conveyorBeltTex) {
+  // Scroll conveyor belt chevrons smoothly left (halts when Blue Pencil is open!)
+  if (conveyorBeltTex && !bluePencilState) {
     conveyorBeltTex.offset.x += dt * (playing ? wireSpeed * 0.55 : 0.22);
   }
 
