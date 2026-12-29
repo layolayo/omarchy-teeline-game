@@ -582,84 +582,176 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
   const clearedAtSpeed = speedId > 0 ? getClearedSubLevelsForSpeed(worldId, speedId, progress) : [];
   const nextSub = speedId > 0 ? getNextSubLevelForSpeed(worldId, speedId, progress) : null;
 
-  const cards = steps.map((s, idx) => {
+  // Architectural 2x2 Office Floor Plan: Left Entry Door -> Main Corridor -> 4 Offices -> Right Exit Door & Lift Shaft (viewBox 0 0 740 264)
+  const roomRects = [
+    { x: 96,  y: 20,  w: 244, h: 96, doorX: 204, doorY: 116, swingDir: 1,  desk: 'signs' },
+    { x: 348, y: 20,  w: 244, h: 96, doorX: 456, doorY: 116, swingDir: 1,  desk: 'constructs' },
+    { x: 96,  y: 148, w: 244, h: 96, doorX: 204, doorY: 148, swingDir: -1, desk: 'read' },
+    { x: 348, y: 148, w: 244, h: 96, doorX: 456, doorY: 148, swingDir: -1, desk: 'corner' },
+  ];
+
+  const roomMeta = steps.map((s, idx) => {
     const isLocked = s.status === 'locked';
     const isDone = s.status === 'done';
-    const pct = isLocked ? 0 : Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
-    const badge = isDone ? '✓' : s.status === 'active' ? `${s.num}` : '🔒';
     const subStars = getSubLevelEarnedStars(worldId, s.num, progress);
     const nextRoomSpeed = getNextRoomSpeedTier(worldId, s.num, isDone, progress);
-    const nextRoomTier = SPEED_TIERS[nextRoomSpeed] || SPEED_TIERS[0];
-    const starBadge = subStars > 0 ? `<span class="submap-stars">${'★'.repeat(subStars)}</span>` : '';
-    const isSpeedTarget = speedId > 0 && nextSub === s.num && !clearedAtSpeed.includes(s.num);
-    const bossTag = isDone
-      ? `<span class="fp-boss-status done">${subStars >= 5 ? '★★★★★' : nextRoomTier.short}</span>`
-      : s.bossReady
-        ? `<span class="fp-boss-status ready">★ SIGN-OFF</span>`
-        : isLocked
-          ? `<span class="fp-boss-status locked">🔒</span>`
-          : `<span class="fp-boss-status">${s.boss.hp} HP</span>`;
-    const bossShort = s.num === 4 ? s.boss.name.split(' ').slice(-1)[0] : s.boss.name.replace(/^The\s+/i, '');
-    const doorState = isDone ? 'open' : (s.bossReady ? 'ready' : 'closed');
-    const doorIcon = doorState === 'open' ? '→' : doorState === 'ready' ? '★' : '🔒';
-    const door = idx < steps.length - 1
-      ? `<div class="fp-door ${doorState}" title="${doorState === 'open' ? 'Door open' : doorState === 'ready' ? `Defeat ${s.boss.name} to open door` : 'Locked door'}"><span>${doorIcon}</span></div>`
-      : '';
+    const roomTiers = getSpeedTiersForRoom(s.num);
+    const nextRoomTier = roomTiers[nextRoomSpeed] || roomTiers[0];
     const replayHint = isDone
-      ? (subStars >= 5 ? '5-Star NCTJ Gold! Click to replay at ★★★★★ 100 WPM.' : `Click to challenge ${s.boss.name} at ${nextRoomTier.label} (${nextRoomTier.minAcc}%+ accuracy · auto-skips if you beat higher WPM!)`)
+      ? (subStars >= 5 ? `5-Star Gold! Click to replay at ${roomTiers[5].label}.` : `Click to prove yourself to ${s.boss.name} at ${nextRoomTier.label} (${nextRoomTier.minAcc}%+ accuracy)`)
       : s.passReq;
+    return { s, idx, r: roomRects[idx], isLocked, isDone, subStars, nextRoomSpeed, nextRoomTier, replayHint };
+  });
+
+  const roomSvgs = roomMeta.map(({ s, r, isLocked, isDone, subStars, nextRoomSpeed, nextRoomTier }) => {
+    const pct = isLocked ? 0 : Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
+    const fill = isLocked
+      ? 'url(#fp-hatch)'
+      : isDone
+        ? 'rgba(16, 185, 129, 0.14)'
+        : s.bossReady
+          ? 'rgba(251, 191, 36, 0.16)'
+          : 'rgba(56, 189, 248, 0.12)';
+    const stroke = isLocked
+      ? 'rgba(148, 163, 184, 0.35)'
+      : isDone
+        ? '#34d399'
+        : s.bossReady
+          ? '#fbbf24'
+          : (s.num === 4 ? '#facc15' : '#38bdf8');
+    const bossShort = s.num === 4 ? s.boss.name.split(' ').slice(-1)[0] : s.boss.name.replace(/^The\s+/i, '');
+    const statusText = isLocked
+      ? 'LOCKED'
+      : isDone
+        ? (subStars > 0 ? '★'.repeat(subStars) : '✓ SIGNED OFF')
+        : s.bossReady
+          ? '★ SIGN-OFF'
+          : `${s.done}/${s.target}`;
+    const statusCol = isLocked ? '#64748b' : isDone ? '#34d399' : s.bossReady ? '#fbbf24' : '#7dd3fc';
+    const modTag = s.num === 3 ? 'READING' : s.num === 4 ? 'CORNER OFFICE' : 'WRITING';
+
+    // Architectural desk silhouette inside each room
+    const deskSvg = r.desk === 'corner'
+      ? `<rect x="${r.x + r.w - 64}" y="${r.y + 44}" width="46" height="20" rx="3" fill="rgba(251,191,36,0.12)" stroke="rgba(251,191,36,0.4)" stroke-width="1"/><circle cx="${r.x + r.w - 41}" cy="${r.y + 73}" r="6" fill="none" stroke="rgba(251,191,36,0.35)" stroke-width="1"/>`
+      : r.desk === 'read'
+        ? `<rect x="${r.x + r.w - 58}" y="${r.y + 44}" width="40" height="24" rx="2" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.4)" stroke-width="1"/><line x1="${r.x + r.w - 52}" y1="${r.y + 52}" x2="${r.x + r.w - 24}" y2="${r.y + 52}" stroke="rgba(52,211,153,0.45)" stroke-width="1"/><line x1="${r.x + r.w - 52}" y1="${r.y + 60}" x2="${r.x + r.w - 28}" y2="${r.y + 60}" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>`
+        : `<rect x="${r.x + r.w - 60}" y="${r.y + 46}" width="42" height="16" rx="2" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.32)" stroke-width="1"/><circle cx="${r.x + r.w - 39}" cy="${r.y + 71}" r="5.5" fill="none" stroke="rgba(148,163,184,0.30)" stroke-width="1"/>`;
+
+    // Architectural quarter-circle door swing opening onto the central corridor
+    const doorOpen = !isLocked;
+    const dArc = r.swingDir === 1
+      ? `<line x1="${r.doorX}" y1="${r.doorY}" x2="${r.doorX + 24}" y2="${r.doorY}" stroke="#0b1220" stroke-width="4"/><path d="M${r.doorX} ${r.doorY} L${r.doorX} ${r.doorY - 20} A20 20 0 0 1 ${r.doorX + 20} ${r.doorY}" fill="none" stroke="${doorOpen ? stroke : 'rgba(148,163,184,0.35)'}" stroke-width="1.4" stroke-dasharray="${doorOpen ? '' : '3 2'}"/>`
+      : `<line x1="${r.doorX}" y1="${r.doorY}" x2="${r.doorX + 24}" y2="${r.doorY}" stroke="#0b1220" stroke-width="4"/><path d="M${r.doorX} ${r.doorY} L${r.doorX} ${r.doorY + 20} A20 20 0 0 0 ${r.doorX + 20} ${r.doorY}" fill="none" stroke="${doorOpen ? stroke : 'rgba(148,163,184,0.35)'}" stroke-width="1.4" stroke-dasharray="${doorOpen ? '' : '3 2'}"/>`;
+
+    const barW = 136;
     return `
-      <div class="submap-step fp-room ${s.status}${s.num === 4 ? ' corner-office' : ''}${s.bossReady ? ' boss-waiting' : ''}${isSpeedTarget ? ' speed-next' : ''}${!isLocked ? ' clickable' : ''}" data-room="${s.num}" data-room-speed="${nextRoomSpeed}" tabindex="${isLocked ? '-1' : '0'}">
-        <div class="submap-head">
-          <span class="submap-dot">${badge}</span>
-          <span class="submap-title">${s.title}</span>
-          ${starBadge}
-          <span class="submap-count">${isLocked ? 'CLOSED' : `${s.done}/${s.target}`}</span>
-        </div>
-        <div class="submap-bar"><i style="width:${pct}%"></i></div>
-        <div class="fp-boss-row">
-          ${renderBossEmblemSvg(wp.worldNum, s.num, { size: 20 })}
-          <span class="fp-boss-name">${bossShort}</span>
-          ${bossTag}
-        </div>
-        <div class="submap-tip" role="tooltip">
-          <div class="submap-tip-head">
-            ${renderBossEmblemSvg(wp.worldNum, s.num, { size: 28 })}
-            <div class="submap-tip-title">${s.roomLabel} · ${s.fullTitle}</div>
-          </div>
-          <div class="submap-tip-row"><strong>Learns:</strong> ${s.learns}</div>
-          <div class="submap-tip-row"><strong>${isDone ? 'Star Challenge:' : 'To open next door:'}</strong> ${replayHint}</div>
-        </div>
-      </div>${door}`;
+      <g class="fp-svg-room fp-room ${s.status}${!isLocked ? ' clickable' : ''}" data-room="${s.num}" data-room-speed="${nextRoomSpeed}" tabindex="${isLocked ? '-1' : '0'}" style="cursor:${isLocked ? 'default' : 'pointer'}">
+        <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${isLocked ? 1.4 : 2.2}" stroke-dasharray="${isLocked ? '5 3' : ''}"/>
+        ${deskSvg}
+        ${dArc}
+        <text x="${r.x + 11}" y="${r.y + 19}" fill="#94a3b8" font-size="8" font-weight="800" letter-spacing="1">ROOM ${s.num} · ${modTag}</text>
+        <text x="${r.x + 11}" y="${r.y + 37}" fill="${isLocked ? '#64748b' : '#f8fafc'}" font-size="13.5" font-weight="900">${s.title.toUpperCase()}</text>
+        <text x="${r.x + r.w - 10}" y="${r.y + 19}" text-anchor="end" fill="${statusCol}" font-size="9" font-weight="900">${statusText}</text>
+        <rect x="${r.x + 11}" y="${r.y + 47}" width="${barW}" height="5" rx="2.5" fill="rgba(148,163,184,0.2)"/>
+        <rect x="${r.x + 11}" y="${r.y + 47}" width="${Math.round((barW * pct) / 100)}" height="5" rx="2.5" fill="${isDone ? '#34d399' : '#38bdf8'}"/>
+        <g transform="translate(${r.x + 10}, ${r.y + 59})">${renderBossEmblemSvg(wp.worldNum, s.num, { size: 26 })}</g>
+        <text x="${r.x + 41}" y="${r.y + 76}" fill="${isLocked ? '#64748b' : '#cbd5e1'}" font-size="9.5" font-weight="800">${bossShort}${isDone && subStars < 5 ? ` · ${nextRoomTier.short}` : ''}</text>
+      </g>`;
   }).join('');
 
-  const gateMsg = wp.readiness?.needsReview
-    ? `⚠ Review needed before advancing: re-groove <strong>${wp.readiness.reviewItems.join(', ')}</strong> until solid!`
+  // Left Entrance Door (Door you came in!)
+  const entryLabel = wp.worldNum === 1 ? 'STREET' : `FLR ${wp.worldNum - 1}`;
+  const entrySvg = `
+    <g class="fp-entry">
+      <rect x="20" y="92" width="66" height="80" rx="4" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="53" y="114" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="900">IN →</text>
+      <text x="53" y="132" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="900" letter-spacing="0.6">ENTRY</text>
+      <text x="53" y="145" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-weight="800">${entryLabel}</text>
+      <!-- Swinging entry door opening into the Main Corridor -->
+      <line x1="86" y1="120" x2="86" y2="144" stroke="#0b1220" stroke-width="4"/>
+      <path d="M86 120 L104 120 A18 18 0 0 1 86 138" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    </g>`;
+
+  // Right Exit Door -> Next Floor Lift Shaft (Opens once Corner Office is signed off!)
+  const liftOpen = wp.isComplete;
+  const liftCol = liftOpen ? '#34d399' : '#64748b';
+  const liftSvg = `
+    <g class="fp-lift">
+      <!-- End door from Main Corridor into the Lift Lobby -->
+      <line x1="608" y1="118" x2="608" y2="146" stroke="${liftOpen ? '#0b1220' : '#ef4444'}" stroke-width="${liftOpen ? 4 : 2.5}"/>
+      ${liftOpen
+        ? `<path d="M608 120 L628 120 A20 20 0 0 1 608 140" fill="none" stroke="#34d399" stroke-width="1.8"/>`
+        : `<line x1="603" y1="124" x2="613" y2="140" stroke="#ef4444" stroke-width="1.6"/>`}
+      <rect x="614" y="20" width="106" height="224" rx="4" fill="${liftOpen ? 'rgba(16,185,129,0.16)' : 'rgba(15,23,42,0.72)'}" stroke="${liftOpen ? '#34d399' : 'rgba(148,163,184,0.35)'}" stroke-width="${liftOpen ? 2.2 : 1.4}"/>
+      <line x1="614" y1="20" x2="720" y2="244" stroke="${liftOpen ? 'rgba(52,211,153,0.22)' : 'rgba(148,163,184,0.14)'}" stroke-width="1"/>
+      <line x1="720" y1="20" x2="614" y2="244" stroke="${liftOpen ? 'rgba(52,211,153,0.22)' : 'rgba(148,163,184,0.14)'}" stroke-width="1"/>
+      <rect x="630" y="92" width="74" height="80" rx="6" fill="#0f172a" stroke="${liftCol}" stroke-width="1.6"/>
+      <text x="667" y="118" text-anchor="middle" fill="${liftOpen ? '#34d399' : '#94a3b8'}" font-size="16">${liftOpen ? '🛗' : '🔒'}</text>
+      <text x="667" y="137" text-anchor="middle" fill="${liftOpen ? '#6ee7b7' : '#94a3b8'}" font-size="9" font-weight="900" letter-spacing="0.8">${liftOpen ? 'LIFT OPEN' : 'EXIT LOCKED'}</text>
+      <text x="667" y="151" text-anchor="middle" fill="${liftOpen ? '#fef08a' : '#64748b'}" font-size="8.5" font-weight="800">${wp.worldNum < 5 ? `TO FLOOR ${wp.worldNum + 1}` : 'TO FLOOR 6'}</text>
+    </g>`;
+
+  const defaultGateMsg = wp.readiness?.needsReview
+    ? `⚠ Practise needed before advancing: re-groove <strong>${wp.readiness.reviewItems.join(', ')}</strong> until solid!`
     : speedId > 0
-      ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
+      ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 rooms</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Room ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Floor Medal earned!'}`
       : wp.isComplete
-        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — Click any room to earn <strong>★ 20 → ★★★★★ 100 WPM</strong>!`
+        ? `✓ Floor ${wp.worldNum} Signed Off (${wp.bossBestAcc}%) — Lift door open! Click any office to earn <strong>★ → ★★★★★ Copy Grades</strong>.`
         : wp.nextBoss
           ? `★ <strong>${wp.nextBoss.isWorldBoss ? 'CORNER OFFICE SIGN-OFF' : `OFFICE ${wp.nextBoss.stageNum} SIGN-OFF`} READY:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} Quotes · ${wp.nextBoss.lives} ♥)`
-          : `Complete each office room &amp; defeat its Mini-Boss to unlock the next door (click cleared rooms to earn ★ WPM stars)`;
+          : `Click an unlocked office room on the floor plan to begin — earn each sign-off to unlock the next door through to the lift.`;
 
   containerEl.innerHTML = `
-    <div class="floorplan-shell">
-      <div class="submap-label">FLOOR ${wp.worldNum} OFFICE FLOOR PLAN · ${wp.pct}%</div>
-      <div class="submap-track fp-corridor">${cards}</div>
-      <div class="submap-gate ${wp.readiness?.needsReview ? 'warn' : wp.isComplete ? 'done' : ''}">${gateMsg}</div>
+    <div class="floorplan-shell" style="padding:10px 12px">
+      <div class="submap-label">FLOOR ${wp.worldNum} ARCHITECTURAL FLOOR PLAN · ${wp.pct}% COMPLETE</div>
+      <svg viewBox="0 0 740 264" width="100%" style="display:block;max-height:248px" role="img" aria-label="Floor ${wp.worldNum} Office Floor Plan">
+        <defs>
+          <pattern id="fp-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <rect width="10" height="10" fill="rgba(15,23,42,0.86)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(148,163,184,0.16)" stroke-width="3"/>
+          </pattern>
+        </defs>
+        <!-- Outer structural walls -->
+        <rect x="12" y="10" width="716" height="244" rx="5" fill="#0b1220" stroke="#64748b" stroke-width="2.5"/>
+        <rect x="16" y="14" width="708" height="236" rx="3" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+        <!-- Central Newsroom Corridor from Entry Door to Exit Lift Door -->
+        <rect x="88" y="116" width="520" height="32" fill="rgba(30,41,59,0.55)"/>
+        <line x1="106" y1="132" x2="600" y2="132" stroke="rgba(148,163,184,0.32)" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <text x="348" y="135" text-anchor="middle" fill="rgba(148,163,184,0.62)" font-size="8.5" font-weight="800" letter-spacing="2">MAIN CORRIDOR →</text>
+        ${entrySvg}
+        ${roomSvgs}
+        ${liftSvg}
+      </svg>
+      <div id="fp-inspector" class="submap-gate ${wp.readiness?.needsReview ? 'warn' : wp.isComplete ? 'done' : ''}">${defaultGateMsg}</div>
     </div>
   `;
 
-  if (onSelectRoom) {
-    containerEl.querySelectorAll('.fp-room.clickable').forEach(el => {
+  const insp = containerEl.querySelector('#fp-inspector');
+  containerEl.querySelectorAll('.fp-svg-room').forEach(el => {
+    const rNum = Number(el.getAttribute('data-room'));
+    const meta = roomMeta.find(m => m.s.num === rNum);
+    if (meta && insp) {
+      el.addEventListener('mouseenter', () => {
+        insp.innerHTML = `<strong>${meta.s.roomLabel} · ${meta.s.boss.name}:</strong> ${meta.s.learns} · <em>${meta.replayHint}</em>`;
+      });
+      el.addEventListener('mouseleave', () => {
+        insp.innerHTML = defaultGateMsg;
+      });
+    }
+    if (onSelectRoom && el.classList.contains('clickable')) {
       el.addEventListener('click', () => {
-        const rNum = Number(el.getAttribute('data-room'));
         const rSpeed = Number(el.getAttribute('data-room-speed')) || 0;
         onSelectRoom(rNum, rSpeed);
       });
-    });
-  }
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const rSpeed = Number(el.getAttribute('data-room-speed')) || 0;
+          onSelectRoom(rNum, rSpeed);
+        }
+      });
+    }
+  });
 }
 
 export function isNodeUnlocked(node, getSkill, progress) {
