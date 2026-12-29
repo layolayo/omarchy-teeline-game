@@ -4949,16 +4949,10 @@ function draw(dt) {
     bellGroup.rotation.z = 0;
   }
 
-  // Target beam from frontmost Quote Block to pad + floating speech-balloon tracking (#22)
+  // Floating speech-balloon tracking over frontmost Quote Block (#22)
   const balloon = $('card-balloon');
+  targetBeamLine.visible = false;
   if (playing && activeBlock) {
-    const pos = targetBeamLine.geometry.getAttribute('position');
-    pos.setXYZ(0, activeBlock.mesh.position.x, activeBlock.mesh.position.y - 0.2, RAIL_Z);
-    pos.setXYZ(1, 0, PAD_TOP_Y + 0.05, PAD_CENTER_Z - PAD_D * 0.45);
-    pos.needsUpdate = true;
-    targetBeamLine.material.color.set(activeBlock.card.mode === 'read' ? PALETTE.green : activeBlock.card.intuition ? PALETTE.magenta : activeBlock.card.urgent ? PALETTE.red : activeBlock.card.mode === 'brief' ? PALETTE.yellow : PALETTE.cyan);
-    targetBeamLine.visible = true;
-
     if (balloon && balloon.dataset.active === '1') {
       _balloonProj.set(activeBlock.mesh.position.x, activeBlock.mesh.position.y + 0.88, RAIL_Z);
       _balloonProj.project(camera);
