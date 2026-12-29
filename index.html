@@ -44,6 +44,47 @@
     animation: bossVignette 2.2s ease-in-out infinite alternate;
   }
   @keyframes bossVignette { from { opacity: 0.72; } to { opacity: 1; } }
+
+  /* SENIOR EDITOR'S SIGN-OFF DESK (Completely distinct from the Conveyor Office!) */
+  body.signoff-write #desk-tray,
+  body.signoff-write #desk-note,
+  body.signoff-write #boss-hp-hud,
+  body.signoff-write #card-balloon { display: none !important; }
+  #signoff-desk {
+    display: none; position: fixed; left: 50%; top: 82px; transform: translateX(-50%);
+    width: min(640px, 92vw); z-index: 15; pointer-events: none;
+    align-items: center; gap: 16px; padding: 14px 20px; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(30, 18, 22, 0.94), rgba(15, 12, 18, 0.96));
+    border: 2px solid rgba(251, 191, 36, 0.65);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 243, 199, 0.22);
+    backdrop-filter: blur(8px);
+  }
+  body.signoff-write #signoff-desk.show { display: flex; }
+  #signoff-desk.hit { animation: bossHitShake 0.32s ease; border-color: #34d399; }
+  .sd-portrait {
+    flex-shrink: 0; width: 74px; height: 74px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.16), rgba(15, 23, 42, 0.85));
+    border: 1.5px solid rgba(251, 191, 36, 0.45);
+  }
+  .sd-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .sd-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sd-name { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: #fde68a; text-transform: uppercase; }
+  .sd-hearts { font-size: 14px; font-weight: 900; color: #f87171; letter-spacing: 2px; }
+  .sd-quip { font-size: 12px; font-style: italic; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sd-bar-row { display: flex; align-items: center; gap: 10px; }
+  .sd-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+  .sd-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); border-radius: 999px; transition: width 0.25s ease; }
+  .sd-left { font-size: 11px; font-weight: 900; color: #fca5a5; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sd-prompt-card {
+    flex-shrink: 0; min-width: 118px; padding: 10px 16px; border-radius: 10px; text-align: center;
+    background: linear-gradient(180deg, #faf4e6, #ebe0c6);
+    border: 2px solid #b59e72; color: #1b2a4a;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  }
+  .sd-prompt-card.deal { animation: stampSlam 0.28s cubic-bezier(0.22, 1.35, 0.36, 1) both; }
+  .sd-prompt-kicker { font-size: 9px; font-weight: 900; letter-spacing: 0.14em; color: #92400e; text-transform: uppercase; }
+  .sd-prompt-word { font-size: 26px; font-weight: 900; letter-spacing: 0.04em; color: #1b2a4a; line-height: 1.15; margin-top: 2px; }
   #floor-header {
     display: none; flex-direction: column; align-items: center; gap: 3px;
     padding: 6px 20px; border-radius: 12px; min-width: 280px;
@@ -1198,6 +1239,26 @@
 <div id="relay-strip" aria-live="polite"></div>
 <div id="stop-press-pill" aria-live="polite">★ STOP PRESS! GOLDEN BRIEF · 2× POINTS</div>
 <div id="unlock-banner" aria-live="polite"></div>
+
+<!-- SENIOR EDITOR'S SIGN-OFF DESK (replaces Conveyor during Writing Sign-Off exams!) -->
+<section id="signoff-desk" aria-label="Senior Editor Sign-Off Desk">
+  <div id="sd-portrait" class="sd-portrait"></div>
+  <div class="sd-info">
+    <div class="sd-head">
+      <span id="sd-name" class="sd-name">THE TYPESETTER</span>
+      <span id="sd-hearts" class="sd-hearts">♥♥♥</span>
+    </div>
+    <div id="sd-quip" class="sd-quip">“Show me clean strokes — no training wheels.”</div>
+    <div class="sd-bar-row">
+      <div class="sd-track"><div id="sd-fill" class="sd-fill"></div></div>
+      <span id="sd-left" class="sd-left">12 / 12 LEFT</span>
+    </div>
+  </div>
+  <div id="sd-prompt-card" class="sd-prompt-card">
+    <div class="sd-prompt-kicker">BLIND COPY</div>
+    <div id="sd-prompt-word" class="sd-prompt-word">T</div>
+  </div>
+</section>
 <div id="dictation-pill" aria-live="polite">
   <span class="dw-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   <span id="dw-label">☎ DICTATION WIRE · LISTEN &amp; WRITE ON THE PAD</span>
@@ -2987,8 +3048,28 @@ function updateEditionBar() {
         void bossHud.offsetWidth;
         bossHud.classList.add('hit');
       }
+      // Update Senior Editor's Sign-Off Desk (dedicated no-conveyor exam screen for Writing Sign-Offs!)
+      const sd = $('signoff-desk');
+      if (sd && deskMode === 'write') {
+        sd.classList.add('show');
+        $('sd-portrait').innerHTML = renderBossEmblemSvg(activeBossSpec.worldNum, activeBossSpec.stageNum, { lowHp, size: 62 });
+        $('sd-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge}`;
+        $('sd-hearts').textContent = hearts;
+        $('sd-quip').textContent = lowHp ? `“${activeBossSpec.lowHpQuip}”` : `“${activeBossSpec.introQuip}”`;
+        $('sd-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
+        $('sd-left').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
+        if (tookHit) {
+          sd.classList.remove('hit');
+          void sd.offsetWidth;
+          sd.classList.add('hit');
+        }
+      } else if (sd) {
+        sd.classList.remove('show', 'hit');
+      }
     } else {
       bossHud.classList.remove('show', 'hit');
+      const sd = $('signoff-desk');
+      if (sd) sd.classList.remove('show', 'hit');
     }
   }
 
@@ -4522,6 +4603,11 @@ function refreshWireBlockVisual(block) {
 
 function syncActiveBlockGuideFromReps() {
   if (!activeBlock || activeBlock.card.mode === 'read') return;
+  if (activeBlock.card.blindBoss || activeBossSpec) {
+    sound(220, 0.08, 'triangle', 180, 0.08);
+    setFeedback('No guide peeks during a Senior Desk Sign-Off!', 'warn', 2.0);
+    return;
+  }
   refreshWireBlockVisual(activeBlock);
   const card = activeBlock.card;
   const reps = getSkill(card.id).reps;
@@ -5375,8 +5461,19 @@ function setActiveBlock(block) {
       spPill.textContent = `★ STOP PRESS! GOLDEN BRIEF: "${card.briefPrompt || card.id}" · 2× POINTS`;
       spPill.classList.add('show');
     }
-    // The Dictation Wire (Ear-First en-GB Audio) (#56) — hide the conveyor so you write purely by ear!
-    if (card.dictationWire && dicPill) {
+    // The Dictation Wire OR Senior Editor Writing Sign-Off: hide the 3D conveyor so the exam feels completely distinct!
+    if (activeBossSpec && deskMode === 'write') {
+      if (conveyorGroup) conveyorGroup.visible = false;
+      for (const b of wireBlocks) if (b.mesh) b.mesh.visible = false;
+      const pCard = $('sd-prompt-card');
+      const pWord = $('sd-prompt-word');
+      if (pWord) pWord.textContent = card.briefPrompt || card.id;
+      if (pCard) {
+        pCard.classList.remove('deal');
+        void pCard.offsetWidth;
+        pCard.classList.add('deal');
+      }
+    } else if (card.dictationWire && dicPill) {
       activeDictationText = card.dictationText || card.briefPrompt || card.id;
       const lbl = $('dw-label');
       if (lbl) lbl.textContent = `☎ DICTATION WIRE · LISTEN & WRITE (${capturedCount + 1}/${Math.max(capturedCount + 1, wireBlocks.length + upcomingQueue.length + capturedCount)})`;
@@ -6166,6 +6263,11 @@ function triggerDemo() {
     return;
   }
   if (!activeBlock || activeBlock.card.mode === 'read') return;
+  if (activeBlock.card.blindBoss || activeBossSpec) {
+    sound(220, 0.08, 'triangle', 180, 0.08);
+    setFeedback('No guide peeks during a Senior Desk Sign-Off!', 'warn', 2.0);
+    return;
+  }
   if (activeBlock.card.intuition) {
     revealIntuitionCard();
     sound(580, 0.08, 'sine', 720, 0.08);
@@ -6765,15 +6867,16 @@ function finishActiveStroke() {
     shake = 0.16;
     noise(0.12, 0.10, 800);
     sound(240, 0.13, 'triangle', 175, 0.08);
-    // Coaching moment: illuminate the bright ghost guide & animated orb on the pad (don't force the Director panel back open on already-seen signs!)
-    if (!isEndlessMode && (card.missCount >= 2 || card.mode === 'brief')) {
+    // Coaching moment: illuminate the bright ghost guide & animated orb on the pad
+    // NEVER show blue guide lines during a Blind Senior Desk Sign-Off!
+    if (!isEndlessMode && !card.blindBoss && !activeBossSpec && (card.missCount >= 2 || card.mode === 'brief')) {
       card.coachingHold = true;
       showGhost = true;
       showDemoOrb = true;
       ghostOpacityTarget = _light ? 0.56 : 0.66;
       startOpacityTarget = 0.95;
       flashGhostTimer = 999;
-    } else {
+    } else if (!card.blindBoss && !activeBossSpec) {
       flashGhostTimer = 2.6;
     }
     demoPhase = 0;
@@ -7238,8 +7341,14 @@ function draw(dt) {
   const isReadDesk = playing && deskMode === 'read';
   $('prompt-card').classList.toggle('show', playing && !isReadDesk);
   const isBossPlaying = playing && !!activeBossSpec;
+  const isWritingSignOff = isBossPlaying && deskMode === 'write';
   document.body.classList.toggle('boss-mode', isBossPlaying);
+  document.body.classList.toggle('signoff-write', isWritingSignOff);
   document.body.classList.toggle('desk-read', isReadDesk);
+  if (isWritingSignOff && conveyorGroup) {
+    conveyorGroup.visible = false;
+    for (const b of wireBlocks) if (b.mesh) b.mesh.visible = false;
+  }
   if (lampLight && sun) {
     lampLight.color.set(isBossPlaying ? '#ff5555' : (isReadDesk ? '#ffcf77' : PALETTE.yellow));
     lampLight.intensity = isBossPlaying ? (_light ? 14 : 44) : (isReadDesk ? (_light ? 12 : 34) : (_light ? 8 : 30));
@@ -7252,6 +7361,7 @@ function draw(dt) {
     $('floor-header').classList.remove('show');
     $('world-hud-progress').classList.remove('show');
     $('boss-hp-hud').classList.remove('show', 'hit');
+    $('signoff-desk').classList.remove('show', 'hit');
     $('reading-desk').classList.remove('show');
     $('transcription-tray').classList.remove('show');
     $('blue-pencil-bar').classList.remove('show');

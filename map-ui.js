@@ -475,45 +475,91 @@ const FLOOR_COLOURS = {
 
 export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false, size = 34 } = {}) {
   const c = FLOOR_COLOURS[worldNum] || FLOOR_COLOURS[1];
-  let glyph = '';
+  const skin = worldNum === 2 ? '#f3c6a5' : worldNum === 4 ? '#f6d2b8' : '#efc39f';
+  const suit = worldNum === 5 ? '#1c1917' : worldNum === 4 ? '#1e3a8a' : worldNum === 3 ? '#3b1d4a' : '#334155';
+  const hair = worldNum === 1 ? '#5c4033' : worldNum === 2 ? '#292524' : worldNum === 3 ? '#64748b' : worldNum === 4 ? '#94a3b8' : '#e2e8f0';
+  const browTilt = lowHp ? 1.5 : 0;
+  const mouth = lowHp
+    ? `<path d="M15.2 23.2c1-1.3 4.6-1.3 5.6 0" fill="none" stroke="#7c2d12" stroke-width="1.4" stroke-linecap="round"/>`
+    : `<path d="M15.2 22.6c1.2 0.9 4.4 0.9 5.6 0" fill="none" stroke="#7c2d12" stroke-width="1.4" stroke-linecap="round"/>`;
+
+  // Shoulders, crisp shirt collar, tie & head
+  let portrait = `
+    <path d="M6 34c1-6 5.5-8 12-8s11 2 12 8z" fill="${suit}"/>
+    <polygon points="15,26 18,31 21,26" fill="#f8fafc"/>
+    <polygon points="17.2,27.5 18.8,27.5 19.2,34 16.8,34" fill="${c.rim}"/>
+    <ellipse cx="18" cy="18.5" rx="7.2" ry="8.2" fill="${skin}"/>
+    <circle cx="15.2" cy="18.2" r="1.15" fill="#0f172a"/>
+    <circle cx="20.8" cy="18.2" r="1.15" fill="#0f172a"/>
+    <line x1="13.5" y1="${15.8 - browTilt}" x2="16.8" y2="${16.2 + browTilt}" stroke="${hair}" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="22.5" y1="${15.8 - browTilt}" x2="19.2" y2="${16.2 + browTilt}" stroke="${hair}" stroke-width="1.3" stroke-linecap="round"/>
+    ${mouth}
+  `;
+
+  // Distinct Fleet Street character headgear & props per role & floor!
   if (stageNum === 1) {
-    // Stage 1: The Typesetter (lead block -> brass gear -> wax nib -> crown nib -> gold stamp)
-    glyph = worldNum === 1
-      ? `<rect x="11" y="10" width="14" height="16" rx="2" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M14 15h8M18 15v8" stroke="${c.accent}" stroke-width="2.2" stroke-linecap="round"/>`
-      : worldNum === 2
-        ? `<circle cx="18" cy="18" r="6" fill="none" stroke="${c.rim}" stroke-width="2.2"/><path d="M18 8v3M18 25v3M8 18h3M25 18h3M11 11l2 2M23 23l2 2M25 11l-2 2M13 23l-2 2" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>`
-        : worldNum === 3
-          ? `<path d="M18 8l7 10-7 10-7-10z" fill="none" stroke="${c.rim}" stroke-width="2"/><circle cx="18" cy="18" r="2.5" fill="${c.accent}"/>`
-          : worldNum === 4
-            ? `<path d="M10 23l3-11 5 5 5-5 3 11z" fill="none" stroke="${c.rim}" stroke-width="2" stroke-linejoin="round"/><line x1="10" y1="26" x2="26" y2="26" stroke="${c.accent}" stroke-width="2"/>`
-            : `<path d="M18 7l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="none" stroke="${c.rim}" stroke-width="2" stroke-linejoin="round"/>`;
+    // Stage 1: The Typesetter — green celluloid press eyeshade visor + round spectacles
+    portrait += `
+      <path d="M10.8 14.8c1-4.8 13.4-4.8 14.4 0" fill="${hair}"/>
+      <path d="M9.5 14.8c2.8-2.6 14.2-2.6 17 0l-1.2 2.2c-4-1.6-10.6-1.6-14.6 0z" fill="#10b981" fill-opacity="0.88" stroke="#065f46" stroke-width="0.9"/>
+      <circle cx="15.2" cy="18.2" r="2.3" fill="none" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="20.8" cy="18.2" r="2.3" fill="none" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="17.5" y1="18.2" x2="18.5" y2="18.2" stroke="#94a3b8" stroke-width="1"/>
+    `;
   } else if (stageNum === 2) {
-    // Stage 2: The Sub-Editor (red pencil -> shears -> crime stamp -> dispatch box -> twin gold shears)
-    glyph = worldNum === 1
-      ? `<path d="M11 25l3-1 12-12-2-2-12 12-1 3z" fill="none" stroke="${c.rim}" stroke-width="2" stroke-linejoin="round"/><line x1="21" y1="11" x2="25" y2="15" stroke="${c.accent}" stroke-width="2"/>`
-      : worldNum === 2
-        ? `<circle cx="13" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2"/><circle cx="23" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M14.5 21.5L23 10M21.5 21.5L13 10" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>`
-        : worldNum === 3
-          ? `<rect x="10" y="20" width="16" height="5" rx="1.5" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M15 20v-4c0-3 6-3 6 0v4" fill="none" stroke="${c.accent}" stroke-width="2"/>`
-          : worldNum === 4
-            ? `<rect x="9" y="13" width="18" height="13" rx="2" fill="none" stroke="${c.rim}" stroke-width="2"/><path d="M14 13v-2a4 4 0 0 1 8 0v2" fill="none" stroke="${c.accent}" stroke-width="2"/>`
-            : `<circle cx="12" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2.2"/><circle cx="24" cy="24" r="3" fill="none" stroke="${c.rim}" stroke-width="2.2"/><path d="M14 21L25 8M22 21L11 8" stroke="${c.accent}" stroke-width="2.2" stroke-linecap="round"/>`;
+    // Stage 2: The Sub-Editor — red pencil tucked behind ear + half-moon spectacles
+    portrait += `
+      <path d="M10.8 15c0.8-5.2 13.6-5.2 14.4 0-3-1.4-11.4-1.4-14.4 0z" fill="${hair}"/>
+      <line x1="23.5" y1="15.5" x2="30.5" y2="10.5" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+      <line x1="29.5" y1="11.2" x2="31" y2="10.1" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M13 18.4h4.4c0 1.8-4.4 1.8-4.4 0zM18.6 18.4H23c0 1.8-4.4 1.8-4.4 0z" fill="rgba(56,189,248,0.22)" stroke="#e2e8f0" stroke-width="0.9"/>
+    `;
   } else if (stageNum === 3) {
-    // Stage 3: The Proofreader (galley loupe -> ticker lens -> scales -> monocle -> gold broadsheet loupe)
-    glyph = worldNum === 3
-      ? `<line x1="18" y1="9" x2="18" y2="26" stroke="${c.rim}" stroke-width="2"/><line x1="10" y1="13" x2="26" y2="13" stroke="${c.accent}" stroke-width="2"/><path d="M10 13l-3 6h6zM26 13l-3 6h6z" fill="none" stroke="${c.rim}" stroke-width="1.6"/>`
-      : `<circle cx="16" cy="16" r="6.5" fill="none" stroke="${c.rim}" stroke-width="2.2"/><line x1="21" y1="21" x2="27" y2="27" stroke="${c.accent}" stroke-width="2.6" stroke-linecap="round"/><path d="M13 15h6M13 18h4" stroke="${c.accent}" stroke-width="1.6" stroke-linecap="round"/>`;
+    // Stage 3: The Proofreader — brass jeweller's magnifying loupe over right eye
+    portrait += `
+      <path d="M10.8 14.8c1.2-5 13.2-5 14.4 0-4-1.6-10.4-1.6-14.4 0z" fill="${hair}"/>
+      <circle cx="21.2" cy="18.2" r="3.4" fill="rgba(56,189,248,0.28)" stroke="#fbbf24" stroke-width="1.6"/>
+      <line x1="24.2" y1="18.2" x2="26.2" y2="17.2" stroke="#fbbf24" stroke-width="1.2"/>
+    `;
   } else {
-    // Stage 4: Floor Bosses -> Penthouse Editor-in-Chief
-    glyph = worldNum === 1
-      ? `<path d="M9 17c2-5 16-5 18 0" fill="${c.accent}" fill-opacity="0.35" stroke="${c.accent}" stroke-width="2"/><path d="M11 23l14-4" stroke="${c.rim}" stroke-width="2.6" stroke-linecap="round"/>`
-      : worldNum === 2
-        ? `<circle cx="18" cy="19" r="8" fill="none" stroke="${c.rim}" stroke-width="2.2"/><path d="M15 9h6M18 11v2M18 19v-4M18 19l3.5 2" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>`
-        : worldNum === 3
-          ? `<rect x="12" y="10" width="12" height="6" rx="1.5" transform="rotate(-25 18 13)" fill="none" stroke="${c.rim}" stroke-width="2.2"/><line x1="17" y1="16" x2="25" y2="26" stroke="${c.accent}" stroke-width="2.4" stroke-linecap="round"/><line x1="9" y1="26" x2="20" y2="26" stroke="${c.rim}" stroke-width="2"/>`
-          : worldNum === 4
-            ? `<path d="M12 22h12l-1.5-8a4.5 4.5 0 0 0-9 0z" fill="none" stroke="${c.rim}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="25" r="1.8" fill="${c.accent}"/>`
-            : `<rect x="9" y="10" width="18" height="16" rx="2" fill="none" stroke="${c.rim}" stroke-width="2.2"/><line x1="12" y1="14" x2="24" y2="14" stroke="${c.accent}" stroke-width="2.4"/><line x1="12" y1="18" x2="20" y2="18" stroke="${c.rim}" stroke-width="1.6"/><line x1="12" y1="22" x2="24" y2="22" stroke="${c.rim}" stroke-width="1.6"/>`;
+    // Stage 4: Floor Editors -> Penthouse Editor-in-Chief
+    if (worldNum === 1) {
+      // Arthur "Red-Pen" Pendelton: Press trilby hat with white PRESS card + walrus moustache
+      portrait += `
+        <path d="M9 13.5h18l-2.2-5.5c-2.5-1.5-11.1-1.5-13.6 0z" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+        <rect x="20.5" y="9.2" width="4.4" height="3.2" rx="0.5" fill="#f8fafc" transform="rotate(10 22 10)"/>
+        <path d="M13.8 21.4c1.6-1.4 6.8-1.4 8.4 0-1.6 1.2-6.8 1.2-8.4 0z" fill="${hair}"/>
+      `;
+    } else if (worldNum === 2) {
+      // Evelyn Vance: 1950s newsroom bob + cat-eye spectacles + gold earrings
+      portrait += `
+        <path d="M9.8 19.5c0-7.5 3-11 8.2-11s8.2 3.5 8.2 11c-1.2-2-2.2-4.8-2.4-6.2-3.6 0.8-8 0.8-11.6 0-0.2 1.4-1.2 4.2-2.4 6.2z" fill="${hair}"/>
+        <path d="M12.6 17.5l4.6 0.5-0.6 1.8h-3.4zM23.4 17.5l-4.6 0.5 0.6 1.8h3.4z" fill="none" stroke="${c.rim}" stroke-width="1.1"/>
+        <circle cx="10.4" cy="21" r="1.2" fill="#fbbf24"/><circle cx="25.6" cy="21" r="1.2" fill="#fbbf24"/>
+      `;
+    } else if (worldNum === 4) {
+      // Sir Nigel Sterling: Bowler hat + brass monocle & chain
+      portrait += `
+        <path d="M9.5 13.8h17M11.5 13.8c0-6 13-6 13 0z" fill="#1e293b" stroke="#94a3b8" stroke-width="1"/>
+        <circle cx="20.8" cy="18.2" r="2.6" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="1.3"/>
+        <path d="M23.4 19c1.2 3 0.8 6-0.6 8" fill="none" stroke="#fbbf24" stroke-width="0.9" stroke-dasharray="1.4 1.2"/>
+      `;
+    } else if (worldNum === 5) {
+      // The Editor-in-Chief: Gold-banded fedora + distinguished silver beard
+      portrait += `
+        <path d="M8.5 13.5h19l-2.4-5.8c-2.6-1.4-11.6-1.4-14.2 0z" fill="#1c1917" stroke="#facc15" stroke-width="1.1"/>
+        <line x1="11.2" y1="12.2" x2="24.8" y2="12.2" stroke="#facc15" stroke-width="1.8"/>
+        <path d="M12.5 21.8c1 4.2 10 4.2 11 0-2 1.6-9 1.6-11 0z" fill="#e2e8f0"/>
+      `;
+    } else {
+      // Floor 3 H. Grimshaw: Stern square spectacles & parted greying hair
+      portrait += `
+        <path d="M10.8 14.8c1.2-5.2 13.2-5.2 14.4 0-4.2-1.4-10.2-1.4-14.4 0z" fill="${hair}"/>
+        <rect x="12.8" y="16.4" width="4.4" height="3.2" rx="0.6" fill="none" stroke="#e2e8f0" stroke-width="1.1"/>
+        <rect x="18.8" y="16.4" width="4.4" height="3.2" rx="0.6" fill="none" stroke="#e2e8f0" stroke-width="1.1"/>
+        <line x1="17.2" y1="18" x2="18.8" y2="18" stroke="#e2e8f0" stroke-width="1.1"/>
+      `;
+    }
   }
 
   const sweat = lowHp
@@ -521,8 +567,9 @@ export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false,
     : '';
 
   return `<svg class="boss-emblem-svg${lowHp ? ' sweating' : ''}" width="${size}" height="${size}" viewBox="0 0 36 36" aria-hidden="true">
+    <defs><clipPath id="bp-${worldNum}-${stageNum}"><circle cx="18" cy="18" r="15.2"/></clipPath></defs>
     <circle cx="18" cy="18" r="16" fill="${c.fill}" stroke="${c.rim}" stroke-width="1.8" />
-    ${glyph}
+    <g clip-path="url(#bp-${worldNum}-${stageNum})">${portrait}</g>
     ${sweat}
   </svg>`;
 }
