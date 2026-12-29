@@ -620,15 +620,21 @@ export function buildBluePencilPuzzle(id, { getSkeletonBreakdownFn = (w) => CURR
   if (!sk || !Array.isArray(sk.segments) || sk.segments.length < 2) return null;
   const tiles = [];
   for (const seg of sk.segments) {
-    // Split multi-character chunks into individual tappable letters so each dropped vowel / double letter is slashed cleanly
+    // Split multi-character chunks into individual tappable letters, preserving word gaps on hyphens (e.g. TO-THE -> TO  THE)
     for (const ch of String(seg.text || '')) {
+      if (ch === '-' || ch === ' ') {
+        if (tiles.length > 0 && !tiles[tiles.length - 1].isSpacer) {
+          tiles.push({ idx: tiles.length, ch: ' ', isSpacer: true, kept: true, dropped: false });
+        }
+        continue;
+      }
       if (!/[A-Z]/i.test(ch)) continue;
       tiles.push({ idx: tiles.length, ch: ch.toUpperCase(), kept: !!seg.kept, dropped: false });
     }
   }
-  const totalDrops = tiles.filter(t => !t.kept).length;
-  const totalKept = tiles.filter(t => t.kept).length;
-  if (tiles.length < 3 || totalDrops < 1 || totalKept < 2) return null;
+  const totalDrops = tiles.filter(t => !t.isSpacer && !t.kept).length;
+  const totalKept = tiles.filter(t => !t.isSpacer && t.kept).length;
+  if (tiles.filter(t => !t.isSpacer).length < 3 || totalDrops < 1 || totalKept < 2) return null;
   return { id, formula: sk.formula || id, tiles, totalDrops };
 }
 
