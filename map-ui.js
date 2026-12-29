@@ -627,18 +627,17 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   const svgParts = [];
   svgParts.push(`<svg class="ink-map-svg building-map-svg" viewBox="0 0 720 264" role="img" aria-label="Fleet Street Five-Floor Newspaper Office Map">`);
 
-  // Art-Deco Fleet Street Press House Crown (stepped parapet, brass flutes & masthead cornice — #47)
+  // Art-Deco Fleet Street Press House Crown (clean unobstructed masthead pill above stepped parapet)
   svgParts.push(`
     <g class="bldg-frame">
-      <line x1="360" y1="2" x2="360" y2="8" class="bldg-spire" />
-      <rect x="210" y="7" width="300" height="17" rx="3" class="bldg-crown" />
-      <rect x="78" y="15" width="564" height="11" rx="2" class="bldg-parapet" />
+      <rect x="78" y="16" width="564" height="10" rx="2" class="bldg-parapet" />
       <rect x="18" y="23" width="684" height="5" rx="2" class="bldg-cornice" />
       <g class="bldg-flutes">
-        <line x1="104" y1="17" x2="104" y2="23" /><line x1="112" y1="17" x2="112" y2="23" /><line x1="120" y1="17" x2="120" y2="23" />
-        <line x1="600" y1="17" x2="600" y2="23" /><line x1="608" y1="17" x2="608" y2="23" /><line x1="616" y1="17" x2="616" y2="23" />
+        <line x1="104" y1="18" x2="104" y2="23" /><line x1="112" y1="18" x2="112" y2="23" /><line x1="120" y1="18" x2="120" y2="23" />
+        <line x1="600" y1="18" x2="600" y2="23" /><line x1="608" y1="18" x2="608" y2="23" /><line x1="616" y1="18" x2="616" y2="23" />
       </g>
-      <text x="360" y="19.5" text-anchor="middle" class="bldg-sign">THE DAILY PRESS · FLEET STREET</text>
+      <rect x="206" y="4" width="308" height="18" rx="9" class="bldg-crown" />
+      <text x="360" y="16" text-anchor="middle" class="bldg-sign">THE DAILY PRESS · FLEET STREET</text>
       <rect x="22" y="28" width="676" height="228" rx="4" class="bldg-shell" />
       <rect x="18" y="254" width="684" height="6" rx="2" class="bldg-plinth" />
       <rect x="54" y="32" width="44" height="220" rx="4" class="bldg-shaft" />

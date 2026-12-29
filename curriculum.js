@@ -853,13 +853,15 @@ function getStrokeForToken(tok, signById) {
 // following Harry Butler's continuous-join, T-position, descender & disjoined rules!)
 // =============================================================================
 function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
-  // Split into continuous stroke groups on '/' or disjoined affixes ('CON-', '-ING', '-TION', '-LY')
+  // Split into continuous stroke groups on '/', disjoined affixes, or adjacent horizontal T<->D steps (Butler p. 12)
   const groups = [[]];
   const groupModes = ['main'];
+  let lastAddedTok = null;
   for (const tok of tokens) {
     if (tok === '/') {
       groups.push([]);
-      groupModes.push('disjoin_td');
+      groupModes.push(lastAddedTok === 'T' ? 'step_down_d' : 'disjoin_td');
+      lastAddedTok = null;
     } else if (TEELINE_AFFIXES[tok]?.disjoin) {
       if (TEELINE_AFFIXES[tok].kind === 'prefix') {
         groups[groups.length - 1].push(tok);
@@ -870,8 +872,15 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
         groups.push([tok]);
         groupModes.push('suffix');
       }
+      lastAddedTok = tok;
     } else {
-      groups[groups.length - 1].push(tok);
+      if ((lastAddedTok === 'T' && tok === 'D') || (lastAddedTok === 'D' && tok === 'T')) {
+        groups.push([tok]);
+        groupModes.push(tok === 'D' ? 'step_down_d' : 'step_up_t');
+      } else {
+        groups[groups.length - 1].push(tok);
+      }
+      lastAddedTok = tok;
     }
   }
   const rawStrokes = [];
@@ -890,6 +899,14 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
       } else if (mode === 'suffix') {
         cx = prevEnd[0] + 0.18;
         cy = grp[0] === '-ING' ? Math.max(0.05, prevEnd[1] - 0.10) : (prevMinY + (prevMaxY - prevMinY) * 0.25);
+      } else if (mode === 'step_down_d') {
+        // Butler p. 12: high T -> lift & step closely DOWN for D (TODAY / TO-DO / WANTED)
+        cx = prevEnd[0] - 0.14;
+        cy = prevEnd[1] - 0.46;
+      } else if (mode === 'step_up_t') {
+        // Horizontal D -> lift & step closely UP for T (DAUGHTER / DUTY / CREDIT)
+        cx = prevEnd[0] - 0.14;
+        cy = prevEnd[1] + 0.46;
       } else {
         // Disjoined second stroke (e.g. Butler's T high or D low after R!)
         cx = prevEnd[0] + 0.16;
@@ -1090,7 +1107,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     const reqs = expandTokenReqs(tokens);
     const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin);
     const disjoinIdx = tokens.indexOf('/');
-    const disjoinChar = disjoinIdx !== -1 ? tokens[disjoinIdx + 1] : null;
+    const disjoinChar = disjoinIdx > 0 && tokens[disjoinIdx - 1] === 'R' ? tokens[disjoinIdx + 1] : null;
     const tier = Math.max(4, ...reqs.map(r => signTierById[r] || 1));
     const frequencyRank = freqRankMap[word] ?? nextFallbackRank++;
     const entry = {

@@ -37,7 +37,7 @@ export const NCTJ_ADVANCED_SPECS = [
   ['WITHOUT',    ['W', 'TH'],     'on',      'NCTJ Special Outline: W + TH',           'special',  'Teeline Gold / LLTT',           null],
   ['YESTERDAY',  ['Y', 'S'],      'on',      'NCTJ Special Outline: Y + S',            'special',  'Teeline Gold / LLTT',           null],
   ['TOMORROW',   ['T', 'M'],      'above',   'NCTJ Special Outline: T + M',            'special',  'Teeline Gold / LLTT',           null],
-  ['TODAY',      ['T', 'D'],      'above',   'NCTJ Special Outline: T + D',            'special',  'Teeline Gold / LLTT',           null],
+  ['TODAY',      ['T', '/', 'D'], 'above',   'Butler p. 12: high T + step closely DOWN for D (2 strokes)', 'special', 'Butler p. 12 / Teeline Gold', null],
   ['HOSPITAL',   ['H', 'S', 'P'], 'on',      'NCTJ Special Outline: H + S + P',        'special',  'Teeline Gold / LLTT',           'council'],
   ['NATIONAL',   ['N', 'SH'],     'on',      'NCTJ Special Outline: N + SH',           'special',  'Teeline Gold / LLTT',           'council'],
   ['SPECIAL',    ['S', 'P', 'SH'],'on',      'NCTJ Special Outline: S + P + SH',       'special',  'Teeline Gold / LLTT',           null],

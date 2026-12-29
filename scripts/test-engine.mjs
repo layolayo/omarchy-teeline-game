@@ -87,8 +87,13 @@ test('R must be drawn UPWARDS (reversed downward R fails)', () => {
   assert.match(bad.coaching, /UPWARDS/i);
 });
 
-test('Butler p. 12 TO-DO (TD) and full-stop slash (/) grade cleanly', () => {
+test('Butler p. 12 TO-DO (TD), TODAY (stepped T/D), and full-stop slash (/) grade cleanly', () => {
   assert.equal(gradeAttempt(OUTLINES['TO-DO'].strokes, OUTLINES['TO-DO']).passed, true);
+  assert.equal(OUTLINES.TODAY.strokes.length, 2, 'TODAY must be 2 stepped horizontal strokes (T high + D stepped down), never one flat line');
+  assert.ok(OUTLINES.TODAY.strokes[0][0][1] > OUTLINES.TODAY.strokes[1][0][1] + 0.25, 'TODAY stroke 1 (T) must sit higher than stroke 2 (D)');
+  assert.equal(gradeAttempt(OUTLINES.TODAY.strokes, OUTLINES.TODAY).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.WANTED.strokes, OUTLINES.WANTED).passed, true);
+  assert.equal(OUTLINES.WANTED.strokes.length, 2, 'WANTED (W+N+T+D) must step down for final D');
   assert.equal(gradeAttempt(FULL_STOP_OUTLINE.strokes, FULL_STOP_OUTLINE).passed, true);
 });
 
