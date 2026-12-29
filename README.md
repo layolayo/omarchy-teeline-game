@@ -12,7 +12,7 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 
 ## Features & Files
 - **`index.html`** — 3D Fleet Street desk, Launch Screen Course Map, untimed **Studio** vs timed **Press Wire** modes, and Lesson Director.
-- **`curriculum.js`** — Standalone zero-dependency ES module containing **1,035 outlines** (30 base signs + 1,005 UK English words), 7 minimal pairs, 25 Read-Back passages, and 19 multi-word write phrases.
+- **`curriculum.js`** — Standalone zero-dependency ES module containing **2,779 outlines** (30 base signs + 2,749 balanced A–Z UK English words), 7 minimal pairs, 25 Read-Back passages, and 19 multi-word write phrases.
 - **`dictionary.html`** — Searchable, interactive shorthand dictionary with live stroke-playback canvases, filter pills, homograph links, and per-outline verification provenance.
 - **`scripts/audit-curriculum.mjs`** — Automated curriculum audit & generator for `curriculum/word-tree.md` and `curriculum/word-tree.json`.
 
