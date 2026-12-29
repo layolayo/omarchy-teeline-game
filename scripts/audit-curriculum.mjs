@@ -175,10 +175,10 @@ md.push(`- **Verified Words:** ${verifiedWords}/${CURRICULUM.words.length} (${un
 md.push(`- **Homograph Outline Families:** ${homographFamilies.length}`);
 md.push(`- **Read-Back Passages:** ${READ_PASSAGES.length}`);
 md.push('');
-md.push('## Authoritative Verification Sources');
-md.push('1. **teeline.online** — Interactive stroke-animated UK Teeline dictionary (stroke direction, joins, proportions)');
-md.push('2. **Let\'s Love Teeline Together** — NCTJ theory, distinguishing outlines, and official UK word groupings');
-md.push('3. **Teeline Gold Word List / Professional Teeline Dictionary** — 12,000+ NCTJ standard outlines');
+md.push('## Authoritative Verification Sources & Attribution');
+md.push('1. **[teeline.online](https://teeline.online)** ([gonzo-engineering/teeline-online](https://github.com/gonzo-engineering/teeline-online), MIT Licence) — Open-source UK Teeline dictionary (`outlines.json`, `special-outlines.json`, `disemvowel.ts`) used for automated cross-checking');
+md.push('2. **[Let\'s Love Teeline Together](https://www.letsloveteelinetogether.com)** — NCTJ theory, distinguishing outlines, and official UK word groupings');
+md.push('3. ***Teeline Gold Word List* & *Professional Teeline Dictionary*** — 12,000+ NCTJ standard outlines');
 md.push('4. **Harry Butler, *Teeline*** — Original foundational rules (including p. 12 disjoined T/D pairs and p. 19 `/` full stop)');
 md.push('');
 md.push('## Cumulative Learning Word-Tree (Mapped to `SIGN_ORDER`)');

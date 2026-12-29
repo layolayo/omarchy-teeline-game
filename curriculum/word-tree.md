@@ -9,10 +9,10 @@
 - **Homograph Outline Families:** 124
 - **Read-Back Passages:** 25
 
-## Authoritative Verification Sources
-1. **teeline.online** — Interactive stroke-animated UK Teeline dictionary (stroke direction, joins, proportions)
-2. **Let's Love Teeline Together** — NCTJ theory, distinguishing outlines, and official UK word groupings
-3. **Teeline Gold Word List / Professional Teeline Dictionary** — 12,000+ NCTJ standard outlines
+## Authoritative Verification Sources & Attribution
+1. **[teeline.online](https://teeline.online)** ([gonzo-engineering/teeline-online](https://github.com/gonzo-engineering/teeline-online), MIT Licence) — Open-source UK Teeline dictionary (`outlines.json`, `special-outlines.json`, `disemvowel.ts`) used for automated cross-checking
+2. **[Let's Love Teeline Together](https://www.letsloveteelinetogether.com)** — NCTJ theory, distinguishing outlines, and official UK word groupings
+3. ***Teeline Gold Word List* & *Professional Teeline Dictionary*** — 12,000+ NCTJ standard outlines
 4. **Harry Butler, *Teeline*** — Original foundational rules (including p. 12 disjoined T/D pairs and p. 19 `/` full stop)
 
 ## Cumulative Learning Word-Tree (Mapped to `SIGN_ORDER`)

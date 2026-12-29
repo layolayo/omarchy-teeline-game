@@ -1,8 +1,8 @@
 # Teeline Press (`omarchy-teeline-game`)
 
-An interactive 3D Teeline shorthand learning game built for **Omarchy Game Vibes**.
+An interactive 3D UK Teeline shorthand learning game built for **Omarchy Game Vibes**.
 
-Learn genuine UK Teeline shorthand through a cumulative, muscle-memory-first curriculum—combining stroke-direction feedback, gradual 20-rep guide fading, and known-only Read-Back waves.
+Learn genuine UK Teeline shorthand through a structured, form-before-speed curriculum—combining stroke-direction feedback, minimal-pair contrast drills, fading word-skeleton previews, 20-rep guide fading, known-only Read-Back waves, and progressive multi-word writing up to full sentences ending with Butler's `/` full stop.
 
 ## Install in Omarchy Game Vibes
 
@@ -10,13 +10,25 @@ Learn genuine UK Teeline shorthand through a cumulative, muscle-memory-first cur
 omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 ```
 
+## Features & Files
+- **`index.html`** — 3D Fleet Street desk, Launch Screen Course Map, untimed **Studio** vs timed **Press Wire** modes, and Lesson Director.
+- **`curriculum.js`** — Standalone zero-dependency ES module containing **1,035 outlines** (30 base signs + 1,005 UK English words), 7 minimal pairs, 25 Read-Back passages, and 19 multi-word write phrases.
+- **`dictionary.html`** — Searchable, interactive shorthand dictionary with live stroke-playback canvases, filter pills, homograph links, and per-outline verification provenance.
+- **`scripts/audit-curriculum.mjs`** — Automated curriculum audit & generator for `curriculum/word-tree.md` and `curriculum/word-tree.json`.
+
 ## Controls
 - **Mouse / Trackpad**: Click and drag on the reporter's pad to draw strokes.
 - **Keyboard**: Arrow keys to position nib, hold **Space** to draw.
 - **Read-Back Cards**: Click an answer or press **1–4**.
 - **H**: Flash ghost guide hint.
 - **I**: Open/pin the Lesson Director stroke breakdown.
-- **C / Esc**: Clear current ink.
+- **R**: Clear current ink.
 
-## Pedagogical Roadmap
-All upcoming learning-gradient improvements, contrast drills, and Teeline outline verification tasks are tracked individually in [GitHub Issues](https://github.com/layolayo/omarchy-teeline-game/issues).
+## References & Attribution
+Our curriculum and outline verification pipeline cross-check against and credit the following UK Teeline resources:
+- **[teeline.online](https://teeline.online)** / **[gonzo-engineering/teeline-online](https://github.com/gonzo-engineering/teeline-online)** (MIT Licence) — Open-source Teeline reference whose curated `outlines.json`, `special-outlines.json`, and `disemvowel.ts` rules were used to digitally cross-check 823 composed outlines and annotate 50 NCTJ short-forms.
+- **[Let's Love Teeline Together](https://www.letsloveteelinetogether.com)** — NCTJ shorthand theory, distinguishing outlines, and official UK word groupings.
+- **Harry Butler, *Teeline*** & ***Teeline Gold* (NCTJ)** — Foundational UK Teeline alphabet, disjoined T/D rules (p. 12), and upward `/` full-stop convention (p. 19).
+
+## Roadmap
+Completed pedagogical milestones and future enhancements are tracked in [GitHub Issues](https://github.com/layolayo/omarchy-teeline-game/issues).
