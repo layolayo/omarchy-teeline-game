@@ -5262,6 +5262,18 @@ function renderBluePencilBar() {
     btn.disabled = tile.dropped;
     btn.addEventListener('click', () => {
       if (!bluePencilState) return;
+      // Double-letter fairness: if clicking the first letter of an adjacent duplicate (e.g. first L in CALL)
+      // where the twin is marked dropped, swap them so crossing out EITHER duplicate letter works cleanly!
+      if (tile.kept) {
+        const nextTile = bluePencilState.tiles[idx + 1];
+        const prevTile = bluePencilState.tiles[idx - 1];
+        const twin = (nextTile && !nextTile.kept && !nextTile.dropped && nextTile.ch === tile.ch) ? nextTile
+          : (prevTile && !prevTile.kept && !prevTile.dropped && prevTile.ch === tile.ch) ? prevTile : null;
+        if (twin) {
+          tile.kept = false;
+          twin.kept = true;
+        }
+      }
       if (!tile.kept) {
         tile.dropped = true;
         noise(0.025, 0.07, 2200);
@@ -5328,7 +5340,7 @@ function setActiveBlock(block) {
         bluePencilSeen.add(card.id);
         bluePencilState = bp;
         const subEl = $('bp-sub');
-        if (subEl) subEl.textContent = `Teeline drops middle vowels — click the ${bp.totalDrops} letter${bp.totalDrops === 1 ? '' : 's'} to cross out in "${card.id}":`;
+        if (subEl) subEl.textContent = `Teeline drops middle vowels & double/silent letters — click the ${bp.totalDrops} letter${bp.totalDrops === 1 ? '' : 's'} to cross out in "${card.id}":`;
         renderBluePencilBar();
       }
     }

@@ -591,10 +591,10 @@ export const DISTINGUISHING_PAIRS = [
 export function buildBluePencilPuzzle(id, { getSkeletonBreakdownFn = (w) => CURRICULUM.getSkeletonBreakdown(w) } = {}) {
   if (!id || !CURRICULUM.isWord(id)) return null;
   const sk = typeof getSkeletonBreakdownFn === 'function' ? getSkeletonBreakdownFn(id) : null;
-  if (!sk || !Array.isArray(sk.segments) || sk.segments.length < 3) return null;
+  if (!sk || !Array.isArray(sk.segments) || sk.segments.length < 2) return null;
   const tiles = [];
   for (const seg of sk.segments) {
-    // Split multi-character chunks into individual tappable letters so each vowel is slashed cleanly
+    // Split multi-character chunks into individual tappable letters so each dropped vowel / double letter is slashed cleanly
     for (const ch of String(seg.text || '')) {
       if (!/[A-Z]/i.test(ch)) continue;
       tiles.push({ idx: tiles.length, ch: ch.toUpperCase(), kept: !!seg.kept, dropped: false });
@@ -602,7 +602,7 @@ export function buildBluePencilPuzzle(id, { getSkeletonBreakdownFn = (w) => CURR
   }
   const totalDrops = tiles.filter(t => !t.kept).length;
   const totalKept = tiles.filter(t => t.kept).length;
-  if (totalDrops < 1 || totalKept < 2) return null;
+  if (tiles.length < 3 || totalDrops < 1 || totalKept < 2) return null;
   return { id, formula: sk.formula || id, tiles, totalDrops };
 }
 
