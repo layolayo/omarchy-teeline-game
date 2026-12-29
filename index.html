@@ -5291,8 +5291,8 @@ function setActiveBlock(block) {
     }
     // Reporter's Notebook Relay live connected sentence strip (#56)
     if (card.writePhrase && relStrip) {
-      const idx = card.phraseIdx ?? 0;
-      relStrip.innerHTML = `<span style="color:#92400e;margin-right:4px">✎ RELAY:</span>` +
+      const idx = card.stepIdx ?? 0;
+      relStrip.innerHTML = `<span style="color:#92400e;margin-right:4px">✎ “${card.writePhrase.text}”</span>` +
         card.writePhrase.outlines.map((tok, i) => {
           const cls = i < idx ? 'done' : i === idx ? 'cur' : '';
           return `<span class="relay-tok ${cls}">${i < idx ? '✓ ' : ''}${tok === '/' ? '/ STOP' : tok}</span>`;
@@ -7613,10 +7613,16 @@ reset();
   } else if (qaMode === 'notebook_relay') {
     progress.selectedNodeId = 'w2'; activeRoomNum = 2; activeBossSpec = null;
     reset();
-    const wp = WRITE_PHRASES.find(p => p.outlines.length >= 3) || WRITE_PHRASES[0];
+    const relayPhrases = WRITE_PHRASES.filter(p => p.outlines.length >= 3);
+    const srcPhrases = relayPhrases.length ? relayPhrases : WRITE_PHRASES;
     for (const b of wireBlocks) disposeWireBlock(b);
     wireBlocks = [];
-    spawnWireBlock(makeWritePhraseCard(wp), 1.2);
+    upcomingQueue = [];
+    srcPhrases.slice(0, 6).forEach((wp, i) => {
+      const c = makeWritePhraseCard(wp);
+      if (i < 3) spawnWireBlock(c, 1.2 + i * 2.1);
+      else upcomingQueue.push(c);
+    });
     setActiveBlock(wireBlocks[0]);
     show('playing');
   } else if (qaMode === 'stop_press') {
