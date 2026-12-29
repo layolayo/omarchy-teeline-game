@@ -48,6 +48,8 @@ import {
   evaluateTypedTranscription,
   buildCutAndPastePuzzle,
   evaluateCutAndPaste,
+  buildRedPenPuzzle,
+  evaluateRedPenPick,
 } from '../engine.js';
 
 let passed = 0;
@@ -488,6 +490,30 @@ test('Sub-Editor Cut & Paste puzzle builder & slot evaluator (#59)', () => {
   assert.equal(badRes.isCorrect, false);
   assert.equal(badRes.wordResults[2].ok, false, 'Should pinpoint the wrong slot');
   assert.equal(badRes.wordResults[3].ok, true);
+});
+
+test('Proofreader Red Pen blunder generator & evaluator (#57)', () => {
+  const pCard = {
+    id: 'P_LOCAL_NEWS',
+    passage: {
+      text: 'Read the local news.',
+      outlines: ['READ', 'TH', 'LOCAL', 'NEWS'],
+    },
+  };
+  const puzzle = buildRedPenPuzzle(pCard, { rng: () => 0.55 }); // picks index 2 ('LOCAL')
+  assert.equal(puzzle.items.length, 4);
+  assert.equal(puzzle.faultIdx, 2);
+  assert.equal(puzzle.items[2].isFault, true);
+  assert.ok(puzzle.ruleNote.length > 10, 'Must provide a clear Teeline rule explanation');
+
+  const wrongPick = evaluateRedPenPick(puzzle, 0, 0);
+  assert.equal(wrongPick.isCorrect, false);
+  assert.equal(wrongPick.accuracyScore, 0);
+
+  const rightPick = evaluateRedPenPick(puzzle, 2, 0);
+  assert.equal(rightPick.isCorrect, true);
+  assert.equal(rightPick.wordCount, 4);
+  assert.equal(rightPick.accuracyScore, 100);
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

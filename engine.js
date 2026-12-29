@@ -7,6 +7,8 @@ import {
   polylineLength,
   resamplePolyline,
   CURRICULUM,
+  OUTLINES,
+  MINIMAL_PAIRS,
   isSameTeelineOutline,
   getUnlockedPassages,
   getUnlockedWritePhrases,
@@ -505,5 +507,70 @@ export function evaluateCutAndPaste(expectedWords, placedTexts, missCount = 0) {
     wordCount: exp.length,
     accuracyScore,
     wordResults,
+  };
+}
+
+// =============================================================================
+// PROOFREADER'S RED PEN — SPOT & FIX THE SHORTHAND BLUNDER (#57)
+// Unlocks naturally on Floor 3+ (and cycleable in Reading Desk mode switcher)
+// =============================================================================
+export function buildRedPenPuzzle(card, { outlines = OUTLINES, minimalPairs = MINIMAL_PAIRS, rng = Math.random } = {}) {
+  if (!card?.passage?.outlines || card.passage.outlines.length < 2) return null;
+  const oids = card.passage.outlines.filter(id => outlines[id]?.strokes?.length);
+  if (oids.length < 2) return null;
+
+  const faultIdx = Math.floor(rng() * oids.length);
+  const targetId = oids[faultIdx];
+  const targetOutline = outlines[targetId];
+
+  // Pick an authentic Teeline blunder: minimal-pair swap if available, otherwise vertical height shift!
+  let faultStrokes = null;
+  let ruleNote = '';
+  const mp = minimalPairs.find(m => m.pair.includes(targetId));
+  if (mp) {
+    const twinId = mp.pair[0] === targetId ? mp.pair[1] : mp.pair[0];
+    if (outlines[twinId]?.strokes?.length) {
+      faultStrokes = outlines[twinId].strokes;
+      ruleNote = `Minimal-pair blunder: that outline is ${twinId}, not ${targetId} (${mp.tip || targetOutline.rule}).`;
+    }
+  }
+  if (!faultStrokes) {
+    const pos = targetOutline.pos || 'on';
+    const dy = pos === 'above' ? -0.92 : 0.92;
+    faultStrokes = targetOutline.strokes.map(st => st.map(([x, y]) => [x, y + dy]));
+    const posDesc = pos === 'above' ? 'ABOVE the line' : pos === 'through' ? 'THROUGH the line' : 'ON the baseline';
+    ruleNote = `Height blunder: "${targetId}" belongs ${posDesc} — shifted outlines change meaning in Teeline!`;
+  }
+
+  const items = oids.map((id, idx) => ({
+    id,
+    label: outlines[id]?.label || id,
+    strokes: idx === faultIdx ? faultStrokes : outlines[id].strokes,
+    correctStrokes: outlines[id].strokes,
+    isFault: idx === faultIdx,
+  }));
+
+  return {
+    text: card.passage.text,
+    faultIdx,
+    faultId: targetId,
+    ruleNote,
+    items,
+  };
+}
+
+export function evaluateRedPenPick(puzzle, pickedIdx, missCount = 0) {
+  if (!puzzle || !Array.isArray(puzzle.items) || pickedIdx < 0 || pickedIdx >= puzzle.items.length) {
+    return { valid: false, isCorrect: false, wordCount: 0, accuracyScore: 0, ruleNote: '' };
+  }
+  const isCorrect = pickedIdx === puzzle.faultIdx;
+  const prior = Number(missCount || 0);
+  const accuracyScore = isCorrect ? (prior <= 0 ? 100 : prior === 1 ? 65 : prior === 2 ? 30 : 0) : 0;
+  return {
+    valid: true,
+    isCorrect,
+    wordCount: puzzle.items.length,
+    accuracyScore,
+    ruleNote: puzzle.ruleNote,
   };
 }

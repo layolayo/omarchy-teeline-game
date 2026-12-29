@@ -923,6 +923,48 @@
   .cp-actions {
     display: flex; justify-content: flex-end; align-items: center; gap: 10px;
   }
+
+  /* PROOFREADER'S RED PEN — Spot & Fix the Shorthand Blunder (#57) */
+  #redpen-wrap {
+    display: none; flex-direction: column; gap: 10px; width: 100%;
+  }
+  #redpen-wrap.show { display: flex; }
+  .rp-transcript {
+    padding: 8px 14px; border-radius: 9px; text-align: center;
+    font-size: 16px; font-weight: 900; letter-spacing: 0.03em; color: #fef3c7;
+    background: rgba(180, 83, 9, 0.22); border: 1px solid rgba(251, 191, 36, 0.45);
+  }
+  .rp-grid {
+    display: grid; gap: 10px; width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  .rp-card {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 8px 8px 9px; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(180deg, #faf4e6, #efe4ca);
+    border: 2px solid #c2ab7e; color: #1b2a4a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
+    transition: transform 0.12s, border-color 0.14s, box-shadow 0.14s, opacity 0.14s;
+  }
+  .rp-card:hover:not(:disabled) {
+    transform: translateY(-2px); border-color: #ef4444;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+  }
+  .rp-card.wrong { opacity: 0.45; border-color: #94a3b8; cursor: default; }
+  .rp-card.fixed {
+    border-color: #10b981; background: linear-gradient(180deg, #ecfdf5, #d1fae5);
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.42);
+  }
+  .rp-card canvas { width: 100%; height: 76px; display: block; border-radius: 6px; }
+  .rp-card-foot {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 12px; font-weight: 900; letter-spacing: 0.05em; color: #475569;
+  }
+  .rp-card .rp-num {
+    width: 19px; height: 19px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 900; color: #fca5a5; background: #1e293b;
+  }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -1046,6 +1088,10 @@
       <button id="btn-cp-undo" class="tool-btn" type="button" style="font-size:12px">Undo (⌫)</button>
       <button id="btn-cp-submit" class="primary-btn" type="button" style="padding:8px 18px;font-size:14px">File Copy (↵)</button>
     </div>
+  </div>
+  <div id="redpen-wrap" aria-label="Proofreader Red Pen blunder check">
+    <div id="rp-transcript" class="rp-transcript"></div>
+    <div id="rp-grid" class="rp-grid"></div>
   </div>
   <div id="read-breakdown" aria-live="polite"></div>
 </section>
@@ -1218,6 +1264,8 @@ import {
   evaluateTypedTranscription,
   buildCutAndPastePuzzle,
   evaluateCutAndPaste,
+  buildRedPenPuzzle,
+  evaluateRedPenPick,
 } from './engine.js';
 import {
   WORLD_NODES,
@@ -1808,10 +1856,11 @@ let activeReadCard = null;
 let readCardElapsed = 0, readCardTimeLimit = 0, readHintLevel = 0, readStrokeAnimT = 1;
 let readHistory = [];     // Last 3 decoded items for green pencil ticks on the notebook
 let readAdvanceTimer = 0;
-let remingtonUserToggle = null; // null = Floor auto-unlock, 'cards' | 'cutpaste' | 'type'
+let remingtonUserToggle = null; // null = Floor auto-unlock, 'cards' | 'cutpaste' | 'redpen' | 'type'
 let remingtonActive = false;
-let readSubMode = 'cards';      // 'cards' | 'cutpaste' | 'type'
+let readSubMode = 'cards';      // 'cards' | 'cutpaste' | 'redpen' | 'type'
 let cutPasteState = null;       // { expectedWords, tiles, placedTileIds }
+let redPenState = null;         // { text, faultIdx, faultId, ruleNote, items }
 let bossMaxHp = 24, bossHp = 24;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
 let wireBlocks = [];       // active 3D Quote Blocks moving on the conveyor!
@@ -2454,7 +2503,10 @@ function build() {
     if (state !== 'playing' || deskMode !== 'read' || !activeReadCard) return;
     const isPassage = !!activeReadCard.passage;
     if (isPassage) {
-      remingtonUserToggle = readSubMode === 'cards' ? 'cutpaste' : readSubMode === 'cutpaste' ? 'type' : 'cards';
+      remingtonUserToggle = readSubMode === 'cards' ? 'cutpaste'
+        : readSubMode === 'cutpaste' ? 'redpen'
+        : readSubMode === 'redpen' ? 'type'
+        : 'cards';
     } else {
       remingtonUserToggle = readSubMode === 'cards' ? 'type' : 'cards';
     }
@@ -2463,8 +2515,19 @@ function build() {
   $('btn-cp-undo').addEventListener('click', () => popCutPasteSlot());
   $('btn-cp-submit').addEventListener('click', () => handleCutPasteSubmit());
   addEventListener('keydown', e => {
-    if (state !== 'playing' || deskMode !== 'read' || readSubMode !== 'cutpaste' || !cutPasteState || readAdvanceTimer) return;
+    if (state !== 'playing' || deskMode !== 'read' || readAdvanceTimer) return;
     if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+    if (readSubMode === 'redpen' && redPenState) {
+      if (e.key >= '1' && e.key <= '5') {
+        const idx = Number(e.key) - 1;
+        if (idx < redPenState.items.length) {
+          e.preventDefault();
+          handleRedPenPick(idx);
+        }
+      }
+      return;
+    }
+    if (readSubMode !== 'cutpaste' || !cutPasteState) return;
     if (e.key >= '1' && e.key <= '6') {
       const idx = Number(e.key) - 1;
       if (idx < cutPasteState.tiles.length && !cutPasteState.placedTileIds.includes(idx)) {
@@ -3164,6 +3227,169 @@ function handleCutPasteSubmit() {
   }
 }
 
+function drawMiniOutlineCanvas(canvas, strokes, { strokeColor = '#1b2a4a' } = {}) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  const baseY = Math.round(h * 0.62);
+  const tLineY = Math.round(baseY - h * 0.30);
+  // Subtle T-LINE and BASELINE cues so height blunders are crisp and readable
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = 'rgba(27, 42, 74, 0.22)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(6, tLineY); ctx.lineTo(w - 6, tLineY); ctx.stroke();
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(27, 42, 74, 0.38)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(6, baseY); ctx.lineTo(w - 6, baseY); ctx.stroke();
+
+  let minX = Infinity, maxX = -Infinity;
+  for (const st of strokes) for (const [x] of st) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+  const spanX = Math.max(0.7, maxX - minX);
+  const scaleY = (baseY - tLineY) / 1.1;
+  const scale = Math.min(scaleY * 0.92, (w - 28) / spanX);
+  const offX = (w - spanX * scale) * 0.5 - minX * scale;
+
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = 3.6;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const st of strokes) {
+    if (st.length < 2) continue;
+    ctx.beginPath();
+    for (let i = 0; i < st.length; i++) {
+      const px = offX + st[i][0] * scale;
+      const py = baseY - st[i][1] * scale;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+}
+
+function renderRedPenBoard() {
+  const trEl = $('rp-transcript');
+  const grid = $('rp-grid');
+  if (!trEl || !grid || !redPenState) return;
+  trEl.textContent = `“${redPenState.text}”`;
+  grid.innerHTML = '';
+  redPenState.items.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rp-card';
+    const cv = document.createElement('canvas');
+    cv.width = 180;
+    cv.height = 110;
+    drawMiniOutlineCanvas(cv, item.strokes);
+    const foot = document.createElement('div');
+    foot.className = 'rp-card-foot';
+    foot.innerHTML = `<span class="rp-num">${idx + 1}</span><span>${item.label}</span>`;
+    btn.appendChild(cv);
+    btn.appendChild(foot);
+    btn.addEventListener('click', () => handleRedPenPick(idx));
+    grid.appendChild(btn);
+  });
+}
+
+function handleRedPenPick(pickedIdx) {
+  const card = getActiveCard();
+  const grid = $('rp-grid');
+  if (state !== 'playing' || !card || readSubMode !== 'redpen' || !redPenState || !grid || readAdvanceTimer) return;
+  const btn = grid.children[pickedIdx];
+  if (!btn || btn.disabled) return;
+  const evalRes = evaluateRedPenPick(redPenState, pickedIdx, card.missCount || 0);
+  if (!evalRes.valid) return;
+
+  if (evalRes.isCorrect) {
+    btn.classList.add('fixed');
+    for (const b of grid.children) b.disabled = true;
+    // Redraw the corrected outline in emerald ink so the fix is visually reinforced!
+    const cv = btn.querySelector('canvas');
+    if (cv) drawMiniOutlineCanvas(cv, redPenState.items[pickedIdx].correctStrokes, { strokeColor: '#059669' });
+    const bd = $('read-breakdown');
+    if (bd) {
+      bd.innerHTML = `<strong>✓ FIXED:</strong> ${evalRes.ruleNote}`;
+      bd.classList.add('show');
+    }
+
+    combo++;
+    if (combo > bestCombo) bestCombo = combo;
+    capturedCount++;
+    capturedWordUnits += evalRes.wordCount;
+    totalAccuracy += evalRes.accuracyScore;
+
+    const mult = Math.min(5, 1 + Math.floor(combo / 3));
+    const pts = Math.round(240 * mult);
+    score += pts;
+
+    if (!card.hadMiss) {
+      applyLetterScoreDelta(card, 1);
+      if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
+      if (card.passage.kind === 'pair') progress.readStats.pairs++;
+      else if (card.passage.kind === 'statement') progress.readStats.statements++;
+      else progress.readStats.sentences++;
+      saveProgress();
+    }
+    clearReiterateIfClean(card);
+    renderMasteryShelf();
+
+    capturedWords.push(card.passage.outlines.join(' '));
+    readHistory.push(card.passage.text);
+    if (readHistory.length > 6) readHistory.shift();
+    renderReadHistoryStrip();
+
+    playTypewriterDing(true);
+    setFeedback(`✎ BLUNDER CAUGHT on "${redPenState.faultId}" · +${pts}`, 'ok', 2.4);
+    updateEditionBar();
+
+    if (shouldFinishCurrentShift()) {
+      readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; finishShiftWin(); }, 650);
+      return;
+    }
+    readAdvanceTimer = setTimeout(() => {
+      readAdvanceTimer = 0;
+      if (state === 'playing') advanceReadCard();
+    }, 650);
+  } else {
+    combo = 0;
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    if (!card.hadMiss) {
+      card.hadMiss = true;
+      applyLetterScoreDelta(card, -2);
+      markForReiterate(card);
+      if (activeBossSpec) {
+        inkBlots = Math.max(0, inkBlots - 1);
+        updateEditionBar();
+        if (inkBlots <= 0) {
+          activeReadCard = null;
+          const specFail = activeBossSpec;
+          activeBossSpec = null;
+          pendingTransition = null;
+          saveProgress();
+          const diagList = [...reiterateIds].slice(0, 4).join(', ');
+          sound(220, 0.22, 'triangle', 165, 0.14);
+          $('btn-again').textContent = 'Practise & Retry (Space)';
+          endRound(false, {
+            title: `✎ NOT QUITE READY FOR ${specFail.name.toUpperCase()}`,
+            detail: `Used all ${specFail.lives || 3} ♥ slips — Learning Engine logged ${diagList || card.id} for desk review!`,
+            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
+          });
+          return;
+        }
+      } else {
+        queueRetrySoon(card.id, true, card.passage || null);
+      }
+    }
+    card.missCount = (card.missCount || 0) + 1;
+    shake = 0.14;
+    playReadMiss();
+    setFeedback(`"${redPenState.items[pickedIdx].label}" is clean — look closer at heights & strokes!`, 'err', 2.2);
+  }
+}
+
 function renderReadChoices(card) {
   const wrap = $('read-choices');
   const tray = $('transcription-tray');
@@ -3172,14 +3398,17 @@ function renderReadChoices(card) {
   const remInput = $('remington-input');
   const remDiff = $('remington-diff');
   const cpWrap = $('cutpaste-wrap');
+  const rpWrap = $('redpen-wrap');
   if (bd) { bd.classList.remove('show'); bd.innerHTML = ''; }
   if (remDiff) { remDiff.classList.remove('show'); remDiff.innerHTML = ''; }
   cutPasteState = null;
+  redPenState = null;
   if (!card || card.mode !== 'read') {
     wrap.classList.remove('show', 'passage', 'layout-single', 'layout-phrase', 'layout-sentence', 'layout-stack');
     wrap.innerHTML = '';
     if (remWrap) remWrap.classList.remove('show');
     if (cpWrap) cpWrap.classList.remove('show');
+    if (rpWrap) rpWrap.classList.remove('show');
     if (tray) tray.classList.remove('show');
     return;
   }
@@ -3189,15 +3418,20 @@ function renderReadChoices(card) {
   const speedTierId = activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0;
   const isPassage = !!card.passage;
 
-  // Floor-gated progression: Floor 1 = 1-4 Cards; Floor 2+ = Cut & Paste on fresh passages + Remington Typewriter on words/grooved; ★★+ = pure Remington!
+  // Floor-gated progression:
+  // Floor 1 = 1-4 Cards; Floor 2 = Cut & Paste + Remington Typewriter; Floor 3+ adds Proofreader's Red Pen (~35% of passages); ★★+ = pure Remington!
   if (speedTierId >= 2) {
     readSubMode = 'type';
+  } else if (remingtonUserToggle === 'redpen' && isPassage) {
+    readSubMode = 'redpen';
   } else if (remingtonUserToggle === 'cutpaste' && isPassage) {
     readSubMode = 'cutpaste';
   } else if (remingtonUserToggle === 'type') {
     readSubMode = 'type';
   } else if (remingtonUserToggle === 'cards') {
     readSubMode = 'cards';
+  } else if (worldNum >= 3 && isPassage && random() < 0.35) {
+    readSubMode = 'redpen';
   } else if (worldNum >= 2 && isPassage && getSkill(card.id).reps < 2) {
     readSubMode = 'cutpaste';
   } else {
@@ -3217,8 +3451,10 @@ function renderReadChoices(card) {
     toggleBtn.textContent = readSubMode === 'cards'
       ? (isPassage ? '✂ Cut & Paste' : '⌨ Typewriter')
       : readSubMode === 'cutpaste'
-        ? '⌨ Typewriter'
-        : '1–4 Cards';
+        ? '✎ Red Pen'
+        : readSubMode === 'redpen'
+          ? '⌨ Typewriter'
+          : '1–4 Cards';
     toggleBtn.style.display = (speedTierId >= 2) ? 'none' : '';
   }
   if (kickerEl) {
@@ -3226,22 +3462,43 @@ function renderReadChoices(card) {
       ? 'REMINGTON DESK · TYPE '
       : readSubMode === 'cutpaste'
         ? 'SUB-EDITOR’S CUT & PASTE · '
-        : 'TRANSCRIBE ';
-    kickerEl.textContent = isPassage
-      ? (card.passage.kind === 'sentence'
-          ? `${prefix}FULL SENTENCE · / = FULL STOP`
-          : card.passage.kind === 'statement'
-            ? `${prefix}3-WORD STATEMENT`
-            : `${prefix}2-WORD PHRASE`)
-      : (CURRICULUM.isWord(card.id) ? `${prefix}WORD OUTLINE` : `${prefix}TEELINE SIGN`);
+        : readSubMode === 'redpen'
+          ? 'PROOFREADER’S RED PEN · SPOT THE BLUNDER'
+          : 'TRANSCRIBE ';
+    kickerEl.textContent = readSubMode === 'redpen'
+      ? prefix
+      : isPassage
+        ? (card.passage.kind === 'sentence'
+            ? `${prefix}FULL SENTENCE · / = FULL STOP`
+            : card.passage.kind === 'statement'
+              ? `${prefix}3-WORD STATEMENT`
+              : `${prefix}2-WORD PHRASE`)
+        : (CURRICULUM.isWord(card.id) ? `${prefix}WORD OUTLINE` : `${prefix}TEELINE SIGN`);
   }
   if (hintEl) {
     hintEl.textContent = readSubMode === 'type'
       ? 'TYPE + ENTER · TAB FOR CLUE'
       : readSubMode === 'cutpaste'
         ? 'CLICK, DRAG, OR KEYS 1–6 · ENTER TO FILE'
-        : 'PRESS 1–4 OR CLICK';
+        : readSubMode === 'redpen'
+          ? 'CLICK OR PRESS 1–5 TO SLASH THE WRONG OUTLINE'
+          : 'PRESS 1–4 OR CLICK';
   }
+
+  if (readSubMode === 'redpen' && isPassage && rpWrap) {
+    wrap.classList.remove('show');
+    wrap.innerHTML = '';
+    if (remWrap) remWrap.classList.remove('show');
+    if (cpWrap) cpWrap.classList.remove('show');
+    const puzzle = buildRedPenPuzzle(card, { rng: random });
+    if (puzzle) {
+      redPenState = puzzle;
+      rpWrap.classList.add('show');
+      renderRedPenBoard();
+      return;
+    }
+  }
+  if (rpWrap) rpWrap.classList.remove('show');
 
   if (readSubMode === 'cutpaste' && isPassage && cpWrap) {
     wrap.classList.remove('show');
