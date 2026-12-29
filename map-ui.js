@@ -298,56 +298,72 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const constructShort = wp.constructs.slice(0, 2).map(c => c.name.split(' ')[0]).join(' · ') + (wp.constructs.length > 2 ? ' …' : '');
 
   const step1Done = wp.doneSigns >= wp.neededSigns && wp.miniCleared.includes(1);
-  const step2Done = wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2);
-  const step3Done = wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
+  const step2Done = step1Done && wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2);
+  const step3Done = step2Done && wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
   const step4Done = wp.bossDefeated;
 
   const steps = [
     {
       num: 1,
       title: 'Signs',
+      roomLabel: 'ROOM 1 · SIGNS',
       fullTitle: `Base Signs + ${mb1.name} (${mb1.hp} HP)`,
       done: wp.doneSigns,
       target: wp.neededSigns,
-      sub: wp.doneSigns >= wp.neededSigns && !wp.miniCleared.includes(1) ? `⚔ ${mb1.name} ready!` : w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
+      sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
       learns: w.signs.join(', '),
-      passReq: `Draw ${wp.neededSigns} signs (${wp.reqSignReps}+ reps), then defeat ${mb1.name} (${mb1.hp} HP blind)`,
+      passReq: `Draw ${wp.neededSigns} signs (${wp.reqSignReps}+ reps), then defeat ${mb1.name} (${mb1.hp} HP blind) to open Room 2`,
+      boss: mb1,
+      bossReady: wp.doneSigns >= wp.neededSigns && !wp.miniCleared.includes(1),
+      bossDefeated: wp.miniCleared.includes(1),
       status: step1Done ? 'done' : 'active',
       required: true,
     },
     {
       num: 2,
       title: 'Constructs',
+      roomLabel: 'ROOM 2 · CONSTRUCTS',
       fullTitle: `Constructs + ${mb2.name} (${mb2.hp} HP)`,
       done: wp.doneConstructs,
       target: wp.neededConstructs,
-      sub: wp.doneConstructs >= wp.neededConstructs && !wp.miniCleared.includes(2) ? `⚔ ${mb2.name} ready!` : constructShort,
+      sub: step1Done ? constructShort : 'Locked — beat Room 1 first',
       learns: constructSummary,
-      passReq: `Prove all ${wp.neededConstructs} construct groups, then defeat ${mb2.name} (${mb2.hp} HP blind)`,
-      status: step2Done ? 'done' : (wp.doneSigns >= 3 ? 'active' : 'locked'),
+      passReq: `Prove all ${wp.neededConstructs} construct groups, then defeat ${mb2.name} (${mb2.hp} HP blind) to open Room 3`,
+      boss: mb2,
+      bossReady: step1Done && wp.doneConstructs >= wp.neededConstructs && !wp.miniCleared.includes(2),
+      bossDefeated: wp.miniCleared.includes(2),
+      status: step2Done ? 'done' : (step1Done ? 'active' : 'locked'),
       required: true,
     },
     {
       num: 3,
       title: fluency.short,
+      roomLabel: `ROOM 3 · ${fluency.short.toUpperCase()}`,
       fullTitle: `${fluency.full} + ${mb3.name} (${mb3.hp} HP)`,
       done: wp.doneFluency,
       target: wp.neededFluency,
-      sub: wp.doneFluency >= wp.neededFluency && !wp.miniCleared.includes(3) ? `⚔ ${mb3.name} ready!` : fluency.sub,
+      sub: step2Done ? fluency.sub : 'Locked — beat Room 2 first',
       learns: fluency.detail,
-      passReq: `${fluency.passReq}, then defeat ${mb3.name} (${mb3.hp} HP cold-read)`,
-      status: step3Done ? 'done' : (wp.doneConstructs >= 2 ? 'active' : 'locked'),
+      passReq: `${fluency.passReq}, then defeat ${mb3.name} (${mb3.hp} HP cold-read) to open Boss Office`,
+      boss: mb3,
+      bossReady: step2Done && wp.doneFluency >= wp.neededFluency && !wp.miniCleared.includes(3),
+      bossDefeated: wp.miniCleared.includes(3),
+      status: step3Done ? 'done' : (step2Done ? 'active' : 'locked'),
       required: true,
     },
     {
       num: 4,
-      title: w.num === 5 ? '⚔ Editor' : '⚔ Boss',
+      title: w.num === 5 ? 'Editor’s Office' : 'Boss Office',
+      roomLabel: w.num === 5 ? 'CORNER OFFICE · EDITOR' : 'CORNER OFFICE · BOSS',
       fullTitle: `${fb.name} (${fb.hp} HP · ${fb.lives} ♥)`,
       done: step4Done ? 1 : 0,
       target: 1,
-      sub: step4Done ? `Defeated (${wp.bossBestAcc}%)` : (wp.bossReady ? 'Ready to challenge!' : `${fb.hp} HP blind`),
+      sub: step4Done ? `Defeated (${wp.bossBestAcc}%)` : (wp.bossReady ? 'Door open — challenge!' : 'Locked — beat Rooms 1–3'),
       learns: `${fb.role} — novel words from all Floor ${w.num} constructs, zero guide lines!`,
       passReq: `Defeat ${fb.name} (${fb.hp} HP, ${BLIND_EXAM_MIN_ACC}%+ accuracy) to take the lift to ${wp.nextWorldName}`,
+      boss: fb,
+      bossReady: wp.bossReady && !step4Done,
+      bossDefeated: step4Done,
       status: step4Done ? 'done' : (wp.bossReady ? 'active' : 'locked'),
       required: true,
     },
@@ -481,33 +497,48 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
   const nextSub = speedId > 0 ? getNextSubLevelForSpeed(worldId, speedId, progress) : null;
 
   const cards = steps.map((s, idx) => {
-    const pct = Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
+    const isLocked = s.status === 'locked';
+    const pct = isLocked ? 0 : Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
     const badge = s.status === 'done' ? '✓' : s.status === 'active' ? `${s.num}` : '🔒';
     const subStars = getSubLevelEarnedStars(worldId, s.num, progress);
     const starBadge = subStars > 0 ? `<span class="submap-stars">${'★'.repeat(subStars)}</span>` : '';
     const isSpeedTarget = speedId > 0 && nextSub === s.num && !clearedAtSpeed.includes(s.num);
-    const conn = idx < steps.length - 1
-      ? `<div class="submap-conn ${s.status === 'done' ? 'done' : s.status === 'active' ? 'active' : ''}"></div>`
+    const bossTag = s.bossDefeated
+      ? `<span class="fp-boss-status done">✓ Beat</span>`
+      : s.bossReady
+        ? `<span class="fp-boss-status ready">⚔ READY</span>`
+        : isLocked
+          ? `<span class="fp-boss-status locked">🔒</span>`
+          : `<span class="fp-boss-status">${s.boss.hp} HP</span>`;
+    const bossShort = s.num === 4 ? s.boss.name.split(' ').slice(-1)[0] : s.boss.name.replace(/^The\s+/i, '');
+    const doorState = s.status === 'done' ? 'open' : (s.bossReady ? 'ready' : 'closed');
+    const doorIcon = doorState === 'open' ? '→' : doorState === 'ready' ? '⚔' : '🔒';
+    const door = idx < steps.length - 1
+      ? `<div class="fp-door ${doorState}" title="${doorState === 'open' ? 'Door open' : doorState === 'ready' ? `Defeat ${s.boss.name} to open door` : 'Locked door'}"><span>${doorIcon}</span></div>`
       : '';
     return `
-      <div class="submap-step ${s.status}${isSpeedTarget ? ' speed-next' : ''}" tabindex="0">
+      <div class="submap-step fp-room ${s.status}${s.num === 4 ? ' corner-office' : ''}${s.bossReady ? ' boss-waiting' : ''}${isSpeedTarget ? ' speed-next' : ''}" tabindex="0">
         <div class="submap-head">
           <span class="submap-dot">${badge}</span>
           <span class="submap-title">${s.title}</span>
           ${starBadge}
-          <span class="submap-count">${s.done}/${s.target}</span>
+          <span class="submap-count">${isLocked ? 'CLOSED' : `${s.done}/${s.target}`}</span>
         </div>
         <div class="submap-bar"><i style="width:${pct}%"></i></div>
-        <div class="submap-sub">${s.sub}</div>
+        <div class="fp-boss-row">
+          ${renderBossEmblemSvg(wp.worldNum, s.num, { size: 20 })}
+          <span class="fp-boss-name">${bossShort}</span>
+          ${bossTag}
+        </div>
         <div class="submap-tip" role="tooltip">
           <div class="submap-tip-head">
             ${renderBossEmblemSvg(wp.worldNum, s.num, { size: 28 })}
-            <div class="submap-tip-title">Stage ${s.num} · ${s.fullTitle} (${s.done}/${s.target})</div>
+            <div class="submap-tip-title">${s.roomLabel} · ${s.fullTitle}</div>
           </div>
           <div class="submap-tip-row"><strong>Learns:</strong> ${s.learns}</div>
-          <div class="submap-tip-row"><strong>To pass this stage:</strong> ${s.passReq}</div>
+          <div class="submap-tip-row"><strong>To open next door:</strong> ${s.passReq}</div>
         </div>
-      </div>${conn}`;
+      </div>${door}`;
   }).join('');
 
   const gateMsg = wp.readiness?.needsReview
@@ -515,15 +546,17 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
     : speedId > 0
       ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
       : wp.isComplete
-        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
+        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — Lift open to <strong>${wp.nextWorldName}</strong>!`
         : wp.nextBoss
-          ? `⚔ <strong>${wp.nextBoss.isWorldBoss ? 'FLOOR BOSS' : `STAGE ${wp.nextBoss.stageNum} MINI-BOSS`} READY:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} HP · ${wp.nextBoss.lives} ♥)`
-          : `Clear Stages 1–3 &amp; their Mini-Bosses to face the <strong>Floor ${wp.worldNum} Boss</strong>`;
+          ? `⚔ <strong>${wp.nextBoss.isWorldBoss ? 'FLOOR BOSS' : `ROOM ${wp.nextBoss.stageNum} MINI-BOSS`} AT THE DOOR:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} HP · ${wp.nextBoss.lives} ♥)`
+          : `Complete each office room &amp; defeat its Mini-Boss to unlock the next door`;
 
   containerEl.innerHTML = `
-    <div class="submap-label">FLOOR ${wp.worldNum} · ${wp.pct}%</div>
-    <div class="submap-track">${cards}</div>
-    <div class="submap-gate ${wp.readiness?.needsReview ? 'warn' : wp.isComplete ? 'done' : ''}">${gateMsg}</div>
+    <div class="floorplan-shell">
+      <div class="submap-label">FLOOR ${wp.worldNum} OFFICE FLOOR PLAN · ${wp.pct}%</div>
+      <div class="submap-track fp-corridor">${cards}</div>
+      <div class="submap-gate ${wp.readiness?.needsReview ? 'warn' : wp.isComplete ? 'done' : ''}">${gateMsg}</div>
+    </div>
   `;
 }
 

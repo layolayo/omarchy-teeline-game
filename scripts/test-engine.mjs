@@ -264,8 +264,8 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
   assert.equal(getWorldProgress('w1', constructed, withReview).isComplete, false, 'Floor 1 must stay held for review while R has active lapse');
 
   const sub = getWorldSubMap('w1', constructed, postBossProg);
-  assert.equal(sub.steps.length, 4, 'Sub-map should expose 4 stages');
-  assert.equal(sub.steps[3].title, '⚔ Boss');
+  assert.equal(sub.steps.length, 4, 'Floor Plan should expose 4 office rooms');
+  assert.equal(sub.steps[3].title, 'Boss Office');
   assert.equal(sub.steps.every(s => s.status === 'done'), true);
 });
 

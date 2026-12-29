@@ -515,9 +515,26 @@
   .primary-btn:hover { filter: brightness(1.08); }
 
   #help table { margin: 12px auto; border-spacing: 18px 6px; font-size: 15px; text-align: left; }
-  #intro-submap { width: min(680px, 92vw); margin: 12px auto 8px; text-align: left; }
-  .submap-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--dim); margin-bottom: 8px; text-align: center; }
-  .submap-track { display: flex; align-items: center; gap: 6px; }
+  #intro-submap { width: min(740px, 94vw); margin: 12px auto 8px; text-align: left; }
+  .floorplan-shell { padding: 10px 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.55); border: 1.5px solid rgba(148, 163, 184, 0.25); background-image: linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px); background-size: 18px 18px; }
+  .submap-label { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 8px; text-align: center; }
+  .submap-track { display: flex; align-items: stretch; gap: 4px; }
+  .fp-room { border-radius: 7px; border-width: 1.5px; }
+  .fp-room.locked { opacity: 0.45; border-style: dashed; background: repeating-linear-gradient(-45deg, rgba(15,23,42,0.85), rgba(15,23,42,0.85) 6px, rgba(30,41,59,0.55) 6px, rgba(30,41,59,0.55) 12px); }
+  .fp-room.boss-waiting { border-color: #f87171; box-shadow: 0 0 12px rgba(248, 113, 113, 0.35); }
+  .fp-room.corner-office:not(.locked) { border-color: #facc15; }
+  .fp-door { display: flex; align-items: center; justify-content: center; width: 22px; flex-shrink: 0; font-size: 11px; font-weight: 900; color: #64748b; position: relative; }
+  .fp-door::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(148, 163, 184, 0.28); z-index: 0; }
+  .fp-door span { position: relative; z-index: 1; width: 20px; height: 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.35); }
+  .fp-door.open::before { background: #34d399; }
+  .fp-door.open span { color: #34d399; border-color: #34d399; }
+  .fp-door.ready::before { background: #f87171; }
+  .fp-door.ready span { color: #fbbf24; border-color: #f87171; }
+  .fp-boss-row { display: flex; align-items: center; gap: 5px; margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(148, 163, 184, 0.2); }
+  .fp-boss-name { font-size: 10px; font-weight: 700; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fp-boss-status { margin-left: auto; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px; background: rgba(148, 163, 184, 0.16); color: #94a3b8; white-space: nowrap; }
+  .fp-boss-status.ready { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+  .fp-boss-status.done { background: rgba(52, 211, 153, 0.2); color: #34d399; }
   .submap-step { position: relative; flex: 1; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 10px; padding: 8px 10px; min-width: 0; pointer-events: auto; cursor: help; transition: border-color 0.15s ease, transform 0.15s ease; }
   .submap-step:hover, .submap-step:focus-visible { border-color: rgba(122, 162, 247, 0.85); transform: translateY(-2px); outline: none; z-index: 20; }
   .submap-step.done { border-color: rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.10); }
