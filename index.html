@@ -475,6 +475,7 @@
 import {
   polylineLength,
   resamplePolyline,
+  polyPath,
   CURRICULUM,
   OUTLINES,
   SIGN_ORDER,
@@ -1083,7 +1084,7 @@ let inkGroup, prevOutlinesGroup, clockHandMesh, inkLiquidMesh;
 let bellGroup, bellRingMat, conveyorGroup, conveyorBeltTex, targetBeamLine, boltMesh;
 let sparkPoints, sparkVel, sparkLife, sparkCount = 110;
 let dustPoints;
-let paperMat, inkMat, goldInkMat, failInkMat, ghostMat, demoOrbMat, startBeadMat;
+let paperMat, inkMat, readInkMat, goldInkMat, failInkMat, ghostMat, demoOrbMat, startBeadMat;
 let paperCanvas, paperCtx, paperTexture;
 
 // Game state
@@ -1564,6 +1565,7 @@ function build() {
   scene.add(boltMesh);
 
   inkMat = new THREE.MeshStandardMaterial({ color: _light ? mixCol(PALETTE.foreground, '#000000', 0.35) : PALETTE.accent, emissive: PALETTE.accent, emissiveIntensity: _light ? 0.08 : 0.55, roughness: 0.25 });
+  readInkMat = new THREE.MeshStandardMaterial({ color: _light ? mixCol(PALETTE.green, '#000000', 0.28) : PALETTE.green, emissive: PALETTE.green, emissiveIntensity: _light ? 0.12 : 0.62, roughness: 0.22 });
   goldInkMat = new THREE.MeshStandardMaterial({ color: PALETTE.yellow, emissive: PALETTE.yellow, emissiveIntensity: _light ? 0.15 : 0.75, roughness: 0.2 });
   failInkMat = new THREE.MeshStandardMaterial({ color: PALETTE.red, emissive: PALETTE.red, emissiveIntensity: _light ? 0.1 : 0.45, roughness: 0.3 });
   ghostMat = new THREE.MeshStandardMaterial({ color: PALETTE.cyan, emissive: PALETTE.cyan, emissiveIntensity: _light ? 0.15 : 0.7, transparent: true, opacity: _light ? 0.52 : 0.62, roughness: 0.3 });
@@ -2246,7 +2248,7 @@ function renderPassageOnPad(passage) {
     const offsetX = cursorX - it.minX * xScale;
     for (const st of it.o.strokes) {
       const shifted = st.map(([sx, sy]) => [sx * xScale + offsetX, sy * yScale]);
-      const m = makeRibbonMesh(shifted, 0.044, inkMat, 0.032);
+      const m = makeRibbonMesh(shifted, 0.044, readInkMat, 0.032);
       if (m) inkGroup.add(m);
     }
     cursorX += (it.w + gap) * xScale;
@@ -2925,7 +2927,7 @@ function setActiveBlock(block) {
       renderPassageOnPad(card.passage);
     } else {
       for (const st of OUTLINES[card.id].strokes) {
-        const m = makeRibbonMesh(st, 0.062, inkMat, 0.032);
+        const m = makeRibbonMesh(st, 0.062, readInkMat, 0.032);
         if (m) inkGroup.add(m);
       }
     }
