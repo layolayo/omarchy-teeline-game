@@ -166,6 +166,29 @@ export function getMapNodeById(id) {
   return getAllMapNodes().find(n => n.id === id) || WORLD_NODES[0];
 }
 
+export function getWorldProgress(worldId, getSkill, progress) {
+  const idx = WORLD_NODES.findIndex(w => w.id === worldId);
+  const w = idx >= 0 ? WORLD_NODES[idx] : WORLD_NODES[0];
+  const nextW = idx >= 0 && idx + 1 < WORLD_NODES.length ? WORLD_NODES[idx + 1] : null;
+  const reqReps = w.num === 5 ? MASTER_REPS : WORD_READY_REPS;
+  const needed = w.num === 1 ? 5 : w.num === 2 ? 5 : w.num === 3 ? 5 : w.num === 4 ? 6 : 24;
+  const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqReps, reps: getSkill(s).reps }));
+  const doneSigns = signStates.filter(s => s.done).length;
+  const complete = w.isComplete(getSkill, progress);
+  const pct = complete ? 100 : Math.min(100, Math.round((doneSigns / Math.max(1, needed)) * 100));
+  return {
+    worldNum: w.num,
+    name: w.shortName,
+    doneSigns,
+    neededSigns: needed,
+    totalSigns: w.signs.length,
+    pct,
+    signStates,
+    nextWorldName: nextW ? `World ${nextW.num}: ${nextW.shortName}` : 'Full Mastery',
+    isComplete: complete,
+  };
+}
+
 export function isNodeUnlocked(node, getSkill, progress) {
   if (!node) return false;
   if (node.parentId) {

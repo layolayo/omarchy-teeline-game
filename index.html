@@ -13,6 +13,20 @@
   .hud-col { display: flex; flex-direction: column; gap: 4px; min-width: 145px; }
   .hud-col.right { align-items: flex-end; text-align: right; }
   .hud-stat { display: flex; align-items: baseline; gap: 8px; }
+  #world-hud-progress {
+    display: none; flex-direction: column; gap: 3px; margin-top: 6px;
+    padding: 5px 9px; border-radius: 9px; max-width: 230px;
+    background: color-mix(in srgb, var(--background) 82%, transparent);
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  #world-hud-progress.show { display: flex; }
+  .whp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
+  .whp-bar { width: 100%; height: 5px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--foreground) 14%, var(--background)); }
+  .whp-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.25s ease; }
+  .whp-signs { display: flex; flex-wrap: wrap; gap: 3px; font-size: 9.5px; font-weight: 700; }
+  .whp-s { padding: 1px 4px; border-radius: 4px; color: color-mix(in srgb, var(--foreground) 48%, var(--background)); background: color-mix(in srgb, var(--foreground) 5%, transparent); }
+  .whp-s.done { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); }
   #score { font-size: 26px; font-weight: 800; color: var(--foreground); }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; background: color-mix(in srgb, var(--accent) 22%, var(--background)); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
   .badge.gold { background: color-mix(in srgb, var(--yellow) 22%, var(--background)); color: var(--yellow); border-color: color-mix(in srgb, var(--yellow) 50%, transparent); }
@@ -464,6 +478,11 @@
       <span id="wpm-text">0 WPM</span>
       <span id="wire-speed-text">WIRE 1.0×</span>
     </div>
+    <div id="world-hud-progress" aria-label="World progression">
+      <div class="whp-head"><span id="whp-label">WORLD 1</span><span id="whp-pct">0%</span></div>
+      <div class="whp-bar"><div id="whp-fill" class="whp-fill"></div></div>
+      <div id="whp-signs" class="whp-signs"></div>
+    </div>
   </div>
 
   <div class="hud-center">
@@ -665,6 +684,7 @@ import {
   SPECIALIST_BEATS,
   SPEED_TIERS,
   getMapNodeById,
+  getWorldProgress,
   isNodeUnlocked,
   renderInkTrailMap,
   buildSideQuestQueue,
@@ -908,6 +928,7 @@ let progress = {
   paceMode: 'studio',
   intuitionMode: 'off',
   completedContrasts: [],
+  seenBriefs: [],
   seenTips: [],
   readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
   writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
@@ -976,6 +997,7 @@ function loadProgress() {
     if (['studio', 'auto', 'wire'].includes(st.paceMode)) progress.paceMode = st.paceMode;
     if (['words', 'all', 'off'].includes(st.intuitionMode)) progress.intuitionMode = st.intuitionMode;
     progress.completedContrasts = Array.isArray(st.completedContrasts) ? st.completedContrasts : [];
+    progress.seenBriefs = Array.isArray(st.seenBriefs) ? st.seenBriefs : [];
     progress.seenTips = Array.isArray(st.seenTips) ? st.seenTips : [];
     progress.readStats = {
       singles: Number(st.readStats?.singles) || 0,
@@ -1012,6 +1034,7 @@ function clearProgress() {
     paceMode: 'studio',
     intuitionMode: 'off',
     completedContrasts: [],
+    seenBriefs: [],
     seenTips: [],
     readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
     writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
@@ -1879,6 +1902,26 @@ function updateEditionBar() {
   }
   const latest = capturedWords.slice(-5).join(' · ');
   $('headline-ticker').textContent = latest ? `WIRE: ${latest}` : `POOL: ${signs.slice(-4).join(' ')}`;
+
+  // Live World Progress Meter (#37) so players always know how far through their current World they are!
+  const whp = $('world-hud-progress');
+  const isWorld = WORLD_NODES.some(w => w.id === progress.selectedNodeId);
+  if (whp) {
+    if (state === 'playing' && isWorld) {
+      const wp = getWorldProgress(progress.selectedNodeId, getSkill, progress);
+      whp.classList.add('show');
+      $('whp-label').textContent = wp.isComplete
+        ? `WORLD ${wp.worldNum} COMPLETE ★`
+        : `WORLD ${wp.worldNum} · ${wp.doneSigns}/${wp.neededSigns} → W${wp.worldNum + 1}`;
+      $('whp-pct').textContent = `${wp.pct}%`;
+      $('whp-fill').style.width = `${wp.pct}%`;
+      $('whp-signs').innerHTML = wp.signStates.length <= 12
+        ? wp.signStates.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ''}</span>`).join('')
+        : `<span class="whp-s done">${wp.doneSigns}/${wp.totalSigns} signs grooved</span>`;
+    } else {
+      whp.classList.remove('show');
+    }
+  }
 }
 
 function setFeedback(text, kind = 'info', duration = 2.2) {
@@ -2289,7 +2332,7 @@ function syncActiveBlockGuideFromReps() {
   const card = activeBlock.card;
   const reps = getSkill(card.id).reps;
   const target = getTargetReps(card.id);
-  const forceBlind = !!card.intuition || card.mode === 'brief' || !!card.urgent || reps >= target;
+  const forceBlind = !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= target;
   if (forceBlind) {
     showGhost = false;
     showDemoOrb = false;
@@ -2899,15 +2942,18 @@ function maybeShowFirstTimeTip(card, force = false) {
     });
   }
 
-  // 4) Gold Blind Brief Recall (Special Forms)
-  if (card.mode === 'brief' && (force || !progress.seenTips.includes('brief'))) {
-    return showMechanicTip('brief', {
-      badge: 'DIRECTOR · GOLD BRIEF',
+  // 4) Gold Brief Recall (Guided first-time intro per Brief so you learn e.g. "PEOPLE" = P before blind testing! #37)
+  if (card.mode === 'brief' && (force || card.briefIntro || !progress.seenTips.includes('brief:' + card.id))) {
+    const isIntro = !!card.briefIntro;
+    return showMechanicTip('brief:' + card.id, {
+      badge: isIntro ? 'DIRECTOR · NEW SPECIAL FORM' : 'DIRECTOR · GOLD BRIEF',
       badgeClass: 'gold',
-      title: `BLIND BRIEF: "${card.briefPrompt}"`,
-      body: `Gold cards show the <strong>word</strong> a letter stands for — with <strong>no guide lines</strong>. Write <strong>${o.label}</strong> from memory!`,
-      sub: 'Press H anytime if you need a quick peek.',
-      btnText: 'Write From Memory (Space)',
+      title: isIntro ? `MEET BRIEF: "${card.briefPrompt}" = ${o.label}` : `BLIND BRIEF: "${card.briefPrompt}"`,
+      body: isIntro
+        ? `In UK Teeline, the single letter <strong>${o.label}</strong> stands for <strong>"${card.briefPrompt}"</strong>. Trace it once with the guide — future gold cards will test it from memory!`
+        : `Gold cards show the <strong>word</strong> a letter stands for — with <strong>no guide lines</strong>. Write <strong>${o.label}</strong> from memory!`,
+      sub: isIntro ? 'Guide is visible this first time.' : 'Press H anytime if you need a quick peek.',
+      btnText: isIntro ? `Trace "${card.briefPrompt}" (Space)` : 'Write From Memory (Space)',
       demo: { mode: 'strokes', strokes: o.strokes },
       caption: `"${card.briefPrompt}" = ${o.label} (${posText})`,
       force,
@@ -3046,7 +3092,7 @@ function setActiveBlock(block) {
 
   // Strictly NO guide lines on Gold Brief, Blind Intuition, Urgent, or Mastered cards!
   const target = getTargetReps(card.id);
-  const forceBlind = !!card.intuition || card.mode === 'brief' || !!card.urgent || reps >= target;
+  const forceBlind = !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= target;
   if (forceBlind) {
     showGhost = false;
     showDemoOrb = false;
@@ -3247,15 +3293,17 @@ function makeCardForId(id, { forceUrgent = false } = {}) {
   const isTimedWire = isEndlessMode || progress.paceMode === 'wire' || progress.paceMode === 'auto';
   const briefPrompt = CURRICULUM.getBriefPrompt(id);
   const canBrief = !intuition && !isReiterating && reps >= BRIEF_MIN_REPS && !!briefPrompt && random() < (reps >= 18 ? 0.55 : 0.35);
+  const briefIntro = canBrief && !(progress.seenBriefs || []).includes(id);
   const urgent = isTimedWire && !intuition && !canBrief && !isReiterating && (forceUrgent || (reps >= URGENT_MIN_REPS && capturedCount >= 8 && reiterateIds.size === 0 && random() < 0.20));
-  // Safe acquisition: reps 0..5, Studio (untimed) mode, Intuition, or reiterated coaching tiles wait safely ahead of the bell!
-  const guided = intuition || isReiterating || !isTimedWire || (!canBrief && !urgent && reps <= SAFE_ACQUISITION_REPS);
+  // Safe acquisition: reps 0..5, first-time Brief Intro, Studio (untimed) mode, Intuition, or reiterated coaching tiles wait safely ahead of the bell!
+  const guided = intuition || briefIntro || isReiterating || !isTimedWire || (!canBrief && !urgent && reps <= SAFE_ACQUISITION_REPS);
   return {
     id,
     repsSnapshot: reps,
     guided,
     intuition,
     urgent,
+    briefIntro,
     mode: intuition ? 'intuition' : canBrief ? 'brief' : reps === 0 ? 'learn' : 'live',
     briefPrompt: canBrief ? briefPrompt : null,
   };
@@ -3898,6 +3946,10 @@ function finishActiveStroke() {
     // Update per-sign Smooth 20-Rep Muscle-Memory Meters (full words credit every letter they used, e.g. HAT -> H & T!)
     let compSigns = [], newlyMastered = [];
     if (!card.hadMiss) {
+      if (card.briefIntro) {
+        if (!progress.seenBriefs) progress.seenBriefs = [];
+        if (!progress.seenBriefs.includes(card.id)) progress.seenBriefs.push(card.id);
+      }
       const res = applyLetterScoreDelta(card, card.intuition ? 3 : 1);
       compSigns = res.compSigns;
       newlyMastered = res.newlyMastered;
@@ -4308,6 +4360,7 @@ function draw(dt) {
   if (!playing) {
     $('prompt-skeleton').className = '';
     $('card-balloon').className = '';
+    $('world-hud-progress').classList.remove('show');
   }
   $('desk-tray').classList.toggle('show', playing);
   $('director-panel').classList.toggle('show', playing && tipOpen);
