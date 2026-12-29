@@ -1258,7 +1258,6 @@
     <div id="cp-bank" class="cp-bank"></div>
     <div class="cp-actions">
       <button id="btn-cp-undo" class="tool-btn" type="button" style="font-size:12px">Undo (⌫)</button>
-      <button id="btn-cp-submit" class="primary-btn" type="button" style="padding:8px 18px;font-size:14px">File Copy (↵)</button>
     </div>
   </div>
   <div id="redpen-wrap" aria-label="Proofreader Red Pen blunder check">
@@ -2712,7 +2711,6 @@ function build() {
     renderReadChoices(activeReadCard);
   });
   $('btn-cp-undo').addEventListener('click', () => popCutPasteSlot());
-  $('btn-cp-submit').addEventListener('click', () => handleCutPasteSubmit());
   $('btn-bp-skip').addEventListener('click', () => dismissBluePencil(false));
   $('btn-dictation-replay').addEventListener('click', () => speakDictationWord(activeDictationText));
   addEventListener('keydown', e => {
@@ -3343,6 +3341,9 @@ function placeCutPasteTile(tileId, targetSlotIdx = null) {
   noise(0.025, 0.06, 1800);
   sound(320 + slotIdx * 40, 0.04, 'triangle', 380 + slotIdx * 40, 0.08);
   renderCutPasteBoard();
+  if (placedTileIds.every(id => id !== null)) {
+    setTimeout(() => handleCutPasteSubmit(), 120);
+  }
 }
 
 function popCutPasteSlot() {
@@ -3866,7 +3867,7 @@ function renderReadChoices(card) {
   }
   if (hintEl) {
     hintEl.textContent = readSubMode === 'type' ? 'TYPE + ENTER · TAB FOR CLUE'
-      : readSubMode === 'cutpaste' ? 'CLICK, DRAG, OR KEYS 1–6 · ENTER TO FILE'
+      : readSubMode === 'cutpaste' ? 'CLICK, DRAG, OR KEYS 1–6 · AUTO-CHECKS WHEN FILLED'
       : readSubMode === 'redpen' ? 'CLICK OR PRESS 1–5 TO SLASH THE WRONG OUTLINE'
       : readSubMode === 'tray' ? 'LEFT: 1–4 · RIGHT: Q/W/E/R OR CLICK'
       : readSubMode === 'cloze' ? 'PICK THE RIGHT HOMOGRAPH FOR THE HEADLINE (1–4)'
