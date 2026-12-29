@@ -5416,7 +5416,7 @@ function setActiveBlock(block) {
   rebuildGhostGuide();
   updateActivePromptHUD();
   renderMasteryShelf();
-  if (!maybeShowFirstTimeTip(card)) {
+  if (!bluePencilState && !maybeShowFirstTimeTip(card)) {
     if (directorPinned && tipOpen) maybeShowFirstTimeTip(card, true);
     else if (tipOpen) dismissTip();
   }
@@ -6744,7 +6744,7 @@ function finishActiveStroke() {
     shake = 0.16;
     noise(0.12, 0.10, 800);
     sound(240, 0.13, 'triangle', 175, 0.08);
-    // Coaching moment: always illuminate the guide and open the Lesson Director if stuck!
+    // Coaching moment: illuminate the bright ghost guide & animated orb on the pad (don't force the Director panel back open on already-seen signs!)
     if (!isEndlessMode && (card.missCount >= 2 || card.mode === 'brief')) {
       card.coachingHold = true;
       showGhost = true;
@@ -6752,7 +6752,6 @@ function finishActiveStroke() {
       ghostOpacityTarget = _light ? 0.56 : 0.66;
       startOpacityTarget = 0.95;
       flashGhostTimer = 999;
-      maybeShowFirstTimeTip(card, true);
     } else {
       flashGhostTimer = 2.6;
     }
