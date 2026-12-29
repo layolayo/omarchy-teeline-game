@@ -2874,7 +2874,7 @@ function renderInkBlots() {
       const pill = document.createElement('span');
       const list = [...reiterateIds].slice(0, 3).join(', ');
       pill.className = 'badge gold';
-      pill.textContent = `REITERATE: ${list}`;
+      pill.textContent = `✎ PRACTISE: ${list}`;
       pill.title = 'New letters & words pause until you nail these cleanly!';
       wrap.appendChild(pill);
     }
@@ -2892,7 +2892,7 @@ function updateEditionBar() {
   const words = getUnlockedWords(signs);
   if (!isEndlessMode && reiterateIds.size > 0) {
     const list = [...reiterateIds].slice(0, 3).join(' · ');
-    $('edition-label').textContent = `COACHING: RE-GROOVE ${list} (new items paused)`;
+    $('edition-label').textContent = `✎ PRACTISE: ${list} (new outlines paused)`;
     $('edition-fill').style.width = `${Math.min(100, (capturedCount / Math.max(1, totalEditionCards)) * 100)}%`;
   } else if (progress.selectedStage === 0 && progress.unlockedCount < SIGN_ORDER.length) {
     const nextSign = SIGN_ORDER[progress.unlockedCount];
@@ -4346,7 +4346,7 @@ function updateActivePromptHUD() {
     if (showNote && o) {
       dn.className = 'show' + (isNew ? ' is-new' : isReit ? ' is-reit' : '');
       const posTxt = POS_LABEL[o.pos] || 'ON BASELINE';
-      $('dn-kicker').textContent = isReit ? 'RE-GROOVE' : isNew ? (CURRICULUM.isWord(card.id) ? '★ NEW WORD' : '★ NEW LETTER') : `LEARNING · ${sk.reps}/4`;
+      $('dn-kicker').textContent = isReit ? '✎ PRACTISE AGAIN' : isNew ? (CURRICULUM.isWord(card.id) ? '★ NEW WORD' : '★ NEW LETTER') : `LEARNING · ${sk.reps}/4`;
       const skel = CURRICULUM.isWord(card.id) ? CURRICULUM.getSkeletonBreakdown(card.id) : null;
       $('dn-title').textContent = skel ? `${o.label} → ${skel.formula}` : `${o.label} · ${posTxt}`;
       const sibs = CURRICULUM.isWord(card.id) ? getHomographWords(card.id).filter(w => w !== card.id) : [];
