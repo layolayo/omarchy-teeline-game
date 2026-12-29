@@ -239,29 +239,46 @@ export function computeActiveWordPool(signs, { selectedStage = 0, getSkill, reit
   return [...known, ...nextNew];
 }
 
+export const READ_PAIR_UNLOCK_SINGLES = 5;
+export const READ_STATEMENT_UNLOCK_PAIRS = 8;
+export const READ_SENTENCE_UNLOCK_STATEMENTS = 8;
+export const WRITE_PAIR_UNLOCK_WORDS = 4;
+export const WRITE_CLAUSE_UNLOCK_PAIRS = 6;
+export const WRITE_SENTENCE_UNLOCK_CLAUSES = 6;
+
 export function computeReadyPassages(signs, { readModeOnly = false, readStats = {}, getSkill }) {
   const minOutlineReps = readModeOnly ? 1 : 2;
   const rs = { singles: 0, pairs: 0, statements: 0, sentences: 0, ...readStats };
-  return getUnlockedPassages(signs).filter(p => {
+  const ready = getUnlockedPassages(signs).filter(p => {
     if (!p.outlines.every(oid => getSkill(oid).reps >= minOutlineReps)) return false;
-    if (p.kind === 'pair' && rs.singles < 3) return false;
-    if (p.kind === 'statement' && (rs.singles < 3 || rs.pairs < 3)) return false;
-    if (p.kind === 'sentence' && (rs.singles < 3 || rs.pairs < 3 || rs.statements < 2)) return false;
+    if (p.kind === 'pair' && rs.singles < READ_PAIR_UNLOCK_SINGLES) return false;
+    if (p.kind === 'statement' && (rs.singles < READ_PAIR_UNLOCK_SINGLES || rs.pairs < READ_STATEMENT_UNLOCK_PAIRS)) return false;
+    if (p.kind === 'sentence' && (rs.singles < READ_PAIR_UNLOCK_SINGLES || rs.pairs < READ_STATEMENT_UNLOCK_PAIRS || rs.statements < READ_SENTENCE_UNLOCK_STATEMENTS)) return false;
     return true;
   });
+  // Sliding window (#39): once 3-word statements are solid and 4+ word sentences creep in, drop 2-word pairs
+  if (ready.some(p => p.kind === 'sentence')) {
+    return ready.filter(p => p.kind !== 'pair');
+  }
+  return ready;
 }
 
 export function computeReadyWritePhrases(signs, { readModeOnly = false, writePhraseStats = {}, getSkill }) {
   if (readModeOnly) return [];
   const ws = { pairs: 0, clauses: 0, sentences: 0, ...writePhraseStats };
   const provenWords = CURRICULUM.wordIds.filter(w => getSkill(w).reps >= 2).length;
-  if (provenWords < 3) return [];
-  return getUnlockedWritePhrases(signs).filter(p => {
+  if (provenWords < WRITE_PAIR_UNLOCK_WORDS) return [];
+  const ready = getUnlockedWritePhrases(signs).filter(p => {
     if (!p.outlines.every(oid => oid === '/' || getSkill(oid).reps >= 2)) return false;
-    if (p.kind === 'clause' && ws.pairs < 2) return false;
-    if (p.kind === 'sentence' && (ws.pairs < 2 || ws.clauses < 2)) return false;
+    if (p.kind === 'clause' && ws.pairs < WRITE_CLAUSE_UNLOCK_PAIRS) return false;
+    if (p.kind === 'sentence' && (ws.pairs < WRITE_CLAUSE_UNLOCK_PAIRS || ws.clauses < WRITE_SENTENCE_UNLOCK_CLAUSES)) return false;
     return true;
   });
+  // Sliding window (#39): once 3-word clauses are solid and 4+ word sentences creep in, drop 2-word pairs
+  if (ready.some(p => p.kind === 'sentence')) {
+    return ready.filter(p => p.kind !== 'pair');
+  }
+  return ready;
 }
 
 export function computePlayerGradientTier(signs, { readModeOnly = false, readStats = {}, getSkill }) {

@@ -108,37 +108,43 @@ test('Homograph twin rotation surfaces HAD/HIT/HOT once HAT has 2+ reps', () => 
   assert.ok(pool.some(w => ['HAD', 'HIT', 'HOT', 'HEAD'].includes(w)), 'Expected homograph twin in pool: ' + pool.join(','));
 });
 
-// 4) Strict 1 -> 2 -> 3 -> Sentence Read-Back & Multi-Word Write Ladders (#9, #24)
-test('Read-Back escalates strictly: singles (3+) -> 2-word pairs (3+) -> 3-word statements (2+) -> sentences', () => {
+// 4) Sliding Multi-Word Progression Window (1 -> 2 -> 3 -> 4+ with 2-word drop-off) (#9, #24, #39)
+test('Read-Back escalates smoothly: singles (5+) -> 2-word (8+) -> 3-word (8+) -> 4+ sentences & 2-word drops away (#39)', () => {
   const beat1 = ['T', 'D', 'H', 'P', 'R', 'TH'];
   const skills = makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4, RED: 2, HAT: 2, HER: 2, HAD: 2 });
 
-  assert.equal(computeReadyPassages(beat1, { readStats: { singles: 2 }, getSkill: skills }).length, 0);
+  assert.equal(computeReadyPassages(beat1, { readStats: { singles: 4 }, getSkill: skills }).length, 0);
 
-  const at3Singles = computeReadyPassages(beat1, { readStats: { singles: 3, pairs: 0 }, getSkill: skills });
-  assert.ok(at3Singles.length > 0 && at3Singles.every(p => p.kind === 'pair'), 'Only 2-word pairs should unlock first');
+  const pairsOnly = computeReadyPassages(beat1, { readStats: { singles: 5, pairs: 4, statements: 0 }, getSkill: skills });
+  assert.ok(pairsOnly.length > 0 && pairsOnly.every(p => p.kind === 'pair'), 'Only 2-word pairs should appear until 8 pairs are solidified');
 
-  const at3Pairs = computeReadyPassages(beat1, { readStats: { singles: 3, pairs: 3, statements: 0 }, getSkill: skills });
-  assert.ok(at3Pairs.some(p => p.kind === 'statement'), '3-word statements should unlock after 3 pairs');
-  assert.equal(at3Pairs.some(p => p.kind === 'sentence'), false, 'Sentences must still be gated');
+  const pairsAndStatements = computeReadyPassages(beat1, { readStats: { singles: 5, pairs: 8, statements: 4 }, getSkill: skills });
+  assert.ok(pairsAndStatements.some(p => p.kind === 'pair'), '2-word pairs remain while 3-word statements are still building');
+  assert.ok(pairsAndStatements.some(p => p.kind === 'statement'), '3-word statements should creep in once 8 pairs are solid');
+  assert.equal(pairsAndStatements.some(p => p.kind === 'sentence'), false, '4+ word sentences must still be gated until 8 statements');
 
-  const at2Statements = computeReadyPassages(beat1, { readStats: { singles: 3, pairs: 3, statements: 2 }, getSkill: skills });
-  assert.ok(at2Statements.some(p => p.kind === 'sentence'), 'Full sentences should unlock after 2 statements');
+  const statementsAndSentences = computeReadyPassages(beat1, { readStats: { singles: 5, pairs: 8, statements: 8 }, getSkill: skills });
+  assert.ok(statementsAndSentences.some(p => p.kind === 'sentence'), '4+ word sentences should creep in once 8 statements are solid');
+  assert.ok(statementsAndSentences.some(p => p.kind === 'statement'), '3-word statements stay active alongside 4+ word sentences');
+  assert.equal(statementsAndSentences.some(p => p.kind === 'pair'), false, '2-word pairs must drop away once 4+ word sentences unlock');
 });
 
-test('Multi-word writing escalates strictly: 2-word pairs -> 3-word clauses -> full sentences', () => {
+test('Multi-word writing escalates smoothly: 2-word (6+) -> 3-word (6+) -> 4+ sentences & 2-word drops away (#39)', () => {
   const beat1 = ['T', 'D', 'H', 'P', 'R', 'TH'];
   const skills = makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4, RED: 2, HAT: 2, HER: 2, HAD: 2 });
 
-  const pairsOnly = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 0, clauses: 0 }, getSkill: skills });
+  const pairsOnly = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 3, clauses: 0 }, getSkill: skills });
   assert.ok(pairsOnly.length > 0 && pairsOnly.every(p => p.kind === 'pair'));
 
-  const withClauses = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 2, clauses: 0 }, getSkill: skills });
+  const withClauses = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 6, clauses: 3 }, getSkill: skills });
+  assert.ok(withClauses.some(p => p.kind === 'pair'));
   assert.ok(withClauses.some(p => p.kind === 'clause'));
   assert.equal(withClauses.some(p => p.kind === 'sentence'), false);
 
-  const withSentences = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 2, clauses: 2 }, getSkill: skills });
+  const withSentences = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 6, clauses: 6 }, getSkill: skills });
   assert.ok(withSentences.some(p => p.kind === 'sentence'));
+  assert.ok(withSentences.some(p => p.kind === 'clause'));
+  assert.equal(withSentences.some(p => p.kind === 'pair'), false, '2-word write phrases must drop away once 4+ word sentences unlock');
 });
 
 // 5) NCTJ Special Outlines (#14), Affixes (#13), & Core Blends (#17)

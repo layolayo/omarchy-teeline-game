@@ -930,6 +930,7 @@ let progress = {
   completedContrasts: [],
   seenBriefs: [],
   seenTips: [],
+  reiterate: {},
   readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
   writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
 };
@@ -999,6 +1000,7 @@ function loadProgress() {
     progress.completedContrasts = Array.isArray(st.completedContrasts) ? st.completedContrasts : [];
     progress.seenBriefs = Array.isArray(st.seenBriefs) ? st.seenBriefs : [];
     progress.seenTips = Array.isArray(st.seenTips) ? st.seenTips : [];
+    progress.reiterate = (st.reiterate && typeof st.reiterate === 'object') ? st.reiterate : {};
     progress.readStats = {
       singles: Number(st.readStats?.singles) || 0,
       pairs: Number(st.readStats?.pairs) || 0,
@@ -1036,9 +1038,12 @@ function clearProgress() {
     completedContrasts: [],
     seenBriefs: [],
     seenTips: [],
+    reiterate: {},
     readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
     writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
   };
+  reiterateIds = new Set();
+  reiterateRemaining = new Map();
   if (!FIXED_SEED) saved.remove('state');
   renderStageGrid();
 }
@@ -3167,6 +3172,28 @@ function makeReadCard(id) {
   };
 }
 
+function syncReiterateToProgress() {
+  const obj = {};
+  for (const id of reiterateIds) {
+    const rem = reiterateRemaining.get(id) ?? REITERATE_WORD_STREAK;
+    if (rem > 0) obj[id] = rem;
+  }
+  progress.reiterate = obj;
+}
+
+function hydrateReiterateFromProgress() {
+  reiterateIds = new Set();
+  reiterateRemaining = new Map();
+  if (!progress.reiterate || typeof progress.reiterate !== 'object') return;
+  for (const [id, rem] of Object.entries(progress.reiterate)) {
+    const n = Number(rem) || 0;
+    if (n > 0) {
+      reiterateIds.add(id);
+      reiterateRemaining.set(id, n);
+    }
+  }
+}
+
 function pickReadCardFromPool(excludeId = null) {
   const signs = getUnlockedSigns();
   const minReps = readModeOnly ? 1 : 2;
@@ -3175,13 +3202,21 @@ function pickReadCardFromPool(excludeId = null) {
   const knownWords = getReadyWords(signs).filter(w => getSkill(w).reps >= minReps);
   const passages = getReadyPassages(signs).filter(p => p.id !== excludeId);
 
-  // Escalate strictly (#24): 1-Word Singles -> 2-Word Pairs -> 3-Word Statements -> Full Sentences!
+  // COACHING PRIORITY (#39): Reiterate any failed Read-Back passage or outline until solid again!
+  if (reiterateIds.size > 0) {
+    const failedPassage = passages.find(p => reiterateIds.has(p.id));
+    if (failedPassage) return makePassageReadCard(failedPassage);
+    const failedOutline = [...knownSigns, ...knownWords].find(id => id !== excludeId && reiterateIds.has(id));
+    if (failedOutline) return makeReadCard(failedOutline);
+  }
+
+  // Sliding window (#39): 1-Word Singles (5+) -> 2-Word Pairs (8+) -> 3-Word Statements (8+) -> 4+ Word Sentences (2-word drops away!)
   if (passages.length > 0 && random() < (readModeOnly ? 0.50 : 0.42)) {
     const pairs = passages.filter(p => p.kind === 'pair');
     const statements = passages.filter(p => p.kind === 'statement');
     const sentences = passages.filter(p => p.kind === 'sentence');
-    const pool = (sentences.length > 0 && random() < 0.40) ? sentences
-      : (statements.length > 0 && random() < 0.50) ? statements
+    const pool = (sentences.length > 0 && random() < 0.42) ? sentences
+      : (statements.length > 0 && random() < 0.55) ? statements
       : (pairs.length > 0 ? pairs : passages);
     const chosen = pool.sort((a, b) => getSkill(a.id).reps - getSkill(b.id).reps)[Math.floor(random() * Math.min(3, pool.length))];
     if (chosen) return makePassageReadCard(chosen);
@@ -3198,15 +3233,18 @@ function markForReiterate(card) {
   if (isEndlessMode || !card) return;
   const drop = progress.paceMode === 'auto' ? 0.24 : 0.16;
   adaptivePace = Math.max(0.58, adaptivePace - drop);
-  const addReit = id => {
+  const addReit = (id, streak = null) => {
     reiterateIds.add(id);
-    reiterateRemaining.set(id, CURRICULUM.isWord(id) ? REITERATE_WORD_STREAK : REITERATE_SIGN_STREAK);
+    const target = streak ?? (CURRICULUM.isWord(id) ? REITERATE_WORD_STREAK : REITERATE_SIGN_STREAK);
+    reiterateRemaining.set(id, target);
   };
   if (card.passage) {
-    // Re-groove the weakest outline inside a missed phrase/sentence
+    // Reiterate both the missed passage itself AND its weakest component outline (#39)
+    addReit(card.passage.id, 2);
     const weakest = [...card.passage.outlines].sort((a, b) => getSkill(a).reps - getSkill(b).reps)[0];
     if (weakest) addReit(weakest);
   } else {
+    if (card.writePhrase) addReit(card.writePhrase.id, 2);
     addReit(card.id);
     if (CURRICULUM.isWord(card.id)) {
       // Also check if a component letter is shaky (< 6 reps) so we reinforce the building block!
@@ -3216,6 +3254,8 @@ function markForReiterate(card) {
       if (weakLetter) addReit(weakLetter);
     }
   }
+  syncReiterateToProgress();
+  saveProgress();
   renderInkBlots();
   updateEditionBar();
 }
@@ -3227,7 +3267,9 @@ function clearReiterateIfClean(card) {
     const stepUp = progress.paceMode === 'auto' ? 0.09 : 0.04;
     adaptivePace = Math.min(maxPace, adaptivePace + stepUp);
     const hadAny = reiterateIds.size > 0;
-    const ids = card.passage ? card.passage.outlines : [card.id];
+    const ids = card.passage
+      ? [card.passage.id, ...card.passage.outlines]
+      : (card.writePhrase ? [card.writePhrase.id, card.id] : [card.id]);
     let stillLeft = 0;
     for (const oid of ids) {
       if (!reiterateIds.has(oid)) continue;
@@ -3239,6 +3281,10 @@ function clearReiterateIfClean(card) {
         reiterateRemaining.set(oid, left);
         stillLeft = Math.max(stillLeft, left);
       }
+    }
+    if (hadAny) {
+      syncReiterateToProgress();
+      saveProgress();
     }
     if (hadAny && reiterateIds.size === 0) {
       setFeedback('✓ Back on track — resuming new letters & words!', 'ok', 2.4);
@@ -3325,12 +3371,18 @@ function pickNextGradientCard() {
 
   // COACHING PRIORITY: If the player missed something, reiterate it cleanly (paused new introductions!)
   if (reiterateIds.size > 0) {
+    const signSet = new Set(signs);
     const dueReiterate = [...reiterateIds]
-      .filter(id => OUTLINES[id] && notSameAsLast(id) && !pendingIds.has(id))
+      .filter(id => OUTLINES[id] && notSameAsLast(id) && !pendingIds.has(id) && (signSet.has(id) || CURRICULUM.getReqs(id).every(r => signSet.has(r))))
       .sort((a, b) => getSkill(a).reps - getSkill(b).reps);
     if (dueReiterate.length > 0) {
       lastSpawnedId = dueReiterate[0];
       return makeCardForId(dueReiterate[0]);
+    }
+    const duePhrase = getReadyWritePhrases(signs).find(p => reiterateIds.has(p.id) && p.id !== lastSpawnedId && !pendingIds.has(p.id));
+    if (duePhrase) {
+      lastSpawnedId = duePhrase.id;
+      return makeWritePhraseCard(duePhrase);
     }
   }
 
@@ -4206,7 +4258,7 @@ function reset() {
   totalAccuracy = 0; elapsedShift = 0;
   wireSpeed = isEndlessMode ? 0.80 : 0.56;
   adaptivePace = 1.0;
-  reiterateIds = new Set();
+  hydrateReiterateFromProgress();
   slowWireTimer = 0; bellWobble = 0;
   maxInkBlots = isEndlessMode ? 3 : 4;
   inkBlots = maxInkBlots;
