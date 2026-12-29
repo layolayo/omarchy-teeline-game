@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="56" fill="#23395d"/>
+  <!-- Teeline baseline rule -->
+  <line x1="38" y1="192" x2="218" y2="192" stroke="#f0b949" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+  <!-- Crisp sweeping Teeline shorthand curve ending right at the nib tip (136,136) -->
+  <path d="M 48 184 C 72 184 94 176 112 152 L 136 132" fill="none" stroke="#f4efe6" stroke-width="18" stroke-linecap="round"/>
+  <!-- Bold fountain pen nib touching the stroke tip -->
+  <path d="M 192 40 L 220 68 L 164 134 L 132 138 L 136 106 Z" fill="#f0b949"/>
+  <circle cx="166" cy="102" r="10" fill="#23395d"/>
+  <line x1="132" y1="138" x2="160" y2="108" stroke="#23395d" stroke-width="6" stroke-linecap="round"/>
+</svg>
