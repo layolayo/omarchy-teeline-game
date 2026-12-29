@@ -349,3 +349,81 @@ export function computeReadCardTimeLimit(wordCount, targetWpm) {
   // Generous reading envelope: base seconds per word + 2.2s recognition buffer
   return Math.max(3.5, Math.min(24, (words / wpm) * 60 + 2.2));
 }
+
+// =============================================================================
+// THE REMINGTON DESK — TYPEWRITER COLD-TRANSCRIBE GRADER (#54)
+// Unlocks naturally as you climb the Floors (Floor 2+ / ★★ Column+ / toggleable)
+// =============================================================================
+export function shouldUseRemingtonMode({ worldNum = 1, speedTierId = 0, isProofreader = false, userToggle = null } = {}) {
+  if (userToggle === 'type') return true;
+  if (userToggle === 'cards') return false;
+  if (Number(speedTierId) >= 2) return true;
+  if (Number(worldNum) >= 2) return true;
+  if (isProofreader && Number(worldNum) >= 2) return true;
+  return false;
+}
+
+function normaliseTranscript(str) {
+  return String(str || '')
+    .trim()
+    .toUpperCase()
+    .replace(/[.,!?;:'"“”‘’/]+/g, ' ')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function evaluateTypedTranscription(card, rawInput, { getFamilyFn = null, briefPromptFn = null } = {}) {
+  const gotNorm = normaliseTranscript(rawInput);
+  if (!card || !gotNorm) {
+    return { valid: false, isCorrect: false, isHomographMatch: false, matchedLabel: '', wordCount: 1, accuracyScore: 0, wordResults: [] };
+  }
+  const priorMisses = Number(card.missCount || 0);
+  const accFor = ok => ok ? (priorMisses <= 0 ? 100 : priorMisses === 1 ? 65 : priorMisses === 2 ? 30 : 0) : 0;
+
+  if (card.passage) {
+    const targetNorm = normaliseTranscript(card.passage.text);
+    const wordCount = Math.max(1, card.passage.outlines.length);
+    const expWords = targetNorm.split(' ').filter(Boolean);
+    const gotWords = gotNorm.split(' ').filter(Boolean);
+    const wordResults = expWords.map((ew, i) => ({
+      expected: ew,
+      got: gotWords[i] || '',
+      ok: gotWords[i] === ew,
+    }));
+    const isCorrect = gotNorm === targetNorm || (gotWords.length === expWords.length && wordResults.every(w => w.ok));
+    return {
+      valid: true,
+      isCorrect,
+      isHomographMatch: false,
+      matchedLabel: card.passage.text,
+      wordCount,
+      accuracyScore: accFor(isCorrect),
+      wordResults,
+    };
+  }
+
+  // Single sign or word: accept exact ID, spaced hyphenated ID, brief meaning(s), or any valid homograph sibling!
+  const targetNorm = normaliseTranscript(card.id);
+  const accepted = new Set([targetNorm]);
+  const sibs = typeof getFamilyFn === 'function' ? (getFamilyFn(card.id) || []) : [];
+  for (const s of sibs) accepted.add(normaliseTranscript(s));
+  const brief = typeof briefPromptFn === 'function' ? briefPromptFn(card.id) : null;
+  if (brief) {
+    for (const part of String(brief).split(/[\/,]/)) {
+      const n = normaliseTranscript(part);
+      if (n) accepted.add(n);
+    }
+  }
+  const isCorrect = accepted.has(gotNorm);
+  const isHomographMatch = isCorrect && gotNorm !== targetNorm && sibs.some(s => normaliseTranscript(s) === gotNorm);
+  return {
+    valid: true,
+    isCorrect,
+    isHomographMatch,
+    matchedLabel: gotNorm,
+    wordCount: 1,
+    accuracyScore: accFor(isCorrect),
+    wordResults: [{ expected: targetNorm, got: gotNorm, ok: isCorrect }],
+  };
+}

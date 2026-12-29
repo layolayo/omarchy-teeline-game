@@ -5,7 +5,7 @@
 // =============================================================================
 
 import assert from 'node:assert/strict';
-import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE, isSameTeelineOutline } from '../curriculum.js';
+import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE, isSameTeelineOutline, getHomographWords } from '../curriculum.js';
 import {
   WORLD_NODES,
   getWorldProgress,
@@ -44,6 +44,8 @@ import {
   computeReadHintStep,
   computeReadWpm,
   computeReadCardTimeLimit,
+  shouldUseRemingtonMode,
+  evaluateTypedTranscription,
 } from '../engine.js';
 
 let passed = 0;
@@ -404,6 +406,45 @@ test('Reading Desk modality separation, DWPM scoring, homograph-safe choices, an
   const readStats = computeReadTranscriptionSpeed({ decodedWords: 25, elapsedReadSec: 30, firstTryHits: 9, totalCards: 10 });
   assert.equal(readStats.dwpm, 50);
   assert.equal(readStats.cleanAcc, 90);
+});
+
+test('TOP / TAP / TIP / TAPE share one T+P homograph family and rotate cleanly (#58)', () => {
+  const fam = getHomographWords('TOP');
+  assert.ok(fam.includes('TOP'), 'TOP must be in its own family');
+  assert.ok(fam.includes('TAP'), 'TAP must be registered and in TOP homograph family');
+  assert.ok(fam.includes('TIP'), 'TIP must share pos and equivKey with TOP');
+  assert.equal(isSameTeelineOutline('TOP', 'TAP'), true);
+  assert.equal(isSameTeelineOutline('TOP', 'TIP'), true);
+});
+
+test('The Remington Desk typewriter cold-transcribe grading & Floor progression (#54)', () => {
+  assert.equal(shouldUseRemingtonMode({ worldNum: 1, speedTierId: 0 }), false, 'Floor 1 Draft starts on 4-choice cards');
+  assert.equal(shouldUseRemingtonMode({ worldNum: 2, speedTierId: 0 }), true, 'Floor 2+ unlocks Remington Typewriter mode');
+  assert.equal(shouldUseRemingtonMode({ worldNum: 1, speedTierId: 2 }), true, '★★ Column+ unlocks Remington Typewriter mode');
+  assert.equal(shouldUseRemingtonMode({ worldNum: 1, speedTierId: 0, userToggle: 'type' }), true, 'Manual toggle enables Remington early');
+
+  // Homograph-fair single-word typing
+  const hatCard = { id: 'HAT', missCount: 0 };
+  const typedHot = evaluateTypedTranscription(hatCard, '  hot. ', { getFamilyFn: getHomographWords });
+  assert.equal(typedHot.isCorrect, true, 'Typing valid homograph HOT for HAT must pass');
+  assert.equal(typedHot.isHomographMatch, true);
+  assert.equal(typedHot.accuracyScore, 100);
+
+  // Brief-fair single-sign typing
+  const thCard = { id: 'TH', missCount: 0 };
+  const typedThe = evaluateTypedTranscription(thCard, 'the', { briefPromptFn: id => CURRICULUM.getBriefPrompt(id) });
+  assert.equal(typedThe.isCorrect, true, 'Typing brief meaning "the" for TH must pass');
+
+  // Multi-word passage grading with word-by-word diagnostics
+  const pCard = { id: 'p1', passage: { text: 'Read the local news', outlines: ['READ', 'THE', 'LOCAL', 'NEWS'] }, missCount: 0 };
+  const pGood = evaluateTypedTranscription(pCard, 'read the local news.');
+  assert.equal(pGood.isCorrect, true);
+  assert.equal(pGood.wordCount, 4);
+
+  const pTypo = evaluateTypedTranscription(pCard, 'read the wrong news');
+  assert.equal(pTypo.isCorrect, false);
+  assert.equal(pTypo.wordResults[2].ok, false, 'Word-level feedback should pinpoint the 3rd word');
+  assert.equal(pTypo.wordResults[3].ok, true);
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

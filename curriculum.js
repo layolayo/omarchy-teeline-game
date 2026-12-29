@@ -344,9 +344,20 @@ const HAND_WORD_SPECS = [
     strokes: [polyPath([[-0.35, 1.56], [-0.35, 0.02], [0.68, 0.02]], 40)],
   },
   {
-    id: 'TOP', word: 'TOP', tokens: ['T', 'P'], pos: 'through',
+    id: 'TOP', word: 'TOP', tokens: ['T', 'P'], pos: 'above',
     skeletonHint: 'T + P (T above line → P straight through baseline)',
-    brief: 'Butler Ex. 4: T-position + descender',
+    brief: 'Butler Ex. 4: shares T+P outline with tap / tip / tape',
+    dirHint: 'Draw T above the line, plunge straight down for P',
+    verified: true, source: 'Butler Ex. 4',
+    strokes: [joinPaths(
+      polyPath([[-0.65, 1.15], [0.35, 1.15]], 20),
+      polyPath([[0.35, 1.15], [0.35, -0.95]], 28),
+    )],
+  },
+  {
+    id: 'TAP', word: 'TAP', tokens: ['T', 'P'], pos: 'above',
+    skeletonHint: 'T + P (same outline as TOP / TIP / TAPE)',
+    brief: 'Butler Ex. 4: shares T+P outline with top / tip / tape',
     dirHint: 'Draw T above the line, plunge straight down for P',
     verified: true, source: 'Butler Ex. 4',
     strokes: [joinPaths(

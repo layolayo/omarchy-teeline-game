@@ -838,6 +838,38 @@
   }
   #read-breakdown.show { display: block; }
   #read-breakdown strong { color: var(--yellow); }
+
+  /* THE REMINGTON DESK — Typewriter Cold-Transcribe Carriage (#54) */
+  #remington-wrap {
+    display: none; align-items: stretch; gap: 10px; width: 100%;
+  }
+  #remington-wrap.show { display: flex; }
+  #remington-input {
+    flex: 1; min-width: 0; font: inherit; font-size: 20px; font-weight: 800; letter-spacing: 0.04em;
+    padding: 13px 16px; border-radius: 10px;
+    background: #faf4e6; color: #1b2a4a;
+    border: 2px solid #b59e72;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.14);
+    outline: none; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  #remington-input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 24%, transparent), inset 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  #remington-input.ok {
+    border-color: #10b981; background: #ecfdf5; color: #065f46;
+  }
+  #remington-input.err {
+    border-color: #ef4444; background: #fef2f2;
+  }
+  #remington-diff {
+    display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+    font-size: 12px; font-weight: 800;
+  }
+  #remington-diff.show { display: flex; }
+  .rd-word { padding: 2px 8px; border-radius: 6px; }
+  .rd-word.ok { color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); }
+  .rd-word.bad { color: #fca5a5; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -943,9 +975,17 @@
 <section id="transcription-tray" aria-label="Transcription choices">
   <div class="tray-head">
     <span id="tray-kicker">TRANSCRIBE OUTLINE</span>
-    <span class="tray-hint">PRESS 1–4 OR CLICK</span>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="tray-hint" class="tray-hint">PRESS 1–4 OR CLICK</span>
+      <button id="btn-read-mode-toggle" class="tool-btn" type="button" style="font-size:10px;padding:3px 9px" title="Switch between 1–4 cards and Remington Typewriter mode">⌨ Typewriter</button>
+    </div>
   </div>
   <div id="read-choices" aria-label="Read shorthand choices"></div>
+  <div id="remington-wrap">
+    <input id="remington-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type your transcription and press Enter…" aria-label="Type your Teeline transcription">
+    <button id="btn-remington-submit" class="primary-btn" type="button">File Copy (↵)</button>
+  </div>
+  <div id="remington-diff" aria-live="polite"></div>
   <div id="read-breakdown" aria-live="polite"></div>
 </section>
 
@@ -1113,6 +1153,8 @@ import {
   computeReadHintStep,
   computeReadWpm,
   computeReadCardTimeLimit,
+  shouldUseRemingtonMode,
+  evaluateTypedTranscription,
 } from './engine.js';
 import {
   WORLD_NODES,
@@ -1286,6 +1328,9 @@ let _inStep = false;
 const isHeld = action => [..._held.values()].some(key => ACTIONS[action].includes(key));
 const wasPressed = action => ACTIONS[action].some(key => (_inStep ? _stepPressed : _pressed).has(key));
 addEventListener('keydown', event => {
+  if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') && event.code !== 'Escape') {
+    return;
+  }
   const key = (event.repeat && _held.get(event.code)) || keyBinding(event);
   if (Object.values(ACTIONS).flat().includes(key)) event.preventDefault();
   const moving = ['left', 'right', 'up', 'down'].some(action => ACTIONS[action].includes(key));
@@ -1700,6 +1745,8 @@ let activeReadCard = null;
 let readCardElapsed = 0, readCardTimeLimit = 0, readHintLevel = 0, readStrokeAnimT = 1;
 let readHistory = [];     // Last 3 decoded items for green pencil ticks on the notebook
 let readAdvanceTimer = 0;
+let remingtonUserToggle = null; // null = Floor auto-unlock (Floor 2+ / ★★+), 'type', or 'cards'
+let remingtonActive = false;
 let bossMaxHp = 24, bossHp = 24;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
 let wireBlocks = [];       // active 3D Quote Blocks moving on the conveyor!
@@ -2338,6 +2385,24 @@ function build() {
   $('btn-demo').addEventListener('click', () => { if (state === 'playing') triggerDemo(); });
   $('btn-clear').addEventListener('click', () => { if (state === 'playing') clearPlayerInk(true); });
   $('btn-tip-close').addEventListener('click', () => dismissTip());
+  $('btn-read-mode-toggle').addEventListener('click', () => {
+    if (state !== 'playing' || deskMode !== 'read') return;
+    remingtonUserToggle = remingtonActive ? 'cards' : 'type';
+    if (activeReadCard) renderReadChoices(activeReadCard);
+  });
+  $('btn-remington-submit').addEventListener('click', () => handleTypedSubmit());
+  $('remington-input').addEventListener('keydown', e => {
+    if (state !== 'playing' || deskMode !== 'read') return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleTypedSubmit();
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      triggerDemo();
+    } else if (e.key.length === 1 || e.key === 'Backspace') {
+      playTypewriterClack();
+    }
+  });
 
   renderStageGrid();
 }
@@ -2849,25 +2914,64 @@ function renderReadChoices(card) {
   const wrap = $('read-choices');
   const tray = $('transcription-tray');
   const bd = $('read-breakdown');
+  const remWrap = $('remington-wrap');
+  const remInput = $('remington-input');
+  const remDiff = $('remington-diff');
   if (bd) { bd.classList.remove('show'); bd.innerHTML = ''; }
+  if (remDiff) { remDiff.classList.remove('show'); remDiff.innerHTML = ''; }
   if (!card || card.mode !== 'read') {
     wrap.classList.remove('show', 'passage', 'layout-single', 'layout-phrase', 'layout-sentence', 'layout-stack');
     wrap.innerHTML = '';
+    if (remWrap) remWrap.classList.remove('show');
     if (tray) tray.classList.remove('show');
     return;
   }
   if (tray) tray.classList.add('show');
+  const selNode = getMapNodeById(progress.selectedNodeId);
+  const worldNum = selNode?.num || 1;
+  const speedTierId = activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0;
+  remingtonActive = shouldUseRemingtonMode({
+    worldNum,
+    speedTierId,
+    isProofreader: !!(activeBossSpec && activeBossSpec.stageNum === 3),
+    userToggle: remingtonUserToggle,
+  });
+
   const isPassage = !!card.passage;
   const kickerEl = $('tray-kicker');
+  const hintEl = $('tray-hint');
+  const toggleBtn = $('btn-read-mode-toggle');
+  if (toggleBtn) {
+    toggleBtn.textContent = remingtonActive ? '1–4 Cards' : '⌨ Typewriter';
+    toggleBtn.style.display = (speedTierId >= 2) ? 'none' : '';
+  }
   if (kickerEl) {
+    const prefix = remingtonActive ? 'REMINGTON DESK · TYPE ' : 'TRANSCRIBE ';
     kickerEl.textContent = isPassage
       ? (card.passage.kind === 'sentence'
-          ? 'TRANSCRIBE FULL SENTENCE · / = FULL STOP'
+          ? `${prefix}FULL SENTENCE · / = FULL STOP`
           : card.passage.kind === 'statement'
-            ? 'TRANSCRIBE 3-WORD STATEMENT'
-            : 'TRANSCRIBE 2-WORD PHRASE')
-      : (CURRICULUM.isWord(card.id) ? 'TRANSCRIBE WORD OUTLINE' : 'TRANSCRIBE TEELINE SIGN');
+            ? `${prefix}3-WORD STATEMENT`
+            : `${prefix}2-WORD PHRASE`)
+      : (CURRICULUM.isWord(card.id) ? `${prefix}WORD OUTLINE` : `${prefix}TEELINE SIGN`);
   }
+  if (hintEl) {
+    hintEl.textContent = remingtonActive ? 'TYPE + ENTER · TAB FOR CLUE' : 'PRESS 1–4 OR CLICK';
+  }
+
+  if (remingtonActive && remWrap && remInput) {
+    wrap.classList.remove('show');
+    wrap.innerHTML = '';
+    remWrap.classList.add('show');
+    remInput.className = '';
+    remInput.value = '';
+    remInput.disabled = false;
+    remInput.placeholder = isPassage ? 'Type the full phrase and press Enter…' : 'Type the word or brief and press Enter…';
+    setTimeout(() => { if (state === 'playing' && deskMode === 'read' && remingtonActive) remInput.focus(); }, 20);
+    return;
+  }
+
+  if (remWrap) remWrap.classList.remove('show');
   const maxLen = Math.max(...card.choices.map(c => String(isPassage ? c : (OUTLINES[c]?.label || c)).length));
   wrap.classList.remove('passage', 'layout-single', 'layout-phrase', 'layout-sentence', 'layout-stack');
   wrap.classList.add('show');
@@ -2899,6 +3003,118 @@ function renderReadChoices(card) {
       btn.addEventListener('click', () => handleReadChoice(idx));
       wrap.appendChild(btn);
     });
+  }
+}
+
+function handleTypedSubmit() {
+  const card = getActiveCard();
+  const remInput = $('remington-input');
+  const remDiff = $('remington-diff');
+  if (state !== 'playing' || !card || card.mode !== 'read' || !remingtonActive || !remInput || readAdvanceTimer) return;
+  const raw = remInput.value.trim();
+  if (!raw) return;
+
+  const evalRes = evaluateTypedTranscription(card, raw, {
+    getFamilyFn: getHomographWords,
+    briefPromptFn: id => CURRICULUM.getBriefPrompt(id),
+  });
+  if (!evalRes.valid) return;
+  const isPassage = !!card.passage;
+
+  if (evalRes.isCorrect) {
+    remInput.className = 'ok';
+    remInput.disabled = true;
+    if (remDiff) { remDiff.classList.remove('show'); remDiff.innerHTML = ''; }
+
+    combo++;
+    if (combo > bestCombo) bestCombo = combo;
+    capturedCount++;
+    capturedWordUnits += evalRes.wordCount;
+    totalAccuracy += evalRes.accuracyScore;
+
+    const mult = Math.min(5, 1 + Math.floor(combo / 3));
+    const basePts = isPassage ? (card.passage.kind === 'sentence' ? 280 : 210) : 170;
+    const pts = Math.round(basePts * mult);
+    score += pts;
+
+    if (!card.hadMiss) {
+      applyLetterScoreDelta(card, 1);
+      if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
+      if (!isPassage) progress.readStats.singles++;
+      else if (card.passage.kind === 'pair') progress.readStats.pairs++;
+      else if (card.passage.kind === 'statement') progress.readStats.statements++;
+      else progress.readStats.sentences++;
+      saveProgress();
+    }
+    clearReiterateIfClean(card);
+    renderMasteryShelf();
+
+    const displayLabel = isPassage ? card.passage.text : evalRes.matchedLabel;
+    capturedWords.push(isPassage ? card.passage.outlines.join(' ') : displayLabel);
+    readHistory.push(displayLabel);
+    if (readHistory.length > 6) readHistory.shift();
+    renderReadHistoryStrip();
+
+    playTypewriterDing(true);
+    const sibs = !isPassage ? getHomographWords(card.id).filter(w => w !== evalRes.matchedLabel).slice(0, 3) : [];
+    const sibNote = evalRes.isHomographMatch && sibs.length ? ` (also ${sibs.join(' · ')})` : '';
+    setFeedback(`✓ FILED "${displayLabel}"${sibNote} · +${pts}`, 'ok', 2.0);
+    updateEditionBar();
+
+    if (shouldFinishCurrentShift()) {
+      readAdvanceTimer = setTimeout(() => {
+        readAdvanceTimer = 0;
+        finishShiftWin();
+      }, 280);
+      return;
+    }
+    readAdvanceTimer = setTimeout(() => {
+      readAdvanceTimer = 0;
+      if (state === 'playing') advanceReadCard();
+    }, 260);
+  } else {
+    combo = 0;
+    remInput.className = 'err';
+    showReadBreakdown(card);
+    if (remDiff && isPassage && evalRes.wordResults.length) {
+      remDiff.innerHTML = evalRes.wordResults.map((w, idx) =>
+        `<span class="rd-word ${w.ok ? 'ok' : 'bad'}">${w.ok ? `✓ ${w.got}` : `✗ word ${idx + 1}`}</span>`
+      ).join('');
+      remDiff.classList.add('show');
+    }
+    if (!card.hadMiss) {
+      card.hadMiss = true;
+      applyLetterScoreDelta(card, -2);
+      markForReiterate(card);
+      if (activeBossSpec) {
+        inkBlots = Math.max(0, inkBlots - 1);
+        updateEditionBar();
+        if (inkBlots <= 0) {
+          activeReadCard = null;
+          const specFail = activeBossSpec;
+          activeBossSpec = null;
+          pendingTransition = null;
+          saveProgress();
+          const diagList = [...reiterateIds].slice(0, 4).join(', ');
+          sound(220, 0.22, 'triangle', 165, 0.14);
+          $('btn-again').textContent = 'Practise & Retry (Space)';
+          endRound(false, {
+            title: `✎ NOT QUITE READY FOR ${specFail.name.toUpperCase()}`,
+            detail: `Used all ${specFail.lives || 3} ♥ slips — Learning Engine logged ${diagList || card.id} for desk review!`,
+            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
+          });
+          return;
+        }
+      } else {
+        queueRetrySoon(card.id, true, card.passage || null);
+      }
+    }
+    card.missCount = (card.missCount || 0) + 1;
+    shake = 0.14;
+    playReadMiss();
+    setFeedback('Not quite — check the clue strip & edit your line!', 'err', 2.2);
+    remInput.focus();
   }
 }
 
