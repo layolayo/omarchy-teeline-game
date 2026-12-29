@@ -2829,9 +2829,8 @@ function renderStageGrid() {
   const trainedAny = Object.values(progress.skills).some(s => s.reps > 0);
   const ws = progress.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
   const totalPhrasesDone = ws.pairs + ws.clauses + ws.sentences;
-  const gradTier = getPlayerGradientTier();
-
-  $('launch-tier-pill').textContent = gradTier.label;
+  const activeFloorNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || WORLD_NODES[0];
+  $('launch-tier-pill').textContent = activeFloorNode.name.toUpperCase();
   $('stat-signs').textContent = `${signs.length}/${SIGN_ORDER.length}`;
   $('stat-words').textContent = `${provenWords}/${totalWords}`;
   $('stat-phrases').textContent = `${totalPhrasesDone}/${WRITE_PHRASES.length}`;
@@ -2870,20 +2869,15 @@ function renderInkBlots() {
   const wrap = $('ink-blots');
   wrap.innerHTML = '';
   if (!isEndlessMode) {
-    // In Learning / Gradient modes, failure is NEVER a Game Over — show live Gradient Tier or Coaching status!
-    const pill = document.createElement('span');
+    // Only show a coaching pill when there are missed outlines queued for reiteration!
     if (reiterateIds.size > 0) {
+      const pill = document.createElement('span');
       const list = [...reiterateIds].slice(0, 3).join(', ');
       pill.className = 'badge gold';
       pill.textContent = `REITERATE: ${list}`;
       pill.title = 'New letters & words pause until you nail these cleanly!';
-    } else {
-      const tier = getPlayerGradientTier();
-      pill.className = 'badge green';
-      pill.textContent = tier.label;
-      pill.title = 'No-fail coaching mode — builds strictly on what you already know';
+      wrap.appendChild(pill);
     }
-    wrap.appendChild(pill);
     return;
   }
   for (let i = 0; i < maxInkBlots; i++) {
