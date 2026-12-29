@@ -374,7 +374,7 @@ const HAND_WORD_SPECS = [
     strokes: [polyPath([[-0.54, 1.48], [-0.22, 0.02], [0.68, 1.44]], 40)],
   },
   {
-    id: 'TO-THE', word: 'TO-THE', tokens: ['T', 'TH'], pos: 'on',
+    id: 'TO-THE', word: 'TO-THE', tokens: ['T', 'TH'], pos: 'above',
     skeletonHint: 'Word grouping: T above + TH drop',
     brief: 'Butler p. 19 & Teeline Gold Unit 5',
     dirHint: 'Flat T above line, dip slightly & drop straight down for THE',
@@ -387,7 +387,7 @@ const HAND_WORD_SPECS = [
   },
   // --- Beat 1 Disjoined 2-Stroke Milestone Sequence (gated until continuous joining is established; introduced 1-by-1!) ---
   {
-    id: 'TO-DO', word: 'TO-DO', tokens: ['T', '/', 'D'], equivTokens: ['SPECIAL:TD'], pos: 'above',
+    id: 'TO-DO', word: 'TO-DO', tokens: ['T', '/', 'D'], pos: 'above',
     orderedStrokes: true, tdPair: 'TD', disjoinOrder: 1,
     skeletonHint: 'TD: T on the T-line, then D tucked closely below & right (Butler p. 12 · 2 strokes)',
     brief: 'Butler p. 12: high start (T) + step closely DOWN (D) · also today/tide',
@@ -537,7 +537,7 @@ const HAND_WORD_SPECS = [
     )],
   },
   {
-    id: 'DOG', word: 'DOG', tokens: ['D', 'G'], pos: 'through',
+    id: 'DOG', word: 'DOG', tokens: ['D', 'G'], pos: 'on',
     skeletonHint: 'D + G (D on baseline → G cuts through line)',
     brief: 'Butler Ex. 8: "Look at the dog"',
     dirHint: 'Flat D on baseline, arch into G down-left through line',
@@ -988,7 +988,13 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
 // Auto-composed vocabulary specifications fed into the unified curriculum engine.
 // Format: [word, tokens ('/' = Butler disjoined T high / D low), pos, briefNote]
 // Frequency-ranked UK English lexicon loaded from ./curriculum/lexicon.js (#15, #16)
-const COMPOSED_WORD_SPECS = unpackLexiconPack(LEXICON_CORE_PACK);
+const COMPOSED_WORD_SPECS = [
+  ...unpackLexiconPack(LEXICON_CORE_PACK),
+  // Ensure curated Beat 1 homograph siblings are always present in the core lexicon
+  ['PAT', ['P', 'T'], 'through', 'Butler Ex. 4: shares P+T outline with put / pet'],
+  ['DIP', ['D', 'P'], 'on', 'Butler Ex. 4: shares D+P outline with deep'],
+  ['DRIP', ['DR', 'P'], 'on', 'Shares DR+P outline with drop'],
+];
 
 // Beat 1 continuous 1-stroke joins come FIRST, followed by the gated disjoined milestone sequence
 // (TO-DO -> DATE -> DID -> TIGHT -> RIGHT -> RED), then remaining Beat 1..4 priority vocabulary.
@@ -1024,6 +1030,8 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     if (entry.kind === 'sign') return `SIGN:${entry.id}`;
     const toks = entry.equivTokens || entry.tokens;
     if (toks[0]?.startsWith('SPECIAL:')) return toks[0];
+    // Single-token word whose outline IS a base sign (e.g. SEE = S) shares that sign's equivKey
+    if (toks.length === 1 && byId[toks[0]]?.kind === 'sign') return `SIGN:${toks[0]}`;
     // In authentic UK Teeline, T and D share one identical dash when joined continuously after a stroke.
     const norm = toks.map((tok, i) => (i > 0 && toks[i - 1] !== '/' && (tok === 'T' || tok === 'D')) ? 'TD' : tok);
     return `${entry.pos}:${norm.join('+')}`;

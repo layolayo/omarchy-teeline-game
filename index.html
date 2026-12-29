@@ -4337,12 +4337,22 @@ function makeReadCard(id) {
     const fallbackPool = [...new Set([...knownSigns, ...signs, ...SIGN_ORDER.slice(0, 6)])];
     distractors = [...new Set([...distractors, ...fallbackPool.filter(x => x !== id && !isSameTeelineOutline(x, id))])];
   }
-  // Shuffle distractors deterministically with random()
+  // Shuffle distractors deterministically with random(), then deduplicate by equivKey
+  // so two homographs (e.g. HAT & HAD) never appear as separate wrong buttons on the same card!
   for (let i = distractors.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
   }
-  const choices = [id, ...distractors.slice(0, 3)];
+  const seenDistKeys = new Set([CURRICULUM.get(id)?.equivKey || id]);
+  const uniqueDistractors = [];
+  for (const d of distractors) {
+    const k = CURRICULUM.get(d)?.equivKey || d;
+    if (seenDistKeys.has(k)) continue;
+    seenDistKeys.add(k);
+    uniqueDistractors.push(d);
+    if (uniqueDistractors.length >= 3) break;
+  }
+  const choices = [id, ...uniqueDistractors];
   for (let i = choices.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [choices[i], choices[j]] = [choices[j], choices[i]];
@@ -4382,10 +4392,15 @@ function hydrateReiterateFromProgress() {
 
 function pickReadCardFromPool(excludeId = null) {
   const signs = getUnlockedSigns();
-  // Prefer outlines where writing motor memory is already built (writeReps >= 3), falling back cleanly if early
+  // Prefer outlines where writing motor memory is already built (writeReps >= 3 for the outline's family!)
+  const familyMaxWriteReps = id => {
+    const fam = CURRICULUM.getFamily(id);
+    if (!fam || !fam.length) return getSkill(id).reps;
+    return Math.max(getSkill(id).reps, ...fam.map(m => getSkill(m.id).reps));
+  };
   const knownSigns = signs.filter(id => canServeRead(id, { mem: getMemory(id), writeReps: getSkill(id).reps }));
   const readySigns = knownSigns.length >= 2 ? knownSigns : signs.filter(id => getSkill(id).reps >= 1);
-  const knownWords = getReadyWords(signs).filter(w => canServeRead(w, { mem: getMemory(w), writeReps: getSkill(w).reps }));
+  const knownWords = getReadyWords(signs).filter(w => canServeRead(w, { mem: getMemory(w), writeReps: familyMaxWriteReps(w) }));
   const passages = getReadyPassages(signs).filter(p => p.id !== excludeId);
 
   // COACHING PRIORITY (#39): Reiterate any failed Read-Back passage or outline until solid again!
@@ -4409,7 +4424,7 @@ function pickReadCardFromPool(excludeId = null) {
   }
 
   const activePool = [...readySigns, ...knownWords];
-  const filtered = activePool.filter(id => id !== excludeId);
+  const filtered = activePool.filter(id => id !== excludeId && (!excludeId || !isSameTeelineOutline(id, excludeId)));
   const fallback = signs.slice(0, Math.min(2, signs.length));
   const src = filtered.length > 0 ? filtered : (activePool.length > 0 ? activePool : fallback);
   return makeReadCard(src[Math.floor(random() * src.length)]);
@@ -4612,13 +4627,24 @@ function pickNextGradientCard() {
     return makeCardForId(pick);
   }
 
+  // Rotate grooved words across their homograph family (e.g. TOP -> TAP -> TIP, HAT -> HAD -> HIT -> HOT)
+  const rotateFamilyMember = id => {
+    if (!CURRICULUM.isWord(id) || getSkill(id).reps < 2) return id;
+    const sibs = activeWords.filter(w => w !== id && !pendingIds.has(w) && isSameTeelineOutline(w, id));
+    if (!sibs.length) return id;
+    const bestSib = sibs.sort((a, b) => getSkill(a).reps - getSkill(b).reps || getSkill(a).lastSeen - getSkill(b).lastSeen)[0];
+    if (getSkill(bestSib).reps < getSkill(id).reps || getSkill(bestSib).lastSeen < getSkill(id).lastSeen) return bestSib;
+    return id;
+  };
+
   // GATE 2: Overdue spaced-repetition retries (strictly from active known/ready pool!)
   const overdue = activePool
     .filter(id => notSameAsLast(id) && getSkill(id).dueAt > 0 && getSkill(id).dueAt <= turnCounter && !pendingIds.has(id))
     .sort((a, b) => getSkill(a).dueAt - getSkill(b).dueAt || getSkill(a).reps - getSkill(b).reps);
   if (overdue.length > 0) {
-    lastSpawnedId = overdue[0];
-    return makeCardForId(overdue[0]);
+    const pick = rotateFamilyMember(overdue[0]);
+    lastSpawnedId = pick;
+    return makeCardForId(pick);
   }
 
   const workingSigns = signs.filter(id => getSkill(id).reps < MASTER_REPS);
@@ -4626,9 +4652,10 @@ function pickNextGradientCard() {
 
   // GATE 3: Incorporate into Active Word Frontier (ONLY words built from grooved letters, 1-2 new words at a time!)
   if (activeWords.length > 0 && random() < (signs.length >= 10 ? 0.44 : workingSigns.length >= MAX_WORKING ? 0.42 : 0.34)) {
-    const pool = activeWords.filter(notSameAsLast);
+    const pool = activeWords.filter(id => notSameAsLast(id) && (!lastSpawnedId || !isSameTeelineOutline(id, lastSpawnedId)));
+    const effectivePool = pool.length > 0 ? pool : activeWords.filter(notSameAsLast);
     const workingSet = new Set(workingSigns);
-    const wordCands = pool.sort((a, b) => {
+    const wordCands = effectivePool.sort((a, b) => {
       const aHelps = CURRICULUM.getReqs(a).some(r => workingSet.has(r)) ? 0 : 1;
       const bHelps = CURRICULUM.getReqs(b).some(r => workingSet.has(r)) ? 0 : 1;
       const sa = getSkill(a), sb = getSkill(b);
@@ -4639,10 +4666,11 @@ function pickNextGradientCard() {
       }
       return sa.lastSeen - sb.lastSeen || (CURRICULUM.get(a)?.frequencyRank ?? 9999) - (CURRICULUM.get(b)?.frequencyRank ?? 9999);
     });
-    const pick = wordCands.length > 0
+    const rawPick = wordCands.length > 0
       ? (getSkill(wordCands[0]).reps === 0 ? wordCands[0] : wordCands[Math.floor(random() * Math.min(3, wordCands.length))])
       : null;
-    if (pick) {
+    if (rawPick) {
+      const pick = rotateFamilyMember(rawPick);
       lastSpawnedId = pick;
       return makeCardForId(pick);
     }

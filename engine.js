@@ -207,15 +207,25 @@ export function computeReadyWords(signs, { selectedStage = 0, getSkill }) {
 export function computeActiveWordPool(signs, { selectedStage = 0, getSkill, reiterateIds = new Set() }) {
   const ready = computeReadyWords(signs, { selectedStage, getSkill });
   const known = ready.filter(w => getSkill(w).reps >= 1);
-  const stillGrooving = known.filter(w => getSkill(w).reps < WORD_READY_REPS);
+  const stillGrooving = known.filter(w => getSkill(w).reps < Math.min(WORD_READY_REPS, computeTargetReps(w, getSkill)));
   if (reiterateIds.size > 0 || stillGrooving.length >= 2) return known;
   const maxLen = computeWordLengthCap(getSkill);
   const groovingDisjoined = stillGrooving.some(w => CURRICULUM.isDisjoined(w));
   const nextNew = [];
   let addedDisjoined = false;
 
-  for (const kw of known) {
-    if (getSkill(kw).reps < 2) continue;
+  // Round-robin homograph twin introduction: favour families with the fewest known siblings
+  // so TOP/TAP/TIP, HER/HERE/HEAR, and PUT/PAT/PET all rotate instead of HAT starving them!
+  const knownByFewestSibs = [...known]
+    .filter(kw => getSkill(kw).reps >= 2)
+    .sort((a, b) => {
+      const aKnownSibs = CURRICULUM.getFamily(a).filter(m => getSkill(m.id).reps >= 1).length;
+      const bKnownSibs = CURRICULUM.getFamily(b).filter(m => getSkill(m.id).reps >= 1).length;
+      if (aKnownSibs !== bKnownSibs) return aKnownSibs - bKnownSibs;
+      return (getSkill(a).lastSeen || 0) - (getSkill(b).lastSeen || 0);
+    });
+
+  for (const kw of knownByFewestSibs) {
     const twin = ready.find(w =>
       w !== kw && getSkill(w).reps === 0 && !nextNew.includes(w)
       && CURRICULUM.getTokenCount(w) <= maxLen

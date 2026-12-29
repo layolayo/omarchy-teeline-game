@@ -408,13 +408,29 @@ test('Reading Desk modality separation, DWPM scoring, homograph-safe choices, an
   assert.equal(readStats.cleanAcc, 90);
 });
 
-test('TOP / TAP / TIP / TAPE share one T+P homograph family and rotate cleanly (#58)', () => {
+test('TOP / TAP / TIP / TAPE and all audited homograph families share equivKeys and rotate cleanly (#58)', () => {
   const fam = getHomographWords('TOP');
   assert.ok(fam.includes('TOP'), 'TOP must be in its own family');
   assert.ok(fam.includes('TAP'), 'TAP must be registered and in TOP homograph family');
   assert.ok(fam.includes('TIP'), 'TIP must share pos and equivKey with TOP');
   assert.equal(isSameTeelineOutline('TOP', 'TAP'), true);
   assert.equal(isSameTeelineOutline('TOP', 'TIP'), true);
+
+  // Additional families caught by the lexicon audit
+  assert.equal(isSameTeelineOutline('TO-DO', 'TODAY'), true, 'TO-DO and TODAY share above:T+/+D');
+  assert.equal(isSameTeelineOutline('TO-THE', 'TEETH'), true, 'TO-THE and TEETH share above:T+TH');
+  assert.equal(isSameTeelineOutline('DOG', 'DIG'), true, 'DOG and DIG share on:D+G');
+  assert.equal(isSameTeelineOutline('S', 'SEE'), true, 'Base sign S and 1-token word SEE share SIGN:S');
+  assert.equal(isSameTeelineOutline('PUT', 'PAT'), true, 'PAT must exist and match PUT/PET');
+  assert.equal(isSameTeelineOutline('DEEP', 'DIP'), true, 'DIP must exist and match DEEP');
+  assert.equal(isSameTeelineOutline('DROP', 'DRIP'), true, 'DRIP must exist and match DROP');
+
+  // Round-robin twin rotation: once HAT already has a sibling (HAD), TOP should get its sibling (TAP/TIP) next!
+  const rrPool = computeActiveWordPool(['T', 'D', 'H', 'P'], {
+    selectedStage: 0,
+    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, P: 4, HAT: 3, HAD: 2, TOP: 3 }),
+  });
+  assert.ok(rrPool.includes('TAP') || rrPool.includes('TIP') || rrPool.includes('TAPE'), 'Round-robin twin rotation should surface a TOP sibling once HAT already has HAD');
 });
 
 test('The Remington Desk typewriter cold-transcribe grading & Floor progression (#54)', () => {
