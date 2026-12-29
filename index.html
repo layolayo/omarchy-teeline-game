@@ -1231,7 +1231,7 @@
 
 <!-- SUB-EDITOR'S DOUBLE-TAKE: Minimal & Distinguishing-Pair Contrast Pill (#61) -->
 <div id="double-take-pill" aria-live="polite">
-  <span id="dt-tag" class="dt-tag">⚔ DOUBLE-TAKE</span>
+  <span id="dt-tag" class="dt-tag">✎ DOUBLE-TAKE</span>
   <span id="dt-tip" class="dt-tip"></span>
 </div>
 
@@ -1354,7 +1354,7 @@
   <div id="boss-hp-hud" aria-label="Boss Health">
     <div id="boss-hp-portrait"></div>
     <div class="boss-hp-body">
-      <div class="boss-hp-head"><span id="boss-hp-name">⚔ FLOOR 1 BOSS</span><span id="boss-hp-val">24 / 24 HP</span></div>
+      <div class="boss-hp-head"><span id="boss-hp-name">★ FLOOR 1 SIGN-OFF</span><span id="boss-hp-val">24 / 24 LEFT</span></div>
       <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
       <div id="boss-hp-quip" class="boss-hp-quip"></div>
     </div>
@@ -5441,7 +5441,7 @@ function setActiveBlock(block) {
     }
     const dtTwin = (CURRICULUM.isWord(card.id) && (card.contrastPair || activeSideQuest === 'distinguishing_pairs')) ? getDoubleTakeTwin(card.id) : null;
     if (dtTwin && dtPill) {
-      $('dt-tag').textContent = `⚔ DOUBLE-TAKE · ${dtTwin.pair[0]} vs ${dtTwin.pair[1]}`;
+      $('dt-tag').textContent = `✎ DOUBLE-TAKE · ${dtTwin.pair[0]} vs ${dtTwin.pair[1]}`;
       $('dt-tip').textContent = dtTwin.tip;
       dtPill.classList.add('show');
     }

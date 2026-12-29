@@ -595,13 +595,13 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     const bossTag = isDone
       ? `<span class="fp-boss-status done">${subStars >= 5 ? '★★★★★' : nextRoomTier.short}</span>`
       : s.bossReady
-        ? `<span class="fp-boss-status ready">⚔ READY</span>`
+        ? `<span class="fp-boss-status ready">★ SIGN-OFF</span>`
         : isLocked
           ? `<span class="fp-boss-status locked">🔒</span>`
           : `<span class="fp-boss-status">${s.boss.hp} HP</span>`;
     const bossShort = s.num === 4 ? s.boss.name.split(' ').slice(-1)[0] : s.boss.name.replace(/^The\s+/i, '');
     const doorState = isDone ? 'open' : (s.bossReady ? 'ready' : 'closed');
-    const doorIcon = doorState === 'open' ? '→' : doorState === 'ready' ? '⚔' : '🔒';
+    const doorIcon = doorState === 'open' ? '→' : doorState === 'ready' ? '★' : '🔒';
     const door = idx < steps.length - 1
       ? `<div class="fp-door ${doorState}" title="${doorState === 'open' ? 'Door open' : doorState === 'ready' ? `Defeat ${s.boss.name} to open door` : 'Locked door'}"><span>${doorIcon}</span></div>`
       : '';
@@ -640,7 +640,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
       : wp.isComplete
         ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — Click any room to earn <strong>★ 20 → ★★★★★ 100 WPM</strong>!`
         : wp.nextBoss
-          ? `⚔ <strong>${wp.nextBoss.isWorldBoss ? 'FLOOR BOSS' : `ROOM ${wp.nextBoss.stageNum} MINI-BOSS`} AT THE DOOR:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} HP · ${wp.nextBoss.lives} ♥)`
+          ? `★ <strong>${wp.nextBoss.isWorldBoss ? 'CORNER OFFICE SIGN-OFF' : `OFFICE ${wp.nextBoss.stageNum} SIGN-OFF`} READY:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} Quotes · ${wp.nextBoss.lives} ♥)`
           : `Complete each office room &amp; defeat its Mini-Boss to unlock the next door (click cleared rooms to earn ★ WPM stars)`;
 
   containerEl.innerHTML = `
