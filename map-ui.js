@@ -132,13 +132,13 @@ export const SIDE_QUESTS = [
   },
 ];
 
-// Specialist Newsroom Beat Side-Quests branching off World 5 (#33, unlocked only once World 5 is reached)
+// Floor 6: Optional Specialist Desk Offices — unlocked after defeating The Editor-in-Chief on Floor 5!
 export const SPECIALIST_BEATS = [
-  { id: 'beat_court',    parentId: 'w5', domain: 'court',    kind: 'beat_court',    badge: 'NEWSROOM BEAT · COURT',    name: 'Court & Law Beat',        shortName: 'Court & Law',    sub: 'Magistrate, defendant, verdict, prosecution, custody & distinguishing pairs', stageIdx: 5 },
-  { id: 'beat_council',  parentId: 'w5', domain: 'council',  kind: 'beat_council',  badge: 'NEWSROOM BEAT · COUNCIL',  name: 'Council & Parliament',    shortName: 'Council',        sub: 'Committee, parliament, minister, budget, election & civic reporting',        stageIdx: 5 },
-  { id: 'beat_business', parentId: 'w5', domain: 'business', kind: 'beat_business', badge: 'NEWSROOM BEAT · BUSINESS', name: 'Business & Finance',      shortName: 'Business',       sub: 'Account, company, profit, revenue, merger, audit & corporate briefs',        stageIdx: 5 },
-  { id: 'beat_science',  parentId: 'w5', domain: 'science',  kind: 'beat_science',  badge: 'NEWSROOM BEAT · SCIENCE',  name: 'Science & Tech Beat',     shortName: 'Science & Tech', sub: 'Climate, energy, virus, radar, software, research & digital reporting',      stageIdx: 5 },
-  { id: 'beat_sport',    parentId: 'w5', domain: 'sport',    kind: 'beat_sport',    badge: 'NEWSROOM BEAT · SPORT',    name: 'Sport Desk Beat',         shortName: 'Sport',          sub: 'Match, league, stadium, tournament, captain, trophy & championship copy',    stageIdx: 5 },
+  { id: 'beat_court',    parentId: 'w5', requiresParentComplete: true, domain: 'court',    kind: 'beat_court',    badge: 'FLOOR 6 · COURT & LAW',    name: 'Court & Law Desk',        shortName: 'Court & Law',    sub: 'Magistrate, defendant, verdict, prosecution, custody & distinguishing pairs', stageIdx: 5 },
+  { id: 'beat_council',  parentId: 'w5', requiresParentComplete: true, domain: 'council',  kind: 'beat_council',  badge: 'FLOOR 6 · COUNCIL',        name: 'Council & Parliament',    shortName: 'Council',        sub: 'Committee, parliament, minister, budget, election & civic reporting',        stageIdx: 5 },
+  { id: 'beat_business', parentId: 'w5', requiresParentComplete: true, domain: 'business', kind: 'beat_business', badge: 'FLOOR 6 · BUSINESS',       name: 'Business & Finance Desk', shortName: 'Business',       sub: 'Account, company, profit, revenue, merger, audit & corporate briefs',        stageIdx: 5 },
+  { id: 'beat_science',  parentId: 'w5', requiresParentComplete: true, domain: 'science',  kind: 'beat_science',  badge: 'FLOOR 6 · SCIENCE & TECH', name: 'Science & Tech Desk',     shortName: 'Science & Tech', sub: 'Climate, energy, virus, radar, software, research & digital reporting',      stageIdx: 5 },
+  { id: 'beat_sport',    parentId: 'w5', requiresParentComplete: true, domain: 'sport',    kind: 'beat_sport',    badge: 'FLOOR 6 · SPORT',          name: 'Sport Desk',              shortName: 'Sport',          sub: 'Match, league, stadium, tournament, captain, trophy & championship copy',    stageIdx: 5 },
 ];
 
 export function getAllMapNodes() {
@@ -531,7 +531,13 @@ export function isNodeUnlocked(node, getSkill, progress) {
   if (!node) return false;
   if (node.parentId) {
     const parent = WORLD_NODES.find(w => w.id === node.parentId);
-    if (parent && !parent.isUnlocked(getSkill, progress)) return false;
+    if (parent) {
+      if (node.requiresParentComplete) {
+        if (!parent.isComplete(getSkill, progress)) return false;
+      } else if (!parent.isUnlocked(getSkill, progress)) {
+        return false;
+      }
+    }
   }
   return typeof node.isUnlocked === 'function' ? node.isUnlocked(getSkill, progress) : true;
 }
@@ -688,13 +694,14 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       </div>`
     : '';
 
-  const w5Unlocked = WORLD_NODES[4].isUnlocked(getSkill, progress);
-  const beatsStrip = w5Unlocked
+  const floor6Unlocked = WORLD_NODES[4].isComplete(getSkill, progress);
+  const doneBeats = Array.isArray(progress?.completedBeats) ? progress.completedBeats : [];
+  const beatsStrip = floor6Unlocked
     ? `
-    <div class="beats-strip" role="group" aria-label="Specialist Newsroom Beats">
-      <span class="beats-lbl">NEWSROOM BEATS:</span>
+    <div class="beats-strip" role="group" aria-label="Floor 6 Specialist Desks">
+      <span class="beats-lbl">FLOOR 6 · SPECIALIST DESKS (${doneBeats.length}/5):</span>
       ${SPECIALIST_BEATS.map(b =>
-        `<button type="button" class="beat-pill${selectedNodeId === b.id ? ' active' : ''}" data-node="${b.id}">${b.shortName}</button>`
+        `<button type="button" class="beat-pill${selectedNodeId === b.id ? ' active' : ''}" data-node="${b.id}">${b.shortName}${doneBeats.includes(b.id) ? ' ✓' : ''}</button>`
       ).join('')}
     </div>
   `

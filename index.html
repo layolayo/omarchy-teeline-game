@@ -1047,6 +1047,7 @@ let progress = {
   subLevelMedals: {},
   miniBosses: {},
   blindExams: {},
+  completedBeats: [],
   unlockedCount: 2,
   completedStages: [],
   skills: {},
@@ -1126,6 +1127,7 @@ function loadProgress() {
     progress.subLevelMedals = (st.subLevelMedals && typeof st.subLevelMedals === 'object') ? st.subLevelMedals : {};
     progress.miniBosses = (st.miniBosses && typeof st.miniBosses === 'object') ? st.miniBosses : {};
     progress.blindExams = (st.blindExams && typeof st.blindExams === 'object') ? st.blindExams : {};
+    progress.completedBeats = Array.isArray(st.completedBeats) ? st.completedBeats : [];
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
@@ -1168,6 +1170,7 @@ function clearProgress() {
     subLevelMedals: {},
     miniBosses: {},
     blindExams: {},
+    completedBeats: [],
     unlockedCount: 2,
     completedStages: [],
     skills: {},
@@ -4060,6 +4063,13 @@ function finishShiftWin() {
         : `Need ${BLIND_EXAM_MIN_ACC}%+ accuracy to defeat ${spec.name}${reviewNote}`,
     });
     return;
+  }
+
+  // Record Floor 6 Specialist Desk completion when finishing a Specialist Beat shift!
+  if (SPECIALIST_BEATS.some(b => b.id === selNode.id)) {
+    if (!Array.isArray(progress.completedBeats)) progress.completedBeats = [];
+    if (!progress.completedBeats.includes(selNode.id)) progress.completedBeats.push(selNode.id);
+    medalBanner = ` · ${selNode.shortName} Desk Certified (${progress.completedBeats.length}/5)!`;
   }
 
   // Award per-sub-level speed clears; all 4 sub-levels at a speed earn the World Medal & unlock next speed (#29, #43)
