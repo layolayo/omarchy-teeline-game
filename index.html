@@ -2746,16 +2746,24 @@ function spawnWireBlock(card, startX = RAIL_START_X) {
   mesh.castShadow = true;
   scene.add(mesh);
 
+  const isBossThrown = !!activeBossSpec;
   const block = {
     card,
     mesh,
     frontMat,
+    throwT: isBossThrown ? 0 : 1,
+    throwFromX: isBossThrown ? (random() - 0.5) * 4.4 : startX,
+    throwSpin: isBossThrown ? (random() < 0.5 ? 1 : -1) * Math.PI * 2 : 0,
     lipMat,
     tex,
     x: startX,
     speedMult: card.urgent ? 1.35 : card.passage ? (card.passage.kind === 'sentence' ? 0.56 : 0.66) : card.mode === 'read' ? 0.78 : card.guided ? 0.55 : 0.92 + Math.min(0.2, reps * 0.01),
     spawnedAt: elapsedShift,
   };
+  if (isBossThrown) {
+    mesh.position.set(block.throwFromX, 3.9, RAIL_Z - 4.6);
+    noise(0.08, 0.06, 1750);
+  }
   wireBlocks.push(block);
   return block;
 }
@@ -5096,6 +5104,25 @@ function draw(dt) {
     const isFront = b === activeBlock;
     const isNew = isNewOutlineCard(b.card);
     const prox = THREE.MathUtils.clamp((RAIL_START_X - b.x) / (RAIL_START_X - RAIL_BELL_X), 0, 1);
+    if (b.throwT !== undefined && b.throwT < 1) {
+      // Boss throws the card down from the top in a spinning arc onto the desk!
+      b.throwT = Math.min(1, b.throwT + dt * 2.35);
+      const e = 1 - Math.pow(1 - b.throwT, 3);
+      b.mesh.position.x = b.throwFromX + (b.x - b.throwFromX) * e;
+      b.mesh.position.z = (RAIL_Z - 4.6) + 4.6 * e;
+      b.mesh.position.y = 3.9 * (1 - e) + (isFront ? 0.76 : 0.62) * e + Math.sin(b.throwT * Math.PI) * 1.35;
+      b.mesh.rotation.y = (1 - e) * b.throwSpin;
+      b.mesh.rotation.z = (1 - e) * 0.42;
+      b.mesh.scale.setScalar(0.75 + (isFront ? 0.34 : 0.19) * e);
+      if (b.throwT >= 1) {
+        b.mesh.rotation.y = 0;
+        b.mesh.position.z = RAIL_Z;
+        sound(135, 0.05, 'triangle', 75, 0.07);
+      }
+      continue;
+    }
+    b.mesh.position.z = RAIL_Z;
+    b.mesh.rotation.y = 0;
     if (isNew) {
       b.mesh.position.y = (isFront ? 0.84 : 0.68) + Math.sin(tNow * 3.4 + i) * 0.10;
       b.mesh.scale.setScalar((isFront ? 1.13 : 0.99) + Math.sin(tNow * 3.4 + i) * 0.03);

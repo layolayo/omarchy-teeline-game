@@ -436,8 +436,24 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
   const spec = getBossSpec(worldNum, stageNum);
   const count = spec.hp;
 
+  const shuffleNoRepeat = arr => {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    // Avoid immediate back-to-back duplicates when possible
+    for (let i = 1; i < copy.length; i++) {
+      if (copy[i].id === copy[i - 1].id) {
+        const swapIdx = copy.findIndex((x, idx) => idx > i && x.id !== copy[i - 1].id);
+        if (swapIdx !== -1) [copy[i], copy[swapIdx]] = [copy[swapIdx], copy[i]];
+      }
+    }
+    return copy;
+  };
+
   if (stageNum === 1) {
-    // Stage 1 Mini-Boss (The Typesetter): blind base signs for this Floor, cycling evenly to spec.hp
+    // Stage 1 Mini-Boss (The Typesetter): blind base signs for this Floor, shuffled so it keeps you on your toes!
     const baseSigns = worldSigns && worldSigns.length > 0
       ? worldSigns
       : (worldNum === 1 ? SIGN_ORDER.slice(0, 6)
@@ -449,17 +465,17 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     for (let i = 0; i < count; i++) {
       out.push({ id: baseSigns[i % baseSigns.length], kind: 'write', blindBoss: true });
     }
-    return { spec, items: out };
+    return { spec, items: shuffleNoRepeat(out) };
   }
 
   if (stageNum === 2) {
-    // Stage 2 Mini-Boss (The Sub-Editor): blind words spanning all Construct Groups for this Floor
+    // Stage 2 Mini-Boss (The Sub-Editor): blind words spanning all Construct Groups, shuffled!
     const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
-    return { spec, items };
+    return { spec, items: shuffleNoRepeat(items) };
   }
 
   if (stageNum === 3) {
-    // Stage 3 Mini-Boss (The Proofreader): cold-read passages + cold-read words for this Floor
+    // Stage 3 Mini-Boss (The Proofreader): cold-read passages + cold-read words, shuffled!
     const unlockedCount = worldNum === 1 ? 6 : worldNum === 2 ? 13 : worldNum === 3 ? 21 : 30;
     const signSet = new Set(SIGN_ORDER.slice(0, unlockedCount));
     const passages = READ_PASSAGES.filter(p => p.reqs.every(r => signSet.has(r)));
@@ -473,10 +489,10 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
         items.push({ id: w.id, kind: 'read', blindBoss: true });
       }
     }
-    return { spec, items: items.slice(0, count) };
+    return { spec, items: shuffleNoRepeat(items.slice(0, count)) };
   }
 
-  // Stage 4 Floor Boss (up to The Editor-in-Chief): full 24-40 HP All-Blind Mastery Exam!
+  // Stage 4 Floor Boss (up to The Editor-in-Chief): full 24-40 HP All-Blind Mastery Exam, shuffled!
   const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
-  return { spec, items };
+  return { spec, items: shuffleNoRepeat(items) };
 }
