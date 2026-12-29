@@ -636,6 +636,75 @@
     border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
     color: var(--foreground); cursor: pointer; pointer-events: auto;
   }
+
+  /* Celebratory Sign-Off & Office Promotion Polish */
+  #over.celebrate > div {
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 44px rgba(251, 191, 36, 0.22), inset 0 1px 0 rgba(254, 243, 199, 0.35);
+    background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.16), transparent 62%), color-mix(in srgb, var(--background) 92%, transparent);
+  }
+  #over-emblem {
+    display: none; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  #over-emblem.show { display: flex; }
+  .over-stamp {
+    display: inline-block; padding: 4px 14px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+    transform: rotate(-2.5deg);
+    animation: stampSlam 0.44s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  .over-stamp.pass {
+    color: #10b981; border: 2px solid #10b981; background: rgba(16, 185, 129, 0.14);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.28);
+  }
+  .over-stamp.promote {
+    color: #fbbf24; border: 2px solid #fbbf24; background: rgba(251, 191, 36, 0.16);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.36);
+  }
+  .over-stamp.retry {
+    color: #f59e0b; border: 2px solid rgba(245, 158, 11, 0.72); background: rgba(245, 158, 11, 0.12);
+  }
+  @keyframes stampSlam {
+    0% { opacity: 0; transform: scale(2.1) rotate(-9deg); }
+    65% { opacity: 1; transform: scale(0.94) rotate(-2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-2.5deg); }
+  }
+
+  /* Full-Screen Office <-> Senior Desk Sign-Off Transition Curtain */
+  #boss-transition {
+    position: fixed; inset: 0; z-index: 60; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.32s ease;
+  }
+  #boss-transition.show { opacity: 1; }
+  #boss-transition.enter-boss {
+    background: radial-gradient(circle at 50% 44%, rgba(180, 83, 9, 0.32), rgba(15, 10, 14, 0.94) 72%);
+    backdrop-filter: blur(6px);
+  }
+  #boss-transition.enter-office {
+    background: radial-gradient(circle at 50% 44%, rgba(16, 185, 129, 0.30), rgba(11, 20, 26, 0.92) 72%);
+    backdrop-filter: blur(6px);
+  }
+  .bt-card {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    max-width: min(520px, 88vw); padding: 24px 32px; border-radius: 16px; text-align: center;
+    background: rgba(15, 23, 42, 0.88); border: 1.5px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    transform: translateY(14px) scale(0.96); transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #boss-transition.show .bt-card { transform: translateY(0) scale(1); }
+  #boss-transition.enter-office .bt-card { border-color: rgba(52, 211, 153, 0.72); }
+  .bt-kicker {
+    font-size: 11px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #fbbf24; padding: 3px 11px; border-radius: 999px;
+    background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.42);
+  }
+  #boss-transition.enter-office .bt-kicker {
+    color: #34d399; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45);
+  }
+  .bt-title { margin: 4px 0 0; font-size: clamp(20px, 3vw, 27px); font-weight: 900; letter-spacing: 0.04em; color: #f8fafc; }
+  .bt-sub { margin: 0; font-size: 13.5px; font-style: italic; color: #cbd5e1; line-height: 1.45; }
+  .bt-meta { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: #94a3b8; text-transform: uppercase; margin-top: 2px; }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -806,6 +875,7 @@
 </div></div>
 
 <div id="over" class="screen"><div>
+  <div id="over-emblem"></div>
   <h1 id="over-title">FRONT PAGE PRINTED!</h1>
   <p id="over-detail"></p>
   <p id="over-best" class="key"></p>
@@ -814,6 +884,16 @@
     <button id="btn-menu" class="tool-btn" type="button">Building Map</button>
   </div>
 </div></div>
+
+<div id="boss-transition" aria-live="polite">
+  <div class="bt-card">
+    <div id="bt-emblem"></div>
+    <div id="bt-kicker" class="bt-kicker"></div>
+    <h2 id="bt-title" class="bt-title"></h2>
+    <p id="bt-sub" class="bt-sub"></p>
+    <div id="bt-meta" class="bt-meta"></div>
+  </div>
+</div>
 
 <div id="help" class="screen"><div>
   <h1>HOW TO PLAY</h1>
@@ -2281,7 +2361,7 @@ function updateEditionBar() {
       const speedBadge = activeBossSpec.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
       bossHud.classList.add('show');
       $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge} · ${hearts}`;
-      $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} HP`;
+      $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
       $('boss-hp-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
       const hpRatio = bossHp / Math.max(1, bossMaxHp);
       const lowHp = hpRatio <= 0.35;
@@ -2313,7 +2393,7 @@ function updateEditionBar() {
           : wpNow.doneSigns < wpNow.neededSigns ? 'OFFICE 1 · SIGNS'
           : wpNow.doneConstructs < wpNow.neededConstructs ? 'OFFICE 2 · CONSTRUCTS'
           : wpNow.doneFluency < wpNow.neededFluency ? 'OFFICE 3 · FLUENCY'
-          : 'CORNER OFFICE · BOSS READY';
+          : 'CORNER OFFICE · SIGN-OFF READY';
         $('fh-office').textContent = officeTxt;
         $('fh-role').textContent = activeTier.stars > 0 ? `${activeTier.rank.toUpperCase()} · ${activeTier.targetWpm} WPM` : 'DRAFT';
       } else {
@@ -2356,7 +2436,7 @@ function updateEditionBar() {
           $('whp-fill').style.width = `${roomPct}%`;
           $('whp-signs').innerHTML = `<span class="whp-s">Multi-word target: ${wp.doneFluency}/${wp.neededFluency}</span>`;
         } else {
-          $('whp-label').textContent = wp.isComplete ? `FLOOR ${wp.worldNum} CLEARED ★` : `⚔ BOSS READY!`;
+          $('whp-label').textContent = wp.isComplete ? `FLOOR ${wp.worldNum} CLEARED ★` : `★ SIGN-OFF READY!`;
           $('whp-pct').textContent = `${wp.pct}%`;
           $('whp-fill').style.width = `${wp.pct}%`;
           $('whp-signs').innerHTML = `<span class="whp-s done">${wp.nextBoss ? wp.nextBoss.name : 'All offices clear'}</span>`;
@@ -4142,6 +4222,63 @@ function spawnSparks(worldPos, colorHex) {
   posAttr.needsUpdate = true;
 }
 
+let pendingTransition = null;
+let _btHideTimer = 0;
+
+function fireCelebrationSparks(isMajor = false) {
+  const palette = isMajor
+    ? [0xfbbf24, 0x34d399, 0x38bdf8, 0xf472b6, 0xfde047]
+    : [0xfbbf24, 0x34d399, 0x38bdf8];
+  const spots = [
+    new THREE.Vector3(0, 0.7, 0.2),
+    new THREE.Vector3(-2.1, 0.9, -0.4),
+    new THREE.Vector3(2.1, 0.9, -0.4),
+    new THREE.Vector3(0, 1.1, -0.9),
+    new THREE.Vector3(-1.1, 0.8, 0.6),
+  ];
+  palette.forEach((hex, idx) => {
+    setTimeout(() => spawnSparks(spots[idx % spots.length], hex), idx * 170);
+  });
+}
+
+function playCelebrationFanfare(isMajor = false) {
+  // Warm Fleet Street celebratory chord arpeggio (C5 -> E5 -> G5 -> C6)
+  sound(262, 0.42, 'triangle', 262, 0.10);
+  sound(523, 0.16, 'triangle', 523, 0.15);
+  setTimeout(() => sound(659, 0.16, 'triangle', 659, 0.15), 95);
+  setTimeout(() => sound(784, 0.20, 'triangle', 784, 0.16), 190);
+  setTimeout(() => sound(1046, 0.38, 'triangle', 1046, 0.18), 290);
+  if (isMajor) {
+    setTimeout(() => sound(1319, 0.34, 'sine', 1319, 0.11), 390);
+    setTimeout(() => sound(1568, 0.44, 'sine', 1568, 0.10), 470);
+  }
+}
+
+function playTransitionBanner({ mode = 'office', emblemHtml = '', kicker = '', title = '', sub = '', meta = '', durationMs = 1500 } = {}) {
+  const el = $('boss-transition');
+  if (!el) return;
+  clearTimeout(_btHideTimer);
+  el.classList.remove('show', 'enter-boss', 'enter-office');
+  $('bt-emblem').innerHTML = emblemHtml;
+  $('bt-kicker').textContent = kicker;
+  $('bt-title').textContent = title;
+  $('bt-sub').textContent = sub;
+  $('bt-meta').textContent = meta;
+  el.classList.add(mode === 'boss' ? 'enter-boss' : 'enter-office');
+  void el.offsetWidth;
+  el.classList.add('show');
+  if (mode === 'boss') {
+    sound(330, 0.14, 'triangle', 392, 0.13);
+    setTimeout(() => sound(494, 0.24, 'triangle', 587, 0.14), 120);
+  } else {
+    sound(523, 0.12, 'triangle', 659, 0.13);
+    setTimeout(() => sound(784, 0.24, 'triangle', 1046, 0.14), 110);
+  }
+  _btHideTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, durationMs);
+}
+
 function revealIntuitionCard() {
   if (!activeBlock || !activeBlock.card.intuition) return;
   const card = activeBlock.card;
@@ -4290,15 +4427,20 @@ function handleReadChoice(choiceIdx) {
           for (const b of wireBlocks) disposeWireBlock(b);
           wireBlocks = [];
           setActiveBlock(null);
-          const bossName = activeBossSpec.name;
-          const livesMax = activeBossSpec.lives || 3;
+          const specFail = activeBossSpec;
+          const bossName = specFail.name;
+          const livesMax = specFail.lives || 3;
           activeBossSpec = null;
+          pendingTransition = null;
           saveProgress();
           const diagList = [...reiterateIds].slice(0, 4).join(', ');
-          sound(190, 0.25, 'sawtooth', 110, 0.16);
+          sound(220, 0.22, 'triangle', 165, 0.14);
+          $('btn-again').textContent = 'Practise & Retry (Space)';
           endRound(false, {
-            title: `⚔ KNOCKED OUT BY ${bossName.toUpperCase()}!`,
-            detail: `Out of lives (0/${livesMax} ♥) — Learning Engine logged ${diagList || card.id} for Studio review!`,
+            title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
+            detail: `Used all ${livesMax} ♥ slips — Learning Engine logged ${diagList || card.id} so you can sharpen up on the desk!`,
+            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
           });
           return;
         }
@@ -4380,24 +4522,58 @@ function finishShiftWin() {
     const readiness = checkStageReadiness(selNode.id, getSkill, progress);
     const reviewNote = !passedBoss && readiness.needsReview ? ` · Review: ${readiness.reviewItems.join(', ')}` : '';
     const nextFloor = WORLD_NODES.find(w => w.num === spec.worldNum + 1);
+    const nextRoomName = spec.stageNum === 1
+      ? 'Office 2 · Constructs'
+      : spec.stageNum === 2
+        ? 'Office 3 · Cold-Read Fluency'
+        : `Floor ${spec.worldNum} Corner Office`;
     const doorUnlockMsg = speedTierObj
       ? starMsg.replace(/^\s*·\s*/, '')
       : spec.isWorldBoss
         ? (nextFloor
-            ? `Well done! You can now take the lift up to ${nextFloor.name}!`
+            ? `Well done! You’ve earned the lift key up to ${nextFloor.name}!`
             : `You’re now a Fleet Street professional — take the lift to Floor 6 to specialise!`)
-        : spec.stageNum === 1
-          ? `Door opened to Stage 2: Constructs!`
-          : spec.stageNum === 2
-            ? `Door opened to Stage 3: Cold-Read Fluency!`
-            : `Door opened to the Floor ${spec.worldNum} Boss's Office!`;
-    sound(passedBoss ? 523 : 240, 0.16, 'triangle', passedBoss ? 1046 : 180, 0.18);
-    $('btn-again').textContent = passedBoss ? 'Next Room (Space)' : 'Review & Retry (Space)';
+        : `Door opened to ${nextRoomName}!`;
+    if (passedBoss) {
+      fireCelebrationSparks(spec.isWorldBoss);
+      playCelebrationFanfare(spec.isWorldBoss);
+      pendingTransition = {
+        mode: 'office',
+        kicker: spec.isWorldBoss
+          ? (nextFloor ? `🛗 LIFT TO FLOOR ${nextFloor.num}` : '★ FLOOR 6 · SPECIALIST DESKS')
+          : '✓ DOOR OPENED',
+        title: spec.isWorldBoss
+          ? (nextFloor ? nextFloor.name.toUpperCase() : 'FLEET STREET PROFESSIONAL')
+          : nextRoomName.toUpperCase(),
+        sub: `“${spec.defeatQuip}”`,
+        meta: `${spec.name} signed off your copy · ${avgAcc}% · ${wpm} WPM`,
+        emblemHtml: renderBossEmblemSvg(spec.worldNum, spec.stageNum, { size: 58 }),
+        nextNodeId: (spec.isWorldBoss && !speedTierObj && nextFloor) ? nextFloor.id : null,
+      };
+    } else {
+      pendingTransition = null;
+      sound(240, 0.18, 'triangle', 180, 0.15);
+    }
+    $('btn-again').textContent = passedBoss
+      ? (spec.isWorldBoss && !speedTierObj && nextFloor
+          ? `🛗 Take Lift to Floor ${nextFloor.num} (Space)`
+          : spec.isWorldBoss && !speedTierObj
+            ? '★ Visit Floor 6 Desks (Space)'
+            : `Enter ${nextRoomName} (Space)`)
+      : 'Practise & Retry (Space)';
     endRound(passedBoss, {
-      title: passedBoss ? `${spec.icon} ${spec.name.toUpperCase()} DEFEATED!` : `${spec.icon} ${spec.name.toUpperCase()} HELD THE DESK (${avgAcc}%)`,
+      title: passedBoss
+        ? (spec.isWorldBoss ? `🛗 PROMOTED BY ${spec.name.toUpperCase()}!` : `✓ SIGNED OFF BY ${spec.name.toUpperCase()}!`)
+        : `✎ ${spec.name.toUpperCase()} WANTS CLEANER COPY (${avgAcc}%)`,
       detail: passedBoss
-        ? `“${spec.defeatQuip}” · ${doorUnlockMsg}${!speedTierObj ? starMsg : ''} (${capturedCount} hits · ${avgAcc}% · ${wpm} WPM)`
-        : `Need ${minAccNeeded}%+ accuracy to defeat ${spec.name}${reviewNote}`,
+        ? `“${spec.defeatQuip}” · ${doorUnlockMsg}${!speedTierObj ? starMsg : ''} (${capturedCount} quotes · ${avgAcc}% · ${wpm} WPM)`
+        : `Need ${minAccNeeded}%+ accuracy for ${spec.name}’s sign-off${reviewNote}`,
+      emblemHtml: renderBossEmblemSvg(spec.worldNum, spec.stageNum, { size: 58 }),
+      stamp: passedBoss
+        ? (spec.isWorldBoss
+            ? { text: nextFloor ? '🛗 LIFT KEY EARNED' : '★ FLEET STREET PRO', cls: 'promote' }
+            : { text: '✓ COPY SIGNED OFF', cls: 'pass' })
+        : { text: '✎ MORE PRACTICE NEEDED', cls: 'retry' },
     });
     return;
   }
@@ -4428,9 +4604,8 @@ function finishShiftWin() {
   saveProgress();
   renderStageGrid();
   const signsNow = getUnlockedSigns();
-  sound(523, 0.14, 'triangle', 523, 0.15);
-  setTimeout(() => sound(659, 0.14, 'triangle', 659, 0.15), 110);
-  setTimeout(() => sound(784, 0.28, 'triangle', 1046, 0.18), 220);
+  fireCelebrationSparks(medalBanner.includes('EARNED'));
+  playCelebrationFanfare(medalBanner.includes('EARNED'));
   const readiness = isWorldNode ? checkStageReadiness(selNode.id, getSkill, progress) : { needsReview: false, reviewItems: [] };
   const reviewNote = readiness.needsReview
     ? ` · Review needed next shift: ${readiness.reviewItems.join(', ')}`
@@ -4439,18 +4614,23 @@ function finishShiftWin() {
   const readyBoss = (wpAfter && wpAfter.nextBoss) ? wpAfter.nextBoss : null;
   if (readyBoss) {
     activeBossSpec = readyBoss;
-    $('btn-again').textContent = `⚔ Fight ${readyBoss.name} (${readyBoss.hp} HP · Space)`;
+    pendingTransition = null;
+    $('btn-again').textContent = `★ Step Into ${readyBoss.name}’s Office (${readyBoss.hp} Quotes · Space)`;
     endRound(true, {
-      title: `ROOM ${readyBoss.stageNum} READY · ${readyBoss.icon} ${readyBoss.name.toUpperCase()}!`,
-      detail: `Room goal reached! Defeat ${readyBoss.name} (${readyBoss.hp} HP · ${readyBoss.lives} ♥) to open the next office door · ${avgAcc}% · ${wpm} WPM`,
+      title: `✓ OFFICE ${readyBoss.stageNum} COMPLETE · READY FOR ${readyBoss.name.toUpperCase()}!`,
+      detail: `Great desk work! Prove you’re ready to move on — ${readyBoss.name} will test you on ${readyBoss.hp} blind quotes (${readyBoss.lives} ♥ slips allowed) · ${avgAcc}% · ${wpm} WPM`,
+      emblemHtml: renderBossEmblemSvg(readyBoss.worldNum, readyBoss.stageNum, { size: 58 }),
+      stamp: { text: '✓ DESK WORK COMPLETE', cls: 'pass' },
     });
     return;
   }
 
+  pendingTransition = null;
   $('btn-again').textContent = 'Continue (Space)';
   endRound(true, {
     title: medalBanner.includes('EARNED') ? `${tierObj.label} MEDAL!` : `${isWorldNode ? `FLOOR ${selNode.num}` : STAGES[stIdx].code} SHIFT COMPLETE!`,
     detail: `${capturedCount} quotes printed · ${avgAcc}% accuracy · ${wpm} WPM${medalBanner}${reviewNote}`,
+    stamp: { text: medalBanner.includes('EARNED') ? '★ FLOOR MEDAL EARNED' : '✓ EDITION PRINTED', cls: 'pass' },
   });
 }
 
@@ -4692,15 +4872,20 @@ function finishActiveStroke() {
           for (const b of wireBlocks) disposeWireBlock(b);
           wireBlocks = [];
           setActiveBlock(null);
-          const bossName = activeBossSpec.name;
-          const livesMax = activeBossSpec.lives || 3;
+          const specFail = activeBossSpec;
+          const bossName = specFail.name;
+          const livesMax = specFail.lives || 3;
           activeBossSpec = null;
+          pendingTransition = null;
           saveProgress();
           const diagList = [...reiterateIds].slice(0, 4).join(', ');
-          sound(190, 0.25, 'sawtooth', 110, 0.16);
+          sound(220, 0.22, 'triangle', 165, 0.14);
+          $('btn-again').textContent = 'Practise & Retry (Space)';
           endRound(false, {
-            title: `⚔ KNOCKED OUT BY ${bossName.toUpperCase()}!`,
-            detail: `Out of lives (0/${livesMax} ♥) — Learning Engine logged ${diagList || card.id} for Studio review!`,
+            title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
+            detail: `Used all ${livesMax} ♥ slips — Learning Engine logged ${diagList || card.id} so you can sharpen up on the desk!`,
+            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
           });
           return;
         }
@@ -4858,7 +5043,8 @@ function reset() {
   isEndlessMode = st.endless;
   readModeOnly = !!st.readOnly;
   upcomingQueue = [];
-  // If a Stage Mini-Boss (1-3) or Floor Boss (4) is active (#45, #46), build its scaled encounter queue!
+  totalEditionCards = st.shiftGoal;
+  // If a Stage Sign-Off (1-3) or Floor Corner Office Sign-Off (4) is active (#45, #46), build its scaled queue!
   if (activeBossSpec) {
     const bossWorld = WORLD_NODES.find(w => w.id === activeBossSpec.worldId);
     const { spec, items } = buildBossEncounterQueue(activeBossSpec.worldNum, activeBossSpec.stageNum, getSkill, bossWorld?.signs);
@@ -4880,7 +5066,7 @@ function reset() {
           blindBoss: true,
           mode: 'brief',
           briefPrompt: item.id,
-          phraseTag: spec.isWorldBoss ? '⚔ FLOOR BOSS' : `⚔ MINI-BOSS`,
+          phraseTag: spec.isWorldBoss ? '★ CORNER OFFICE' : `★ SIGN-OFF`,
         };
       });
     }
@@ -4903,7 +5089,6 @@ function reset() {
   lastSpawnedId = null;
   writesSinceRead = 0;
   writesSincePhrase = 0;
-  totalEditionCards = st.shiftGoal;
 
   // Keep Cumulative Course's unlockedCount independent of jumping into Beat 1–3 or Endless!
   score = 0; combo = 0; bestCombo = 0; capturedCount = 0; missedCount = 0;
@@ -5328,7 +5513,7 @@ function openModuleLauncher() {
     }
     const speedLabel = activeBossSpec?.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
     $('btn-intro-go').textContent = activeBossSpec
-      ? `⚔ Challenge ${activeBossSpec.name}${speedLabel} (${activeBossSpec.hp} HP · Space)`
+      ? `★ Prove Yourself to ${activeBossSpec.name}${speedLabel} (${activeBossSpec.hp} Quotes · Space)`
       : 'Begin Shift (Space)';
   } else {
     submapEl.style.display = 'none';
@@ -5356,9 +5541,24 @@ function openModuleLauncher() {
 function beginPlayingFromIntro() {
   _stepPressed.clear();
   _stepClicks.clear();
+  reset();
   show('playing');
-  if (activeBlock) maybeShowFirstTimeTip(activeBlock.card);
-  sound(440, 0.12, 'triangle', 660, 0.12);
+  if (activeBossSpec) {
+    const spec = activeBossSpec;
+    const speedTag = spec.speedTierId > 0 ? ` · ${(SPEED_TIERS[spec.speedTierId] || SPEED_TIERS[1]).label}` : '';
+    playTransitionBanner({
+      mode: 'boss',
+      emblemHtml: renderBossEmblemSvg(spec.worldNum, spec.stageNum, { size: 64 }),
+      kicker: spec.isWorldBoss ? `FLOOR ${spec.worldNum} · CORNER OFFICE SIGN-OFF` : `FLOOR ${spec.worldNum} · DESK SIGN-OFF`,
+      title: `PROVE YOURSELF TO ${spec.name.toUpperCase()}`,
+      sub: `“${spec.introQuip}”`,
+      meta: `${bossMaxHp} blind quotes · ${spec.lives || 3} ♥ slips allowed${speedTag}`,
+      durationMs: 1550,
+    });
+  } else {
+    if (activeBlock) maybeShowFirstTimeTip(activeBlock.card);
+    sound(440, 0.12, 'triangle', 660, 0.12);
+  }
 }
 
 function startRound() {
@@ -5366,13 +5566,38 @@ function startRound() {
     beginPlayingFromIntro();
     return;
   }
+  if (pendingTransition) {
+    const tr = pendingTransition;
+    pendingTransition = null;
+    if (tr.nextNodeId) {
+      progress.selectedNodeId = tr.nextNodeId;
+      progress.selectedSpeedTier = 0;
+      saveProgress();
+    }
+    openModuleLauncher();
+    playTransitionBanner({ ...tr, durationMs: 1450 });
+    return;
+  }
   openModuleLauncher();
 }
 
-function endRound(won, { title, detail } = {}) {
+function endRound(won, { title, detail, emblemHtml = '', stamp = null } = {}) {
   if (state !== 'playing') return;
   const isBest = BEST_IS === 'lower' ? won && (best === null || score < best) : score > (best ?? 0);
   if (isBest) { best = score; saved.set('best', best); $('best').textContent = formatScore(best); }
+  const overEl = $('over');
+  if (overEl) overEl.classList.toggle('celebrate', !!won);
+  const embEl = $('over-emblem');
+  if (embEl) {
+    if (emblemHtml || stamp) {
+      const stampHtml = stamp ? `<div class="over-stamp ${stamp.cls || 'pass'}">${stamp.text}</div>` : '';
+      embEl.innerHTML = `${emblemHtml}${stampHtml}`;
+      embEl.classList.add('show');
+    } else {
+      embEl.innerHTML = '';
+      embEl.classList.remove('show');
+    }
+  }
   $('over-title').textContent = title ?? (won ? 'YOU WIN' : 'GAME OVER');
   $('over-detail').textContent = detail ?? `Score ${formatScore(score)}`;
   $('over-best').textContent = isBest ? 'New best!' : '';
@@ -5406,9 +5631,12 @@ function frame() {
     } else if (wasPressed('pause') || _pressed.has('w') || _pressed.has('W')) {
       show('title');
     }
-  } else if (state === 'title' || state === 'over' || state === 'won') {
+  } else if (state === 'title') {
     const kept = typeof screenInput === 'function' && [..._pressed].some(key => screenInput(key));
     if (!kept && (wasPressed('action') || wasClicked(0))) openModuleLauncher();
+  } else if (state === 'over' || state === 'won') {
+    const kept = typeof screenInput === 'function' && [..._pressed].some(key => screenInput(key));
+    if (!kept && (wasPressed('action') || wasClicked(0))) startRound();
   } else if (state === 'paused') {
     if (wasPressed('pause')) show('playing');
     else if (_pressed.has('w') || _pressed.has('W')) { renderStageGrid(); show('title'); }
