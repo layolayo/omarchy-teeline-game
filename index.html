@@ -966,7 +966,7 @@ function loadProgress() {
     progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
-    if (['studio', 'wire'].includes(st.paceMode)) progress.paceMode = st.paceMode;
+    if (['studio', 'auto', 'wire'].includes(st.paceMode)) progress.paceMode = st.paceMode;
     if (['words', 'all', 'off'].includes(st.intuitionMode)) progress.intuitionMode = st.intuitionMode;
     progress.completedContrasts = Array.isArray(st.completedContrasts) ? st.completedContrasts : [];
     progress.seenTips = Array.isArray(st.seenTips) ? st.seenTips : [];
@@ -1047,7 +1047,7 @@ function clampToPad(wx, wz) {
 // =============================================================================
 let deskGroup, padGroup, penGroup, nibTipMesh, cursorReticle;
 let ghostGroup, demoOrbMesh, startBeadMesh;
-let inkGroup, prevOutlinesGroup, clockHandMesh, inkLiquidMesh;
+let inkGroup, prevOutlinesGroup, clockGroup, clockRimMat, clockHandMesh, inkLiquidMesh;
 let bellGroup, bellRingMat, conveyorGroup, conveyorBeltTex, targetBeamLine, boltMesh;
 let sparkPoints, sparkVel, sparkLife, sparkCount = 110;
 let dustPoints;
@@ -1438,7 +1438,12 @@ function buildPressClock() {
   hand.position.z = -0.20; clockHandMesh.add(hand);
   clockHandMesh.add(new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.05, 12), brassMat));
   g.add(clockHandMesh);
+  // Diegetic Play-Mode indicator ring around the Brass Pocket Watch (#36: click to cycle Studio / Auto WPM / Press Wire!)
+  clockRimMat = new THREE.MeshStandardMaterial({ color: PALETTE.cyan, emissive: PALETTE.cyan, emissiveIntensity: 0.75, roughness: 0.25 });
+  const modeRing = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.045, 10, 32), clockRimMat);
+  modeRing.rotation.x = Math.PI / 2; modeRing.position.y = 0.24; g.add(modeRing);
   g.position.set(-5.55, 0, -0.45);
+  clockGroup = g;
   return g;
 }
 
@@ -1587,9 +1592,40 @@ function build() {
   dustPoints = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: PALETTE.foreground, size: 0.06, transparent: true, opacity: _light ? 0.2 : 0.32 }));
   scene.add(dustPoints);
 
-  renderer.domElement.addEventListener('pointermove', () => { pointerMoved = true; if (!keyDrawing) drawSource = 'mouse'; });
+  const togglePaceMode = (fromWatch = false) => {
+    const order = ['studio', 'auto', 'wire'];
+    progress.paceMode = order[(order.indexOf(progress.paceMode) + 1) % order.length];
+    if (progress.paceMode === 'auto') adaptivePace = Math.max(0.75, Math.min(1.15, adaptivePace));
+    saveProgress();
+    renderStageGrid();
+    updatePaceButtons();
+    for (const b of wireBlocks) refreshWireBlockVisual(b);
+    const freq = progress.paceMode === 'studio' ? 520 : progress.paceMode === 'auto' ? 620 : 720;
+    sound(freq, 0.06, 'triangle', freq + 120, 0.09);
+    if (state === 'playing') {
+      const msg = progress.paceMode === 'auto'
+        ? '⏱ AUTO WPM (FLOW) — speeds up on streaks, eases on misses!'
+        : progress.paceMode === 'wire'
+          ? '⏱ PRESS WIRE (TIMED) — steady newsroom conveyor pace'
+          : '⏱ STUDIO (UNTIMED) — calm form practice';
+      setFeedback(fromWatch ? `Pocket Watch: ${msg}` : msg, 'info', 2.6);
+    }
+  };
+
+  renderer.domElement.addEventListener('pointermove', () => {
+    pointerMoved = true;
+    if (!keyDrawing) drawSource = 'mouse';
+    if (state === 'playing' && clockGroup) {
+      renderer.domElement.style.cursor = pick([clockGroup]) ? 'pointer' : '';
+    }
+  });
   renderer.domElement.addEventListener('pointerdown', e => {
     if (e.button !== 0 || state !== 'playing') return;
+    // Diegetic 3D Brass Pocket Watch click -> cycle Pace Mode (#36)
+    if (clockGroup && pick([clockGroup])) {
+      togglePaceMode(true);
+      return;
+    }
     if (activeBlock?.card.mode === 'read') return;
     pointerMoved = true;
     const hit = pickPlane(PAD_TOP_Y);
@@ -1609,16 +1645,8 @@ function build() {
   $('btn-start').addEventListener('click', () => { if (state === 'title') openModuleLauncher(); });
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
   $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') show('title'); });
-  const togglePaceMode = () => {
-    progress.paceMode = progress.paceMode === 'studio' ? 'wire' : 'studio';
-    saveProgress();
-    renderStageGrid();
-    updatePaceButtons();
-    for (const b of wireBlocks) refreshWireBlockVisual(b);
-    sound(progress.paceMode === 'studio' ? 520 : 680, 0.06, 'triangle', progress.paceMode === 'studio' ? 600 : 820, 0.08);
-  };
-  $('btn-pace').addEventListener('click', togglePaceMode);
-  $('btn-pace-live').addEventListener('click', togglePaceMode);
+  $('btn-pace').addEventListener('click', () => togglePaceMode(false));
+  $('btn-pace-live').addEventListener('click', () => togglePaceMode(false));
   $('btn-intuition').addEventListener('click', () => {
     const order = ['off', 'words', 'all'];
     progress.intuitionMode = order[(order.indexOf(progress.intuitionMode) + 1) % order.length];
@@ -1652,13 +1680,28 @@ function resized() {
 // HUD & UI
 // =============================================================================
 function updatePaceButtons() {
-  const isStudio = progress.paceMode === 'studio';
+  const mode = progress.paceMode || 'studio';
   const titleBtn = $('btn-pace');
-  if (titleBtn) titleBtn.textContent = isStudio ? 'Pace: Studio (Untimed)' : 'Pace: Press Wire (Timed)';
+  if (titleBtn) {
+    titleBtn.textContent = mode === 'auto'
+      ? 'Pace: Auto WPM (Flow)'
+      : mode === 'wire'
+        ? 'Pace: Press Wire (Timed)'
+        : 'Pace: Studio (Untimed)';
+  }
   const liveBtn = $('btn-pace-live');
   if (liveBtn) {
     liveBtn.style.display = isEndlessMode ? 'none' : 'inline-block';
-    liveBtn.textContent = isStudio ? 'Studio: Untimed' : 'Press Wire: Timed';
+    liveBtn.textContent = mode === 'auto'
+      ? 'Auto WPM: Flow'
+      : mode === 'wire'
+        ? 'Press Wire: Timed'
+        : 'Studio: Untimed';
+  }
+  if (clockRimMat) {
+    const colHex = mode === 'auto' ? PALETTE.green : mode === 'wire' ? PALETTE.yellow : PALETTE.cyan;
+    clockRimMat.color.set(colHex);
+    clockRimMat.emissive.set(colHex);
   }
 }
 
@@ -3072,7 +3115,8 @@ function pickReadCardFromPool(excludeId = null) {
 
 function markForReiterate(card) {
   if (isEndlessMode || !card) return;
-  adaptivePace = Math.max(0.58, adaptivePace - 0.16);
+  const drop = progress.paceMode === 'auto' ? 0.24 : 0.16;
+  adaptivePace = Math.max(0.58, adaptivePace - drop);
   const addReit = id => {
     reiterateIds.add(id);
     reiterateRemaining.set(id, CURRICULUM.isWord(id) ? REITERATE_WORD_STREAK : REITERATE_SIGN_STREAK);
@@ -3098,7 +3142,9 @@ function markForReiterate(card) {
 function clearReiterateIfClean(card) {
   if (!card) return;
   if (!card.hadMiss && !card.coachingHold) {
-    adaptivePace = Math.min(1.18, adaptivePace + 0.04);
+    const maxPace = progress.paceMode === 'auto' ? 2.2 : 1.18;
+    const stepUp = progress.paceMode === 'auto' ? 0.09 : 0.04;
+    adaptivePace = Math.min(maxPace, adaptivePace + stepUp);
     const hadAny = reiterateIds.size > 0;
     const ids = card.passage ? card.passage.outlines : [card.id];
     let stillLeft = 0;
@@ -3163,7 +3209,7 @@ function makeCardForId(id, { forceUrgent = false } = {}) {
   // Gold BLIND BRIEF cards promote genuinely grooved signs (reps >= BRIEF_MIN_REPS = 14) & NEVER show guide lines!
   // Red URGENT 2x cards only appear on timed Press Wire / Endless once outlines are thoroughly grooved (reps >= URGENT_MIN_REPS = 16).
   const isReiterating = reiterateIds.has(id);
-  const isTimedWire = isEndlessMode || progress.paceMode === 'wire';
+  const isTimedWire = isEndlessMode || progress.paceMode === 'wire' || progress.paceMode === 'auto';
   const briefPrompt = CURRICULUM.getBriefPrompt(id);
   const canBrief = !intuition && !isReiterating && reps >= BRIEF_MIN_REPS && !!briefPrompt && random() < (reps >= 18 ? 0.55 : 0.35);
   const urgent = isTimedWire && !intuition && !canBrief && !isReiterating && (forceUrgent || (reps >= URGENT_MIN_REPS && capturedCount >= 8 && reiterateIds.size === 0 && random() < 0.20));
@@ -4211,7 +4257,9 @@ function update(dt) {
       ? 'STUDIO · UNTIMED'
       : activeTierObj.stars > 0
         ? `${activeTierObj.short} · ${(wireSpeed / 0.64).toFixed(1)}×`
-        : `WIRE ${(wireSpeed / 0.64).toFixed(1)}×`;
+        : progress.paceMode === 'auto'
+          ? `AUTO FLOW · ${(wireSpeed / 0.64).toFixed(1)}×`
+          : `WIRE ${(wireSpeed / 0.64).toFixed(1)}×`;
   const cb = $('combo-badge');
   if (combo >= 2) { cb.style.display = 'inline-block'; cb.textContent = `STREAK ×${combo}`; }
   else { cb.style.display = 'none'; }
