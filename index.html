@@ -611,7 +611,6 @@
   <div id="mastery-strip" class="mastery-strip"></div>
 
   <div class="launch-actions">
-    <button id="btn-start" class="primary-btn" type="button">Play World 1 (Space)</button>
     <div class="launch-controls">
       <button id="btn-pace" class="tool-btn" type="button">Pace: Studio (Untimed)</button>
       <button id="btn-intuition" class="tool-btn" type="button">Intuition: Off (Trace)</button>
@@ -619,7 +618,7 @@
       <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
     </div>
   </div>
-  <p class="launch-foot"><span class="key">Drag</span> or <span class="key">Arrows + Space</span> draw · <span class="key">1–4</span> read-back · <span class="key">I</span> director · <span class="key">H</span> peek · <span class="key">?</span> help</p>
+  <p class="launch-foot">Click any unlocked <span class="key">World</span> or <span class="key">Side-Quest</span> on the map to begin · <span class="key">Space</span> quick-launch · <span class="key">1–4</span> read-back · <span class="key">?</span> help</p>
 </div></div>
 
 <div id="intro" class="screen"><div>
@@ -1761,7 +1760,6 @@ function build() {
     if (pointerDown && drawSource === 'mouse') { pointerDown = false; finishActiveStroke(); }
   });
 
-  $('btn-start').addEventListener('click', () => { if (state === 'title') openModuleLauncher(); });
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
   $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') show('title'); });
   $('btn-pace').addEventListener('click', () => togglePaceMode(false));
@@ -1826,7 +1824,6 @@ function updatePaceButtons() {
 }
 
 function selectMapNode(node) {
-  const alreadySelected = progress.selectedNodeId === node.id;
   progress.selectedNodeId = node.id;
   progress.selectedStage = node.stageIdx;
   const isSide = SIDE_QUESTS.some(sq => sq.id === node.id) || SPECIALIST_BEATS.some(b => b.id === node.id);
@@ -1837,7 +1834,7 @@ function selectMapNode(node) {
   saveProgress();
   renderStageGrid();
   sound(540 + (node.num || 3) * 40, 0.06, 'triangle', 640 + (node.num || 3) * 40, 0.08);
-  if (alreadySelected && state === 'title') openModuleLauncher();
+  if (state === 'title') openModuleLauncher();
 }
 
 function selectSpeedTier(tierId) {
@@ -1879,11 +1876,6 @@ function renderStageGrid() {
   $('mastery-summary').textContent = trainedAny
     ? `${words.length} unlocked · ${masteredSigns} blind (20/20★)`
     : 'Starts with T & D · 20-rep smooth guide fade';
-  const isSide = SIDE_QUESTS.some(sq => sq.id === selNode.id) || SPECIALIST_BEATS.some(b => b.id === selNode.id);
-  const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
-  $('btn-start').textContent = isSide
-    ? `Play ${selNode.shortName} (Space)`
-    : `Play World ${selNode.num}: ${selNode.shortName}${tierObj.stars > 0 ? ` · ${tierObj.short}` : ''} (Space)`;
 
   const intLabels = { off: 'Intuition: Off (Trace)', words: 'Intuition: Words 2.5×', all: 'Intuition: ALL Blind 2.5×' };
   $('btn-intuition').textContent = intLabels[progress.intuitionMode] || intLabels.off;
