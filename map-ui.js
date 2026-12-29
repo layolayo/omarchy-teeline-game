@@ -166,6 +166,15 @@ export function getMapNodeById(id) {
   return getAllMapNodes().find(n => n.id === id) || WORLD_NODES[0];
 }
 
+export function isNodeUnlocked(node, getSkill, progress) {
+  if (!node) return false;
+  if (node.parentId) {
+    const parent = WORLD_NODES.find(w => w.id === node.parentId);
+    if (parent && !parent.isUnlocked(getSkill, progress)) return false;
+  }
+  return typeof node.isUnlocked === 'function' ? node.isUnlocked(getSkill, progress) : true;
+}
+
 function cubicPath(a, b) {
   const dx = (b.x - a.x) * 0.45;
   return `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`;
@@ -198,10 +207,10 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   }
   svgParts.push(`</g>`);
 
-  // 1) Side-quest ink tributaries (curved gold/emerald branches)
+  // 1) Side-quest ink tributaries (curved gold/emerald branches — strictly gated by parent World! #34)
   for (const sq of SIDE_QUESTS) {
     const parent = WORLD_NODES.find(w => w.id === sq.parentId);
-    const unlocked = sq.isUnlocked(getSkill, progress);
+    const unlocked = isNodeUnlocked(sq, getSkill, progress);
     const cls = `trail-branch ${unlocked ? 'unlocked' : 'locked'}`;
     svgParts.push(`<path class="${cls}" style="stroke: var(${sq.colourVar})" d="${branchPath(parent, sq)}" />`);
   }
@@ -221,7 +230,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
 
   // 3) Side-quest diamond nodes
   for (const sq of SIDE_QUESTS) {
-    const unlocked = sq.isUnlocked(getSkill, progress);
+    const unlocked = isNodeUnlocked(sq, getSkill, progress);
     const selected = selectedNodeId === sq.id;
     const cls = `map-sq ${unlocked ? 'unlocked' : 'locked'}${selected ? ' selected' : ''}`;
     svgParts.push(`
@@ -264,7 +273,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   const isSideQuest = SIDE_QUESTS.some(sq => sq.id === sel.id) || SPECIALIST_BEATS.some(b => b.id === sel.id);
   const selBadge = isSideQuest ? sel.badge : `WORLD ${sel.num} OF 5`;
   const selTitle = isSideQuest ? sel.name : `World ${sel.num}: ${sel.name}`;
-  const selLocked = typeof sel.isUnlocked === 'function' ? !sel.isUnlocked(getSkill, progress) : false;
+  const selLocked = !isNodeUnlocked(sel, getSkill, progress);
   const bestStars = !isSideQuest ? (progress.worldMedals?.[sel.id] || 0) : 0;
 
   const speedButtons = (!isSideQuest && !selLocked)
@@ -309,7 +318,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   containerEl.querySelectorAll('[data-node]').forEach(el => {
     const nid = el.getAttribute('data-node');
     const node = getMapNodeById(nid);
-    const unlocked = typeof node.isUnlocked === 'function' ? node.isUnlocked(getSkill, progress) : true;
+    const unlocked = isNodeUnlocked(node, getSkill, progress);
     if (!unlocked) return;
     el.addEventListener('click', () => onSelectNode(node));
     el.addEventListener('keydown', ev => {

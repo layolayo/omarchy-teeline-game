@@ -569,6 +569,17 @@
   <p class="launch-foot"><span class="key">Drag</span> or <span class="key">Arrows + Space</span> draw · <span class="key">1–4</span> read-back · <span class="key">I</span> director · <span class="key">H</span> peek · <span class="key">?</span> help</p>
 </div></div>
 
+<div id="intro" class="screen"><div>
+  <span id="intro-badge" class="badge">WORLD 1 OF 5</span>
+  <h1 id="intro-title" style="margin-top:8px">THE CORE DESK</h1>
+  <p id="intro-sub"></p>
+  <p id="intro-meta" class="dim" style="font-size:13px; margin:10px 0 16px"></p>
+  <div class="title-actions">
+    <button id="btn-intro-go" class="primary-btn" type="button">Begin Shift (Space)</button>
+    <button id="btn-intro-map" class="tool-btn" type="button">Back to Map (W)</button>
+  </div>
+</div></div>
+
 <div id="paused" class="screen"><div>
   <h1>PAUSED</h1>
   <p>Press <span class="key">Esc</span> to resume · <span class="key">W</span> for World Map</p>
@@ -654,6 +665,7 @@ import {
   SPECIALIST_BEATS,
   SPEED_TIERS,
   getMapNodeById,
+  isNodeUnlocked,
   renderInkTrailMap,
   buildSideQuestQueue,
 } from './map-ui.js';
@@ -1594,7 +1606,9 @@ function build() {
     if (pointerDown && drawSource === 'mouse') { pointerDown = false; finishActiveStroke(); }
   });
 
-  $('btn-start').addEventListener('click', () => { if (state === 'title') startRound(); });
+  $('btn-start').addEventListener('click', () => { if (state === 'title') openModuleLauncher(); });
+  $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
+  $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') show('title'); });
   const togglePaceMode = () => {
     progress.paceMode = progress.paceMode === 'studio' ? 'wire' : 'studio';
     saveProgress();
@@ -1660,7 +1674,7 @@ function selectMapNode(node) {
   saveProgress();
   renderStageGrid();
   sound(540 + (node.num || 3) * 40, 0.06, 'triangle', 640 + (node.num || 3) * 40, 0.08);
-  if (alreadySelected && state === 'title') startRound();
+  if (alreadySelected && state === 'title') openModuleLauncher();
 }
 
 function selectSpeedTier(tierId) {
@@ -4371,16 +4385,47 @@ $('best').textContent = best === null ? '—' : formatScore(best);
 function show(next) {
   state = next;
   if (next === 'title') renderStageGrid();
-  for (const id of ['title', 'paused', 'over', 'help']) $(id).classList.toggle('show', id === next || (id === 'over' && next === 'won'));
+  for (const id of ['title', 'intro', 'paused', 'over', 'help']) $(id).classList.toggle('show', id === next || (id === 'over' && next === 'won'));
 }
 
-function startRound() {
+function openModuleLauncher() {
+  const selNode = getMapNodeById(progress.selectedNodeId);
+  if (!isNodeUnlocked(selNode, getSkill, progress)) {
+    progress.selectedNodeId = 'w1';
+  }
+  const node = getMapNodeById(progress.selectedNodeId);
+  const isSide = SIDE_QUESTS.some(sq => sq.id === node.id) || SPECIALIST_BEATS.some(b => b.id === node.id);
+  const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
+
   reset();
+  $('intro-badge').textContent = isSide ? node.badge : `WORLD ${node.num} OF 5`;
+  $('intro-badge').className = isSide ? 'badge gold' : 'badge';
+  $('intro-title').textContent = node.name.toUpperCase();
+  $('intro-sub').textContent = node.sub;
+  const paceLine = isEndlessMode
+    ? 'Endless 100 WPM Timed Wire'
+    : (!isSide && tierObj.stars > 0)
+      ? `${tierObj.label} Timed Challenge · ${tierObj.speedMult}× wire · Need ${tierObj.minAcc}%+ accuracy`
+      : (progress.paceMode === 'studio' ? 'Studio Mode (Untimed Form Practice)' : 'Press Wire (Timed)');
+  const goalLine = isEndlessMode ? 'Survive as long as possible' : `${totalEditionCards} quotes in this shift`;
+  $('intro-meta').textContent = `${paceLine} · ${goalLine}`;
+
+  _stepPressed.clear();
+  _stepClicks.clear();
+  show('intro');
+  sound(520, 0.08, 'triangle', 640, 0.1);
+}
+
+function beginPlayingFromIntro() {
   _stepPressed.clear();
   _stepClicks.clear();
   show('playing');
   if (activeBlock) maybeShowFirstTimeTip(activeBlock.card);
   sound(440, 0.12, 'triangle', 660, 0.12);
+}
+
+function startRound() {
+  openModuleLauncher();
 }
 
 function endRound(won, { title, detail } = {}) {
@@ -4409,9 +4454,12 @@ function frame() {
     show('help');
   } else if ((state === 'title' || state === 'over' || state === 'won') && wasPressed('pause') && history.length > 1) {
     history.back();
+  } else if (state === 'intro') {
+    if (wasPressed('action') || _pressed.has('Enter')) beginPlayingFromIntro();
+    else if (wasPressed('pause') || _pressed.has('w') || _pressed.has('W')) show('title');
   } else if (state === 'title' || state === 'over' || state === 'won') {
     const kept = typeof screenInput === 'function' && [..._pressed].some(key => screenInput(key));
-    if (!kept && (wasPressed('action') || wasClicked(0))) startRound();
+    if (!kept && (wasPressed('action') || wasClicked(0))) openModuleLauncher();
   } else if (state === 'paused') {
     if (wasPressed('pause')) show('playing');
     else if (_pressed.has('w') || _pressed.has('W')) { renderStageGrid(); show('title'); }
