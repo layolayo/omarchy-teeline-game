@@ -1332,13 +1332,15 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     sortWords(ids) {
       return [...ids].sort((a, b) => {
         const ea = byId[a], eb = byId[b];
+        const ta = ea?.tier ?? 1;
+        const tb = eb?.tier ?? 1;
         const la = ea?.tokenCount ?? 3;
         const lb = eb?.tokenCount ?? 3;
         const va = ea?.verified ? 0 : 1;
         const vb = eb?.verified ? 0 : 1;
         const ra = ea?.frequencyRank ?? 9999;
         const rb = eb?.frequencyRank ?? 9999;
-        return la - lb || va - vb || ra - rb || a.localeCompare(b);
+        return ta - tb || la - lb || va - vb || ra - rb || a.localeCompare(b);
       });
     },
     getUnlockedWords(unlockedSigns) {

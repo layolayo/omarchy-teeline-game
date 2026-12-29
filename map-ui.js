@@ -171,17 +171,27 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const w = idx >= 0 ? WORLD_NODES[idx] : WORLD_NODES[0];
   const nextW = idx >= 0 && idx + 1 < WORLD_NODES.length ? WORLD_NODES[idx + 1] : null;
   const reqReps = w.num === 5 ? MASTER_REPS : WORD_READY_REPS;
-  const needed = w.num === 1 ? 5 : w.num === 2 ? 5 : w.num === 3 ? 5 : w.num === 4 ? 6 : 24;
+  const needed = w.num === 1 ? 6 : w.num === 2 ? 6 : w.num === 3 ? 6 : w.num === 4 ? 7 : 24;
   const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqReps, reps: getSkill(s).reps }));
   const doneSigns = signStates.filter(s => s.done).length;
-  const complete = w.isComplete(getSkill, progress);
-  const pct = complete ? 100 : Math.min(100, Math.round((doneSigns / Math.max(1, needed)) * 100));
+
+  // Core words belonging to this World's tier (#38)
+  const tierWords = CURRICULUM.words.filter(word => word.tier === w.num);
+  const coreWordTarget = Math.min(tierWords.length, w.num === 1 ? 12 : w.num === 2 ? 18 : w.num === 3 ? 20 : 24);
+  const doneWords = tierWords.filter(word => getSkill(word.id).reps >= 2).length;
+
+  const complete = (doneSigns >= needed && doneWords >= coreWordTarget) || w.isComplete(getSkill, progress);
+  const signPct = Math.min(1, doneSigns / Math.max(1, needed));
+  const wordPct = Math.min(1, doneWords / Math.max(1, coreWordTarget));
+  const pct = complete ? 100 : Math.min(99, Math.round((signPct * 0.5 + wordPct * 0.5) * 100));
   return {
     worldNum: w.num,
     name: w.shortName,
     doneSigns,
     neededSigns: needed,
     totalSigns: w.signs.length,
+    doneWords: Math.min(doneWords, coreWordTarget),
+    neededWords: coreWordTarget,
     pct,
     signStates,
     nextWorldName: nextW ? `World ${nextW.num}: ${nextW.shortName}` : 'Full Mastery',

@@ -189,4 +189,11 @@ test('Sharded extended lexicon hydrates cleanly to 12,000+ outlines with domain 
   }
 });
 
+test('Lower-tier unfinished words always sort ahead of higher-tier words (#38)', () => {
+  const sorted = CURRICULUM.sortWords(['CAT', 'CAR', 'HIT', 'HOT', 'HAD', 'PATH']);
+  const firstTier2Idx = sorted.findIndex(w => CURRICULUM.get(w).tier === 2);
+  const lastTier1Idx = sorted.reduce((acc, w, i) => (CURRICULUM.get(w).tier === 1 ? i : acc), -1);
+  assert.ok(lastTier1Idx < firstTier2Idx, `Expected all Tier 1 words before Tier 2: ${sorted.join(', ')}`);
+});
+
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

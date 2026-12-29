@@ -1912,7 +1912,7 @@ function updateEditionBar() {
       whp.classList.add('show');
       $('whp-label').textContent = wp.isComplete
         ? `WORLD ${wp.worldNum} COMPLETE ★`
-        : `WORLD ${wp.worldNum} · ${wp.doneSigns}/${wp.neededSigns} → W${wp.worldNum + 1}`;
+        : `W${wp.worldNum} · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneWords}/${wp.neededWords}W`;
       $('whp-pct').textContent = `${wp.pct}%`;
       $('whp-fill').style.width = `${wp.pct}%`;
       $('whp-signs').innerHTML = wp.signStates.length <= 12
