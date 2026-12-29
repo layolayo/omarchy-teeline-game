@@ -203,3 +203,112 @@ export function rankCandidatesByRetrievability(ids, { nowTurn, channel = 'write'
     return ra - rb;
   });
 }
+
+// =============================================================================
+// CONSTRUCT GROUP MASTERY & ALL-BLIND WORLD MASTERY EXAM (#45)
+// Prove 2-3 representative words per structural construct -> whole group proven!
+// =============================================================================
+export const BLIND_EXAM_LENGTH = 12;
+export const BLIND_EXAM_MIN_ACC = 85;
+
+const DISTINGUISHING_IDS = new Set([
+  'ACCEPT', 'EXCEPT', 'ADAPT', 'ADOPT', 'AFFECT', 'EFFECT',
+  'FORM', 'FROM', 'COUNCIL', 'COUNSEL', 'QUIET', 'QUITE', 'PERSONAL', 'PERSONNEL',
+]);
+
+export const WORLD_CONSTRUCT_SPECS = {
+  1: [
+    { id: 'w1_td_joins',   name: 'T/D Height Joins',     target: 2, match: w => w.tier === 1 && !w.disjoined && !w.reqs.includes('H') && !w.reqs.includes('R') && !w.reqs.includes('TH') },
+    { id: 'w1_hp_joins',   name: 'H/P Downstroke Joins', target: 2, match: w => w.tier === 1 && !w.disjoined && (w.reqs.includes('H') || w.reqs.includes('P')) && (w.reqs.includes('T') || w.reqs.includes('D')) },
+    { id: 'w1_r_joins',    name: 'Upward R Joins',       target: 2, match: w => w.tier === 1 && !w.disjoined && w.reqs.includes('R') },
+    { id: 'w1_rt_disjoin', name: 'R/T & R/D Disjoins',   target: 3, match: w => w.tier === 1 && !!w.disjoined },
+    { id: 'w1_th_joins',   name: 'TH Blend Joins',       target: 2, match: w => w.tier === 1 && w.reqs.includes('TH') },
+  ],
+  2: [
+    { id: 'w2_s_circle',   name: 'S-Circle Joins',       target: 3, match: w => w.tier === 2 && w.reqs.includes('S') },
+    { id: 'w2_l_sweep',    name: 'Sweeping L Joins',     target: 3, match: w => w.tier === 2 && w.reqs.includes('L') },
+    { id: 'w2_c_crescent', name: 'C / CK Crescent Joins',target: 3, match: w => w.tier === 2 && w.reqs.includes('C') },
+    { id: 'w2_mw_curves',  name: 'M & W Arch-Bowls',     target: 3, match: w => w.tier === 2 && (w.reqs.includes('M') || w.reqs.includes('W')) },
+    { id: 'w2_n_hook',     name: 'N Hook Joins',         target: 3, match: w => w.tier === 2 && w.reqs.includes('N') },
+    { id: 'w2_sh_wave',    name: 'SH Wave Joins',        target: 2, match: w => w.tier === 2 && w.reqs.includes('SH') },
+  ],
+  3: [
+    { id: 'w3_bf_loops',   name: 'B & F Tall Loops',     target: 3, match: w => w.tier === 3 && (w.reqs.includes('B') || w.reqs.includes('F')) },
+    { id: 'w3_gj_desc',    name: 'G & J Descenders',     target: 3, match: w => w.tier === 3 && (w.reqs.includes('G') || w.reqs.includes('J')) },
+    { id: 'w3_qz_rare',    name: 'Q & Z Through-Lines',  target: 2, match: w => w.tier === 3 && (w.reqs.includes('Q') || w.reqs.includes('Z')) },
+    { id: 'w3_ch_wh',      name: 'CH & WH Digraphs',     target: 3, match: w => w.tier === 3 && (w.reqs.includes('CH') || w.reqs.includes('WH')) },
+    { id: 'w3_disj',       name: 'Tier-3 Disjoins',      target: 3, match: w => w.tier === 3 && !!w.disjoined },
+  ],
+  4: [
+    { id: 'w4_vowels',     name: 'Initial/Final Vowels', target: 3, match: w => w.tier === 4 && ['A', 'E', 'I', 'O', 'U'].some(v => w.reqs.includes(v)) },
+    { id: 'w4_k_angle',    name: 'K Sharp Angle Joins',  target: 3, match: w => w.tier === 4 && w.reqs.includes('K') },
+    { id: 'w4_v_tick',     name: 'V Upright Joins',      target: 3, match: w => w.tier === 4 && w.reqs.includes('V') },
+    { id: 'w4_x_cross',    name: 'X Crossing Strokes',   target: 2, match: w => w.tier === 4 && w.reqs.includes('X') },
+    { id: 'w4_y_tail',     name: 'Y Dip Joins',          target: 2, match: w => w.tier === 4 && w.reqs.includes('Y') },
+  ],
+  5: [
+    { id: 'w5_blends',     name: 'Core NCTJ Blends',     target: 5, match: w => w.featureTag === 'blend' },
+    { id: 'w5_affixes',    name: 'Prefixes & Suffixes',  target: 5, match: w => w.featureTag === 'affix' },
+    { id: 'w5_specials',   name: 'NCTJ Special Outlines',target: 10, match: w => !!w.specialHint },
+    { id: 'w5_dist',       name: 'Distinguishing Pairs', target: 6, match: w => DISTINGUISHING_IDS.has(w.id) },
+  ],
+};
+
+export function getConstructGroupsForWorld(worldNum, getSkill, minReps = 3) {
+  const specs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
+  return specs.map(spec => {
+    const matched = CURRICULUM.words.filter(spec.match);
+    const target = Math.min(spec.target, matched.length);
+    const proven = matched.filter(w => getSkill(w.id).reps >= minReps).length;
+    const examples = CURRICULUM.sortWords(matched.map(w => w.id)).slice(0, 4);
+    return {
+      id: spec.id,
+      name: spec.name,
+      proven: Math.min(proven, target),
+      target,
+      totalInGroup: matched.length,
+      done: target > 0 && proven >= target,
+      examples,
+    };
+  });
+}
+
+// Build a 12-card All-Blind World Mastery Exam prioritising novel/unseen words from the World's constructs!
+export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LENGTH) {
+  const specs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
+  const chosen = [];
+  const seen = new Set();
+
+  // Pull 2-3 words from each construct group, preferring NOVEL/low-rep verified words for genuine transfer testing!
+  for (const spec of specs) {
+    const pool = CURRICULUM.words
+      .filter(w => spec.match(w) && w.verified && !seen.has(w.id))
+      .sort((a, b) => {
+        const ra = getSkill(a.id).reps;
+        const rb = getSkill(b.id).reps;
+        // Prefer novel words (reps === 0) first, then low-rep words, then frequency rank
+        const na = ra === 0 ? 0 : ra <= 2 ? 1 : 2;
+        const nb = rb === 0 ? 0 : rb <= 2 ? 1 : 2;
+        return na - nb || a.frequencyRank - b.frequencyRank;
+      });
+    for (const w of pool.slice(0, 3)) {
+      if (chosen.length >= count) break;
+      seen.add(w.id);
+      chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
+    }
+    if (chosen.length >= count) break;
+  }
+
+  // Top up from the World's verified words if fewer than count
+  if (chosen.length < count) {
+    const fallback = CURRICULUM.words
+      .filter(w => (worldNum === 5 ? (!!w.specialHint || !!w.featureTag) : w.tier === worldNum) && w.verified && !seen.has(w.id))
+      .sort((a, b) => getSkill(a.id).reps - getSkill(b.id).reps || a.frequencyRank - b.frequencyRank);
+    for (const w of fallback) {
+      if (chosen.length >= count) break;
+      seen.add(w.id);
+      chosen.push({ id: w.id, constructId: `w${worldNum}_core`, constructName: `World ${worldNum} Transfer` });
+    }
+  }
+  return chosen;
+}

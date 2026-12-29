@@ -5,6 +5,7 @@
 // =============================================================================
 
 import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS, UNLOCK_REPS } from './curriculum.js';
+import { getConstructGroupsForWorld, BLIND_EXAM_LENGTH, BLIND_EXAM_MIN_ACC } from './learning-engine.js';
 
 export const SPEED_TIERS = [
   { id: 0, code: 'STUDIO', label: 'Studio',       short: 'Studio',     speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
@@ -221,28 +222,28 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqSignReps, reps: getSkill(s).reps }));
   const doneSigns = signStates.filter(s => s.done).length;
 
-  // Stage 2: Calibrated core words for this World (#38, #40, #44)
-  const tierWords = getWorldWordPool(w.num);
-  const wordTargets = { 1: 25, 2: 40, 3: 50, 4: 60, 5: 50 };
-  const coreWordTarget = Math.min(tierWords.length, wordTargets[w.num] || 25);
-  const doneWords = tierWords.filter(word => getSkill(word.id).reps >= WORD_READY_REPS).length;
+  // Stage 2: Construct Group Mastery (#45 — prove 2-3 words per construct instead of grinding 4,421 words!)
+  const constructs = getConstructGroupsForWorld(w.num, getSkill, WORD_READY_REPS);
+  const doneConstructs = constructs.filter(c => c.done).length;
+  const neededConstructs = constructs.length;
 
-  // Stage 3: Key Mechanic & Stage 4: Multi-Word Fluency (#44)
-  const mech = getWorldMechanicSpec(w.num);
-  const doneMech = mech.pool.filter(word => getSkill(word.id).reps >= WORD_READY_REPS).length;
+  // Stage 3: Multi-Word Fluency (#44)
   const fluency = getWorldFluencySpec(w.num, progress);
 
+  // Stage 4: All-Blind Boss Exam (#45 — defeat the boss to pass the World!)
   const readiness = checkStageReadiness(w.id, getSkill, progress);
   const stage1Done = doneSigns >= neededSigns;
-  const stage2Done = doneWords >= coreWordTarget;
-  const stage3Done = doneMech >= mech.target;
-  const stage4Done = fluency.done >= fluency.target;
+  const stage2Done = doneConstructs >= neededConstructs;
+  const stage3Done = fluency.done >= fluency.target;
+  const bossReady = stage1Done && stage2Done && stage3Done && readiness.ready;
+  const bossDefeated = !!progress?.blindExams?.[w.id]?.passed;
+  const bossBestAcc = progress?.blindExams?.[w.id]?.bestAcc || 0;
 
-  const complete = stage1Done && stage2Done && stage3Done && stage4Done && readiness.ready;
+  const complete = bossReady && bossDefeated;
   const p1 = Math.min(1, doneSigns / Math.max(1, neededSigns));
-  const p2 = Math.min(1, doneWords / Math.max(1, coreWordTarget));
-  const p3 = Math.min(1, doneMech / Math.max(1, mech.target));
-  const p4 = Math.min(1, fluency.done / Math.max(1, fluency.target));
+  const p2 = Math.min(1, doneConstructs / Math.max(1, neededConstructs));
+  const p3 = Math.min(1, fluency.done / Math.max(1, fluency.target));
+  const p4 = bossDefeated ? 1 : 0;
   const pct = complete ? 100 : Math.min(99, Math.round(((p1 + p2 + p3 + p4) / 4) * 100));
   return {
     worldNum: w.num,
@@ -251,12 +252,17 @@ export function getWorldProgress(worldId, getSkill, progress) {
     neededSigns,
     totalSigns: w.signs.length,
     reqSignReps,
-    doneWords: Math.min(doneWords, coreWordTarget),
-    neededWords: coreWordTarget,
-    doneMech: Math.min(doneMech, mech.target),
-    neededMech: mech.target,
+    constructs,
+    doneConstructs,
+    neededConstructs,
+    // Keep doneWords/neededWords aliases for HUD bar backwards compatibility
+    doneWords: doneConstructs,
+    neededWords: neededConstructs,
     doneFluency: Math.min(fluency.done, fluency.target),
     neededFluency: fluency.target,
+    bossReady,
+    bossDefeated,
+    bossBestAcc,
     pct,
     signStates,
     readiness,
@@ -268,20 +274,17 @@ export function getWorldProgress(worldId, getSkill, progress) {
 export function getWorldSubMap(worldId, getSkill, progress) {
   const wp = getWorldProgress(worldId, getSkill, progress);
   const w = WORLD_NODES.find(n => n.id === worldId) || WORLD_NODES[0];
-  const tierWords = CURRICULUM.sortWords(getWorldWordPool(w.num).map(word => word.id));
-  const sampleWords = tierWords.slice(0, 4).join(' · ');
-  const fullWordPreview = tierWords.slice(0, 12).join(', ');
-
-  const mech = getWorldMechanicSpec(w.num);
-  const mechNames = CURRICULUM.sortWords(mech.pool.map(x => x.id));
-  const mechSample = (mechNames.length > 0 ? mechNames : mech.fallbackExamples).slice(0, 3).join(' · ');
-  const mechFull = (mechNames.length > 0 ? mechNames : mech.fallbackExamples).slice(0, 10).join(', ');
   const fluency = getWorldFluencySpec(w.num, progress);
 
+  const constructSummary = wp.constructs
+    .map(c => `${c.done ? '✓' : '·'} ${c.name} (${c.proven}/${c.target})`)
+    .join(' · ');
+  const constructShort = wp.constructs.slice(0, 2).map(c => c.name.split(' ')[0]).join(' · ') + (wp.constructs.length > 2 ? ' …' : '');
+
   const step1Done = wp.doneSigns >= wp.neededSigns;
-  const step2Done = wp.doneWords >= wp.neededWords;
-  const step3Done = wp.doneMech >= wp.neededMech;
-  const step4Done = wp.doneFluency >= wp.neededFluency;
+  const step2Done = wp.doneConstructs >= wp.neededConstructs;
+  const step3Done = wp.doneFluency >= wp.neededFluency;
+  const step4Done = wp.bossDefeated;
 
   const steps = [
     {
@@ -300,30 +303,18 @@ export function getWorldSubMap(worldId, getSkill, progress) {
     },
     {
       num: 2,
-      title: 'Words',
-      fullTitle: w.num === 5 ? 'Blends, Affixes & Specials' : `Tier ${w.num} Core Words`,
-      done: wp.doneWords,
-      target: wp.neededWords,
-      sub: sampleWords || 'Core vocabulary',
-      learns: fullWordPreview + (tierWords.length > 12 ? ` (+${tierWords.length - 12} more)` : ''),
-      passReq: `Write ${wp.neededWords} words cleanly ${WORD_READY_REPS}+ times each`,
+      title: 'Constructs',
+      fullTitle: `World ${w.num} Construct Groups`,
+      done: wp.doneConstructs,
+      target: wp.neededConstructs,
+      sub: constructShort,
+      learns: constructSummary,
+      passReq: `Prove all ${wp.neededConstructs} construct groups (2–3 representative words each, ${WORD_READY_REPS}+ reps)`,
       status: step2Done ? 'done' : (wp.doneSigns >= 3 ? 'active' : 'locked'),
       required: true,
     },
     {
       num: 3,
-      title: mech.short,
-      fullTitle: mech.full,
-      done: wp.doneMech,
-      target: wp.neededMech,
-      sub: mechSample,
-      learns: mechFull + (mechNames.length > 10 ? ` (+${mechNames.length - 10} more)` : ''),
-      passReq: `Write ${wp.neededMech} ${mech.full.toLowerCase()} cleanly ${WORD_READY_REPS}+ times each`,
-      status: step3Done ? 'done' : (wp.doneWords >= 6 ? 'active' : 'locked'),
-      required: true,
-    },
-    {
-      num: 4,
       title: fluency.short,
       fullTitle: fluency.full,
       done: wp.doneFluency,
@@ -331,7 +322,19 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       sub: fluency.sub,
       learns: fluency.detail,
       passReq: fluency.passReq,
-      status: step4Done ? 'done' : (wp.doneWords >= Math.ceil(wp.neededWords / 2) ? 'active' : 'locked'),
+      status: step3Done ? 'done' : (wp.doneConstructs >= 2 ? 'active' : 'locked'),
+      required: true,
+    },
+    {
+      num: 4,
+      title: '⚔ Boss',
+      fullTitle: `World ${w.num} All-Blind Boss`,
+      done: step4Done ? 1 : 0,
+      target: 1,
+      sub: step4Done ? `Defeated (${wp.bossBestAcc}%)` : (wp.bossReady ? 'Ready to challenge!' : `${BLIND_EXAM_LENGTH} blind cards`),
+      learns: `Novel words drawn from your proven World ${w.num} constructs — zero guide lines!`,
+      passReq: `Score ${BLIND_EXAM_MIN_ACC}%+ across ${BLIND_EXAM_LENGTH} blind outlines to defeat the Boss & unlock ${wp.nextWorldName}`,
+      status: step4Done ? 'done' : (wp.bossReady ? 'active' : 'locked'),
       required: true,
     },
   ];
@@ -429,8 +432,10 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
     : speedId > 0
       ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
       : wp.isComplete
-        ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
-        : `To pass World ${wp.worldNum}: complete all 4 Stages cleanly`;
+        ? `✓ World ${wp.worldNum} Boss Defeated (${wp.bossBestAcc}%) — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
+        : wp.bossReady
+          ? `⚔ <strong>BOSS READY!</strong> Pass the ${BLIND_EXAM_LENGTH}-card All-Blind Boss Exam (${BLIND_EXAM_MIN_ACC}%+ accuracy) to clear World ${wp.worldNum}!`
+          : `Prove Stages 1–3 to unlock the <strong>World ${wp.worldNum} All-Blind Boss</strong>`;
 
   containerEl.innerHTML = `
     <div class="submap-label">WORLD ${wp.worldNum} · ${wp.pct}%</div>

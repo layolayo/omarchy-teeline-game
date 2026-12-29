@@ -21,6 +21,8 @@ import {
   diagnoseFailure,
   canServeBlind,
   computeAdaptiveWpm,
+  getConstructGroupsForWorld,
+  buildBlindMasteryQueue,
 } from '../learning-engine.js';
 import {
   gradeAttempt,
@@ -218,29 +220,44 @@ test('Lower-tier unfinished words always sort ahead of higher-tier words (#38)',
   assert.ok(lastTier1Idx < firstTier2Idx, `Expected all Tier 1 words before Tier 2: ${sorted.join(', ')}`);
 });
 
-test('World 2 stays locked until all 4 calibrated World 1 stages pass with zero pending reviews (#40, #44)', () => {
+test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss pass with zero pending reviews (#40, #44, #45)', () => {
   const signsOnly = makeSkillMap({ T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 });
-  const dummyProg = { unlockedCount: 6, completedStages: [1], readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 }, writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 } };
+  const dummyProg = { unlockedCount: 6, completedStages: [1], readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 }, writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 }, blindExams: {} };
   const w2 = WORLD_NODES.find(w => w.id === 'w2');
   assert.equal(getWorldProgress('w1', signsOnly, dummyProg).isComplete, false, 'World 1 must not pass on signs alone');
-  assert.equal(w2.isUnlocked(signsOnly, dummyProg), false, 'World 2 must stay locked until all 4 World 1 stages are passed');
+  assert.equal(w2.isUnlocked(signsOnly, dummyProg), false, 'World 2 must stay locked until World 1 Boss is defeated');
 
-  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 25);
-  const tier1Disj = CURRICULUM.words.filter(w => w.tier === 1 && w.disjoined).slice(0, 12);
+  // Prove just 2-3 representative words per World 1 Construct Group (not all 313 words!)
   const passedMap = { T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 };
-  for (const w of [...tier1Words, ...tier1Disj]) passedMap[w.id] = 3;
-  const fullPassed = makeSkillMap(passedMap);
-  const fullProg = { unlockedCount: 6, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {} };
-  assert.equal(getWorldProgress('w1', fullPassed, fullProg).isComplete, true, 'World 1 passes once all 4 calibrated stages are done');
-  assert.equal(w2.isUnlocked(fullPassed, fullProg), true, 'World 2 unlocks once World 1 is genuinely passed');
+  const w1Groups = getConstructGroupsForWorld(1, makeSkillMap({}));
+  assert.equal(w1Groups.length, 5, 'World 1 should have 5 Construct Groups');
+  for (const g of w1Groups) {
+    for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
+  }
+  const constructed = makeSkillMap(passedMap);
+  const preBossProg = { unlockedCount: 6, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, blindExams: {} };
+  const wpPre = getWorldProgress('w1', constructed, preBossProg);
+  assert.equal(wpPre.doneConstructs, 5, 'All 5 World 1 Construct Groups should be proven via representative words');
+  assert.equal(wpPre.bossReady, true, 'All-Blind Boss should unlock once Stages 1-3 are proven');
+  assert.equal(wpPre.isComplete, false, 'World 1 must stay locked until Boss is actually defeated');
+
+  // Blind Mastery Queue pulls 12 novel transfer cards
+  const bossQ = buildBlindMasteryQueue(1, constructed);
+  assert.equal(bossQ.length, 12, 'Blind Boss Exam should build 12 transfer cards');
+
+  // Defeating the Boss passes World 1 and unlocks World 2!
+  const postBossProg = { ...preBossProg, blindExams: { w1: { passed: true, bestAcc: 92 } } };
+  assert.equal(getWorldProgress('w1', constructed, postBossProg).isComplete, true, 'World 1 passes once Boss is defeated');
+  assert.equal(w2.isUnlocked(constructed, postBossProg), true, 'World 2 unlocks once World 1 Boss is defeated');
 
   // Stage Readiness review gate blocks completion while a World 1 sign is in reiterate!
-  const withReview = { ...fullProg, reiterate: { R: 3 } };
-  assert.equal(checkStageReadiness('w1', fullPassed, withReview).needsReview, true, 'Pending lapse on R must trigger review needed');
-  assert.equal(getWorldProgress('w1', fullPassed, withReview).isComplete, false, 'World 1 must stay held for review while R has active lapse');
+  const withReview = { ...postBossProg, reiterate: { R: 3 } };
+  assert.equal(checkStageReadiness('w1', constructed, withReview).needsReview, true, 'Pending lapse on R must trigger review needed');
+  assert.equal(getWorldProgress('w1', constructed, withReview).isComplete, false, 'World 1 must stay held for review while R has active lapse');
 
-  const sub = getWorldSubMap('w1', fullPassed, fullProg);
+  const sub = getWorldSubMap('w1', constructed, postBossProg);
   assert.equal(sub.steps.length, 4, 'Sub-map should expose 4 stages');
+  assert.equal(sub.steps[3].title, '⚔ Boss');
   assert.equal(sub.steps.every(s => s.status === 'done'), true);
 });
 
@@ -283,16 +300,16 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
 });
 
 test('World speed tiers unlock sequentially and require all 4 sub-levels cleared at each speed (#43)', () => {
-  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {} };
+  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, blindExams: { w1: { passed: true, bestAcc: 91 } } };
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
   assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete World 1 must stay in Studio only');
 
-  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 25);
-  const tier1Disj = CURRICULUM.words.filter(w => w.tier === 1 && w.disjoined).slice(0, 12);
   const passedMap = { T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 };
-  for (const w of [...tier1Words, ...tier1Disj]) passedMap[w.id] = 3;
+  for (const g of getConstructGroupsForWorld(1, makeSkillMap({}))) {
+    for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
+  }
   const passedW1 = makeSkillMap(passedMap);
-  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, 'Passing World 1 in Studio unlocks ★ 60 WPM only');
+  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, 'Passing World 1 Boss in Studio unlocks ★ 60 WPM only');
 
   recordSubLevelSpeedClear(prog, 'w1', 1, 1);
   recordSubLevelSpeedClear(prog, 'w1', 1, 2);
