@@ -188,6 +188,67 @@ export function computeReadTranscriptionSpeed({ decodedWords = 0, elapsedReadSec
 }
 
 // =============================================================================
+// FSRS SUB-GAME SELECTOR & 3-ACT SHIFT PACING (#55)
+// Maps FSRS stability, reps, floor number, and speed tier onto the 6-tier ladder
+// =============================================================================
+export function selectSubGameForItem(id, {
+  officeNum = 1,
+  worldNum = 1,
+  speedTierId = 0,
+  mem = null,
+  reps = 0,
+  isPassage = false,
+  hasHomographFamily = false,
+  reiterate = false,
+  shiftIndex = 0,
+  shiftTotal = 18,
+} = {}) {
+  const modality = getOfficeModality(officeNum);
+  const act = shiftIndex < Math.ceil(shiftTotal / 3) ? 1 : shiftIndex < Math.ceil((shiftTotal * 2) / 3) ? 2 : 3;
+
+  // Timed Star Runs (★–★★★★★) stay clock-honest!
+  if (speedTierId >= 2) {
+    return { modality, act, subGame: modality === 'read' ? 'remington' : 'blind_write' };
+  }
+
+  if (modality === 'read') {
+    const readStab = mem?.read?.stability || 0;
+    const readReps = mem?.read?.reps || 0;
+    if (reiterate || readReps < 1) {
+      return { modality, act, subGame: (!isPassage && act === 1 && worldNum <= 2) ? 'typesetter_tray' : 'read_cards' };
+    }
+    if (worldNum >= 3 && hasHomographFamily && !isPassage && act === 2) {
+      return { modality, act, subGame: 'headline_cloze' };
+    }
+    if (worldNum >= 3 && isPassage && act === 2) {
+      return { modality, act, subGame: 'red_pen' };
+    }
+    if (worldNum >= 2 && isPassage && (readStab < 5.0 || act === 1)) {
+      return { modality, act, subGame: 'cut_and_paste' };
+    }
+    if (worldNum >= 2 && (readStab >= 5.0 || act === 3)) {
+      return { modality, act, subGame: 'remington' };
+    }
+    return { modality, act, subGame: (!isPassage && act === 2) ? 'typesetter_tray' : 'read_cards' };
+  }
+
+  // Write modality (Offices 1, 2, 4)
+  const writeStab = mem?.write?.stability || 0;
+  if (reiterate || reps < 1) {
+    return { modality, act, subGame: (officeNum === 2 && worldNum >= 2) ? 'blue_pencil' : 'guided_stroke' };
+  }
+  if (officeNum === 4 || (act === 3 && writeStab >= MIN_BLIND_STABILITY)) {
+    if (worldNum >= 4 && act === 3) return { modality, act, subGame: 'notebook_relay' };
+    if (worldNum >= 3 && act === 3) return { modality, act, subGame: 'dictation_wire' };
+    return { modality, act, subGame: 'blind_write' };
+  }
+  if (act === 2 && writeStab >= 4.0) {
+    return { modality, act, subGame: worldNum >= 5 ? 'stop_press' : 'double_take' };
+  }
+  return { modality, act, subGame: 'guided_stroke' };
+}
+
+// =============================================================================
 // ADAPTIVE WPM ENVELOPE (Form First -> Smooth 60 / 80 / 100 WPM Ramp)
 // =============================================================================
 export function computeAdaptiveWpm({ rollingAccuracy = 0.85, avgStrokeMs = 1400, currentWpm = 50 }) {

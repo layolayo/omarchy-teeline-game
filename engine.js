@@ -628,3 +628,103 @@ export function getDoubleTakeTwin(id, { minimalPairs = MINIMAL_PAIRS, distinguis
   }
   return null;
 }
+
+// =============================================================================
+// TYPESETTER'S TRAY (4x2 VISUAL PAIRS MATCH) & HEADLINE CLOZE (#60)
+// =============================================================================
+export function buildTypesetterTray(candidateIds, { outlines = OUTLINES, rng = Math.random } = {}) {
+  const pool = [...new Set(candidateIds || [])].filter(id => outlines[id]?.strokes?.length);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  // Pick 4 items with guaranteed distinct Teeline outlines (zero homograph ambiguity on the same tray!)
+  const chosen = [];
+  for (const id of pool) {
+    if (chosen.some(c => isSameTeelineOutline(c, id))) continue;
+    chosen.push(id);
+    if (chosen.length >= 4) break;
+  }
+  if (chosen.length < 3) return null;
+
+  const left = chosen.map((id, idx) => ({
+    slot: idx,
+    id,
+    strokes: outlines[id].strokes,
+    matched: false,
+  }));
+  const rightOrder = [...chosen];
+  for (let i = rightOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [rightOrder[i], rightOrder[j]] = [rightOrder[j], rightOrder[i]];
+  }
+  const right = rightOrder.map((id, idx) => {
+    const brief = CURRICULUM.getBriefPrompt(id);
+    return {
+      slot: idx,
+      id,
+      label: outlines[id]?.label || id,
+      sub: brief ? `"${brief.toLowerCase()}"` : '',
+      matched: false,
+    };
+  });
+  return { left, right, totalPairs: chosen.length, matchedCount: 0 };
+}
+
+export const HEADLINE_CLOZE_TEMPLATES = [
+  { target: 'HAT',  headline: 'THE MAYOR PUT ON HIS [ ___ ] BEFORE THE PARADE', options: ['HAT', 'HAD', 'HIT', 'HOT'] },
+  { target: 'HAD',  headline: 'THE COUNCIL [ ___ ] NO COMMENT ON THE LEAK',     options: ['HAD', 'HAT', 'HIT', 'HOT'] },
+  { target: 'HOT',  headline: 'REPORTERS BRAVE [ ___ ] SUMMER WEATHER AT COURT', options: ['HOT', 'HAT', 'HAD', 'HIT'] },
+  { target: 'TOP',  headline: 'THE PAPER RAN THE SCOOP ON THE [ ___ ] PAGE',    options: ['TOP', 'TAP', 'TIP', 'TAPE'] },
+  { target: 'TIP',  headline: 'POLICE ACTED ON AN ANONYMOUS [ ___ ] LAST NIGHT', options: ['TIP', 'TOP', 'TAP', 'TAPE'] },
+  { target: 'TAP',  headline: 'ENGINEERS FIXED THE BROKEN [ ___ ] IN THE HALL', options: ['TAP', 'TOP', 'TIP', 'TAPE'] },
+  { target: 'HER',  headline: 'THE EDITOR READ [ ___ ] REPORT BEFORE PRESS',    options: ['HER', 'HERE', 'HEAR'] },
+  { target: 'HERE', headline: 'THE PRIME MINISTER WILL SPEAK [ ___ ] AT NOON',  options: ['HERE', 'HER', 'HEAR'] },
+  { target: 'PUT',  headline: 'THE SUB-EDITOR [ ___ ] THE STORY ON PAGE ONE',   options: ['PUT', 'PAT', 'PET'] },
+  { target: 'DEEP', headline: 'DIVERS REACHED [ ___ ] WATER OFF THE COAST',     options: ['DEEP', 'DIP'] },
+  { target: 'DROP', headline: 'MARKETS SAW A SHARP [ ___ ] IN OIL PRICES',      options: ['DROP', 'DRIP'] },
+];
+
+export function buildHeadlineCloze({ unlockedSigns = [], outlines = OUTLINES, rng = Math.random } = {}) {
+  const signSet = new Set(unlockedSigns);
+  const eligible = HEADLINE_CLOZE_TEMPLATES.filter(t => {
+    const o = outlines[t.target];
+    if (!o?.strokes?.length) return false;
+    if (!signSet.size) return true;
+    const reqs = CURRICULUM.getReqs(t.target);
+    return reqs.every(r => signSet.has(r));
+  });
+  const pool = eligible.length ? eligible : HEADLINE_CLOZE_TEMPLATES.filter(t => outlines[t.target]?.strokes?.length);
+  if (!pool.length) return null;
+  const tpl = pool[Math.floor(rng() * pool.length)];
+  const opts = [...tpl.options];
+  for (let i = opts.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [opts[i], opts[j]] = [opts[j], opts[i]];
+  }
+  return {
+    target: tpl.target,
+    headline: tpl.headline,
+    strokes: outlines[tpl.target].strokes,
+    options: opts,
+  };
+}
+
+// =============================================================================
+// STOP PRESS! GOLDEN TELEGRAMS (BRIEF LIGHTNING ROUND) (#56)
+// =============================================================================
+export function pickStopPressBriefs(unlockedSigns = [], { count = 3, rng = Math.random } = {}) {
+  const signSet = new Set(unlockedSigns);
+  const briefSigns = CURRICULUM.signs
+    .filter(s => signSet.has(s.id) && s.briefPrompt)
+    .map(s => ({ id: s.id, prompt: s.briefPrompt, isSpecial: false }));
+  const specials = CURRICULUM.words
+    .filter(w => !!w.specialHint && w.reqs.every(r => signSet.has(r)))
+    .map(w => ({ id: w.id, prompt: w.word, isSpecial: true }));
+  const pool = [...specials, ...briefSigns];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count);
+}

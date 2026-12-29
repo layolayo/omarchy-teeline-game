@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teeline Press — QA Sub-Game Jump Switchboard</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 28px 24px 48px; min-height: 100vh; box-sizing: border-box;
+    background: #0b1120; color: #e2e8f0;
+    font-family: ui-monospace, "JetBrainsMono Nerd Font", monospace;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25); padding-bottom: 14px; margin-bottom: 24px;
+  }
+  h1 { margin: 0; font-size: 22px; color: #fbbf24; letter-spacing: 0.06em; }
+  .note { font-size: 12px; color: #94a3b8; }
+  h2 {
+    margin: 24px 0 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #38bdf8;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  a.card {
+    display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border-radius: 12px;
+    text-decoration: none; color: #f8fafc;
+    background: rgba(30, 41, 59, 0.72); border: 1.5px solid rgba(148, 163, 184, 0.25);
+    transition: transform 0.12s, border-color 0.15s, background 0.15s;
+  }
+  a.card:hover { transform: translateY(-2px); border-color: #fbbf24; background: rgba(30, 41, 59, 0.96); }
+  a.card.read:hover { border-color: #34d399; }
+  a.card.boss:hover { border-color: #f87171; }
+  .tag { font-size: 10px; font-weight: 900; letter-spacing: 0.10em; text-transform: uppercase; color: #fbbf24; }
+  a.card.read .tag { color: #34d399; }
+  a.card.boss .tag { color: #f87171; }
+  .title { font-size: 15px; font-weight: 800; }
+  .desc { font-size: 11.5px; color: #94a3b8; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>TEELINE PRESS · QA JUMP SWITCHBOARD</h1>
+      <div class="note">Standalone test harness (not linked from the game) — click any card to jump straight into that mode.</div>
+    </div>
+    <a class="note" href="./index.html" style="color:#38bdf8">Open Normal Game →</a>
+  </header>
+
+  <h2>Writing Conveyor &amp; Active Production</h2>
+  <div class="grid">
+    <a class="card" href="./index.html?qa=write_signs">
+      <span class="tag">Writing · Office 1</span>
+      <span class="title">Signs Conveyor (Draft)</span>
+      <span class="desc">Standard 3D conveyor, fountain pen, vintage Desk Slip, and right-margin Desk Note.</span>
+    </a>
+    <a class="card" href="./index.html?qa=blue_pencil">
+      <span class="tag">Writing · #61</span>
+      <span class="title">The Sub’s Blue Pencil</span>
+      <span class="desc">Tap out silent/medial vowels (R·E·P·O·R·T → R-P-R-T) before drawing on the pad.</span>
+    </a>
+    <a class="card" href="./index.html?qa=double_take">
+      <span class="tag">Writing · #61</span>
+      <span class="title">Sub-Editor’s Double-Take</span>
+      <span class="desc">Distinguishing-pair duel (ACCEPT/EXCEPT, QUIET/QUITE) with contrast rule pill.</span>
+    </a>
+    <a class="card" href="./index.html?qa=notebook_relay">
+      <span class="tag">Writing · #56 (L6)</span>
+      <span class="title">Reporter’s Notebook Relay</span>
+      <span class="desc">Connected multi-word sentence strip above the pad ending with Butler’s / full stop.</span>
+    </a>
+    <a class="card" href="./index.html?qa=stop_press">
+      <span class="tag">Writing · #56</span>
+      <span class="title">STOP PRESS! Golden Telegrams</span>
+      <span class="desc">3-card rapid-fire press brief lightning round for 2× points.</span>
+    </a>
+    <a class="card" href="./index.html?qa=dictation_wire">
+      <span class="tag">Writing · #56</span>
+      <span class="title">The Dictation Wire (Audio)</span>
+      <span class="desc">Ear-first en-GB speech synthesis dictation with Replay button and zero visual spelling.</span>
+    </a>
+  </div>
+
+  <h2>Reading &amp; Transcription Desk (Office 3)</h2>
+  <div class="grid">
+    <a class="card read" href="./index.html?qa=read_cards">
+      <span class="tag">Reading · Floor 1</span>
+      <span class="title">1–4 Transcription Cards</span>
+      <span class="desc">Reporter’s Spiral Shorthand Notebook (HiDPI vector) + typewriter keycap choices &amp; H hints.</span>
+    </a>
+    <a class="card read" href="./index.html?qa=read_tray">
+      <span class="tag">Reading · #60 (L1.5)</span>
+      <span class="title">Typesetter’s Tray (4×2 Match)</span>
+      <span class="desc">Pair 4 Teeline slugs (1–4) with 4 English blocks (Q/W/E/R), zero homograph collisions.</span>
+    </a>
+    <a class="card read" href="./index.html?qa=read_cutpaste">
+      <span class="tag">Reading · #59 (Floor 2+)</span>
+      <span class="title">Sub-Editor’s Cut &amp; Paste</span>
+      <span class="desc">Green-baize galley slots + paper-clipping tiles (click, drag-and-drop, or 1–6 / Enter).</span>
+    </a>
+    <a class="card read" href="./index.html?qa=read_redpen">
+      <span class="tag">Reading · #57 (Floor 3+)</span>
+      <span class="title">Proofreader’s Red Pen</span>
+      <span class="desc">Spot &amp; slash the one flawed Teeline outline in a multi-word galley strip (1–5 or click).</span>
+    </a>
+    <a class="card read" href="./index.html?qa=read_cloze">
+      <span class="tag">Reading · #60 (Floor 3+)</span>
+      <span class="title">Headline Cloze (Homographs)</span>
+      <span class="desc">Resolve a shared Teeline outline (e.g. HAT/HAD/HIT/HOT) from front-page headline context.</span>
+    </a>
+    <a class="card read" href="./index.html?qa=read_remington">
+      <span class="tag">Reading · #54 (Floor 2+ / ★★+)</span>
+      <span class="title">The Remington Desk (Typewriter)</span>
+      <span class="desc">Cold-transcribe by typing directly with homograph-fair grading, clacks, and Tab clues.</span>
+    </a>
+  </div>
+
+  <h2>Senior Desk Sign-Offs &amp; Transitions</h2>
+  <div class="grid">
+    <a class="card boss" href="./index.html?qa=signoff_typesetter">
+      <span class="tag">Sign-Off · Writing</span>
+      <span class="title">The Typesetter (Floor 1)</span>
+      <span class="desc">Press-flash curtain, noir crimson-gold spotlight, thrown cards, and celebratory stamp.</span>
+    </a>
+    <a class="card boss" href="./index.html?qa=signoff_proofreader">
+      <span class="tag">Sign-Off · Reading</span>
+      <span class="title">The Proofreader (Floor 1)</span>
+      <span class="desc">Cold-Read Sign-Off with top-docked editor bar and spacious transcription tray.</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>

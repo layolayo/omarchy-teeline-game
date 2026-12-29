@@ -24,6 +24,7 @@ import {
   canServeRead,
   getOfficeModality,
   computeReadTranscriptionSpeed,
+  selectSubGameForItem,
   computeAdaptiveWpm,
   getConstructGroupsForWorld,
   buildBlindMasteryQueue,
@@ -53,6 +54,9 @@ import {
   buildBluePencilPuzzle,
   shouldTriggerBluePencil,
   getDoubleTakeTwin,
+  buildTypesetterTray,
+  buildHeadlineCloze,
+  pickStopPressBriefs,
 } from '../engine.js';
 
 let passed = 0;
@@ -534,6 +538,31 @@ test('Sub Blue Pencil skeleton stripper & Double-Take pair resolver (#61)', () =
   const qTwin = getDoubleTakeTwin('QUIET');
   assert.equal(qTwin.twin, 'QUITE');
   assert.ok(qTwin.tip.includes('I indicator'));
+});
+
+test('Typesetter Tray, Headline Cloze, STOP PRESS briefs & FSRS Sub-Game Selector (#55, #56, #60)', () => {
+  // Typesetter's Tray: 4 pairs, guaranteed zero homograph collisions on the same tray
+  const tray = buildTypesetterTray(['HAT', 'HAD', 'TOP', 'TAP', 'HER', 'PUT', 'RED'], { rng: () => 0.35 });
+  assert.equal(tray.totalPairs, 4);
+  for (let i = 0; i < tray.left.length; i++) {
+    for (let j = i + 1; j < tray.left.length; j++) {
+      assert.equal(isSameTeelineOutline(tray.left[i].id, tray.left[j].id), false, 'Tray must never pit two homographs against each other');
+    }
+  }
+
+  // Headline Cloze: context disambiguates homograph siblings
+  const cloze = buildHeadlineCloze({ unlockedSigns: ['T', 'D', 'H', 'P', 'R', 'TH'], rng: () => 0.1 });
+  assert.ok(cloze && cloze.options.includes(cloze.target) && cloze.options.length >= 2);
+
+  // STOP PRESS Golden Telegrams
+  const briefs = pickStopPressBriefs(['T', 'D', 'H', 'P', 'R', 'TH'], { count: 3, rng: () => 0.25 });
+  assert.equal(briefs.length, 3);
+
+  // FSRS Sub-Game Selector & 3-Act Pacing (#55)
+  assert.equal(selectSubGameForItem('T', { officeNum: 3, worldNum: 1, speedTierId: 2 }).subGame, 'remington', 'Timed ★★+ runs stay clock-honest on Remington');
+  assert.equal(selectSubGameForItem('P1', { officeNum: 3, worldNum: 3, speedTierId: 0, isPassage: true, mem: { read: { reps: 2, stability: 4 } }, shiftIndex: 8, shiftTotal: 18 }).subGame, 'red_pen');
+  assert.equal(selectSubGameForItem('HAT', { officeNum: 3, worldNum: 3, speedTierId: 0, isPassage: false, hasHomographFamily: true, mem: { read: { reps: 2, stability: 4 } }, shiftIndex: 8, shiftTotal: 18 }).subGame, 'headline_cloze');
+  assert.equal(selectSubGameForItem('REPORT', { officeNum: 2, worldNum: 2, speedTierId: 0, reps: 0 }).subGame, 'blue_pencil');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);
