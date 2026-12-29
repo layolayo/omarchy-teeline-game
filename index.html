@@ -4894,7 +4894,13 @@ function openModuleLauncher() {
   const isSide = SIDE_QUESTS.some(sq => sq.id === node.id) || SPECIALIST_BEATS.some(b => b.id === node.id);
   if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
     const maxSpeed = getMaxUnlockedSpeedTier(node.id, getSkill, progress);
-    if (progress.selectedSpeedTier > maxSpeed) progress.selectedSpeedTier = maxSpeed;
+    const wpCheck = getWorldProgress(node.id, getSkill, progress);
+    // Once a Floor is completed in Studio, automatically step up to the next unearned WPM speed tier!
+    if (wpCheck.isComplete && progress.selectedSpeedTier === 0 && maxSpeed >= 1) {
+      progress.selectedSpeedTier = maxSpeed;
+    } else if (progress.selectedSpeedTier > maxSpeed) {
+      progress.selectedSpeedTier = maxSpeed;
+    }
   }
   const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
 
