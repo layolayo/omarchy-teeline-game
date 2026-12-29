@@ -897,11 +897,11 @@ function clearProgress() {
 // =============================================================================
 // PAD & TICKER CONVEYOR CONSTANTS
 // =============================================================================
-const PAD_W = 8.4, PAD_D = 6.2, PAD_H = 0.24;
-const PAD_CENTER_Z = 0.85;
+const PAD_W = 8.4, PAD_D = 7.0, PAD_H = 0.24;
+const PAD_CENTER_Z = 1.05;
 const PAD_TOP_Y = PAD_H + 0.015;
-const PAD_SCALE = 1.40;
-const BASELINE_Z = PAD_CENTER_Z + 0.56;
+const PAD_SCALE = 1.30;
+const BASELINE_Z = PAD_CENTER_Z + 0.92;
 
 const RAIL_Z = -3.55;
 const RAIL_START_X = 5.35;
@@ -1191,10 +1191,21 @@ function redrawPaperTexture() {
 
   ctx.strokeStyle = `#${ruleCol.getHexString()}`;
   ctx.lineWidth = 1.5;
-  for (let wz = PAD_CENTER_Z - 2.3; wz <= PAD_CENTER_Z + 2.8; wz += 0.60) {
+  for (let wz = PAD_CENTER_Z - 2.6; wz <= PAD_CENTER_Z + 3.2; wz += 0.60) {
     const py = zToY(wz);
     ctx.beginPath(); ctx.moveTo(28, py); ctx.lineTo(W - 28, py); ctx.stroke();
   }
+
+  // Dedicated top scratch-pad divider separating recent notes from the active writing zone (#20)
+  const yScratchDiv = zToY(BASELINE_Z - 2.02 * PAD_SCALE);
+  ctx.strokeStyle = `#${marginCol.getHexString()}`;
+  ctx.lineWidth = 2;
+  ctx.globalAlpha = 0.55;
+  ctx.beginPath(); ctx.moveTo(46, yScratchDiv); ctx.lineTo(W - 46, yScratchDiv); ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.font = 'bold 13px ui-monospace, monospace';
+  ctx.fillStyle = `#${labelCol.getHexString()}`;
+  ctx.fillText('RECENT NOTES', 112, yScratchDiv - 10);
 
   ctx.strokeStyle = `#${marginCol.getHexString()}`;
   ctx.lineWidth = 2;
@@ -1658,8 +1669,8 @@ function build() {
 }
 
 function resized() {
-  // Fit BOTH the top Brass Wire Conveyor/Bell AND the Shorthand Pad & Desk Props cleanly!
-  fitCamera(13.2, 10.6, { tilt: 0.96, target: [0, 0.25, -0.35], margin: 0.92 });
+  // Fit BOTH the top Brass Wire Conveyor/Bell AND the taller Shorthand Pad & Desk Props cleanly!
+  fitCamera(13.4, 11.4, { tilt: 0.96, target: [0, 0.25, -0.15], margin: 0.92 });
 }
 
 // =============================================================================
@@ -3417,7 +3428,7 @@ function stampCompletedOutline(strokes, mat) {
   recentMarginStamps.forEach((entry, idx) => {
     const slotX = -1.72 + idx * 0.86;
     for (const st of entry.strokes) {
-      const mini = st.map(([sx, sy]) => [sx * 0.22 + slotX, sy * 0.22 + 1.56]);
+      const mini = st.map(([sx, sy]) => [sx * 0.20 + slotX, sy * 0.20 + 2.42]);
       const m = makeRibbonMesh(mini, 0.02, entry.mat, 0.016);
       if (m) prevOutlinesGroup.add(m);
     }
