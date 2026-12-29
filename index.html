@@ -1184,9 +1184,8 @@
 <!-- THE SUB'S BLUE PENCIL: Vowel-Drop Skeleton Stripper (#61) -->
 <div id="blue-pencil-bar" aria-label="Sub-Editor Blue Pencil vowel stripper">
   <span class="bp-kicker">✎ SUB’S BLUE PENCIL · CROSS OUT THE DROPPED LETTERS</span>
-  <span id="bp-sub" style="font-size:11.5px;color:#cbd5e1;width:100%;text-align:center">Teeline drops middle vowels before you write — click the letters to cross out:</span>
+  <span id="bp-sub" style="font-size:11.5px;color:#cbd5e1;width:100%;text-align:center">Teeline drops middle vowels &amp; double/silent letters — click the letters to cross out:</span>
   <div id="bp-tiles" class="bp-tiles"></div>
-  <button id="btn-bp-skip" class="tool-btn" type="button" style="font-size:11px;padding:4px 10px">Skip &amp; Draw</button>
 </div>
 
 <!-- SUB-EDITOR'S DOUBLE-TAKE: Minimal & Distinguishing-Pair Contrast Pill (#61) -->
@@ -2726,7 +2725,6 @@ function build() {
     renderReadChoices(activeReadCard);
   });
   $('btn-cp-undo').addEventListener('click', () => popCutPasteSlot());
-  $('btn-bp-skip').addEventListener('click', () => dismissBluePencil(false));
   $('btn-dictation-replay').addEventListener('click', () => speakDictationWord(activeDictationText));
   addEventListener('keydown', e => {
     if (state !== 'playing' || deskMode !== 'read' || readAdvanceTimer) return;

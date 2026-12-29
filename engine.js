@@ -147,8 +147,16 @@ export function gradeAttempt(playerStrokes, outline) {
     }
   }
 
+  const targetMinY = Math.min(...targetStrokes.flat().map(p => p[1]));
   if (outline.pos === 'above') {
-    if (midY < 0.42) { posPenalty += 42; coaching = coaching || `Write ${outline.label} ABOVE the line!`; }
+    if (targetMinY < -0.15) {
+      // Words starting ABOVE the line with a trailing descender (e.g. TOP, TAP, TIP, TAPE, TRIP):
+      // check that the top starts above the line AND the descender plunges cleanly through the baseline!
+      if (maxY < 0.55) { posPenalty += 38; coaching = coaching || `Start ${outline.label} ABOVE the line!`; }
+      else if (minY > -0.12) { posPenalty += 34; coaching = coaching || `Drop the descender THROUGH the baseline for ${outline.label}!`; }
+    } else if (midY < 0.42) {
+      posPenalty += 42; coaching = coaching || `Write ${outline.label} ABOVE the line!`;
+    }
   } else if (outline.pos === 'through') {
     if (minY > -0.18) { posPenalty += 42; coaching = coaching || `Cut THROUGH the baseline for ${outline.label}!`; }
     else if (maxY < 0.08) { posPenalty += 30; coaching = coaching || `Start ${outline.label} above the line, then cut through!`; }
