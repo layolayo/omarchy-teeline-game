@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+// =============================================================================
+// TEELINE PRESS — NODE.JS UNIT TEST SUITE FOR engine.js & curriculum.js (#26)
+// Run anytime with: node scripts/test-engine.mjs
+// =============================================================================
+
+import assert from 'node:assert/strict';
+import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE } from '../curriculum.js';
+import {
+  gradeAttempt,
+  computeTargetReps,
+  computeReadyWords,
+  computeActiveWordPool,
+  computeReadyPassages,
+  computeReadyWritePhrases,
+  REITERATE_WORD_STREAK,
+  REITERATE_SIGN_STREAK,
+} from '../engine.js';
+
+let passed = 0;
+function test(name, fn) {
+  fn();
+  passed++;
+  console.log(`  ✓ ${name}`);
+}
+
+function makeSkillMap(init = {}) {
+  const map = { ...init };
+  return id => ({ reps: map[id] ?? 0, streak: 0, lastSeen: -99, dueAt: 0 });
+}
+
+console.log('Running Teeline Press Engine Unit Tests...');
+
+// 1) Stroke Recogniser Tests
+test('T drawn above baseline passes; T drawn on baseline fails with coaching', () => {
+  const ok = gradeAttempt(OUTLINES.T.strokes, OUTLINES.T);
+  assert.equal(ok.passed, true);
+  assert.ok(ok.accuracy >= 90);
+
+  const low = gradeAttempt(OUTLINES.D.strokes, OUTLINES.T);
+  assert.equal(low.passed, false);
+  assert.match(low.coaching, /ABOVE/i);
+});
+
+test('D drawn on baseline passes; D drawn high on T-line fails', () => {
+  const ok = gradeAttempt(OUTLINES.D.strokes, OUTLINES.D);
+  assert.equal(ok.passed, true);
+
+  const high = gradeAttempt(OUTLINES.T.strokes, OUTLINES.D);
+  assert.equal(high.passed, false);
+  assert.match(high.coaching, /baseline/i);
+});
+
+test('H stops on baseline vs P cuts through baseline', () => {
+  assert.equal(gradeAttempt(OUTLINES.H.strokes, OUTLINES.H).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.P.strokes, OUTLINES.P).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.P.strokes, OUTLINES.H).passed, false);
+  assert.equal(gradeAttempt(OUTLINES.H.strokes, OUTLINES.P).passed, false);
+});
+
+test('R must be drawn UPWARDS (reversed downward R fails)', () => {
+  assert.equal(gradeAttempt(OUTLINES.R.strokes, OUTLINES.R).passed, true);
+  const revR = [[...OUTLINES.R.strokes[0]].reverse()];
+  const bad = gradeAttempt(revR, OUTLINES.R);
+  assert.equal(bad.passed, false);
+  assert.match(bad.coaching, /UPWARDS/i);
+});
+
+test('Butler p. 12 TO-DO (TD) and full-stop slash (/) grade cleanly', () => {
+  assert.equal(gradeAttempt(OUTLINES['TO-DO'].strokes, OUTLINES['TO-DO']).passed, true);
+  assert.equal(gradeAttempt(FULL_STOP_OUTLINE.strokes, FULL_STOP_OUTLINE).passed, true);
+});
+
+// 2) Dynamic Mastery Target Tests (#25)
+test('Base signs target 20 reps; words scale dynamically (2 / 3 / 5 / 6)', () => {
+  assert.equal(computeTargetReps('T', makeSkillMap()), 20);
+  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 3, T: 3 })), 5);
+  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 14, T: 14 })), 3);
+  assert.equal(computeTargetReps('HIT', makeSkillMap({ H: 3, T: 3, HAT: 4 })), 2);
+  assert.equal(computeTargetReps('TO-DO', makeSkillMap({ T: 15, D: 15 })), 6);
+  assert.equal(REITERATE_WORD_STREAK, 3);
+  assert.equal(REITERATE_SIGN_STREAK, 5);
+});
+
+// 3) Beat 1 Continuous-Before-Disjoined & Homograph Twin Rotation (#1, #23)
+test('Beat 1 gates disjoined pairs until 3 distinct continuous families are proven', () => {
+  const beat1 = ['T', 'D', 'H', 'P', 'R', 'TH'];
+  const readyEarly = computeReadyWords(beat1, {
+    selectedStage: 0,
+    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 }),
+  });
+  assert.equal(readyEarly[0], 'HAT');
+  assert.equal(readyEarly.includes('TO-DO'), false);
+
+  const readyAfter3 = computeReadyWords(beat1, {
+    selectedStage: 0,
+    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4, HAT: 2, TOP: 2, HER: 2 }),
+  });
+  assert.equal(readyAfter3.includes('TO-DO'), true);
+  assert.equal(readyAfter3.includes('DATE'), false); // Strictly 1-by-1!
+});
+
+test('Homograph twin rotation surfaces HAD/HIT/HOT once HAT has 2+ reps', () => {
+  const pool = computeActiveWordPool(['T', 'D', 'H'], {
+    selectedStage: 0,
+    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, HAT: 2 }),
+  });
+  assert.ok(pool.some(w => ['HAD', 'HIT', 'HOT', 'HEAD'].includes(w)), 'Expected homograph twin in pool: ' + pool.join(','));
+});
+
+// 4) Strict 1 -> 2 -> 3 -> Sentence Read-Back & Multi-Word Write Ladders (#9, #24)
+test('Read-Back escalates strictly: singles (3+) -> 2-word pairs (3+) -> 3-word statements (2+) -> sentences', () => {
+  const beat1 = ['T', 'D', 'H', 'P', 'R', 'TH'];
+  const skills = makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4, RED: 2, HAT: 2, HER: 2, HAD: 2 });
+
+  assert.equal(computeReadyPassages(beat1, { readStats: { singles: 2 }, getSkill: skills }).length, 0);
+
+  const at3Singles = computeReadyPassages(beat1, { readStats: { singles: 3, pairs: 0 }, getSkill: skills });
+  assert.ok(at3Singles.length > 0 && at3Singles.every(p => p.kind === 'pair'), 'Only 2-word pairs should unlock first');
+
+  const at3Pairs = computeReadyPassages(beat1, { readStats: { singles: 3, pairs: 3, statements: 0 }, getSkill: skills });
+  assert.ok(at3Pairs.some(p => p.kind === 'statement'), '3-word statements should unlock after 3 pairs');
+  assert.equal(at3Pairs.some(p => p.kind === 'sentence'), false, 'Sentences must still be gated');
+
+  const at2Statements = computeReadyPassages(beat1, { readStats: { singles: 3, pairs: 3, statements: 2 }, getSkill: skills });
+  assert.ok(at2Statements.some(p => p.kind === 'sentence'), 'Full sentences should unlock after 2 statements');
+});
+
+test('Multi-word writing escalates strictly: 2-word pairs -> 3-word clauses -> full sentences', () => {
+  const beat1 = ['T', 'D', 'H', 'P', 'R', 'TH'];
+  const skills = makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4, RED: 2, HAT: 2, HER: 2, HAD: 2 });
+
+  const pairsOnly = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 0, clauses: 0 }, getSkill: skills });
+  assert.ok(pairsOnly.length > 0 && pairsOnly.every(p => p.kind === 'pair'));
+
+  const withClauses = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 2, clauses: 0 }, getSkill: skills });
+  assert.ok(withClauses.some(p => p.kind === 'clause'));
+  assert.equal(withClauses.some(p => p.kind === 'sentence'), false);
+
+  const withSentences = computeReadyWritePhrases(beat1, { writePhraseStats: { pairs: 2, clauses: 2 }, getSkill: skills });
+  assert.ok(withSentences.some(p => p.kind === 'sentence'));
+});
+
+console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

@@ -12,9 +12,10 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 
 ## Features & Files
 - **`index.html`** — 3D Fleet Street desk, Launch Screen Course Map, untimed **Studio** vs timed **Press Wire** modes, and Lesson Director.
-- **`curriculum.js`** & **`curriculum/lexicon.js`** — Standalone zero-dependency ES modules with lazy stroke synthesis containing **4,071 frequency-ranked outlines** (30 base signs + 4,041 UK English words), 7 minimal pairs, 25 Read-Back passages, and 19 multi-word write phrases.
+- **`engine.js`** — Zero-DOM / zero-Three.js stroke recogniser (`gradeAttempt`) and progression/spaced-repetition rules (`computeTargetReps`, `computeActiveWordPool`, `computeReadyPassages`, `computeReadyWritePhrases`).
+- **`curriculum.js`** & **`curriculum/lexicon.js`** — Standalone zero-dependency ES modules with lazy stroke synthesis containing **4,071 frequency-ranked outlines** (30 base signs + 4,041 UK English words), 7 minimal pairs, 33 Read-Back passages, and 19 multi-word write phrases.
 - **`dictionary.html`** — Clean search-first shorthand dictionary with instant lookup, live "Type Any Word" rule-generated outline previews, animated stroke playback, homograph links, and per-outline provenance badges.
-- **`scripts/build-lexicon.mjs`** & **`scripts/audit-curriculum.mjs`** — Reproducible frequency-ranked lexicon builder and automated curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
+- **`scripts/test-engine.mjs`**, **`scripts/build-lexicon.mjs`**, & **`scripts/audit-curriculum.mjs`** — Automated Node.js unit tests, reproducible frequency-ranked lexicon builder, and curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
 
 ## Controls
 - **Mouse / Trackpad**: Click and drag on the reporter's pad to draw strokes.

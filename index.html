@@ -533,6 +533,18 @@ import {
   STAGES,
   SIGN_CONCEPTS,
 } from './curriculum.js';
+import {
+  REITERATE_WORD_STREAK,
+  REITERATE_SIGN_STREAK,
+  gradeAttempt,
+  computeTargetReps,
+  computeWordLengthCap,
+  computeReadyWords,
+  computeActiveWordPool,
+  computeReadyPassages,
+  computeReadyWritePhrases,
+  computePlayerGradientTier,
+} from './engine.js';
 
 // =============================================================================
 // SETTINGS
@@ -764,18 +776,8 @@ function sortWordsByGradient(words) {
   return CURRICULUM.sortWords(words);
 }
 
-const REITERATE_WORD_STREAK = 3; // 3 clean hits in a row to clear a missed word (#25)
-const REITERATE_SIGN_STREAK = 5; // 5 clean hits in a row to clear a missed base symbol (#25)
-
 function getTargetReps(id) {
-  if (!CURRICULUM.isWord(id)) return MASTER_REPS; // Base signs stay at 20/20★ muscle memory
-  const entry = CURRICULUM.get(id);
-  if (!entry) return 5;
-  if (entry.disjoined || entry.specialHint) return 6;
-  const fam = CURRICULUM.getFamily(id);
-  if (fam.some(w => w.id !== id && getSkill(w.id).reps >= 3)) return 2;
-  const allGrooved = entry.reqs.every(r => getSkill(r).reps >= 12);
-  return allGrooved ? 3 : 5;
+  return computeTargetReps(id, getSkill);
 }
 
 function getSkill(id) {
@@ -799,112 +801,24 @@ function isContinuousJoiningEstablished() {
   return CURRICULUM.isContinuousJoiningEstablished(getSkill);
 }
 
-// Strict Gradient Gate:
-// 1) A word can ONLY enter once EVERY component letter has been grooved.
-// 2) Continuous 1-stroke joins enter immediately; disjoined 2-stroke outlines stay gated
-//    until continuous joining is established, then unlock strictly one pattern at a time.
+// Thin wrappers delegating to pure standalone engine.js (#26)
 function getReadyWords(signs) {
-  const minReps = progress.selectedStage === 0 ? WORD_READY_REPS : 2;
-  return sortWordsByGradient(
-    getUnlockedWords(signs).filter(w =>
-      CURRICULUM.getReqs(w).every(req => getSkill(req).reps >= minReps) &&
-      CURRICULUM.isDisjoinedEligible(w, signs, getSkill)
-    )
-  );
+  return computeReadyWords(signs, { selectedStage: progress.selectedStage, getSkill });
 }
-
-// Controlled Word Frontier: build ONLY on known words + at most 1-2 new words within the player's current word-length tier!
 function getWordLengthCap() {
-  const provenWords = CURRICULUM.wordIds.filter(w => getSkill(w).reps >= 2).length;
-  if (provenWords < 3) return 2; // Master 3+ short 2-letter joins before 3-letter words arrive
-  if (provenWords < 7) return 3; // Master 7+ words before 4+ consonant journalism words arrive
-  return 6;
+  return computeWordLengthCap(getSkill);
 }
-
 function getActiveWordPool(signs) {
-  const ready = getReadyWords(signs);
-  const known = ready.filter(w => getSkill(w).reps >= 1);
-  const stillGrooving = known.filter(w => getSkill(w).reps < WORD_READY_REPS);
-  // Pause introducing brand-new words while reiterating misses OR while 2 words are still being grooved!
-  if (reiterateIds.size > 0 || stillGrooving.length >= 2) return known;
-  const maxLen = getWordLengthCap();
-  const groovingDisjoined = stillGrooving.some(w => CURRICULUM.isDisjoined(w));
-  const nextNew = [];
-  let addedDisjoined = false;
-
-  // Homograph twin rotation (#23): once a lead word (e.g. HAT) has 2+ clean reps,
-  // proactively surface one unseen homograph sibling (e.g. HAD / HIT / HOT) so the learner
-  // internalises that one Teeline outline represents multiple vowel-omitted English words!
-  for (const kw of known) {
-    if (getSkill(kw).reps < 2) continue;
-    const twin = ready.find(w =>
-      w !== kw && getSkill(w).reps === 0 && !nextNew.includes(w)
-      && CURRICULUM.getTokenCount(w) <= maxLen
-      && isSameTeelineOutline(w, kw)
-    );
-    if (twin) {
-      nextNew.push(twin);
-      break;
-    }
-  }
-
-  for (const w of ready) {
-    if (getSkill(w).reps !== 0 || nextNew.includes(w)) continue;
-    if (CURRICULUM.getTokenCount(w) > maxLen) continue;
-    const isDisj = CURRICULUM.isDisjoined(w);
-    if (isDisj && (groovingDisjoined || addedDisjoined)) continue;
-    nextNew.push(w);
-    if (isDisj) addedDisjoined = true;
-    if (nextNew.length >= 2) break;
-  }
-  return [...known, ...nextNew];
+  return computeActiveWordPool(signs, { selectedStage: progress.selectedStage, getSkill, reiterateIds });
 }
-
-// Strict Known-Only Read-Back Gate (#24):
-// Escalates cleanly: 1-word singles (3+) -> 2-word pairs (3+) -> 3-word statements (2+) -> full sentences!
 function getReadyPassages(signs) {
-  const minOutlineReps = readModeOnly ? 1 : 2;
-  const rs = progress.readStats || { singles: 0, pairs: 0, statements: 0, sentences: 0 };
-  return getUnlockedPassages(signs).filter(p => {
-    // Every single outline in the pair/statement/sentence MUST already be proven by the player!
-    if (!p.outlines.every(oid => getSkill(oid).reps >= minOutlineReps)) return false;
-    if (p.kind === 'pair' && rs.singles < 3) return false;
-    if (p.kind === 'statement' && (rs.singles < 3 || rs.pairs < 3)) return false;
-    if (p.kind === 'sentence' && (rs.singles < 3 || rs.pairs < 3 || rs.statements < 2)) return false;
-    return true;
-  });
+  return computeReadyPassages(signs, { readModeOnly, readStats: progress.readStats, getSkill });
 }
-
-// Strict Multi-Word Writing Ladder (#9):
-// Every outline inside a phrase must already be proven (reps >= 2),
-// escalating strictly: 2-word pairs -> 3-word clauses -> full sentences ending with '/'.
 function getReadyWritePhrases(signs) {
-  if (readModeOnly) return [];
-  const ws = progress.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
-  const provenWords = CURRICULUM.wordIds.filter(w => getSkill(w).reps >= 2).length;
-  if (provenWords < 3) return [];
-  return getUnlockedWritePhrases(signs).filter(p => {
-    if (!p.outlines.every(oid => oid === '/' || getSkill(oid).reps >= 2)) return false;
-    if (p.kind === 'clause' && ws.pairs < 2) return false;
-    if (p.kind === 'sentence' && (ws.pairs < 2 || ws.clauses < 2)) return false;
-    return true;
-  });
+  return computeReadyWritePhrases(signs, { readModeOnly, writePhraseStats: progress.writePhraseStats, getSkill });
 }
-
 function getPlayerGradientTier() {
-  const signs = getUnlockedSigns();
-  const rs = progress.readStats || { singles: 0, statements: 0, sentences: 0 };
-  const passages = getReadyPassages(signs);
-  const provenWords = CURRICULUM.wordIds.filter(w => getSkill(w).reps >= 2).length;
-  const provenDisjoined = CURRICULUM.words.filter(w => w.disjoined && getSkill(w.id).reps >= DISJOIN_STEP_REPS).length;
-  const continuousReady = isContinuousJoiningEstablished();
-  const groovedSigns = signs.filter(s => getSkill(s).reps >= WORD_READY_REPS).length;
-  if (passages.some(p => p.kind === 'sentence')) return { tier: 6, label: 'TIER 6 · SENTENCES' };
-  if (passages.some(p => p.kind === 'statement')) return { tier: 5, label: 'TIER 5 · STATEMENTS' };
-  if (provenWords >= 4 && provenDisjoined >= 1) return { tier: 4, label: 'TIER 4 · 3-LETTER WORDS' };
-  if (continuousReady) return { tier: 3, label: 'TIER 3 · DISJOINED PAIRS' };
-  if (rs.singles >= 1 || provenWords >= 1 || groovedSigns >= 3) return { tier: 2, label: 'TIER 2 · CONTINUOUS JOINS' };
-  return { tier: 1, label: 'TIER 1 · CORE LETTERS' };
+  return computePlayerGradientTier(getUnlockedSigns(), { readModeOnly, readStats: progress.readStats, getSkill });
 }
 
 function loadProgress() {
@@ -986,159 +900,7 @@ function clampToPad(wx, wz) {
   ];
 }
 
-// =============================================================================
-// STROKE MATH & UK TEELINE RECOGNIZER
-// =============================================================================
-
-function normalizePts(pts) {
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, cx = 0, cy = 0;
-  for (const [x, y] of pts) {
-    if (x < minX) minX = x; if (x > maxX) maxX = x;
-    if (y < minY) minY = y; if (y > maxY) maxY = y;
-    cx += x; cy += y;
-  }
-  cx /= pts.length; cy /= pts.length;
-  const span = Math.max(maxX - minX, maxY - minY, 0.55);
-  return { pts: pts.map(([x, y]) => [(x - cx) / span, (y - cy) / span]), minX, maxX, minY, maxY, cx, cy, span };
-}
-
-function compareResampled(pNorm, tNorm) {
-  const n = pNorm.length;
-  let distSum = 0, dirSum = 0, dirCount = 0;
-  for (let i = 0; i < n; i++) {
-    distSum += Math.hypot(pNorm[i][0] - tNorm[i][0], pNorm[i][1] - tNorm[i][1]);
-    if (i > 0) {
-      const pdx = pNorm[i][0] - pNorm[i - 1][0], pdy = pNorm[i][1] - pNorm[i - 1][1];
-      const tdx = tNorm[i][0] - tNorm[i - 1][0], tdy = tNorm[i][1] - tNorm[i - 1][1];
-      const pl = Math.hypot(pdx, pdy), tl = Math.hypot(tdx, tdy);
-      if (pl > 1e-4 && tl > 1e-4) { dirSum += (pdx * tdx + pdy * tdy) / (pl * tl); dirCount++; }
-    }
-  }
-  return { dist: distSum / n, dir: dirCount > 0 ? dirSum / dirCount : 0 };
-}
-
-function compareClosedLoop(pNorm, tNorm) {
-  let bestScore = -1, best = { dist: 2, dir: -1 };
-  const n = tNorm.length;
-  for (const cand of [tNorm, [...tNorm].reverse()]) {
-    for (let shift = 0; shift < n; shift += 2) {
-      const rotated = cand.slice(shift).concat(cand.slice(0, shift));
-      const res = compareResampled(pNorm, rotated);
-      const sc = (1 - res.dist) * 0.7 + res.dir * 0.3;
-      if (sc > bestScore) { bestScore = sc; best = res; }
-    }
-  }
-  return best;
-}
-
-function gradeAttempt(playerStrokes, outline) {
-  const targetStrokes = outline.strokes;
-  const N = 40;
-  const allP = playerStrokes.flat();
-  let minY = Infinity, maxY = -Infinity, sumY = 0;
-  for (const [, y] of allP) { if (y < minY) minY = y; if (y > maxY) maxY = y; sumY += y; }
-  const midY = sumY / Math.max(1, allP.length);
-
-  let bestMetrics = null, reversedBetter = false;
-  if (targetStrokes.length === 1) {
-    const pN = normalizePts(resamplePolyline(playerStrokes[0], N));
-    const tN = normalizePts(resamplePolyline(targetStrokes[0], N));
-    if (outline.anyDir) {
-      bestMetrics = compareClosedLoop(pN.pts, tN.pts);
-    } else {
-      const fwd = compareResampled(pN.pts, tN.pts);
-      const rev = compareResampled([...pN.pts].reverse(), tN.pts);
-      bestMetrics = fwd;
-      if (rev.dist < fwd.dist * 0.62 && rev.dir > fwd.dir + 0.35) reversedBetter = true;
-    }
-  } else {
-    const perms = outline.orderedStrokes ? [[0, 1]] : [[0, 1], [1, 0]];
-    let bestCombined = -Infinity;
-    for (const [i0, i1] of perms) {
-      const p0 = normalizePts(resamplePolyline(playerStrokes[0], N)).pts;
-      const p1 = normalizePts(resamplePolyline(playerStrokes[1], N)).pts;
-      const t0 = normalizePts(resamplePolyline(targetStrokes[i0], N)).pts;
-      const t1 = normalizePts(resamplePolyline(targetStrokes[i1], N)).pts;
-      const m0f = compareResampled(p0, t0), m0r = compareResampled([...p0].reverse(), t0);
-      const m1f = compareResampled(p1, t1), m1r = compareResampled([...p1].reverse(), t1);
-      const m0 = outline.orderedStrokes ? m0f : (m0f.dist <= m0r.dist ? m0f : m0r);
-      const m1 = outline.orderedStrokes ? m1f : (m1f.dist <= m1r.dist ? m1f : m1r);
-      const dist = (m0.dist + m1.dist) / 2, dir = (m0.dir + m1.dir) / 2;
-      const val = (1 - dist) * 0.7 + dir * 0.3;
-      if (val > bestCombined) { bestCombined = val; bestMetrics = { dist, dir }; }
-    }
-  }
-
-  let coaching = '', posPenalty = 0;
-
-  if (outline.mustRise || outline.mustRiseFirst) {
-    const s0 = playerStrokes[0];
-    const checkEnd = outline.mustRiseFirst && targetStrokes.length === 1
-      ? s0[Math.floor(s0.length * 0.5)] : s0[s0.length - 1];
-    if (checkEnd[1] < s0[0][1] + 0.16) {
-      posPenalty += 48;
-      coaching = 'Always draw R UPWARDS from the baseline!';
-    }
-  }
-
-  if ((outline.disjoinHighT || outline.label === 'RIGHT' || outline.label === 'PART' || outline.label === 'COURT') && playerStrokes.length === 2) {
-    const s2MidY = playerStrokes[1].reduce((a, p) => a + p[1], 0) / playerStrokes[1].length;
-    if (s2MidY < 0.72) { posPenalty += 38; coaching = coaching || 'Put the disjoined T HIGH after R!'; }
-  } else if ((outline.disjoinLowD || outline.label === 'RED') && playerStrokes.length === 2) {
-    const s2MidY = playerStrokes[1].reduce((a, p) => a + p[1], 0) / playerStrokes[1].length;
-    if (s2MidY > 0.85) { posPenalty += 38; coaching = coaching || 'Put the disjoined D LOWER after R!'; }
-  } else if (outline.tdPair && playerStrokes.length === 2) {
-    const s1 = playerStrokes[0], s2 = playerStrokes[1];
-    const s1MidY = s1.reduce((a, p) => a + p[1], 0) / s1.length;
-    const s2MidY = s2.reduce((a, p) => a + p[1], 0) / s2.length;
-    const s1EndX = s1[s1.length - 1][0], s2EndX = s2[s2.length - 1][0];
-    if (outline.tdPair === 'TD') {
-      if (s1MidY < 0.65) { posPenalty += 36; coaching = coaching || 'Start TD (TO-DO) with T high on the T-line!'; }
-      else if (s2MidY > s1MidY - 0.14) { posPenalty += 36; coaching = coaching || 'Step D slightly DOWN below T!'; }
-      else if (s2MidY < 0.18) { posPenalty += 22; coaching = coaching || 'Keep D tucked closer just below T (above the baseline)!'; }
-      else if (s2EndX < s1EndX + 0.06) { posPenalty += 16; coaching = coaching || 'Stagger D slightly to the right under T!'; }
-    } else if (outline.tdPair === 'DT') {
-      if (s1MidY > 0.55 || s1MidY < -0.35) { posPenalty += 36; coaching = coaching || 'Start DT (DATE) with D on the baseline!'; }
-      else if (s2MidY < s1MidY + 0.14) { posPenalty += 36; coaching = coaching || 'Step T slightly UP above D!'; }
-      else if (s2EndX < s1EndX + 0.06) { posPenalty += 16; coaching = coaching || 'Stagger T slightly to the right above D!'; }
-    } else if (outline.tdPair === 'DD') {
-      if (s1MidY > 0.55 || s1MidY < -0.35) { posPenalty += 36; coaching = coaching || 'Start DD (DID) with D on the baseline!'; }
-      else if (s2MidY > s1MidY - 0.14) { posPenalty += 36; coaching = coaching || 'Tuck the second D closely BELOW the baseline!'; }
-      else if (s2EndX < s1EndX + 0.06) { posPenalty += 16; coaching = coaching || 'Stagger the second D slightly to the right!'; }
-    } else if (outline.tdPair === 'TT') {
-      if (s1MidY < 0.50) { posPenalty += 36; coaching = coaching || 'Start TT (TIGHT) with T above the baseline!'; }
-      else if (s2MidY < s1MidY + 0.14) { posPenalty += 36; coaching = coaching || 'Tuck the second T closely ABOVE the first T!'; }
-      else if (s2EndX < s1EndX + 0.06) { posPenalty += 16; coaching = coaching || 'Stagger the second T slightly to the right!'; }
-    }
-  }
-
-  if (outline.pos === 'above') {
-    if (midY < 0.42) { posPenalty += 42; coaching = coaching || `Write ${outline.label} ABOVE the line!`; }
-  } else if (outline.pos === 'through') {
-    if (minY > -0.18) { posPenalty += 42; coaching = coaching || `Cut THROUGH the baseline for ${outline.label}!`; }
-    else if (maxY < 0.08) { posPenalty += 30; coaching = coaching || `Start ${outline.label} above the line, then cut through!`; }
-  } else if (outline.pos === 'on') {
-    if (outline.label === 'D' && midY > 0.62) { posPenalty += 42; coaching = coaching || 'Write D ON the baseline (above is T)!'; }
-    else if (outline.label === 'H' && minY < -0.38) { posPenalty += 40; coaching = coaching || 'Stop H ON the baseline (through is P)!'; }
-    else if (midY > 1.25 || maxY < -0.15) { posPenalty += 28; coaching = coaching || `Rest ${outline.label} on the baseline!`; }
-  }
-
-  if (outline.anyDir) {
-    const p = playerStrokes[0];
-    const closeDist = Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]);
-    const span = Math.max(0.25, polylineLength(p) / Math.PI);
-    if (closeDist > span * 0.85) { posPenalty += 22; coaching = coaching || `Close the loop for ${outline.label}!`; }
-  }
-
-  if (!coaching && reversedBetter) { posPenalty += 26; coaching = `Direction: ${outline.dirHint}`; }
-
-  const shapeScore = THREE.MathUtils.clamp(1 - bestMetrics.dist / 0.56, 0, 1);
-  const dirScore = THREE.MathUtils.clamp((bestMetrics.dir + 0.35) / 1.35, 0, 1);
-  const accuracy = Math.round(THREE.MathUtils.clamp((shapeScore * 0.66 + dirScore * 0.34) * 100 - posPenalty, 0, 100));
-  if (!coaching && accuracy < 65) coaching = `Try again — ${outline.dirHint}`;
-
-  return { accuracy, passed: accuracy >= 65, gold: accuracy >= 85, coaching };
-}
+// Stroke recogniser (gradeAttempt, normalizePts, compareResampled) imported from ./engine.js (#26)
 
 // =============================================================================
 // 3D SCENE OBJECTS & LIVE WIRE CONVEYOR STATE
