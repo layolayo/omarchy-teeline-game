@@ -1438,11 +1438,14 @@ function redrawPressClockDial(mode = 'studio') {
 
   dctx.textAlign = 'center';
   dctx.fillStyle = accent;
-  dctx.font = 'bold 42px ui-monospace, monospace';
-  dctx.fillText(mode === 'auto' ? 'AUTO' : mode === 'wire' ? 'WIRE' : 'STUDIO', 128, 116);
+  dctx.font = 'bold 40px ui-monospace, monospace';
+  dctx.fillText(mode === 'auto' ? 'AUTO' : mode === 'wire' ? 'WIRE' : 'STUDIO', 128, 112);
   dctx.fillStyle = _light ? PALETTE.foreground : '#ffffff';
-  dctx.font = 'bold 22px ui-monospace, monospace';
-  dctx.fillText(mode === 'auto' ? 'FLOW WPM' : mode === 'wire' ? 'TIMED' : 'UNTIMED', 128, 166);
+  dctx.font = 'bold 20px ui-monospace, monospace';
+  dctx.fillText(mode === 'auto' ? 'FLOW WPM' : mode === 'wire' ? 'TIMED' : 'UNTIMED', 128, 152);
+  dctx.fillStyle = accent;
+  dctx.font = 'bold 16px ui-monospace, monospace';
+  dctx.fillText('CLICK TO SWITCH', 128, 192);
   clockDialTex.needsUpdate = true;
 }
 
@@ -1645,7 +1648,9 @@ function build() {
     pointerMoved = true;
     if (!keyDrawing) drawSource = 'mouse';
     if (state === 'playing' && clockGroup) {
-      renderer.domElement.style.cursor = pick([clockGroup]) ? 'pointer' : '';
+      const overWatch = !!pick([clockGroup]);
+      renderer.domElement.style.cursor = overWatch ? 'pointer' : '';
+      clockGroup.scale.setScalar(overWatch ? 1.09 : 1.0);
     }
   });
   renderer.domElement.addEventListener('pointerdown', e => {
