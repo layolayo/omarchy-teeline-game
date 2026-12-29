@@ -8,10 +8,12 @@ import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS, UN
 import { getConstructGroupsForWorld, getBossSpec, BLIND_EXAM_MIN_ACC } from './learning-engine.js';
 
 export const SPEED_TIERS = [
-  { id: 0, code: 'STUDIO', label: 'Studio',       short: 'Studio',     speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
-  { id: 1, code: 'BRONZE', label: '★ 60 WPM',     short: '★ 60 WPM',   speedMult: 1.0,  timed: true,  minAcc: 85, stars: 1 },
-  { id: 2, code: 'SILVER', label: '★★ 80 WPM',    short: '★★ 80 WPM',  speedMult: 1.35, timed: true,  minAcc: 90, stars: 2 },
-  { id: 3, code: 'GOLD',   label: '★★★ 100 WPM',  short: '★★★ 100 WPM',speedMult: 1.75, timed: true,  minAcc: 95, stars: 3 },
+  { id: 0, code: 'STUDIO', label: 'Studio',          short: 'Studio',  targetWpm: 0,   speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
+  { id: 1, code: 'WPM20',  label: '★ 20 WPM',        short: '20 WPM',  targetWpm: 20,  speedMult: 0.65, timed: true,  minAcc: 80, stars: 1 },
+  { id: 2, code: 'WPM40',  label: '★★ 40 WPM',       short: '40 WPM',  targetWpm: 40,  speedMult: 0.85, timed: true,  minAcc: 82, stars: 2 },
+  { id: 3, code: 'WPM60',  label: '★★★ 60 WPM',      short: '60 WPM',  targetWpm: 60,  speedMult: 1.05, timed: true,  minAcc: 85, stars: 3 },
+  { id: 4, code: 'WPM80',  label: '★★★★ 80 WPM',     short: '80 WPM',  targetWpm: 80,  speedMult: 1.35, timed: true,  minAcc: 90, stars: 4 },
+  { id: 5, code: 'WPM100', label: '★★★★★ 100 WPM',   short: '100 WPM', targetWpm: 100, speedMult: 1.75, timed: true,  minAcc: 95, stars: 5 },
 ];
 
 export const WORLD_NODES = [
@@ -375,7 +377,7 @@ export function getSubLevelEarnedStars(worldId, subLevelNum, progress) {
   const rec = progress?.subLevelMedals?.[worldId];
   if (!rec) return 0;
   let best = 0;
-  for (const tierId of [1, 2, 3]) {
+  for (const tierId of [1, 2, 3, 4, 5]) {
     if (Array.isArray(rec[tierId]) && rec[tierId].includes(subLevelNum)) best = tierId;
   }
   return best;
@@ -394,39 +396,56 @@ export function getNextSubLevelForSpeed(worldId, speedTierId, progress) {
   return 1;
 }
 
-// Per-room auto-upgrade (#49): once a room is cleared in Studio, replaying it auto-steps ★ 60 -> ★★ 80 -> ★★★ 100 WPM!
+// Per-room auto-upgrade (#49, #52): once a room is cleared in Studio, replaying it auto-steps 20 -> 40 -> 60 -> 80 -> 100 WPM!
 export function getNextRoomSpeedTier(worldId, roomNum, isRoomDone, progress) {
   if (!isRoomDone) return 0;
   const stars = getSubLevelEarnedStars(worldId, roomNum, progress);
-  return Math.min(3, stars + 1);
+  return Math.min(5, stars + 1);
 }
 
-// Speed tiers must be earned sequentially (#43):
-// Studio (0) -> Pass World in Studio -> ★ 60 WPM (1) -> All 4 sub-levels at 60 WPM -> ★★ 80 WPM (2) -> All 4 at 80 WPM -> ★★★ 100 WPM (3)
+// Speed tiers unlock sequentially (0..5), with Floor Medal = lowest star cleared across all 4 rooms (#43, #52)
 export function getMaxUnlockedSpeedTier(worldId, getSkill, progress) {
   const wp = getWorldProgress(worldId, getSkill, progress);
   if (!wp.isComplete) return 0;
   const earnedMedal = progress?.worldMedals?.[worldId] || 0;
-  return Math.min(3, earnedMedal + 1);
+  return Math.min(5, earnedMedal + 1);
 }
 
-export function recordSubLevelSpeedClear(progress, worldId, speedTierId, subLevelNum) {
+export function recordSubLevelSpeedClear(progress, worldId, speedTierId, subLevelNum, { achievedWpm = 0, avgAcc = 100 } = {}) {
   if (!progress.subLevelMedals || typeof progress.subLevelMedals !== 'object') progress.subLevelMedals = {};
   if (!progress.subLevelMedals[worldId] || typeof progress.subLevelMedals[worldId] !== 'object') progress.subLevelMedals[worldId] = {};
-  const existing = Array.isArray(progress.subLevelMedals[worldId][speedTierId]) ? progress.subLevelMedals[worldId][speedTierId] : [];
-  if (!existing.includes(subLevelNum)) existing.push(subLevelNum);
-  existing.sort((a, b) => a - b);
-  progress.subLevelMedals[worldId][speedTierId] = existing;
-  const allCleared = [1, 2, 3, 4].every(n => existing.includes(n));
-  let newWorldMedal = false;
-  if (allCleared) {
-    if (!progress.worldMedals || typeof progress.worldMedals !== 'object') progress.worldMedals = {};
-    if ((progress.worldMedals[worldId] || 0) < speedTierId) {
-      progress.worldMedals[worldId] = speedTierId;
-      newWorldMedal = true;
+
+  // Automatic skip-ahead credit (#52): hitting a higher WPM + accuracy awards all lower tiers in one go!
+  let highestCredited = speedTierId;
+  for (const t of SPEED_TIERS) {
+    if (t.id > 0 && achievedWpm >= t.targetWpm && avgAcc >= t.minAcc) {
+      highestCredited = Math.max(highestCredited, t.id);
     }
   }
-  return { clearedCount: existing.length, allCleared, newWorldMedal };
+
+  let newWorldMedal = false;
+  let highestAllCleared = 0;
+  for (let tid = 1; tid <= highestCredited; tid++) {
+    const existing = Array.isArray(progress.subLevelMedals[worldId][tid]) ? progress.subLevelMedals[worldId][tid] : [];
+    if (!existing.includes(subLevelNum)) existing.push(subLevelNum);
+    existing.sort((a, b) => a - b);
+    progress.subLevelMedals[worldId][tid] = existing;
+    if ([1, 2, 3, 4].every(n => existing.includes(n))) {
+      highestAllCleared = tid;
+      if (!progress.worldMedals || typeof progress.worldMedals !== 'object') progress.worldMedals = {};
+      if ((progress.worldMedals[worldId] || 0) < tid) {
+        progress.worldMedals[worldId] = tid;
+        newWorldMedal = true;
+      }
+    }
+  }
+  const clearedAtHighest = progress.subLevelMedals[worldId][highestCredited] || [];
+  return {
+    clearedCount: clearedAtHighest.length,
+    allCleared: highestAllCleared >= highestCredited && highestCredited > 0,
+    newWorldMedal,
+    highestCredited,
+  };
 }
 
 // =============================================================================
@@ -514,7 +533,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     const starBadge = subStars > 0 ? `<span class="submap-stars">${'★'.repeat(subStars)}</span>` : '';
     const isSpeedTarget = speedId > 0 && nextSub === s.num && !clearedAtSpeed.includes(s.num);
     const bossTag = isDone
-      ? `<span class="fp-boss-status done">${subStars >= 3 ? '★★★' : nextRoomTier.short}</span>`
+      ? `<span class="fp-boss-status done">${subStars >= 5 ? '★★★★★' : nextRoomTier.short}</span>`
       : s.bossReady
         ? `<span class="fp-boss-status ready">⚔ READY</span>`
         : isLocked
@@ -527,7 +546,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
       ? `<div class="fp-door ${doorState}" title="${doorState === 'open' ? 'Door open' : doorState === 'ready' ? `Defeat ${s.boss.name} to open door` : 'Locked door'}"><span>${doorIcon}</span></div>`
       : '';
     const replayHint = isDone
-      ? (subStars >= 3 ? 'Triple-starred! Click to replay at ★★★ 100 WPM.' : `Click to challenge ${s.boss.name} at ${nextRoomTier.short} (${nextRoomTier.minAcc}%+ accuracy)`)
+      ? (subStars >= 5 ? '5-Star NCTJ Gold! Click to replay at ★★★★★ 100 WPM.' : `Click to challenge ${s.boss.name} at ${nextRoomTier.label} (${nextRoomTier.minAcc}%+ accuracy · auto-skips if you beat higher WPM!)`)
       : s.passReq;
     return `
       <div class="submap-step fp-room ${s.status}${s.num === 4 ? ' corner-office' : ''}${s.bossReady ? ' boss-waiting' : ''}${isSpeedTarget ? ' speed-next' : ''}${!isLocked ? ' clickable' : ''}" data-room="${s.num}" data-room-speed="${nextRoomSpeed}" tabindex="${isLocked ? '-1' : '0'}">
@@ -559,7 +578,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     : speedId > 0
       ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
       : wp.isComplete
-        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — Click any room to earn <strong>★ 60 → ★★ 80 → ★★★ 100 WPM</strong>!`
+        ? `✓ Floor ${wp.worldNum} Cleared (${wp.bossBestAcc}%) — Click any room to earn <strong>★ 20 → ★★★★★ 100 WPM</strong>!`
         : wp.nextBoss
           ? `⚔ <strong>${wp.nextBoss.isWorldBoss ? 'FLOOR BOSS' : `ROOM ${wp.nextBoss.stageNum} MINI-BOSS`} AT THE DOOR:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} HP · ${wp.nextBoss.lives} ♥)`
           : `Complete each office room &amp; defeat its Mini-Boss to unlock the next door (click cleared rooms to earn ★ WPM stars)`;

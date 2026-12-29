@@ -317,37 +317,36 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
   assert.ok(computeAdaptiveWpm({ rollingAccuracy: 0.65, avgStrokeMs: 1800, currentWpm: 60 }) < 60);
 });
 
-test('World speed tiers unlock sequentially and require all 4 sub-levels cleared at each speed (#43)', () => {
-  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, blindExams: { w1: { passed: true, bestAcc: 91 } } };
+test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto skip-ahead credit (#43, #49, #52)', () => {
+  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
-  assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete World 1 must stay in Studio only');
+  assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete Floor 1 must stay in Studio only');
 
   const passedMap = { T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 };
   for (const g of getConstructGroupsForWorld(1, makeSkillMap({}))) {
     for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
   }
   const passedW1 = makeSkillMap(passedMap);
-  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, 'Passing World 1 Boss in Studio unlocks ★ 60 WPM only');
+  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, 'Passing Floor 1 Boss in Studio unlocks ★ 20 WPM');
 
   recordSubLevelSpeedClear(prog, 'w1', 1, 1);
   recordSubLevelSpeedClear(prog, 'w1', 1, 2);
   const after3 = recordSubLevelSpeedClear(prog, 'w1', 1, 3);
   assert.equal(after3.allCleared, false);
-  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, '★★ 80 WPM stays locked until all 4 sub-levels pass 60 WPM');
+  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, '★★ 40 WPM stays locked until all 4 rooms pass 20 WPM');
 
   const after4 = recordSubLevelSpeedClear(prog, 'w1', 1, 4);
   assert.equal(after4.allCleared, true);
   assert.equal(after4.newWorldMedal, true);
-  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 2, 'Clearing 4/4 sub-levels at 60 WPM unlocks ★★ 80 WPM');
+  assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 2, 'Clearing 4/4 rooms at 20 WPM unlocks ★★ 40 WPM');
 
-  // Per-room auto-upgrade (#49): Room 1 steps Studio -> ★ 60 -> ★★ 80 -> ★★★ 100 WPM independently!
+  // Auto skip-ahead credit (#52): hitting 62 WPM at 88% on Room 1 awards ★20, ★★40, AND ★★★60 in one go!
   const rProg = { subLevelMedals: {} };
   assert.equal(getNextRoomSpeedTier('w1', 1, false, rProg), 0);
-  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 1, 'Completed Room 1 auto-upgrades to ★ 60 WPM');
-  recordSubLevelSpeedClear(rProg, 'w1', 1, 1);
-  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 2, 'After 60 WPM star, Room 1 auto-upgrades to ★★ 80 WPM');
-  recordSubLevelSpeedClear(rProg, 'w1', 2, 1);
-  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 3, 'After 80 WPM star, Room 1 auto-upgrades to ★★★ 100 WPM');
+  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 1, 'Completed Room 1 auto-upgrades to ★ 20 WPM');
+  const skipRes = recordSubLevelSpeedClear(rProg, 'w1', 1, 1, { achievedWpm: 62, avgAcc: 88 });
+  assert.equal(skipRes.highestCredited, 3, 'Averaging 62 WPM at 88% should credit up to ★★★ 60 WPM immediately');
+  assert.equal(getNextRoomSpeedTier('w1', 1, true, rProg), 4, 'Room 1 should jump straight to ★★★★ 80 WPM next');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

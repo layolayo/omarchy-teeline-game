@@ -4169,10 +4169,11 @@ function finishShiftWin() {
     const passedBoss = avgAcc >= minAccNeeded;
     let starMsg = '';
     if (passedBoss && speedTierObj) {
-      const res = recordSubLevelSpeedClear(progress, selNode.id, speedTierObj.id, spec.stageNum);
+      const res = recordSubLevelSpeedClear(progress, selNode.id, speedTierObj.id, spec.stageNum, { achievedWpm: wpm, avgAcc });
+      const creditedObj = SPEED_TIERS[res.highestCredited] || speedTierObj;
       starMsg = res.allCleared
-        ? ` · ${speedTierObj.label} FLOOR MEDAL EARNED (4/4 Rooms)!`
-        : ` · ${speedTierObj.short} earned on Room ${spec.stageNum} (${res.clearedCount}/4 Rooms)!`;
+        ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (4/4 Rooms)!`
+        : ` · ${creditedObj.label} earned on Room ${spec.stageNum} (${res.clearedCount}/4 Rooms)!`;
     } else if (spec.isWorldBoss) {
       if (!progress.blindExams || typeof progress.blindExams !== 'object') progress.blindExams = {};
       const prev = progress.blindExams[selNode.id] || { passed: false, bestAcc: 0 };
@@ -4229,10 +4230,11 @@ function finishShiftWin() {
   if (isWorldNode && tierObj.stars > 0) {
     if (avgAcc >= tierObj.minAcc) {
       const targetSub = getNextSubLevelForSpeed(selNode.id, tierObj.id, progress);
-      const res = recordSubLevelSpeedClear(progress, selNode.id, tierObj.id, targetSub);
+      const res = recordSubLevelSpeedClear(progress, selNode.id, tierObj.id, targetSub, { achievedWpm: wpm, avgAcc });
+      const creditedObj = SPEED_TIERS[res.highestCredited] || tierObj;
       medalBanner = res.allCleared
-        ? ` · ${tierObj.label} WORLD MEDAL EARNED (4/4 Stages)!`
-        : ` · Stage ${targetSub} cleared at ${tierObj.short} (${res.clearedCount}/4 Stages)`;
+        ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (4/4 Stages)!`
+        : ` · Stage ${targetSub} cleared at ${creditedObj.label} (${res.clearedCount}/4 Stages)`;
     } else {
       medalBanner = ` · Need ${tierObj.minAcc}%+ accuracy for ${tierObj.label}`;
     }
@@ -4846,9 +4848,9 @@ function update(dt) {
     if (flashGhostTimer === 0) rebuildGhostGuide();
   }
 
-  // Live HUD readouts — always show live WPM vs target WPM on timed star tiers (#50)
+  // Live HUD readouts — always show live WPM vs target WPM on timed star tiers (#50, #52)
   const wpm = elapsedShift > 2 ? Math.round(capturedCount / (elapsedShift / 60)) : 0;
-  const targetWpm = isEndlessMode ? 100 : (activeTierObj.stars === 1 ? 60 : activeTierObj.stars === 2 ? 80 : activeTierObj.stars === 3 ? 100 : 0);
+  const targetWpm = isEndlessMode ? 100 : (activeTierObj.targetWpm || 0);
   $('wpm-text').textContent = targetWpm > 0 ? `${wpm} / ${targetWpm} WPM` : `${wpm} WPM`;
   // Update 3D Brass Pocket Watch live WPM Speedometer dial & sweeping needle!
   const watchLabel = activeBossSpec ? 'BOSS' : (targetWpm > 0 ? `${targetWpm} TARGET` : 'STUDIO');
