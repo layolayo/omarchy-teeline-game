@@ -1032,6 +1032,77 @@ function noise(seconds = 0.15, volume = 0.2, tone = 2000) {
   source.start(t);
 }
 
+// Realistic fountain-pen-on-cotton-paper Web Audio synth (pink fibre noise + velocity bandpass) (#51)
+let _penAudio = null;
+let _penMoveDecay = 0;
+function ensurePenScratchNodes() {
+  if (_penAudio || !_audio) return _penAudio;
+  const len = Math.floor(_audio.sampleRate * 1.5);
+  const buf = _audio.createBuffer(1, len, _audio.sampleRate);
+  const data = buf.getChannelData(0);
+  // Paul Kellet pink-noise approximation with subtle paper-grain modulation
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (let i = 0; i < len; i++) {
+    const w = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + w * 0.0555179;
+    b1 = 0.99332 * b1 + w * 0.0750759;
+    b2 = 0.96900 * b2 + w * 0.1538520;
+    b3 = 0.86650 * b3 + w * 0.3104856;
+    b4 = 0.55000 * b4 + w * 0.5329522;
+    b5 = -0.7616 * b5 - w * 0.0168980;
+    const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
+    b6 = w * 0.115926;
+    const grain = 0.72 + 0.28 * Math.sin(i * 0.09) * Math.sin(i * 0.023);
+    data[i] = pink * grain;
+  }
+  const src = _audio.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+
+  const hp = _audio.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 580;
+
+  const bp = _audio.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = 1850;
+  bp.Q.value = 2.4;
+
+  const gain = _audio.createGain();
+  gain.gain.value = 0;
+
+  src.connect(hp).connect(bp).connect(gain).connect(_audio.destination);
+  src.start();
+  _penAudio = { bp, gain };
+  return _penAudio;
+}
+function startPenScratch() {
+  if (_muted || _audio?.state !== 'running') return;
+  const pa = ensurePenScratchNodes();
+  if (!pa) return;
+  const t = _audio.currentTime;
+  pa.bp.frequency.setTargetAtTime(1150, t, 0.015);
+  pa.gain.gain.setTargetAtTime(0.055, t, 0.012);
+  _penMoveDecay = 0.06;
+}
+function modulatePenScratch(dist) {
+  if (_muted || _audio?.state !== 'running') return;
+  const pa = ensurePenScratchNodes();
+  if (!pa) return;
+  const t = _audio.currentTime;
+  const speed = Math.min(1, dist / 0.28);
+  const freq = 1250 + speed * 2150;
+  const vol = 0.032 + speed * 0.095;
+  pa.bp.frequency.setTargetAtTime(freq, t, 0.02);
+  pa.gain.gain.setTargetAtTime(vol, t, 0.018);
+  _penMoveDecay = 0.065;
+}
+function stopPenScratch() {
+  if (!_penAudio || !_audio) return;
+  _penAudio.gain.gain.setTargetAtTime(0, _audio.currentTime, 0.022);
+  _penMoveDecay = 0;
+}
+
 const $ = id => document.getElementById(id);
 let state = 'title', score = 0, best = saved.get('best', null), shake = 0;
 let _helpFrom = 'title', pauseFocusIdx = 0, introFocusIdx = 0;
@@ -1204,8 +1275,11 @@ function switchProfile(nextId) {
 }
 function createNewProfile() {
   const num = profilesList.length + 1;
+  const entered = (typeof prompt === 'function' ? prompt('New Reporter name:', `Reporter ${num}`) : null);
+  if (entered === null) return;
+  const cleanName = entered.trim().slice(0, 22) || `Reporter ${num}`;
   const id = `p${Date.now().toString(36)}`;
-  profilesList.push({ id, name: `Reporter ${num}` });
+  profilesList.push({ id, name: cleanName });
   switchProfile(id);
 }
 
@@ -4188,7 +4262,7 @@ function beginStrokeAt(wx, wz) {
   const [sx, sy] = worldToShorthand(wx, wz);
   activeStroke = [[sx, sy]];
   scratchCooldown = 0;
-  noise(0.03, 0.05, 2400);
+  startPenScratch();
 }
 
 function appendStrokePoint(wx, wz) {
@@ -4199,10 +4273,7 @@ function appendStrokePoint(wx, wz) {
   if (dist >= 0.045) {
     activeStroke.push([sx, sy]);
     rebuildPlayerInkMeshes(inkMat);
-    if (scratchCooldown <= 0) {
-      noise(0.022, 0.025, 1900 + Math.min(1200, dist * 3500));
-      scratchCooldown = 0.055;
-    }
+    modulatePenScratch(dist);
   }
 }
 
@@ -4237,6 +4308,7 @@ function maybeQueueMinimalPairContrast(signId, { isRefresher = false } = {}) {
 }
 
 function finishActiveStroke() {
+  stopPenScratch();
   if (!activeStroke || !activeBlock) { activeStroke = null; return; }
   const finished = activeStroke;
   activeStroke = null;
@@ -4667,6 +4739,10 @@ function reset() {
 function update(dt) {
   elapsedShift += dt;
   scratchCooldown = Math.max(0, scratchCooldown - dt);
+  if (_penMoveDecay > 0) {
+    _penMoveDecay -= dt;
+    if (_penMoveDecay <= 0) stopPenScratch();
+  }
   slowWireTimer = Math.max(0, slowWireTimer - dt);
 
   if (wasPressed('director')) {
