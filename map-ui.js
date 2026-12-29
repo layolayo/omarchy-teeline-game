@@ -4,7 +4,7 @@
 // and 4 branching Side-Quests with full Omarchy live theme reactivity.
 // =============================================================================
 
-import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS } from './curriculum.js';
+import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, MASTER_REPS, WORD_READY_REPS, UNLOCK_REPS } from './curriculum.js';
 
 export const SPEED_TIERS = [
   { id: 0, code: 'STUDIO', label: 'Studio',       short: 'Studio',     speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
@@ -148,76 +148,140 @@ export function getMapNodeById(id) {
   return getAllMapNodes().find(n => n.id === id) || WORLD_NODES[0];
 }
 
+function getWorldWordPool(worldNum) {
+  if (worldNum === 5) {
+    return CURRICULUM.words.filter(w => w.featureTag === 'blend' || w.featureTag === 'affix' || !!w.specialHint);
+  }
+  return CURRICULUM.words.filter(w => w.tier === worldNum);
+}
+
+function getWorldMechanicSpec(worldNum) {
+  if (worldNum === 1) {
+    const pool = CURRICULUM.words.filter(w => w.tier === 1 && w.disjoined);
+    return { short: 'Disjoins', full: 'R/T & R/D Disjoins', pool, target: Math.min(12, pool.length), fallbackExamples: ['PART', 'HARD', 'REPORT', 'THIRD'] };
+  }
+  if (worldNum === 2) {
+    const pool = CURRICULUM.words.filter(w => w.tier === 2 && (w.tokenCount || 0) >= 3);
+    return { short: 'Curves', full: 'Sweeping Curves & Joins', pool, target: Math.min(20, pool.length), fallbackExamples: ['NEWS', 'CLASS', 'LOCAL', 'PRESS', 'STORY'] };
+  }
+  if (worldNum === 3) {
+    const pool = CURRICULUM.words.filter(w => w.tier === 3 && (w.tokenCount || 0) >= 2);
+    return { short: 'Digraphs', full: 'Descenders & H-Digraphs', pool, target: Math.min(20, pool.length), fallbackExamples: ['JUDGE', 'QUITE', 'CHECK', 'WHAT', 'ZERO'] };
+  }
+  if (worldNum === 4) {
+    const pool = CURRICULUM.words.filter(w => w.tier === 4 && (w.tokenCount || 0) >= 2);
+    return { short: 'Vowels', full: 'Vowels & Rare Outlines', pool, target: Math.min(20, pool.length), fallbackExamples: ['VERY', 'EXTRA', 'BOX', 'RAY', 'WORK'] };
+  }
+  const pool = CURRICULUM.words.filter(w => !!w.specialHint);
+  return { short: 'Specials', full: 'NCTJ Special Outlines', pool, target: Math.min(25, pool.length), fallbackExamples: ['PUBLIC', 'GENERAL', 'GOVERNMENT', 'PEOPLE', 'BECAUSE'] };
+}
+
+function getWorldFluencySpec(worldNum, progress) {
+  const rs = progress?.readStats || { singles: 0, pairs: 0, statements: 0, sentences: 0 };
+  const ws = progress?.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
+  if (worldNum === 1) return { short: '2-Word', full: 'Two-Word Pairs', done: (rs.pairs || 0) + (ws.pairs || 0), target: 8, sub: 'Red hat · Her hat', detail: 'Red hat, Her hat, He had, Hard path (Read-Back & Write)', passReq: 'Complete 8 two-word pairs cleanly' };
+  if (worldNum === 2) return { short: '3-Word', full: 'Three-Word Statements', done: (rs.statements || 0) + (ws.clauses || 0), target: 10, sub: 'Read the news', detail: 'Read the news, Call the press, The local council', passReq: 'Complete 10 three-word statements or clauses' };
+  if (worldNum === 3) return { short: 'Clauses', full: 'Three-Word Clauses', done: (rs.statements || 0) + (ws.clauses || 0), target: 16, sub: 'In the city court', detail: 'In the city court, Write the report, We will meet later', passReq: 'Complete 16 three-word statements or clauses' };
+  if (worldNum === 4) return { short: 'Sentences', full: 'Full Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 8, sub: '4+ words + / stop', detail: 'Full 4–6 word sentences ending with Butler’s upward / full stop', passReq: 'Complete 8 full sentences cleanly' };
+  return { short: 'Copy', full: 'Press Room Copy', done: (rs.sentences || 0) + (ws.sentences || 0), target: 15, sub: 'Full copy at speed', detail: 'Full newsroom sentences combining blends, affixes & specials', passReq: 'Complete 15 full newsroom sentences' };
+}
+
+// Stage Readiness & Review Gate (#44): checks if any prerequisite signs/words have active lapses before advancing
+export function checkStageReadiness(worldId, getSkill, progress) {
+  const w = WORLD_NODES.find(n => n.id === worldId) || WORLD_NODES[0];
+  const signSet = new Set(w.signs);
+  const reviewItems = [];
+  const reit = progress?.reiterate || {};
+  for (const [id, rem] of Object.entries(reit)) {
+    if ((Number(rem) || 0) <= 0) continue;
+    if (signSet.has(id) || (CURRICULUM.isWord(id) && CURRICULUM.get(id)?.tier === w.num)) {
+      reviewItems.push(id);
+    }
+  }
+  const mem = progress?.memory || {};
+  for (const sid of w.signs) {
+    const ch = mem[sid]?.write;
+    if (ch && ch.lapses > 0 && ch.stability < 3.5 && getSkill(sid).reps < UNLOCK_REPS && !reviewItems.includes(sid)) {
+      reviewItems.push(sid);
+    }
+  }
+  return {
+    ready: reviewItems.length === 0,
+    needsReview: reviewItems.length > 0,
+    reviewItems: reviewItems.slice(0, 5),
+  };
+}
+
 export function getWorldProgress(worldId, getSkill, progress) {
   const idx = WORLD_NODES.findIndex(w => w.id === worldId);
   const w = idx >= 0 ? WORLD_NODES[idx] : WORLD_NODES[0];
   const nextW = idx >= 0 && idx + 1 < WORLD_NODES.length ? WORLD_NODES[idx + 1] : null;
-  const reqReps = w.num === 5 ? MASTER_REPS : WORD_READY_REPS;
-  const needed = w.num === 1 ? 6 : w.num === 2 ? 6 : w.num === 3 ? 6 : w.num === 4 ? 7 : 24;
-  const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqReps, reps: getSkill(s).reps }));
+  const reqSignReps = w.num === 5 ? MASTER_REPS : UNLOCK_REPS;
+  const neededSigns = w.num === 1 ? 6 : w.num === 2 ? 7 : w.num === 3 ? 8 : w.num === 4 ? 9 : 24;
+  const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqSignReps, reps: getSkill(s).reps }));
   const doneSigns = signStates.filter(s => s.done).length;
 
-  // Core words belonging to this World's tier (#38, #40: strict World gate requires BOTH signs AND core words!)
-  const tierWords = CURRICULUM.words.filter(word => word.tier === w.num);
-  const coreWordTarget = Math.min(tierWords.length, w.num === 1 ? 12 : w.num === 2 ? 18 : w.num === 3 ? 20 : 24);
-  const doneWords = tierWords.filter(word => getSkill(word.id).reps >= 2).length;
+  // Stage 2: Calibrated core words for this World (#38, #40, #44)
+  const tierWords = getWorldWordPool(w.num);
+  const wordTargets = { 1: 25, 2: 40, 3: 50, 4: 60, 5: 50 };
+  const coreWordTarget = Math.min(tierWords.length, wordTargets[w.num] || 25);
+  const doneWords = tierWords.filter(word => getSkill(word.id).reps >= WORD_READY_REPS).length;
 
-  const complete = doneSigns >= needed && doneWords >= coreWordTarget;
-  const signPct = Math.min(1, doneSigns / Math.max(1, needed));
-  const wordPct = Math.min(1, doneWords / Math.max(1, coreWordTarget));
-  const pct = complete ? 100 : Math.min(99, Math.round((signPct * 0.5 + wordPct * 0.5) * 100));
+  // Stage 3: Key Mechanic & Stage 4: Multi-Word Fluency (#44)
+  const mech = getWorldMechanicSpec(w.num);
+  const doneMech = mech.pool.filter(word => getSkill(word.id).reps >= WORD_READY_REPS).length;
+  const fluency = getWorldFluencySpec(w.num, progress);
+
+  const readiness = checkStageReadiness(w.id, getSkill, progress);
+  const stage1Done = doneSigns >= neededSigns;
+  const stage2Done = doneWords >= coreWordTarget;
+  const stage3Done = doneMech >= mech.target;
+  const stage4Done = fluency.done >= fluency.target;
+
+  const complete = stage1Done && stage2Done && stage3Done && stage4Done && readiness.ready;
+  const p1 = Math.min(1, doneSigns / Math.max(1, neededSigns));
+  const p2 = Math.min(1, doneWords / Math.max(1, coreWordTarget));
+  const p3 = Math.min(1, doneMech / Math.max(1, mech.target));
+  const p4 = Math.min(1, fluency.done / Math.max(1, fluency.target));
+  const pct = complete ? 100 : Math.min(99, Math.round(((p1 + p2 + p3 + p4) / 4) * 100));
   return {
     worldNum: w.num,
     name: w.shortName,
     doneSigns,
-    neededSigns: needed,
+    neededSigns,
     totalSigns: w.signs.length,
+    reqSignReps,
     doneWords: Math.min(doneWords, coreWordTarget),
     neededWords: coreWordTarget,
+    doneMech: Math.min(doneMech, mech.target),
+    neededMech: mech.target,
+    doneFluency: Math.min(fluency.done, fluency.target),
+    neededFluency: fluency.target,
     pct,
     signStates,
+    readiness,
     nextWorldName: nextW ? `World ${nextW.num}: ${nextW.shortName}` : 'Full Mastery',
     isComplete: complete,
   };
 }
 
-// World Sub-Map: 4-stage learning breakdown for each World (#40, #42)
-const WORLD_MECHANICS = {
-  1: { short: 'Disjoins', full: 'R/T & R/D Disjoins', examples: ['PART', 'HARD', 'REPORT', 'THIRD'], target: 3 },
-  2: { short: 'Curves', full: 'Sweeping Curves & Joins', examples: ['NEWS', 'CLASS', 'LOCAL', 'PRESS', 'STORY'], target: 4 },
-  3: { short: 'Digraphs', full: 'Descenders & H-Digraphs', examples: ['JUDGE', 'QUITE', 'CHECK', 'WHAT', 'ZERO'], target: 4 },
-  4: { short: 'Vowels', full: 'Vowels & Rare Outlines', examples: ['VERY', 'EXTRA', 'BOX', 'RAY', 'WORK'], target: 4 },
-  5: { short: 'Blends', full: 'Blends, Affixes & NCTJ Specials', examples: ['PUBLIC', 'WORKING', 'NATION', 'STREET', 'PRICE', 'GENERAL'], target: 6 },
-};
-
 export function getWorldSubMap(worldId, getSkill, progress) {
   const wp = getWorldProgress(worldId, getSkill, progress);
   const w = WORLD_NODES.find(n => n.id === worldId) || WORLD_NODES[0];
-  const tierWords = CURRICULUM.sortWords(CURRICULUM.words.filter(word => word.tier === w.num).map(word => word.id));
-  const sampleWords = tierWords.slice(0, 5).join(' · ');
+  const tierWords = CURRICULUM.sortWords(getWorldWordPool(w.num).map(word => word.id));
+  const sampleWords = tierWords.slice(0, 4).join(' · ');
   const fullWordPreview = tierWords.slice(0, 12).join(', ');
-  const reqSignReps = w.num === 5 ? MASTER_REPS : WORD_READY_REPS;
 
-  const mech = WORLD_MECHANICS[w.num] || WORLD_MECHANICS[1];
-  const mechDone = mech.examples.filter(id => getSkill(id).reps >= 2).length;
-  const mechTarget = Math.min(mech.target, mech.examples.length);
-
-  const rs = progress?.readStats || { singles: 0, pairs: 0, statements: 0, sentences: 0 };
-  const ws = progress?.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
-  const fluency = w.num === 1
-    ? { short: '2-Word', full: 'Two-Word Pairs', done: (rs.pairs || 0) + (ws.pairs || 0), target: 4, sub: 'Red hat · Her hat', detail: 'Red hat, Her hat, He had, Hard path (Read-Back & Write)', passReq: 'Complete 4 two-word pairs cleanly' }
-    : w.num === 2
-      ? { short: '3-Word', full: 'Three-Word Statements', done: (rs.statements || 0) + (ws.clauses || 0), target: 4, sub: 'Read the news', detail: 'Read the news, Call the press, The local council', passReq: 'Complete 4 three-word statements or clauses' }
-      : w.num === 3
-        ? { short: 'Clauses', full: 'Three-Word Clauses', done: (rs.statements || 0) + (ws.clauses || 0), target: 8, sub: 'In the city court', detail: 'In the city court, Write the report, We will meet later', passReq: 'Complete 8 three-word statements or clauses' }
-        : w.num === 4
-          ? { short: 'Sentences', full: 'Full Sentences', done: (rs.sentences || 0) + (ws.sentences || 0), target: 3, sub: '4+ words + / stop', detail: 'Full 4–6 word sentences ending with Butler’s upward / full stop', passReq: 'Complete 3 full sentences cleanly' }
-          : { short: 'Copy', full: 'Press Room Copy', done: (rs.sentences || 0) + (ws.sentences || 0), target: 6, sub: 'Full copy at speed', detail: 'Full newsroom sentences combining blends, affixes & specials', passReq: 'Complete 6 full newsroom sentences' };
+  const mech = getWorldMechanicSpec(w.num);
+  const mechNames = CURRICULUM.sortWords(mech.pool.map(x => x.id));
+  const mechSample = (mechNames.length > 0 ? mechNames : mech.fallbackExamples).slice(0, 3).join(' · ');
+  const mechFull = (mechNames.length > 0 ? mechNames : mech.fallbackExamples).slice(0, 10).join(', ');
+  const fluency = getWorldFluencySpec(w.num, progress);
 
   const step1Done = wp.doneSigns >= wp.neededSigns;
   const step2Done = wp.doneWords >= wp.neededWords;
-  const step3Done = mechDone >= mechTarget;
-  const step4Done = fluency.done >= fluency.target;
+  const step3Done = wp.doneMech >= wp.neededMech;
+  const step4Done = wp.doneFluency >= wp.neededFluency;
 
   const steps = [
     {
@@ -229,46 +293,46 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
       learns: w.signs.join(', '),
       passReq: w.num === 5
-        ? `Master ${wp.neededSigns} signs (${reqSignReps}+ clean reps each)`
-        : `Draw ${wp.neededSigns} signs cleanly ${reqSignReps}+ times each`,
+        ? `Master ${wp.neededSigns} signs (${wp.reqSignReps}+ clean reps each)`
+        : `Draw all ${wp.neededSigns} signs cleanly ${wp.reqSignReps}+ times each`,
       status: step1Done ? 'done' : 'active',
       required: true,
     },
     {
       num: 2,
       title: 'Words',
-      fullTitle: `Tier ${w.num} Core Words`,
+      fullTitle: w.num === 5 ? 'Blends, Affixes & Specials' : `Tier ${w.num} Core Words`,
       done: wp.doneWords,
       target: wp.neededWords,
       sub: sampleWords || 'Core vocabulary',
       learns: fullWordPreview + (tierWords.length > 12 ? ` (+${tierWords.length - 12} more)` : ''),
-      passReq: `Write ${wp.neededWords} Tier-${w.num} words cleanly 2+ times each`,
-      status: step2Done ? 'done' : (wp.doneSigns >= 2 ? 'active' : 'locked'),
+      passReq: `Write ${wp.neededWords} words cleanly ${WORD_READY_REPS}+ times each`,
+      status: step2Done ? 'done' : (wp.doneSigns >= 3 ? 'active' : 'locked'),
       required: true,
     },
     {
       num: 3,
       title: mech.short,
       fullTitle: mech.full,
-      done: Math.min(mechDone, mechTarget),
-      target: mechTarget,
-      sub: mech.examples.slice(0, 3).join(' · '),
-      learns: mech.examples.join(', '),
-      passReq: `Write ${mechTarget} key outlines cleanly 2+ times each`,
-      status: step3Done ? 'done' : (wp.doneWords >= 3 ? 'active' : 'locked'),
-      required: false,
+      done: wp.doneMech,
+      target: wp.neededMech,
+      sub: mechSample,
+      learns: mechFull + (mechNames.length > 10 ? ` (+${mechNames.length - 10} more)` : ''),
+      passReq: `Write ${wp.neededMech} ${mech.full.toLowerCase()} cleanly ${WORD_READY_REPS}+ times each`,
+      status: step3Done ? 'done' : (wp.doneWords >= 6 ? 'active' : 'locked'),
+      required: true,
     },
     {
       num: 4,
       title: fluency.short,
       fullTitle: fluency.full,
-      done: Math.min(fluency.done, fluency.target),
-      target: fluency.target,
+      done: wp.doneFluency,
+      target: wp.neededFluency,
       sub: fluency.sub,
       learns: fluency.detail,
       passReq: fluency.passReq,
       status: step4Done ? 'done' : (wp.doneWords >= Math.ceil(wp.neededWords / 2) ? 'active' : 'locked'),
-      required: false,
+      required: true,
     },
   ];
   return { wp, steps };
@@ -360,16 +424,18 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress }) 
       </div>${conn}`;
   }).join('');
 
-  const gateMsg = speedId > 0
-    ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
-    : wp.isComplete
-      ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
-      : `To pass World ${wp.worldNum}: finish Stages 1 &amp; 2 (<strong>${wp.doneSigns}/${wp.neededSigns} signs</strong> &amp; <strong>${wp.doneWords}/${wp.neededWords} words</strong>)`;
+  const gateMsg = wp.readiness?.needsReview
+    ? `⚠ Review needed before advancing: re-groove <strong>${wp.readiness.reviewItems.join(', ')}</strong> until solid!`
+    : speedId > 0
+      ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 stages</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Stage ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Medal earned!'}`
+      : wp.isComplete
+        ? `✓ World ${wp.worldNum} Passed — <strong>${wp.nextWorldName}</strong> &amp; timed speed medals unlocked!`
+        : `To pass World ${wp.worldNum}: complete all 4 Stages cleanly`;
 
   containerEl.innerHTML = `
     <div class="submap-label">WORLD ${wp.worldNum} · ${wp.pct}%</div>
     <div class="submap-track">${cards}</div>
-    <div class="submap-gate ${wp.isComplete ? 'done' : ''}">${gateMsg}</div>
+    <div class="submap-gate ${wp.readiness?.needsReview ? 'warn' : wp.isComplete ? 'done' : ''}">${gateMsg}</div>
   `;
 }
 

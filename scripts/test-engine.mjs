@@ -10,6 +10,7 @@ import {
   WORLD_NODES,
   getWorldProgress,
   getWorldSubMap,
+  checkStageReadiness,
   getMaxUnlockedSpeedTier,
   recordSubLevelSpeedClear,
 } from '../map-ui.js';
@@ -217,24 +218,30 @@ test('Lower-tier unfinished words always sort ahead of higher-tier words (#38)',
   assert.ok(lastTier1Idx < firstTier2Idx, `Expected all Tier 1 words before Tier 2: ${sorted.join(', ')}`);
 });
 
-test('World 2 stays locked until World 1 signs AND core words are passed, and Sub-Map tracks 4 gradient milestones (#40)', () => {
-  const signsOnly = makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 });
+test('World 2 stays locked until all 4 calibrated World 1 stages pass with zero pending reviews (#40, #44)', () => {
+  const signsOnly = makeSkillMap({ T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 });
   const dummyProg = { unlockedCount: 6, completedStages: [1], readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 }, writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 } };
   const w2 = WORLD_NODES.find(w => w.id === 'w2');
   assert.equal(getWorldProgress('w1', signsOnly, dummyProg).isComplete, false, 'World 1 must not pass on signs alone');
-  assert.equal(w2.isUnlocked(signsOnly, dummyProg), false, 'World 2 must stay locked until World 1 core words are passed');
+  assert.equal(w2.isUnlocked(signsOnly, dummyProg), false, 'World 2 must stay locked until all 4 World 1 stages are passed');
 
-  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 12);
-  const passedMap = { T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 };
-  for (const w of tier1Words) passedMap[w.id] = 2;
-  const bothPassed = makeSkillMap(passedMap);
-  assert.equal(getWorldProgress('w1', bothPassed, dummyProg).isComplete, true, 'World 1 passes once signs + core words are done');
-  assert.equal(w2.isUnlocked(bothPassed, dummyProg), true, 'World 2 unlocks once World 1 is genuinely passed');
+  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 25);
+  const tier1Disj = CURRICULUM.words.filter(w => w.tier === 1 && w.disjoined).slice(0, 12);
+  const passedMap = { T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 };
+  for (const w of [...tier1Words, ...tier1Disj]) passedMap[w.id] = 3;
+  const fullPassed = makeSkillMap(passedMap);
+  const fullProg = { unlockedCount: 6, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {} };
+  assert.equal(getWorldProgress('w1', fullPassed, fullProg).isComplete, true, 'World 1 passes once all 4 calibrated stages are done');
+  assert.equal(w2.isUnlocked(fullPassed, fullProg), true, 'World 2 unlocks once World 1 is genuinely passed');
 
-  const sub = getWorldSubMap('w1', bothPassed, dummyProg);
-  assert.equal(sub.steps.length, 4, 'Sub-map should expose 4 gradient milestones');
-  assert.equal(sub.steps[0].status, 'done');
-  assert.equal(sub.steps[1].status, 'done');
+  // Stage Readiness review gate blocks completion while a World 1 sign is in reiterate!
+  const withReview = { ...fullProg, reiterate: { R: 3 } };
+  assert.equal(checkStageReadiness('w1', fullPassed, withReview).needsReview, true, 'Pending lapse on R must trigger review needed');
+  assert.equal(getWorldProgress('w1', fullPassed, withReview).isComplete, false, 'World 1 must stay held for review while R has active lapse');
+
+  const sub = getWorldSubMap('w1', fullPassed, fullProg);
+  assert.equal(sub.steps.length, 4, 'Sub-map should expose 4 stages');
+  assert.equal(sub.steps.every(s => s.status === 'done'), true);
 });
 
 test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, and adaptive WPM (#41)', () => {
@@ -276,13 +283,14 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
 });
 
 test('World speed tiers unlock sequentially and require all 4 sub-levels cleared at each speed (#43)', () => {
-  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: {}, writePhraseStats: {} };
+  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 5 }, writePhraseStats: { pairs: 3 }, reiterate: {} };
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
   assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete World 1 must stay in Studio only');
 
-  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 12);
-  const passedMap = { T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 };
-  for (const w of tier1Words) passedMap[w.id] = 2;
+  const tier1Words = CURRICULUM.words.filter(w => w.tier === 1).slice(0, 25);
+  const tier1Disj = CURRICULUM.words.filter(w => w.tier === 1 && w.disjoined).slice(0, 12);
+  const passedMap = { T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 };
+  for (const w of [...tier1Words, ...tier1Disj]) passedMap[w.id] = 3;
   const passedW1 = makeSkillMap(passedMap);
   assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, 'Passing World 1 in Studio unlocks ★ 60 WPM only');
 
