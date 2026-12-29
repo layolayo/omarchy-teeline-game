@@ -3118,10 +3118,12 @@ const POS_LABEL = { above: 'ABOVE LINE', on: 'ON BASELINE', through: 'THROUGH LI
 
 function maybeShowFirstTimeTip(card, force = false) {
   if (!card || state !== 'playing') return;
+  if (card.blindBoss && !force) return; // Never auto-pop coaching helper during a Boss battle!
   const o = card.passage ? null : getOutline(card.id);
   const posText = o ? (POS_LABEL[o.pos] || 'ON BASELINE') : '';
   const isBaseSign = !card.passage && SIGN_ORDER.includes(card.id);
   const isWord = !card.passage && CURRICULUM.isWord(card.id);
+  const alreadyDone = !card.passage && getSkill(card.id).reps > 0;
 
   // 1) Sub-Editor Read-Back (Single outline / Multi-word Statement / Full Sentence with '/' stop)
   if (card.mode === 'read') {
@@ -3239,8 +3241,8 @@ function maybeShowFirstTimeTip(card, force = false) {
     }
   }
 
-  // 2) Brand-new Teeline Sign Lesson (explains ONLY this letter + animates its stroke!)
-  if (isBaseSign && (force || !progress.seenTips.includes('sign:' + card.id)) && !card.intuition && card.mode !== 'brief') {
+  // 2) Brand-new Teeline Sign Lesson (explains ONLY this letter + animates its stroke; never auto-pops on signs already done!)
+  if (isBaseSign && (force || (!alreadyDone && !progress.seenTips.includes('sign:' + card.id))) && !card.intuition && card.mode !== 'brief') {
     const info = SIGN_CONCEPTS[card.id] || { concept: 'NEW LETTER', why: o.rule };
     const briefPrompt = CURRICULUM.getBriefPrompt(card.id);
     const briefTxt = briefPrompt ? ` · Stands for "${briefPrompt.toLowerCase()}"` : '';
@@ -4169,6 +4171,9 @@ function finishShiftWin() {
   if (!progress.completedStages.includes(stIdx)) progress.completedStages.push(stIdx);
   const avgAcc = Math.round(totalAccuracy / Math.max(1, capturedCount));
   const wpm = Math.round(capturedCount / Math.max(0.1, elapsedShift / 60));
+  let medalBanner = '';
+  const selNode = getMapNodeById(progress.selectedNodeId);
+  const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
 
   // Stage Mini-Boss (1-3) or Floor Boss (4 -> Editor-in-Chief) completion (#45, #46, #49)!
   if (activeBossSpec && isWorldNode && selNode.id === activeBossSpec.worldId) {
@@ -4239,9 +4244,6 @@ function finishShiftWin() {
   }
 
   // Award per-sub-level speed clears; all 4 sub-levels at a speed earn the World Medal & unlock next speed (#29, #43)
-  let medalBanner = '';
-  const selNode = getMapNodeById(progress.selectedNodeId);
-  const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
   const maxSpeed = isWorldNode ? getMaxUnlockedSpeedTier(selNode.id, getSkill, progress) : 0;
   const tierObj = SPEED_TIERS[Math.min(progress.selectedSpeedTier, maxSpeed)] || SPEED_TIERS[0];
   if (isWorldNode && tierObj.stars > 0) {
