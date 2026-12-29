@@ -498,6 +498,15 @@
   .submap-gate { margin-top: 8px; font-size: 11.5px; color: #cbd5e1; text-align: center; padding: 6px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.18); }
   .submap-gate.done { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
   @media (max-width: 640px) { .submap-track { flex-direction: column; align-items: stretch; } .submap-conn { width: 2px; height: 10px; margin: 0 auto; } }
+  .dict-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-decoration: none; transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
+  .dict-link:hover { background: rgba(56, 189, 248, 0.22); border-color: #7dd3fc; color: #f8fafc; transform: translateY(-1px); }
+  .setting-strip { display: flex; align-items: stretch; justify-content: center; gap: 10px; flex-wrap: wrap; width: 100%; }
+  .setting-card { flex: 1 1 240px; max-width: 310px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 8px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24); color: var(--foreground); cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+  .setting-card:hover { border-color: var(--accent); background: rgba(30, 41, 59, 0.8); }
+  .setting-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
+  .setting-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .setting-val { font-size: 12px; font-weight: 800; color: #fbbf24; }
+  .setting-desc { font-size: 10.5px; line-height: 1.35; color: #94a3b8; }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -599,6 +608,7 @@
       <div class="stat-pill"><span id="stat-signs" class="sp-val">2/30</span><span class="sp-lbl">Signs</span></div>
       <div class="stat-pill"><span id="stat-words" class="sp-val">0/321</span><span class="sp-lbl">Words</span></div>
       <div class="stat-pill"><span id="stat-phrases" class="sp-val">0/19</span><span class="sp-lbl">Phrases</span></div>
+      <a class="dict-link" href="./dictionary.html" title="Search all 12,000+ Teeline outlines and watch stroke playback">📖 Dictionary</a>
     </div>
   </div>
 
@@ -611,11 +621,16 @@
   <div id="mastery-strip" class="mastery-strip"></div>
 
   <div class="launch-actions">
-    <div class="launch-controls">
-      <button id="btn-pace" class="tool-btn" type="button">Pace: Studio (Untimed)</button>
-      <button id="btn-intuition" class="tool-btn" type="button">Intuition: Off (Trace)</button>
-      <a class="tool-btn" href="./dictionary.html" style="text-decoration:none">Dictionary</a>
-      <button id="btn-reset-save" class="tool-btn" type="button" style="display:none">Fresh Career</button>
+    <div class="setting-strip">
+      <button id="btn-pace" class="setting-card" type="button">
+        <span class="setting-head"><span class="setting-kicker">Conveyor Pace</span><span id="pace-val" class="setting-val">Studio (Untimed)</span></span>
+        <span id="pace-desc" class="setting-desc">Cards wait ahead of the bell while you practise form.</span>
+      </button>
+      <button id="btn-intuition" class="setting-card" type="button">
+        <span class="setting-head"><span class="setting-kicker">New-Outline Guide</span><span id="intuition-val" class="setting-val">Trace First</span></span>
+        <span id="intuition-desc" class="setting-desc">Shows a faint guide outline on every new sign &amp; word.</span>
+      </button>
+      <button id="btn-reset-save" class="tool-btn" type="button" style="display:none; align-self:center">Fresh Career</button>
     </div>
   </div>
   <p class="launch-foot">Click any unlocked <span class="key">World</span> or <span class="key">Side-Quest</span> on the map to begin · <span class="key">Space</span> quick-launch · <span class="key">1–4</span> read-back · <span class="key">?</span> help</p>
@@ -1798,13 +1813,19 @@ function resized() {
 // =============================================================================
 function updatePaceButtons() {
   const mode = progress.paceMode || 'studio';
-  const titleBtn = $('btn-pace');
-  if (titleBtn) {
-    titleBtn.textContent = mode === 'auto'
-      ? 'Pace: Auto WPM (Flow)'
-      : mode === 'wire'
-        ? 'Pace: Press Wire (Timed)'
-        : 'Pace: Studio (Untimed)';
+  const paceVal = $('pace-val');
+  const paceDesc = $('pace-desc');
+  if (paceVal && paceDesc) {
+    if (mode === 'auto') {
+      paceVal.textContent = 'Auto WPM (Flow)';
+      paceDesc.textContent = 'Conveyor speeds up on clean streaks and slows when you miss.';
+    } else if (mode === 'wire') {
+      paceVal.textContent = 'Press Wire (Timed)';
+      paceDesc.textContent = 'Beat the Deadline Bell on grooved outlines for speed pressure.';
+    } else {
+      paceVal.textContent = 'Studio (Untimed)';
+      paceDesc.textContent = 'Cards wait ahead of the bell while you practise clean form.';
+    }
   }
   const liveBtn = $('btn-pace-live');
   if (liveBtn) {
@@ -1877,8 +1898,14 @@ function renderStageGrid() {
     ? `${words.length} unlocked · ${masteredSigns} blind (20/20★)`
     : 'Starts with T & D · 20-rep smooth guide fade';
 
-  const intLabels = { off: 'Intuition: Off (Trace)', words: 'Intuition: Words 2.5×', all: 'Intuition: ALL Blind 2.5×' };
-  $('btn-intuition').textContent = intLabels[progress.intuitionMode] || intLabels.off;
+  const intInfo = {
+    off: { val: 'Trace First', desc: 'Shows a faint guide outline on every new sign & word.' },
+    words: { val: 'Blind Words (2.5×)', desc: 'Try newly unlocked words blind first for bonus points.' },
+    all: { val: 'All Blind (2.5×)', desc: 'No guide on any new sign or word — pure recall challenge.' },
+  };
+  const chosenInt = intInfo[progress.intuitionMode] || intInfo.off;
+  if ($('intuition-val')) $('intuition-val').textContent = chosenInt.val;
+  if ($('intuition-desc')) $('intuition-desc').textContent = chosenInt.desc;
   updatePaceButtons();
 
   // Render live 30-sign gradient mastery strip on the title screen!
