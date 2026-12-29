@@ -1114,6 +1114,19 @@
     box-shadow: 0 8px 24px rgba(245, 158, 11, 0.42);
   }
   #stop-press-pill.show { display: inline-flex; }
+
+  /* Celebratory Non-Blocking New-Letter Unlock Toast (never overwritten by next stroke!) */
+  #unlock-banner {
+    display: none; position: fixed; left: 50%; top: 146px; transform: translateX(-50%);
+    z-index: 18; pointer-events: none; align-items: center; gap: 10px;
+    padding: 9px 20px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(161, 98, 7, 0.96), rgba(217, 119, 6, 0.96));
+    border: 2px solid #fef08a; color: #fffbeb;
+    font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    box-shadow: 0 12px 32px rgba(245, 158, 11, 0.45);
+    animation: stampSlam 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  #unlock-banner.show { display: inline-flex; }
 </style>
 <script src="../three.min.js"></script>
 </head>
@@ -1185,6 +1198,7 @@
 <!-- WRITING CONVEYOR CAPSTONE PILLS (#56) -->
 <div id="relay-strip" aria-live="polite"></div>
 <div id="stop-press-pill" aria-live="polite">★ STOP PRESS! GOLDEN BRIEF · 2× POINTS</div>
+<div id="unlock-banner" aria-live="polite"></div>
 <div id="dictation-pill" aria-live="polite">
   <span class="dw-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   <span id="dw-label">☎ DICTATION WIRE · LISTEN &amp; WRITE ON THE PAD</span>
@@ -6637,7 +6651,17 @@ function finishActiveStroke() {
       setFeedback(`★ PURE INTUITION 2.5×! ${result.accuracy}% · +${pts} (${outline.label} → ${compSigns.map(s => `${s}+3`).join(' ')})`, 'gold', 3.0);
     } else if (unlocked) {
       const joinMsg = unlocked.newlyUnlockedWords.length ? ` — groove ${unlocked.newSign} ${WORD_READY_REPS}× to unlock words (${unlocked.newlyUnlockedWords.slice(0, 3).join(', ')})` : '';
-      setFeedback(`★ NEW SIGN UNLOCKED: ${unlocked.newSign}${joinMsg}`, 'gold', 3.4);
+      setFeedback(`★ NEW LETTER UNLOCKED: ${unlocked.newSign}${joinMsg}`, 'gold', 3.4);
+      const ub = $('unlock-banner');
+      if (ub) {
+        ub.textContent = `★ NEW LETTER UNLOCKED: ${unlocked.newSign} · ${OUTLINES[unlocked.newSign]?.rule || 'COMING DOWN THE WIRE!'}`;
+        ub.classList.remove('show');
+        void ub.offsetWidth;
+        ub.classList.add('show');
+        clearTimeout(ub._t);
+        ub._t = setTimeout(() => ub.classList.remove('show'), 2800);
+      }
+      fireCelebrationSparks(false);
     } else if (newlyMastered.length) {
       setFeedback(`★ MASTERED ${newlyMastered.join(', ')} (20/20) — moved to Mastered shelf!`, 'gold', 3.0);
     } else if (contrastTriggered) {
