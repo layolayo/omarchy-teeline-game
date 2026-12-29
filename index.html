@@ -290,8 +290,11 @@
     display: flex; justify-content: space-between; align-items: center; gap: 14px;
     padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
   }
-  .launch-brand h1 { margin: 0; font-size: 32px; line-height: 1; letter-spacing: 2.5px; color: var(--accent); }
-  .launch-sub { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: color-mix(in srgb, var(--foreground) 68%, var(--background)); }
+  .launch-brand { min-width: 0; }
+  .launch-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+  .launch-brand h1 { margin: 0; font-size: 30px; line-height: 1; letter-spacing: 2.2px; color: var(--accent); white-space: nowrap; }
+  #launch-tier-pill { white-space: nowrap; flex-shrink: 0; }
+  .launch-sub { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: color-mix(in srgb, var(--foreground) 68%, var(--background)); white-space: nowrap; }
   .launch-stats { display: flex; align-items: stretch; gap: 6px; flex-shrink: 0; }
   .stat-pill {
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -600,9 +603,11 @@
 <div id="title" class="screen show"><div>
   <div class="launch-head">
     <div class="launch-brand">
-      <h1>TEELINE PRESS</h1>
-      <div class="launch-sub">
+      <div class="launch-title-row">
+        <h1>TEELINE PRESS</h1>
         <span id="launch-tier-pill" class="badge">TIER 1 · CORE LETTERS</span>
+      </div>
+      <div class="launch-sub">
         <span>UK Teeline Shorthand · Form Before Speed</span>
       </div>
     </div>
