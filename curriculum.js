@@ -1514,6 +1514,67 @@ function getHomographWords(id) {
   return fam.length >= 2 ? fam.map(w => w.word) : [];
 }
 
+// Butler p. 19 upward Teeline full-stop slash (used at the end of full written sentences, #9)
+const FULL_STOP_OUTLINE = {
+  id: '/',
+  word: '/',
+  label: 'FULL STOP (/)',
+  rule: 'Tall upward slash for full stop (Butler p. 19)',
+  brief: 'Teeline full stop',
+  pos: 'on',
+  mustRise: true,
+  dirHint: 'Sweep a tall slash UPWARDS from below the line',
+  strokes: [polyPath([[-0.32, -0.15], [0.42, 1.55]])],
+  reqs: [],
+  kind: 'punctuation',
+};
+
+// =============================================================================
+// MULTI-WORD WRITING LADDER (#9: 2-word phrases → 3-word clauses → full sentences + '/')
+// =============================================================================
+const WRITE_PHRASES = [
+  // Level 1: 2-Word Phrases & Authentic Groupings
+  { id: 'W2_RED_HAT', kind: 'pair', outlines: ['RED', 'HAT'], text: 'Red hat' },
+  { id: 'W2_HER_HAT', kind: 'pair', outlines: ['HER', 'HAT'], text: 'Her hat' },
+  { id: 'W2_TO_TOP', kind: 'pair', outlines: ['TO-THE', 'TOP'], text: 'To the top' },
+  { id: 'W2_HE_HAD', kind: 'pair', outlines: ['H', 'HAD'], text: 'He had' },
+  { id: 'W2_READ_TH', kind: 'pair', outlines: ['READ', 'TH'], text: 'Read the' },
+  { id: 'W2_LOCAL_NEWS', kind: 'pair', outlines: ['LOCAL', 'NEWS'], text: 'Local news' },
+  { id: 'W2_WE_MEET', kind: 'pair', outlines: ['W', 'MEET'], text: 'We meet' },
+  { id: 'W2_CALL_PRESS', kind: 'pair', outlines: ['CALL', 'PRESS'], text: 'Call press' },
+
+  // Level 2: 3-Word Clauses
+  { id: 'W3_HER_RED_HAT', kind: 'clause', outlines: ['HER', 'RED', 'HAT'], text: 'Her red hat' },
+  { id: 'W3_READ_PAPER', kind: 'clause', outlines: ['READ', 'TH', 'PAPER'], text: 'Read the paper' },
+  { id: 'W3_WRITE_REP', kind: 'clause', outlines: ['WRITE', 'TH', 'REPORT'], text: 'Write the report' },
+  { id: 'W3_CALL_PRESS', kind: 'clause', outlines: ['CALL', 'TH', 'PRESS'], text: 'Call the press' },
+  { id: 'W3_READ_NEWS', kind: 'clause', outlines: ['READ', 'TH', 'NEWS'], text: 'Read the news' },
+  { id: 'W3_CITY_COURT', kind: 'clause', outlines: ['IN-THE', 'CITY', 'COURT'], text: 'In the city court' },
+
+  // Level 3: Full Sentences ending with Butler's upward '/' full stop
+  { id: 'WS_HE_HAD_HAT', kind: 'sentence', outlines: ['H', 'HAD', 'TH', 'RED', 'HAT', '/'], text: 'He had the red hat.' },
+  { id: 'WS_RED_CAR', kind: 'sentence', outlines: ['H', 'HAD', 'TH', 'RED', 'CAR', '/'], text: 'He had the red car.' },
+  { id: 'WS_LOCAL_NEWS', kind: 'sentence', outlines: ['W', 'READ', 'TH', 'LOCAL', 'NEWS', '/'], text: 'We read the local news.' },
+  { id: 'WS_FIND_TRUTH', kind: 'sentence', outlines: ['WE-WILL', 'FIND', 'TH', 'TRUTH', '/'], text: 'We will find the truth.' },
+  { id: 'WS_GOOD_NEWS', kind: 'sentence', outlines: ['WE-HAVE', 'GOOD', 'NEWS', 'FOR', 'U', '/'], text: 'We have good news for you.' },
+];
+
+for (const wp of WRITE_PHRASES) {
+  const reqSet = new Set();
+  for (const oid of wp.outlines) {
+    if (oid === '/') continue;
+    const reqs = CURRICULUM.getReqs(oid);
+    if (reqs.length > 0) reqs.forEach(r => reqSet.add(r));
+    else reqSet.add(oid);
+  }
+  wp.reqs = [...reqSet];
+}
+
+function getUnlockedWritePhrases(signs) {
+  const set = new Set(signs);
+  return WRITE_PHRASES.filter(p => p.reqs.every(r => set.has(r)));
+}
+
 function isSameTeelineOutline(a, b) {
   if (a === b) return true;
   const oa = CURRICULUM.get(a), ob = CURRICULUM.get(b);
@@ -1649,6 +1710,9 @@ export {
   isSameTeelineOutline,
   READ_PASSAGES,
   getUnlockedPassages,
+  FULL_STOP_OUTLINE,
+  WRITE_PHRASES,
+  getUnlockedWritePhrases,
   MASTER_REPS,
   WORD_READY_REPS,
   SAFE_ACQUISITION_REPS,

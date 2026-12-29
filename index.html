@@ -404,6 +404,9 @@ import {
   isSameTeelineOutline,
   READ_PASSAGES,
   getUnlockedPassages,
+  FULL_STOP_OUTLINE,
+  WRITE_PHRASES,
+  getUnlockedWritePhrases,
   MASTER_REPS,
   WORD_READY_REPS,
   SAFE_ACQUISITION_REPS,
@@ -622,6 +625,7 @@ let _helpFrom = 'title';
 // =============================================================================
 const col = hex => new THREE.Color(hex);
 const mixCol = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), t);
+const getOutline = id => (id === '/' ? FULL_STOP_OUTLINE : OUTLINES[id]);
 
 
 // =============================================================================
@@ -639,6 +643,7 @@ let progress = {
   completedContrasts: [],
   seenTips: [],
   readStats: { singles: 0, statements: 0, sentences: 0 },
+  writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
 };
 
 function sortWordsByGradient(words) {
@@ -725,6 +730,22 @@ function getReadyPassages(signs) {
   });
 }
 
+// Strict Multi-Word Writing Ladder (#9):
+// Every outline inside a phrase must already be proven (reps >= 2),
+// escalating strictly: 2-word pairs -> 3-word clauses -> full sentences ending with '/'.
+function getReadyWritePhrases(signs) {
+  if (readModeOnly) return [];
+  const ws = progress.writePhraseStats || { pairs: 0, clauses: 0, sentences: 0 };
+  const provenWords = CURRICULUM.wordIds.filter(w => getSkill(w).reps >= 2).length;
+  if (provenWords < 3) return [];
+  return getUnlockedWritePhrases(signs).filter(p => {
+    if (!p.outlines.every(oid => oid === '/' || getSkill(oid).reps >= 2)) return false;
+    if (p.kind === 'clause' && ws.pairs < 2) return false;
+    if (p.kind === 'sentence' && (ws.pairs < 2 || ws.clauses < 2)) return false;
+    return true;
+  });
+}
+
 function getPlayerGradientTier() {
   const signs = getUnlockedSigns();
   const rs = progress.readStats || { singles: 0, statements: 0, sentences: 0 };
@@ -758,6 +779,11 @@ function loadProgress() {
       statements: Number(st.readStats?.statements) || 0,
       sentences: Number(st.readStats?.sentences) || 0,
     };
+    progress.writePhraseStats = {
+      pairs: Number(st.writePhraseStats?.pairs) || 0,
+      clauses: Number(st.writePhraseStats?.clauses) || 0,
+      sentences: Number(st.writePhraseStats?.sentences) || 0,
+    };
     // Migrate legacy mastered array if present
     if (Array.isArray(st.mastered)) {
       for (const id of st.mastered) {
@@ -781,6 +807,7 @@ function clearProgress() {
     completedContrasts: [],
     seenTips: [],
     readStats: { singles: 0, statements: 0, sentences: 0 },
+    writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
   };
   if (!FIXED_SEED) saved.remove('state');
   renderStageGrid();
@@ -980,7 +1007,7 @@ let paperMat, inkMat, goldInkMat, failInkMat, ghostMat, demoOrbMat, startBeadMat
 let paperCanvas, paperCtx, paperTexture;
 
 // Game state
-let upcomingQueue = [], totalEditionCards = 24, turnCounter = 0, lastSpawnedId = null, writesSinceRead = 0;
+let upcomingQueue = [], totalEditionCards = 24, turnCounter = 0, lastSpawnedId = null, writesSinceRead = 0, writesSincePhrase = 0;
 let ghostOpacityTarget = 0.64, startOpacityTarget = 0.95, showDemoOrb = true;
 let readModeOnly = false, tipOpen = false, directorPinned = false, directorHoldingCard = false;
 let shelfFlashes = new Map(); // id -> { kind: 'hit' | 'drop', until: performance.now() }
@@ -1122,6 +1149,7 @@ function redrawPaperTexture() {
 function getCardAccentHex(card) {
   const reps = card.repsSnapshot ?? getSkill(card.id).reps;
   if (card.mode === 'read') return PALETTE.green;
+  if (card.writePhrase) return PALETTE.magenta;
   if (card.intuition) return PALETTE.magenta;
   if (card.urgent) return PALETTE.red;
   if (card.mode === 'brief' || reps >= MASTER_REPS) return PALETTE.yellow; // Gold/Amber = STRICTLY NO-GUIDE (Blind Brief or 20/20 Mastered!)
@@ -1132,7 +1160,7 @@ function makeQuoteCardTexture(card) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 128;
   const ctx = c.getContext('2d');
-  const o = OUTLINES[card.id];
+  const o = getOutline(card.id);
   const reps = card.repsSnapshot ?? getSkill(card.id).reps;
   const accentHex = getCardAccentHex(card);
   const bg = _light
@@ -1152,6 +1180,7 @@ function makeQuoteCardTexture(card) {
   ctx.textAlign = 'center';
   const pct = Math.max(0, Math.round((1 - Math.min(MASTER_REPS, reps) / MASTER_REPS) * 100));
   const tag = card.mode === 'read' ? (card.passage ? (card.passage.kind === 'sentence' ? 'SENTENCE' : 'STATEMENT') : 'READ-BACK')
+    : card.writePhrase ? `WRITE ${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
     : card.intuition ? '★ INTUITION 2.5×'
     : card.urgent ? 'URGENT 2×'
     : card.mode === 'brief' ? 'BLIND BRIEF'
@@ -1160,6 +1189,7 @@ function makeQuoteCardTexture(card) {
   ctx.fillText(tag, 128, 21);
 
   const mainText = card.mode === 'read' ? (card.passage ? '? DECODE ?' : '? READ ?')
+    : card.writePhrase ? (o ? o.label : card.id)
     : (card.mode === 'brief' && card.briefPrompt ? card.briefPrompt : o.label);
   ctx.fillStyle = _light ? PALETTE.foreground : '#ffffff';
   ctx.font = mainText.length > 6 ? 'bold 30px ui-monospace, monospace' : mainText.length > 4 ? 'bold 38px ui-monospace, monospace' : 'bold 48px ui-monospace, monospace';
@@ -1168,6 +1198,7 @@ function makeQuoteCardTexture(card) {
   ctx.fillStyle = accentHex;
   ctx.font = 'bold 14px ui-monospace, monospace';
   const sub = card.mode === 'read' ? (card.passage ? `${card.passage.outlines.length} OUTLINES (1–4)` : 'PICK WORD (1–4)')
+    : card.writePhrase ? card.writePhrase.text.toUpperCase().slice(0, 22)
     : card.intuition ? 'TRY BLIND FIRST!'
     : card.urgent ? 'FAST WIRE · +INK'
     : card.mode === 'brief' ? 'NO GUIDE · BRIEF'
@@ -1729,6 +1760,7 @@ function getComponentSigns(id, passage = null) {
 }
 
 function applyLetterScoreDelta(card, delta) {
+  if (card.id === '/') return { compSigns: [], newlyMastered: [] };
   const isPassage = !!card.passage;
   const compSigns = getComponentSigns(card.id, card.passage || null);
   const touched = new Set(compSigns);
@@ -1842,7 +1874,7 @@ function renderMasteryShelf() {
 function updateActivePromptHUD() {
   if (!activeBlock) return;
   const card = activeBlock.card;
-  const o = card.passage ? null : OUTLINES[card.id];
+  const o = card.passage ? null : getOutline(card.id);
   const sk = getSkill(card.id);
   const st = STAGES[progress.selectedStage];
   const repsClamped = Math.min(MASTER_REPS, sk.reps);
@@ -1851,15 +1883,32 @@ function updateActivePromptHUD() {
   $('stage-tag').textContent = card.mode === 'read' ? 'SUB-EDITOR' : (card.phraseTag || st.code);
   $('fade-meter').textContent = card.mode === 'read'
     ? (card.passage ? `${card.passage.outlines.length} WORDS` : 'DECODE')
-    : (sk.reps >= MASTER_REPS ? '20/20 ★' : `${sk.reps}/${MASTER_REPS}`);
+    : card.writePhrase
+      ? `${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
+      : (sk.reps >= MASTER_REPS ? '20/20 ★' : `${sk.reps}/${MASTER_REPS}`);
 
   const modeEl = $('mode-tag');
   if (card.mode === 'read') {
     modeEl.textContent = card.passage ? (card.passage.kind === 'sentence' ? 'READ SENTENCE' : 'READ STATEMENT') : 'READ-BACK';
     modeEl.className = 'badge green';
+  } else if (card.writePhrase) {
+    const kindLabel = card.writePhrase.kind === 'sentence' ? 'WRITE SENTENCE' : card.writePhrase.kind === 'clause' ? 'WRITE CLAUSE' : 'WRITE 2-WORD';
+    modeEl.textContent = `${kindLabel} ${card.stepIdx + 1}/${card.writePhrase.outlines.length}`;
+    modeEl.className = 'badge intuition';
   } else if (card.contrastPair) {
     modeEl.textContent = `CONTRAST · ${card.contrastPair.pair[0]}↔${card.contrastPair.pair[1]}`;
     modeEl.className = 'badge gold';
+  } else if (card.writePhrase) {
+    const wp = card.writePhrase;
+    const progressLine = wp.outlines.map((oid, idx) => {
+      const lbl = oid === '/' ? '/' : (getOutline(oid)?.label || oid);
+      if (idx < card.stepIdx) return `✓ ${lbl}`;
+      if (idx === card.stepIdx) return `▶ ${lbl}`;
+      return lbl;
+    }).join(' · ');
+    $('prompt-letter').textContent = o ? o.label : card.id;
+    $('prompt-rule').textContent = progressLine;
+    $('prompt-brief').textContent = `Writing "${wp.text}" (${card.stepIdx + 1}/${wp.outlines.length})`;
   } else if (card.intuition) {
     modeEl.textContent = '★ INTUITION 2.5×';
     modeEl.className = 'badge intuition';
@@ -1883,6 +1932,17 @@ function updateActivePromptHUD() {
   } else if (card.contrastPair) {
     modeEl.textContent = `CONTRAST · ${card.contrastPair.pair[0]}↔${card.contrastPair.pair[1]}`;
     modeEl.className = 'badge gold';
+  } else if (card.writePhrase) {
+    const wp = card.writePhrase;
+    const progressLine = wp.outlines.map((oid, idx) => {
+      const lbl = oid === '/' ? '/' : (getOutline(oid)?.label || oid);
+      if (idx < card.stepIdx) return `✓ ${lbl}`;
+      if (idx === card.stepIdx) return `▶ ${lbl}`;
+      return lbl;
+    }).join(' · ');
+    $('prompt-letter').textContent = o ? o.label : card.id;
+    $('prompt-rule').textContent = progressLine;
+    $('prompt-brief').textContent = `Writing "${wp.text}" (${card.stepIdx + 1}/${wp.outlines.length})`;
   } else if (card.intuition) {
     posEl.textContent = 'TRY BLIND · SAFE';
   } else if (card.mode === 'brief' || sk.reps >= MASTER_REPS) {
@@ -1902,6 +1962,17 @@ function updateActivePromptHUD() {
   } else if (card.contrastPair) {
     modeEl.textContent = `CONTRAST · ${card.contrastPair.pair[0]}↔${card.contrastPair.pair[1]}`;
     modeEl.className = 'badge gold';
+  } else if (card.writePhrase) {
+    const wp = card.writePhrase;
+    const progressLine = wp.outlines.map((oid, idx) => {
+      const lbl = oid === '/' ? '/' : (getOutline(oid)?.label || oid);
+      if (idx < card.stepIdx) return `✓ ${lbl}`;
+      if (idx === card.stepIdx) return `▶ ${lbl}`;
+      return lbl;
+    }).join(' · ');
+    $('prompt-letter').textContent = o ? o.label : card.id;
+    $('prompt-rule').textContent = progressLine;
+    $('prompt-brief').textContent = `Writing "${wp.text}" (${card.stepIdx + 1}/${wp.outlines.length})`;
   } else if (card.intuition) {
     $('prompt-letter').textContent = o.label;
     $('prompt-rule').textContent = 'Intuition Challenge — try writing it from your Teeline rules! (2.5× bonus)';
@@ -2464,7 +2535,7 @@ const POS_LABEL = { above: 'ABOVE LINE', on: 'ON BASELINE', through: 'THROUGH LI
 
 function maybeShowFirstTimeTip(card, force = false) {
   if (!card || state !== 'playing') return;
-  const o = card.passage ? null : OUTLINES[card.id];
+  const o = card.passage ? null : getOutline(card.id);
   const posText = o ? (POS_LABEL[o.pos] || 'ON BASELINE') : '';
   const isBaseSign = !card.passage && SIGN_ORDER.includes(card.id);
   const isWord = !card.passage && CURRICULUM.isWord(card.id);
@@ -2546,6 +2617,30 @@ function maybeShowFirstTimeTip(card, force = false) {
       caption: `Compare ${mp.pair[0]} and ${mp.pair[1]} side-by-side`,
       force,
     });
+  }
+
+  // 1c) Multi-Word Writing Ladder (#9: 2-word phrases -> 3-word clauses -> full sentences + '/')
+  if (card.writePhrase) {
+    const wp = card.writePhrase;
+    const tipKey = 'write_' + wp.kind;
+    if (force || !progress.seenTips.includes(tipKey)) {
+      const copy = {
+        pair: { badge: 'DIRECTOR · 2-WORD PHRASE', title: `WRITE "${wp.text.toUpperCase()}"`, body: 'Now write <strong>two outlines in a row</strong>! Finish the first word and the pad automatically advances to the next.', sub: 'Each word stamps onto your notepad as you go.' },
+        clause: { badge: 'DIRECTOR · 3-WORD CLAUSE', title: `WRITE "${wp.text.toUpperCase()}"`, body: 'Write all <strong>three outlines</strong> in sequence — just like taking a live newsroom note.', sub: 'Watch the top bar to see which word is active.' },
+        sentence: { badge: 'DIRECTOR · FULL SENTENCE', title: `WRITE "${wp.text.toUpperCase()}"`, body: 'Write the full sentence word by word, then finish with Butler\'s tall upward <strong>/</strong> full-stop slash!', sub: 'Every word stays safe while you write.' },
+      }[wp.kind];
+      return showMechanicTip(tipKey, {
+        badge: copy.badge,
+        badgeClass: 'intuition',
+        title: copy.title,
+        body: copy.body,
+        sub: copy.sub,
+        btnText: 'Start Writing (Space)',
+        demo: { mode: 'strokes', strokes: o.strokes },
+        caption: `Step ${card.stepIdx + 1}/${wp.outlines.length}: ${o.label}`,
+        force,
+      });
+    }
   }
 
   // 2) Brand-new Teeline Sign Lesson (explains ONLY this letter + animates its stroke!)
@@ -2870,6 +2965,21 @@ function clearReiterateIfClean(card) {
   renderInkBlots();
 }
 
+function makeWritePhraseCard(phrase) {
+  const firstId = phrase.outlines[0];
+  return {
+    id: firstId,
+    writePhrase: phrase,
+    stepIdx: 0,
+    mode: 'write_phrase',
+    guided: true,
+    intuition: false,
+    urgent: false,
+    phraseTag: phrase.kind === 'sentence' ? 'SENTENCE' : phrase.kind === 'clause' ? 'CLAUSE' : '2-WORD',
+    repsSnapshot: getSkill(firstId).reps,
+  };
+}
+
 function makeCardForId(id, { forceUrgent = false } = {}) {
   if (readModeOnly) return pickReadCardFromPool();
   const sk = getSkill(id);
@@ -2951,6 +3061,7 @@ function pickNextGradientCard() {
   const practicedSigns = signs.filter(id => getSkill(id).reps >= 2);
   if (writesSinceRead >= 6 && practicedSigns.length >= 2 && reiterateIds.size === 0) {
     writesSinceRead = 0;
+  writesSincePhrase = 0;
     const c1 = pickReadCardFromPool(lastSpawnedId);
     const c2 = pickReadCardFromPool(c1.id);
     upcomingQueue.unshift(c2);
@@ -2958,6 +3069,22 @@ function pickNextGradientCard() {
     return c1;
   }
   writesSinceRead++;
+
+  // Interleave a Multi-Word Writing Phrase/Clause/Sentence every 6 writes once ready (#9)
+  const readyWritePhrases = getReadyWritePhrases(signs);
+  if (writesSincePhrase >= 6 && readyWritePhrases.length > 0 && reiterateIds.size === 0) {
+    writesSincePhrase = 0;
+    const sentences = readyWritePhrases.filter(p => p.kind === 'sentence');
+    const clauses = readyWritePhrases.filter(p => p.kind === 'clause');
+    const pairs = readyWritePhrases.filter(p => p.kind === 'pair');
+    const pool = (sentences.length > 0 && random() < 0.45) ? sentences
+      : (clauses.length > 0 && random() < 0.50) ? clauses
+      : (pairs.length > 0 ? pairs : readyWritePhrases);
+    const chosen = pool[Math.floor(random() * pool.length)];
+    lastSpawnedId = chosen.id;
+    return makeWritePhraseCard(chosen);
+  }
+  writesSincePhrase++;
 
   // GATE 1: Early Grooving — any sign below WORD_READY_REPS (3/20) gets grooved first
   // (alternating cleanly so the same letter doesn't repeat back-to-back).
@@ -3120,7 +3247,7 @@ function rebuildGhostGuide() {
     demoOrbMesh.visible = false;
     return;
   }
-  const o = OUTLINES[activeBlock.card.id];
+  const o = getOutline(activeBlock.card.id);
   const startPt = o.strokes[0][0];
   startBeadMesh.position.copy(shorthandToWorld(startPt[0], startPt[1], 0.022));
   const showStart = startOpacityTarget > 0.01 || flashGhostTimer > 0;
@@ -3435,7 +3562,7 @@ function finishActiveStroke() {
   rebuildPlayerInkMeshes(inkMat);
 
   const card = activeBlock.card;
-  const outline = OUTLINES[card.id];
+  const outline = getOutline(card.id);
   if (playerStrokes.length < outline.strokes.length) {
     sound(540, 0.06, 'triangle', 620, 0.08);
     setFeedback(`Stroke 1/${outline.strokes.length} landed — add stroke 2!`, 'info', 1.8);
@@ -3444,6 +3571,39 @@ function finishActiveStroke() {
 
   const result = gradeAttempt(playerStrokes, outline);
   if (result.passed) {
+    // Multi-word writing progression (#9): advance sequentially through phrase/sentence outlines before firing block!
+    if (card.writePhrase && card.stepIdx + 1 < card.writePhrase.outlines.length) {
+      if (!card.hadMiss && card.id !== '/') {
+        applyLetterScoreDelta(card, 1);
+      }
+      stampCompletedOutline(playerStrokes, result.gold ? goldInkMat : inkMat);
+      card.stepIdx++;
+      card.id = card.writePhrase.outlines[card.stepIdx];
+      card.repsSnapshot = card.id === '/' ? 0 : getSkill(card.id).reps;
+      card.hadMiss = false;
+      card.missCount = 0;
+      const nextO = getOutline(card.id);
+      const stepFreq = 520 + card.stepIdx * 65;
+      sound(stepFreq, 0.08, 'triangle', stepFreq * 1.22, 0.12);
+      setFeedback(`✓ ${outline.label} (${card.stepIdx}/${card.writePhrase.outlines.length}) — next: ${nextO.label}`, 'ok', 1.8);
+      // Refresh block texture and pad guide for the next outline in the phrase
+      const newTex = makeQuoteCardTexture(card);
+      activeBlock.frontMat.map = newTex;
+      activeBlock.frontMat.needsUpdate = true;
+      activeBlock.tex.dispose();
+      activeBlock.tex = newTex;
+      setActiveBlock(activeBlock);
+      return;
+    }
+
+    // Record completed multi-word phrase/clause/sentence milestone (#9)
+    if (card.writePhrase) {
+      const ws = progress.writePhraseStats || (progress.writePhraseStats = { pairs: 0, clauses: 0, sentences: 0 });
+      if (card.writePhrase.kind === 'sentence') ws.sentences++;
+      else if (card.writePhrase.kind === 'clause') ws.clauses++;
+      else ws.pairs++;
+      saveProgress();
+    }
     // CAPTURED QUOTE! Launch glowing ink bolt into the 3D block on the conveyor!
     const hitBlock = activeBlock;
     const hitPos = hitBlock.mesh.position.clone();
@@ -3715,6 +3875,7 @@ function reset() {
   turnCounter = 0;
   lastSpawnedId = null;
   writesSinceRead = 0;
+  writesSincePhrase = 0;
   totalEditionCards = st.shiftGoal;
 
   // Keep Cumulative Course's unlockedCount independent of jumping into Beat 1–3 or Endless!

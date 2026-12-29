@@ -13,6 +13,7 @@ import {
   SIGN_ORDER,
   MINIMAL_PAIRS,
   READ_PASSAGES,
+  WRITE_PHRASES,
 } from '../curriculum.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -70,6 +71,11 @@ for (const mp of MINIMAL_PAIRS) {
 for (const p of READ_PASSAGES) {
   for (const oid of p.outlines) {
     if (!OUTLINES[oid]) errors.push(`Passage ${p.id} references unknown outline "${oid}"`);
+  }
+}
+for (const wp of WRITE_PHRASES) {
+  for (const oid of wp.outlines) {
+    if (oid !== '/' && !OUTLINES[oid]) errors.push(`Write phrase ${wp.id} references unknown outline "${oid}"`);
   }
 }
 
