@@ -18,59 +18,98 @@
   }
   * { box-sizing: border-box; }
   html, body {
-    margin: 0; padding: 0; min-height: 100%;
+    margin: 0; padding: 0; min-height: 100vh;
+    display: flex; flex-direction: column;
     background: var(--background); color: var(--foreground);
     font: 14px/1.45 ui-monospace, 'JetBrains Mono', 'Fira Code', monospace;
   }
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--background) 92%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
-    backdrop-filter: blur(10px);
-    padding: 16px 24px 12px;
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
   }
-  .head-row {
-    max-width: 1280px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
-  .brand h1 { margin: 0; font-size: 24px; letter-spacing: 2px; color: var(--accent); }
-  .brand p { margin: 3px 0 0; font-size: 12px; color: color-mix(in srgb, var(--foreground) 65%, var(--background)); }
+  .topbar-brand { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: var(--accent); }
   .back-btn {
     text-decoration: none; font-weight: 700; font-size: 12px;
-    padding: 8px 14px; border-radius: 9px;
+    padding: 7px 14px; border-radius: 9px;
     color: var(--background); background: var(--accent);
     transition: opacity 0.15s;
   }
   .back-btn:hover { opacity: 0.88; }
 
-  .toolbar {
-    max-width: 1280px; margin: 12px auto 0;
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  /* Search-first centred hero (collapses smoothly to top bar when searching) */
+  .search-hero {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 14vh 24px 28px;
+    transition: padding 0.2s ease;
+  }
+  body.has-results .search-hero {
+    padding: 22px 24px 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  }
+  .search-hero h1 {
+    margin: 0 0 8px; font-size: 38px; letter-spacing: 3px; color: var(--accent);
+    transition: font-size 0.2s ease;
+  }
+  body.has-results .search-hero h1 { font-size: 22px; margin-bottom: 4px; }
+  #summary-line {
+    margin: 0 0 20px; font-size: 12px;
+    color: color-mix(in srgb, var(--foreground) 64%, var(--background));
+  }
+  body.has-results #summary-line { margin-bottom: 12px; }
+
+  .search-box-wrap {
+    width: min(92vw, 580px); position: relative; display: flex; align-items: center;
   }
   #search {
-    flex: 1 1 260px; max-width: 400px;
-    font: inherit; font-size: 13px; padding: 8px 12px; border-radius: 9px;
-    color: var(--foreground);
+    width: 100%; font: inherit; font-size: 16px; padding: 13px 44px 13px 18px;
+    border-radius: 12px; color: var(--foreground);
     background: color-mix(in srgb, var(--foreground) 6%, var(--background));
-    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
-    outline: none;
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+    outline: none; transition: border-color 0.15s, box-shadow 0.15s;
   }
-  #search:focus { border-color: var(--accent); }
-  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  #search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  #btn-clear-search {
+    position: absolute; right: 12px; display: none;
+    cursor: pointer; background: none; border: none; color: var(--muted);
+    font: inherit; font-size: 18px; padding: 2px 6px;
+  }
+  #btn-clear-search.show { display: block; }
+  #btn-clear-search:hover { color: var(--foreground); }
+
+  .filters {
+    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 14px; max-width: 720px;
+  }
   .f-btn {
     cursor: pointer; font: inherit; font-size: 11px; font-weight: 700;
-    padding: 6px 10px; border-radius: 999px;
-    color: var(--foreground);
-    background: color-mix(in srgb, var(--foreground) 5%, var(--background));
-    border: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+    padding: 6px 11px; border-radius: 999px;
+    color: color-mix(in srgb, var(--foreground) 78%, var(--background));
+    background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+    transition: border-color 0.15s, background 0.15s;
   }
-  .f-btn:hover { border-color: var(--accent); }
+  .f-btn:hover { border-color: var(--accent); color: var(--foreground); }
   .f-btn.active {
     color: var(--background); background: var(--accent); border-color: var(--accent);
   }
-  #count-label { margin-left: auto; font-size: 12px; color: color-mix(in srgb, var(--foreground) 60%, var(--background)); }
+  .hero-hint {
+    margin-top: 16px; font-size: 11px;
+    color: color-mix(in srgb, var(--foreground) 48%, var(--background));
+  }
+  body.has-results .hero-hint { display: none; }
 
-  main { max-width: 1280px; margin: 18px auto 48px; padding: 0 24px; }
+  main { flex: 1; max-width: 1240px; width: 100%; margin: 18px auto 36px; padding: 0 24px; display: none; }
+  body.has-results main { display: block; }
+  .results-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; font-size: 12px;
+    color: color-mix(in srgb, var(--foreground) 60%, var(--background));
+  }
   .grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 12px;
@@ -83,6 +122,10 @@
     transition: border-color 0.15s, transform 0.1s;
   }
   .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .card.preview-card {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--yellow) 55%, transparent);
+  }
   .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .card-word { font-size: 17px; font-weight: 800; color: var(--foreground); letter-spacing: 0.6px; }
   .card-formula { font-size: 11px; font-weight: 700; color: var(--yellow); }
@@ -100,72 +143,81 @@
   .card-src { font-size: 10px; color: color-mix(in srgb, var(--foreground) 56%, var(--background)); }
   .card-special { font-size: 10px; color: var(--yellow); }
   .card-hom { font-size: 10px; color: var(--cyan); }
+  .ext-link { font-size: 10px; color: var(--accent); text-decoration: none; }
+  .ext-link:hover { text-decoration: underline; }
 
   .sources-foot {
-    max-width: 1280px; margin: 0 auto 36px; padding: 14px 24px;
-    border-top: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-    font-size: 11px; color: color-mix(in srgb, var(--foreground) 60%, var(--background));
+    margin-top: auto; padding: 14px 24px; text-align: center;
+    border-top: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+    font-size: 11px; color: color-mix(in srgb, var(--foreground) 56%, var(--background));
   }
+  .sources-foot a { color: var(--accent); text-decoration: none; }
+  .sources-foot a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<header>
-  <div class="head-row">
-    <div class="brand">
-      <h1>TEELINE PRESS · DICTIONARY</h1>
-      <p id="summary-line">Loading UK Teeline outlines…</p>
-    </div>
-    <a class="back-btn" href="./index.html">← Back to Teeline Press</a>
+<div class="topbar">
+  <span class="topbar-brand">TEELINE PRESS · UK SHORTHAND</span>
+  <a class="back-btn" href="./index.html">← Back to Teeline Press</a>
+</div>
+
+<section class="search-hero">
+  <h1>DICTIONARY</h1>
+  <p id="summary-line">Loading UK Teeline lexicon…</p>
+  <div class="search-box-wrap">
+    <input id="search" type="search" placeholder="Type any English word or Teeline formula (e.g. cast, right, R / T)…" autocomplete="off" autofocus>
+    <button id="btn-clear-search" type="button" title="Clear search">×</button>
   </div>
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="Search word, formula (e.g. R / T, H + T), or sign…" autocomplete="off">
-    <div class="filters" id="filters">
-      <button class="f-btn active" data-filter="all">All</button>
-      <button class="f-btn" data-filter="sign">Base Signs (30)</button>
-      <button class="f-btn" data-filter="verified">Verified</button>
-      <button class="f-btn" data-filter="pending">Pending</button>
-      <button class="f-btn" data-filter="special">NCTJ Short-Forms</button>
-      <button class="f-btn" data-filter="disjoined">Disjoined</button>
-      <button class="f-btn" data-filter="beat1">Beat 1</button>
-    </div>
-    <span id="count-label"></span>
+  <div class="filters" id="filters">
+    <button class="f-btn" data-filter="sign">Base Signs (30)</button>
+    <button class="f-btn" data-filter="beat1">Beat 1</button>
+    <button class="f-btn" data-filter="verified">Verified</button>
+    <button class="f-btn" data-filter="special">NCTJ Short-Forms</button>
+    <button class="f-btn" data-filter="disjoined">Disjoined</button>
+    <button class="f-btn" data-filter="pending">Pending</button>
   </div>
-</header>
+  <p class="hero-hint">Enter a word above — or pick a category to browse. Click any outline to replay its stroke.</p>
+</section>
 
 <main>
+  <div class="results-bar">
+    <span id="count-label"></span>
+    <span>Click any card to animate stroke direction</span>
+  </div>
   <div id="grid" class="grid"></div>
 </main>
 
 <footer class="sources-foot">
-  <strong>Verification Sources &amp; Attribution:</strong>
+  <strong>Sources &amp; Attribution:</strong>
   Harry Butler (<em>Teeline</em>) · <em>Teeline Gold</em> (NCTJ) ·
-  <a href="https://teeline.online" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">teeline.online</a>
-  (<a href="https://github.com/gonzo-engineering/teeline-online" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">gonzo-engineering/teeline-online</a>, MIT Licence: <code>outlines.json</code>, <code>special-outlines.json</code>, <code>disemvowel.ts</code>) ·
-  <a href="https://www.letsloveteelinetogether.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Let's Love Teeline Together</a>.
-  Click any outline card to replay its stroke direction.
+  <a href="https://teeline.online" target="_blank" rel="noopener noreferrer">teeline.online</a>
+  (<a href="https://github.com/gonzo-engineering/teeline-online" target="_blank" rel="noopener noreferrer">gonzo-engineering/teeline-online</a>, MIT) ·
+  <a href="https://www.letsloveteelinetogether.com" target="_blank" rel="noopener noreferrer">Let's Love Teeline Together</a> ·
+  <a href="https://github.com/sapbmw/The-Oxford-3000" target="_blank" rel="noopener noreferrer">Oxford 3000</a> ·
+  <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener noreferrer">FrequencyWords</a>
 </footer>
 
 <script type="module">
-import { CURRICULUM, SIGN_ORDER, getHomographWords } from './curriculum.js';
+import { CURRICULUM, SIGN_ORDER, getHomographWords, previewRuleOutline } from './curriculum.js';
 
 const beat1Set = new Set(SIGN_ORDER.slice(0, 6));
 const allEntries = CURRICULUM.entries;
 const verifiedCount = allEntries.filter(e => e.verified).length;
-const pendingCount = allEntries.length - verifiedCount;
 document.getElementById('summary-line').textContent =
-  `${allEntries.length} outlines (${CURRICULUM.signs.length} base signs · ${CURRICULUM.words.length} words) — ${verifiedCount} verified · ${pendingCount} pending manual NCTJ check`;
+  `${allEntries.length.toLocaleString()} frequency-ranked outlines (${CURRICULUM.signs.length} signs · ${CURRICULUM.words.length.toLocaleString()} words) · ${verifiedCount.toLocaleString()} verified`;
 
-let activeFilter = 'all';
+let activeFilter = null; // null = clean search-first landing state (#18)
 let searchQuery = '';
 const grid = document.getElementById('grid');
 const countLabel = document.getElementById('count-label');
+const searchInput = document.getElementById('search');
+const clearBtn = document.getElementById('btn-clear-search');
 
 function drawStrokes(canvas, entry, progress = 1) {
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   ctx.clearRect(0, 0, W, H);
 
-  // T-line & baseline guides
   const baseY = H * 0.64;
   const scale = H * 0.25;
   const tLineY = baseY - 1.25 * scale;
@@ -179,8 +231,8 @@ function drawStrokes(canvas, entry, progress = 1) {
   ctx.strokeStyle = 'rgba(192, 202, 245, 0.28)';
   ctx.beginPath(); ctx.moveTo(10, baseY); ctx.lineTo(W - 10, baseY); ctx.stroke();
 
-  // Compute bounds to centre horizontally
-  const allPts = entry.strokes.flat();
+  const strokes = entry.strokes;
+  const allPts = strokes.flat();
   let minX = Infinity, maxX = -Infinity;
   for (const [x] of allPts) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
   const spanX = Math.max(0.6, maxX - minX);
@@ -188,15 +240,13 @@ function drawStrokes(canvas, entry, progress = 1) {
   const midX = (minX + maxX) / 2;
   const toScreen = ([x, y]) => [W / 2 + (x - midX) * fitScale, baseY - y * fitScale];
 
-  const totalPts = allPts.length;
-  let budget = Math.max(2, Math.floor(totalPts * progress));
-
+  let budget = Math.max(2, Math.floor(allPts.length * progress));
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.lineWidth = 3.2;
 
-  for (let s = 0; s < entry.strokes.length; s++) {
-    const st = entry.strokes[s];
+  for (let s = 0; s < strokes.length; s++) {
+    const st = strokes[s];
     if (budget <= 0) break;
     const drawN = Math.min(st.length, budget);
     budget -= drawN;
@@ -211,7 +261,6 @@ function drawStrokes(canvas, entry, progress = 1) {
     }
     ctx.stroke();
 
-    // Start bead
     ctx.fillStyle = s === 0 ? '#9ece6a' : '#e0af68';
     ctx.beginPath(); ctx.arc(sx, sy, 3.6, 0, Math.PI * 2); ctx.fill();
   }
@@ -228,7 +277,7 @@ function animateCard(canvas, entry) {
   requestAnimationFrame(frame);
 }
 
-function matchesFilter(e) {
+function matchesEntry(e) {
   if (activeFilter === 'sign' && e.kind !== 'sign') return false;
   if (activeFilter === 'verified' && !e.verified) return false;
   if (activeFilter === 'pending' && e.verified) return false;
@@ -242,65 +291,114 @@ function matchesFilter(e) {
   const formula = skel ? skel.formula.toLowerCase() : e.id.toLowerCase();
   return e.word.toLowerCase().includes(q)
     || formula.includes(q)
-    || (e.briefPrompt && e.briefPrompt.toLowerCase().includes(q))
-    || (e.source && e.source.toLowerCase().includes(q));
+    || (e.briefPrompt && e.briefPrompt.toLowerCase().includes(q));
+}
+
+function buildCardElement(e, isPreview = false) {
+  const card = document.createElement('div');
+  card.className = 'card' + (isPreview ? ' preview-card' : '');
+  const skel = isPreview ? null : CURRICULUM.getSkeletonBreakdown(e.id);
+  const formula = isPreview ? e.formula : (skel ? skel.formula : e.pos.toUpperCase());
+  const homs = (!isPreview && e.kind === 'word') ? getHomographWords(e.id).filter(w => w !== e.word) : [];
+
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="card-word">${e.word}</span>
+      <span class="card-formula">${formula}</span>
+    </div>
+    <canvas width="240" height="104"></canvas>
+    <div class="card-meta">
+      ${e.kind === 'sign' ? '<span class="pill sign">SIGN</span>' : ''}
+      ${isPreview
+        ? '<span class="pill pend">RULE PREVIEW (UNVERIFIED)</span>'
+        : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ VERIFIED' : 'PENDING'}</span>`}
+      ${e.disjoined ? '<span class="pill disj">2-STROKE</span>' : ''}
+    </div>
+    <div class="card-src">${e.source}</div>
+    ${e.specialHint ? `<div class="card-special">NCTJ short-form: ${e.specialHint}</div>` : ''}
+    ${e.briefPrompt ? `<div class="card-special">Brief: "${e.briefPrompt}"</div>` : ''}
+    ${homs.length ? `<div class="card-hom">Same outline: ${homs.slice(0, 4).join(', ')}</div>` : ''}
+    ${isPreview ? `<a class="ext-link" href="https://teeline.online" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Verify on teeline.online ↗</a>` : ''}
+  `;
+
+  const cv = card.querySelector('canvas');
+  drawStrokes(cv, e, 1);
+  card.addEventListener('click', () => animateCard(cv, e));
+  return card;
 }
 
 function render() {
-  const matched = allEntries.filter(matchesFilter);
-  countLabel.textContent = `Showing ${matched.length} of ${allEntries.length}`;
+  clearBtn.classList.toggle('show', searchQuery.length > 0);
+  const hasQueryOrFilter = searchQuery.length > 0 || activeFilter !== null;
+  document.body.classList.toggle('has-results', hasQueryOrFilter);
+
+  if (!hasQueryOrFilter) {
+    grid.innerHTML = '';
+    countLabel.textContent = '';
+    return;
+  }
+
+  const matched = allEntries.filter(matchesEntry);
+  // Prioritise exact word match first, then prefix matches, then frequencyRank
+  if (searchQuery) {
+    const qUp = searchQuery.toUpperCase();
+    matched.sort((a, b) => {
+      const aExact = a.word === qUp ? 0 : a.word.startsWith(qUp) ? 1 : 2;
+      const bExact = b.word === qUp ? 0 : b.word.startsWith(qUp) ? 1 : 2;
+      return aExact - bExact || a.frequencyRank - b.frequencyRank;
+    });
+  }
+
   grid.innerHTML = '';
-
   const frag = document.createDocumentFragment();
-  for (const e of matched.slice(0, 240)) {
-    const card = document.createElement('div');
-    card.className = 'card';
-    const skel = CURRICULUM.getSkeletonBreakdown(e.id);
-    const formula = skel ? skel.formula : e.pos.toUpperCase();
-    const homs = e.kind === 'word' ? getHomographWords(e.id).filter(w => w !== e.word) : [];
 
-    card.innerHTML = `
-      <div class="card-top">
-        <span class="card-word">${e.word}</span>
-        <span class="card-formula">${formula}</span>
-      </div>
-      <canvas width="240" height="104"></canvas>
-      <div class="card-meta">
-        ${e.kind === 'sign' ? '<span class="pill sign">SIGN</span>' : ''}
-        <span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ VERIFIED' : 'PENDING'}</span>
-        ${e.disjoined ? '<span class="pill disj">2-STROKE</span>' : ''}
-      </div>
-      <div class="card-src">${e.source}</div>
-      ${e.specialHint ? `<div class="card-special">NCTJ short-form: ${e.specialHint}</div>` : ''}
-      ${e.briefPrompt ? `<div class="card-special">Brief: "${e.briefPrompt}"</div>` : ''}
-      ${homs.length ? `<div class="card-hom">Same outline: ${homs.slice(0, 4).join(', ')}</div>` : ''}
-    `;
+  // Live "Type Any Word" rule-generated preview (#12) when exact word is not in curated dictionary
+  const qUp = searchQuery.toUpperCase();
+  const hasExact = matched.some(e => e.word === qUp);
+  let shownPreview = false;
+  if (!hasExact && /^[A-Z]{2,18}$/.test(qUp)) {
+    const preview = previewRuleOutline(qUp);
+    if (preview) {
+      frag.appendChild(buildCardElement(preview, true));
+      shownPreview = true;
+    }
+  }
 
-    const cv = card.querySelector('canvas');
-    drawStrokes(cv, e, 1);
-    card.addEventListener('click', () => animateCard(cv, e));
-    frag.appendChild(card);
+  for (const e of matched.slice(0, 120)) {
+    frag.appendChild(buildCardElement(e, false));
   }
   grid.appendChild(frag);
-  if (matched.length > 240) {
+
+  if (matched.length > 120) {
     const more = document.createElement('div');
     more.className = 'card';
     more.style.justifyContent = 'center';
     more.style.alignItems = 'center';
-    more.textContent = `+ ${matched.length - 240} more matches — type to filter`;
+    more.textContent = `+ ${(matched.length - 120).toLocaleString()} more — refine your search`;
     grid.appendChild(more);
   }
+
+  countLabel.textContent = matched.length === 0 && shownPreview
+    ? `Not in curated lexicon — showing rule-generated preview for "${qUp}"`
+    : `${matched.length.toLocaleString()} match${matched.length === 1 ? '' : 'es'}${shownPreview ? ' (+ live rule preview)' : ''}`;
 }
 
-document.getElementById('search').addEventListener('input', ev => {
+searchInput.addEventListener('input', ev => {
   searchQuery = ev.target.value.trim();
+  render();
+});
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  searchInput.focus();
   render();
 });
 document.getElementById('filters').addEventListener('click', ev => {
   const btn = ev.target.closest('.f-btn');
   if (!btn) return;
-  activeFilter = btn.dataset.filter;
-  document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b === btn));
+  const f = btn.dataset.filter;
+  activeFilter = (activeFilter === f) ? null : f; // Click again to toggle back to clean landing
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
   render();
 });
 

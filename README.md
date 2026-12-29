@@ -12,9 +12,9 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 
 ## Features & Files
 - **`index.html`** — 3D Fleet Street desk, Launch Screen Course Map, untimed **Studio** vs timed **Press Wire** modes, and Lesson Director.
-- **`curriculum.js`** — Standalone zero-dependency ES module containing **2,779 outlines** (30 base signs + 2,749 balanced A–Z UK English words), 7 minimal pairs, 25 Read-Back passages, and 19 multi-word write phrases.
-- **`dictionary.html`** — Searchable, interactive shorthand dictionary with live stroke-playback canvases, filter pills, homograph links, and per-outline verification provenance.
-- **`scripts/audit-curriculum.mjs`** — Automated curriculum audit & generator for `curriculum/word-tree.md` and `curriculum/word-tree.json`.
+- **`curriculum.js`** & **`curriculum/lexicon.js`** — Standalone zero-dependency ES modules with lazy stroke synthesis containing **4,071 frequency-ranked outlines** (30 base signs + 4,041 UK English words), 7 minimal pairs, 25 Read-Back passages, and 19 multi-word write phrases.
+- **`dictionary.html`** — Clean search-first shorthand dictionary with instant lookup, live "Type Any Word" rule-generated outline previews, animated stroke playback, homograph links, and per-outline provenance badges.
+- **`scripts/build-lexicon.mjs`** & **`scripts/audit-curriculum.mjs`** — Reproducible frequency-ranked lexicon builder and automated curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
 
 ## Controls
 - **Mouse / Trackpad**: Click and drag on the reporter's pad to draw strokes.
@@ -26,7 +26,8 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 
 ## References & Attribution
 Our curriculum and outline verification pipeline cross-check against and credit the following UK Teeline resources:
-- **[teeline.online](https://teeline.online)** / **[gonzo-engineering/teeline-online](https://github.com/gonzo-engineering/teeline-online)** (MIT Licence) — Open-source Teeline reference whose curated `outlines.json`, `special-outlines.json`, and `disemvowel.ts` rules were used to digitally cross-check 823 composed outlines and annotate 50 NCTJ short-forms.
+- **[teeline.online](https://teeline.online)** / **[gonzo-engineering/teeline-online](https://github.com/gonzo-engineering/teeline-online)** (MIT Licence) — Open-source Teeline reference whose curated `outlines.json`, `special-outlines.json`, and `disemvowel.ts` rules were used to digitally cross-check 3,448+ lexicon outlines and annotate 159 NCTJ short-forms.
+- **[Oxford 3000](https://github.com/sapbmw/The-Oxford-3000)** & **[hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords)** — Empirical English frequency corpora (BNC / OpenSubtitles) normalised to British English to rank all 4,041 words by real-world usage.
 - **[Let's Love Teeline Together](https://www.letsloveteelinetogether.com)** — NCTJ shorthand theory, distinguishing outlines, and official UK word groupings.
 - **Harry Butler, *Teeline*** & ***Teeline Gold* (NCTJ)** — Foundational UK Teeline alphabet, disjoined T/D rules (p. 12), and upward `/` full-stop convention (p. 19).
 
