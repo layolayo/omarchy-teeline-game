@@ -69,6 +69,32 @@
   #prompt-skeleton .sk-arrow { color: var(--muted); }
   #prompt-skeleton .sk-formula { color: var(--yellow); font-weight: 800; }
 
+  /* Floating thought-balloon hovering directly over the active 3D conveyor card (#22) */
+  #card-balloon {
+    position: fixed; left: 0; top: 0; z-index: 14; pointer-events: none;
+    display: none; align-items: center; gap: 8px;
+    padding: 7px 15px; border-radius: 999px;
+    background: color-mix(in srgb, var(--background) 92%, var(--accent) 8%);
+    border: 1.5px solid color-mix(in srgb, var(--accent) 62%, transparent);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent);
+    backdrop-filter: blur(8px);
+    transform: translate(-50%, -100%);
+    white-space: nowrap; transition: opacity 0.2s ease;
+  }
+  #card-balloon.show { display: inline-flex; }
+  #card-balloon.muted { opacity: 0.62; }
+  #card-balloon::after {
+    content: ''; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 7px solid transparent; border-right: 7px solid transparent;
+    border-top: 8px solid color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+  #card-balloon .cb-word { font-size: 16px; letter-spacing: 0.8px; }
+  #card-balloon .cb-kept { color: var(--accent); font-weight: 900; }
+  #card-balloon .cb-drop { color: var(--foreground); opacity: 0.56; text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 600; }
+  #card-balloon .cb-arrow { color: var(--muted); font-weight: 700; }
+  #card-balloon .cb-formula { color: var(--yellow); font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
+
   /* ON-TABLE LEFT WING: Big tactile Working & Mastered letter tiles resting on the desk! */
   #desk-tray {
     position: fixed; left: 16px; top: 220px; bottom: 82px; width: clamp(184px, 19.2vw, 232px);
@@ -354,6 +380,9 @@
     <div id="ink-blots" aria-label="Press credibility"></div>
   </div>
 </div>
+
+<!-- FLOATING THOUGHT-BALLOON hovering directly above the active 3D conveyor card (#22) -->
+<div id="card-balloon" aria-hidden="true"></div>
 
 <!-- ON-TABLE LEFT WING: Big Working & Mastered Letter Tiles resting on the desk -->
 <div id="desk-tray" aria-label="Letters on the desk">
@@ -2138,9 +2167,32 @@ function updateActivePromptHUD() {
 }
 
 function renderWordSkeletonPill(card, reps) {
-  // Skeleton now renders directly inside #prompt-letter (#21); keep sub-pill hidden for a clean single-row bar.
+  // Keep legacy sub-pill hidden; populate the floating 3D card speech-balloon (#22)!
   const el = $('prompt-skeleton');
   if (el) { el.className = ''; el.innerHTML = ''; }
+  const balloon = $('card-balloon');
+  if (!balloon) return;
+  const showBalloon = card && card.mode !== 'read' && card.mode !== 'brief' && !card.intuition
+    && CURRICULUM.isWord(card.id) && reps < SKELETON_FADE_REPS;
+  if (!showBalloon) {
+    balloon.dataset.active = '0';
+    balloon.className = '';
+    balloon.innerHTML = '';
+    return;
+  }
+  const skel = CURRICULUM.getSkeletonBreakdown(card.id);
+  if (!skel) {
+    balloon.dataset.active = '0';
+    balloon.className = '';
+    balloon.innerHTML = '';
+    return;
+  }
+  const wordHtml = skel.segments
+    .map(s => `<span class="${s.kept ? 'cb-kept' : 'cb-drop'}">${s.text}</span>`)
+    .join('');
+  balloon.innerHTML = `<span class="cb-word">${wordHtml}</span><span class="cb-arrow">→</span><span class="cb-formula">${skel.formula}</span>`;
+  balloon.dataset.active = '1';
+  balloon.className = reps >= 2 ? 'show muted' : 'show';
 }
 
 // =============================================================================
@@ -4143,10 +4195,15 @@ function update(dt) {
   else { cb.style.display = 'none'; }
 }
 
+const _balloonProj = new THREE.Vector3();
+
 function draw(dt) {
   const playing = state === 'playing';
   $('prompt-card').classList.toggle('show', playing);
-  if (!playing) $('prompt-skeleton').className = '';
+  if (!playing) {
+    $('prompt-skeleton').className = '';
+    $('card-balloon').className = '';
+  }
   $('desk-tray').classList.toggle('show', playing);
   $('director-panel').classList.toggle('show', playing && tipOpen);
   $('bottom-bar').classList.toggle('show', playing);
@@ -4188,7 +4245,8 @@ function draw(dt) {
     bellGroup.rotation.z = 0;
   }
 
-  // Target beam from frontmost Quote Block to pad
+  // Target beam from frontmost Quote Block to pad + floating speech-balloon tracking (#22)
+  const balloon = $('card-balloon');
   if (playing && activeBlock) {
     const pos = targetBeamLine.geometry.getAttribute('position');
     pos.setXYZ(0, activeBlock.mesh.position.x, activeBlock.mesh.position.y - 0.2, RAIL_Z);
@@ -4196,8 +4254,19 @@ function draw(dt) {
     pos.needsUpdate = true;
     targetBeamLine.material.color.set(activeBlock.card.mode === 'read' ? PALETTE.green : activeBlock.card.intuition ? PALETTE.magenta : activeBlock.card.urgent ? PALETTE.red : activeBlock.card.mode === 'brief' ? PALETTE.yellow : PALETTE.cyan);
     targetBeamLine.visible = true;
+
+    if (balloon && balloon.dataset.active === '1') {
+      _balloonProj.set(activeBlock.mesh.position.x, activeBlock.mesh.position.y + 0.88, RAIL_Z);
+      _balloonProj.project(camera);
+      const sx = THREE.MathUtils.clamp((_balloonProj.x * 0.5 + 0.5) * innerWidth, 120, innerWidth - 120);
+      const sy = THREE.MathUtils.clamp((-_balloonProj.y * 0.5 + 0.5) * innerHeight - 10 + Math.sin(tNow * 1.4) * 3, 76, innerHeight - 120);
+      balloon.style.left = `${sx.toFixed(1)}px`;
+      balloon.style.top = `${sy.toFixed(1)}px`;
+      balloon.classList.add('show');
+    }
   } else {
     targetBeamLine.visible = false;
+    if (balloon) balloon.classList.remove('show');
   }
 
   // Flying Ink Bolt projectile animation!
