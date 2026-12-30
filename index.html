@@ -3131,7 +3131,7 @@ function build() {
       speedTierId: sp.speedTierId,
       roomSigns: sp.roomSigns,
       displayNum: sp.displayNum,
-      targetCards: 25,
+      durationSec: 60,
     };
     activeRoomNum = sp.stageNum;
     activeBossSpec = null;
@@ -3435,9 +3435,12 @@ function updateEditionBar() {
   const words = getUnlockedWords(signs);
   const selWorldNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
   if (activeSpeedDesk) {
-    const tObj = SPEED_TIERS[activeSpeedDesk.speedTierId] || SPEED_TIERS[1];
-    $('edition-label').textContent = `⚡ OFFICE ${activeSpeedDesk.displayNum || activeSpeedDesk.roomNum} · ${tObj.short} DESK · ${capturedCount}/${activeSpeedDesk.targetCards}`;
-    $('edition-fill').style.width = `${Math.min(100, Math.round((capturedCount / Math.max(1, activeSpeedDesk.targetCards)) * 100))}%`;
+    const dur = activeSpeedDesk.durationSec || 60;
+    const remSec = Math.max(0, Math.ceil(dur - elapsedShift));
+    const mm = Math.floor(remSec / 60), ss = String(remSec % 60).padStart(2, '0');
+    const liveWpm = Math.max(capturedCount, capturedWordUnits);
+    $('edition-label').textContent = `⏱ ${mm}:${ss} LEFT · ${liveWpm} WORDS · OFFICE ${activeSpeedDesk.displayNum || activeSpeedDesk.roomNum} 1-MIN SPEED RUN`;
+    $('edition-fill').style.width = `${Math.max(0, Math.min(100, Math.round(((dur - elapsedShift) / dur) * 100)))}%`;
   } else if (!isEndlessMode && reiterateIds.size > 0) {
     const list = [...reiterateIds].slice(0, 3).join(' · ');
     $('edition-label').textContent = `✎ PRACTISE: ${list} (new outlines paused)`;
@@ -7400,7 +7403,7 @@ function resetOfficeForRetry(spec) {
 
 function shouldFinishCurrentShift() {
   if (isEndlessMode) return false;
-  if (activeSpeedDesk) return capturedCount >= activeSpeedDesk.targetCards;
+  if (activeSpeedDesk) return elapsedShift >= (activeSpeedDesk.durationSec || 60);
   if (activeBossSpec || activeSideQuest) return capturedCount >= totalEditionCards;
   const selNode = getMapNodeById(progress.selectedNodeId);
   if (WORLD_NODES.some(w => w.id === selNode.id)) {
@@ -7423,13 +7426,15 @@ function finishShiftWin() {
   const selNode = getMapNodeById(progress.selectedNodeId);
   const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
 
-  // Per-Speed-Tier Office Speed Run completion (#72): award whatever WPM star tier you genuinely achieved!
+  // Per-Speed-Tier 1-Minute Office Speed Run completion (#72): real WPM = words completed in 60 seconds!
   if (activeSpeedDesk) {
     const sd = activeSpeedDesk;
+    const durMin = Math.max(0.1, (sd.durationSec || 60) / 60);
+    const realWpm = Math.round(Math.max(capturedCount, capturedWordUnits) / durMin);
     activeSpeedDesk = null;
     pendingSpeedDeskRetry = null;
     const roomTiers = getSpeedTiersForRoom(sd.roomNum);
-    const res = recordSubLevelSpeedClear(progress, sd.worldId, 0, sd.roomNum, { achievedWpm: wpm, avgAcc });
+    const res = recordSubLevelSpeedClear(progress, sd.worldId, 0, sd.roomNum, { achievedWpm: realWpm, avgAcc });
     saveProgress();
     renderStageGrid();
     const earnedTier = res.highestCredited > 0 ? roomTiers[res.highestCredited] : null;
@@ -7443,13 +7448,13 @@ function finishShiftWin() {
     $('btn-again').textContent = `★ Challenge ${boss.name} (${nextTierObj.short} · Space)`;
     endRound(true, {
       title: earnedTier
-        ? `⚡ ${earnedTier.label} EARNED ON OFFICE ${sd.displayNum || sd.roomNum}!`
-        : `⚡ OFFICE ${sd.displayNum || sd.roomNum} SPEED RUN: ${wpm} ${wpmUnit}`,
+        ? `⏱ ${realWpm} ${wpmUnit} · ${earnedTier.label} EARNED!`
+        : `⏱ 1-MIN SPEED RUN: ${realWpm} ${wpmUnit}`,
       detail: earnedTier
-        ? `Scored ${wpm} ${wpmUnit} at ${avgAcc}% accuracy — auto-credited up to ${earnedTier.short}! Next target: ${nextTierObj.short}.`
-        : `Scored ${wpm} ${wpmUnit} at ${avgAcc}% accuracy — hit ${roomTiers[1].targetWpm}+ ${wpmUnit} at ${roomTiers[1].minAcc}%+ for ${roomTiers[1].short}!`,
+        ? `${Math.max(capturedCount, capturedWordUnits)} words in 1:00 at ${avgAcc}% accuracy — auto-credited up to ${earnedTier.short}! Next target: ${nextTierObj.short}.`
+        : `${Math.max(capturedCount, capturedWordUnits)} words in 1:00 at ${avgAcc}% accuracy — hit ${roomTiers[1].targetWpm}+ ${wpmUnit} at ${roomTiers[1].minAcc}%+ for ${roomTiers[1].short}!`,
       emblemHtml: renderBossEmblemSvg(sd.worldNum, sd.roomNum, { size: 58 }),
-      stamp: { text: earnedTier ? `★ ${earnedTier.short}` : `${wpm} ${wpmUnit}`, cls: earnedTier ? 'promote' : 'pass' },
+      stamp: { text: earnedTier ? `★ ${earnedTier.short}` : `${realWpm} ${wpmUnit}`, cls: earnedTier ? 'promote' : 'pass' },
     });
     return;
   }
@@ -7529,7 +7534,7 @@ function finishShiftWin() {
       if (speedTierObj) {
         pendingSpeedDeskRetry = {
           worldId: spec.worldId, worldNum: spec.worldNum, roomNum: spec.stageNum,
-          speedTierId: spec.speedTierId, roomSigns: spec.roomSigns, displayNum: spec.displayNum, targetCards: 25,
+          speedTierId: spec.speedTierId, roomSigns: spec.roomSigns, displayNum: spec.displayNum, durationSec: 60,
         };
       } else {
         resetOfficeForRetry(spec);
@@ -7951,7 +7956,7 @@ function finishActiveStroke() {
         if (specFail.speedTierId > 0) {
           pendingSpeedDeskRetry = {
             worldId: specFail.worldId, worldNum: specFail.worldNum, roomNum: specFail.stageNum,
-            speedTierId: specFail.speedTierId, roomSigns: specFail.roomSigns, displayNum: specFail.displayNum, targetCards: 25,
+            speedTierId: specFail.speedTierId, roomSigns: specFail.roomSigns, displayNum: specFail.displayNum, durationSec: 60,
           };
         } else {
           resetOfficeForRetry(specFail);
@@ -8167,17 +8172,17 @@ function reset() {
       });
     }
   } else if (activeSpeedDesk) {
-    // Per-Speed-Tier Office Speed Run (#72): 25 prompts scoped strictly to this office at target WPM!
+    // Per-Speed-Tier 1-Minute Office Speed Run (#72): rolling 140-prompt queue scoped strictly to this office!
     const sd = activeSpeedDesk;
     const rawItems = [];
-    while (rawItems.length < sd.targetCards) {
+    while (rawItems.length < 140) {
       const { items } = buildBossEncounterQueue(sd.worldNum, sd.roomNum, getSkill, sd.roomSigns);
       if (!items.length) break;
       rawItems.push(...items);
     }
-    const slice = rawItems.slice(0, sd.targetCards);
+    const slice = rawItems.slice(0, 140);
     if (slice.length > 0) {
-      totalEditionCards = slice.length;
+      totalEditionCards = 140;
       upcomingQueue = slice.map(item => {
         if (item.kind === 'read') {
           return item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
@@ -8192,7 +8197,7 @@ function reset() {
           blindBoss: false,
           mode: 'brief',
           briefPrompt: item.briefPrompt || item.id,
-          phraseTag: `⚡ ${(SPEED_TIERS[sd.speedTierId] || SPEED_TIERS[1]).short} DESK`,
+          phraseTag: `⏱ 1-MIN SPEED`,
         };
       });
     }
@@ -8288,7 +8293,16 @@ function update(dt) {
   if (deskMode === 'read') {
     const directorFrozen = tipOpen && !directorPinned;
     if (!directorFrozen && !readAdvanceTimer) {
+      const prevSec = Math.floor(elapsedShift);
       elapsedShift += dt;
+      if (activeSpeedDesk) {
+        if (Math.floor(elapsedShift) !== prevSec) updateEditionBar();
+        if (elapsedShift >= (activeSpeedDesk.durationSec || 60)) {
+          sound(880, 0.22, 'triangle', 660, 0.16);
+          finishShiftWin();
+          return;
+        }
+      }
       if (readCardTimeLimit > 0 && activeReadCard) {
         readCardElapsed += dt;
         const remainRatio = Math.max(0, 1 - readCardElapsed / readCardTimeLimit);
@@ -8375,7 +8389,16 @@ function update(dt) {
   const activeClearingChute = !!(tipOpen && !directorPinned && activeBlock && activeBlock.x > RAIL_START_X - 1.55);
   const directorFrozen = (tipOpen && !directorPinned && !activeClearingChute) || !!bluePencilState;
   if (!directorFrozen) {
+    const prevSecW = Math.floor(elapsedShift);
     elapsedShift += dt;
+    if (activeSpeedDesk) {
+      if (Math.floor(elapsedShift) !== prevSecW) updateEditionBar();
+      if (elapsedShift >= (activeSpeedDesk.durationSec || 60)) {
+        sound(880, 0.22, 'triangle', 660, 0.16);
+        finishShiftWin();
+        return;
+      }
+    }
     if (!activeBossSpec) {
       for (let i = 0; i < wireBlocks.length; i++) {
         const b = wireBlocks[i];
@@ -8794,7 +8817,7 @@ function openModuleLauncher() {
             speedTierId: roomSpeed,
             roomSigns: pickedStep?.signs,
             displayNum: pickedStep?.displayNum,
-            targetCards: 25,
+            durationSec: 60,
           };
           beginPlayingFromIntro();
         } else {
@@ -8819,7 +8842,7 @@ function openModuleLauncher() {
       if (activeBossSpec?.speedTierId > 0) {
         const tObj2 = SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1];
         speedDeskBtn.style.display = 'inline-block';
-        speedDeskBtn.textContent = `⚡ Speed Run Desk at ${tObj2.short} (25 Prompts)`;
+        speedDeskBtn.textContent = `⏱ 1-Min Speed Run (20–100 WPM)`;
       } else {
         speedDeskBtn.style.display = 'none';
       }
@@ -8874,9 +8897,9 @@ function beginPlayingFromIntro() {
       mode: 'office',
       emblemHtml: renderBossEmblemSvg(sd.worldNum, sd.roomNum, { size: 58 }),
       kicker: `FLOOR ${sd.worldNum} · OFFICE ${sd.displayNum || sd.roomNum} SPEED PRACTICE`,
-      title: `${tObj.label.toUpperCase()} DESK RUN`,
-      sub: `Sharpen this office at ${tObj.short} before challenging the Sign-Off!`,
-      meta: `${sd.targetCards} timed prompts · no strikes · Studio clears untouched`,
+      title: `1-MINUTE SPEED RUN`,
+      sub: `Write as many clean outlines as you can in 60 seconds — score 20, 40, 60, 80, or 100 WPM!`,
+      meta: `60-second timer · auto-credits earned WPM stars · Studio clears untouched`,
       durationMs: 1350,
     });
   } else {
