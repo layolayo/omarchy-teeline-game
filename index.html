@@ -7807,50 +7807,51 @@ function finishActiveStroke() {
       applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, result.accuracy);
       markForReiterate(card);
       syncActiveBlockGuideFromReps();
-      if (activeBossSpec) {
-        inkBlots = Math.max(0, inkBlots - 1);
-        updateEditionBar();
-        const pCard = $('sd-prompt-card');
-        const sd = $('signoff-desk');
-        const hEl = $('sd-hearts');
-        if (pCard && deskMode === 'write') {
-          pCard.classList.remove('deal', 'bounce-up');
-          void pCard.offsetWidth;
-          pCard.classList.add('drop-down');
-          setTimeout(() => {
-            if (state === 'playing' && activeBossSpec && activeBlock) {
-              pCard.classList.remove('drop-down');
-              void pCard.offsetWidth;
-              pCard.classList.add('deal');
-            }
-          }, 380);
-        }
-        if (sd) { sd.classList.add('hurt'); setTimeout(() => sd.classList.remove('hurt'), 360); }
-        if (hEl) { hEl.classList.remove('hurt'); void hEl.offsetWidth; hEl.classList.add('hurt'); }
-        if (inkBlots <= 0) {
-          for (const b of wireBlocks) disposeWireBlock(b);
-          wireBlocks = [];
-          setActiveBlock(null);
-          const specFail = activeBossSpec;
-          const bossName = specFail.name;
-          const livesMax = specFail.lives || 3;
-          activeBossSpec = null;
-          pendingTransition = null;
-          saveProgress();
-          const diagList = [...reiterateIds].slice(0, 4).join(', ');
-          sound(220, 0.22, 'triangle', 165, 0.14);
-          $('btn-again').textContent = 'Practise & Retry (Space)';
-          endRound(false, {
-            title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
-            detail: `Used all ${livesMax} ♥ slips — Learning Engine logged ${diagList || card.id} so you can sharpen up on the desk!`,
-            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
-            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
-          });
-          return;
-        }
-      } else {
+      if (!activeBossSpec) {
         queueRetrySoon(card.id, false);
         if (!card.contrastPair) maybeQueueMinimalPairContrast(card.id, { isRefresher: true });
+      }
+    }
+    // During a Sign-Off exam, EVERY missed attempt costs a Strike (never infinite free retries!)
+    if (activeBossSpec) {
+      inkBlots = Math.max(0, inkBlots - 1);
+      updateEditionBar();
+      const pCard = $('sd-prompt-card');
+      const sd = $('signoff-desk');
+      if (pCard && deskMode === 'write') {
+        pCard.classList.remove('deal', 'bounce-up');
+        void pCard.offsetWidth;
+        pCard.classList.add('drop-down');
+        setTimeout(() => {
+          if (state === 'playing' && activeBossSpec && activeBlock) {
+            pCard.classList.remove('drop-down');
+            void pCard.offsetWidth;
+            pCard.classList.add('deal');
+          }
+        }, 380);
+      }
+      if (sd) { sd.classList.add('hurt'); setTimeout(() => sd.classList.remove('hurt'), 360); }
+      if (inkBlots <= 0) {
+        for (const b of wireBlocks) disposeWireBlock(b);
+        wireBlocks = [];
+        setActiveBlock(null);
+        const specFail = activeBossSpec;
+        const bossName = specFail.name;
+        const livesMax = specFail.lives || 3;
+        activeBossSpec = null;
+        pendingTransition = null;
+        updateEditionBar();
+        saveProgress();
+        const diagList = [...reiterateIds].slice(0, 4).join(', ');
+        sound(220, 0.22, 'triangle', 165, 0.14);
+        $('btn-again').textContent = 'Practise & Retry (Space)';
+        endRound(false, {
+          title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
+          detail: `Hit all ${livesMax} ✕ strikes — Learning Engine logged ${diagList || card.id} so you can sharpen up on the desk!`,
+          emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+          stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
+        });
+        return;
       }
     }
     rebuildPlayerInkMeshes(failInkMat);
