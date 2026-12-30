@@ -175,6 +175,36 @@ export function gradeAttempt(playerStrokes, outline) {
     const closeDist = Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]);
     const span = Math.max(0.25, polylineLength(p) / Math.PI);
     if (closeDist > span * 0.85) { posPenalty += 22; coaching = coaching || `Close the loop for ${outline.label}!`; }
+  } else if (targetStrokes.length === 1 && !CURRICULUM.isWord(outline.id)) {
+    // Signed chord bulge: distinguishes upward arch (M ∩), downward bowl (W ∪), and flat bar (D/T —)!
+    const signedBulge = pts => {
+      const a = pts[0], b = pts[pts.length - 1];
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const chord = Math.hypot(dx, dy);
+      if (chord < 0.25) return 0;
+      // Normalised signed perpendicular height of the stroke's middle third relative to chord a -> b
+      const i0 = Math.floor(pts.length * 0.35), i1 = Math.max(i0 + 1, Math.floor(pts.length * 0.65));
+      let sum = 0, cnt = 0;
+      for (let i = i0; i <= Math.min(pts.length - 1, i1); i++) {
+        // Cross product (b - a) x (p - a) / chord^2: positive = left/above of a->b (M arch), negative = right/below (W bowl)
+        sum += (dx * (pts[i][1] - a[1]) - dy * (pts[i][0] - a[0])) / (chord * chord);
+        cnt++;
+      }
+      return cnt ? sum / cnt : 0;
+    };
+    const tBulge = signedBulge(resamplePolyline(targetStrokes[0], N));
+    const pBulge = signedBulge(resamplePolyline(playerStrokes[0], N));
+    if (Math.abs(tBulge) >= 0.14) {
+      if (pBulge * tBulge <= 0 || Math.abs(pBulge) < 0.08) {
+        posPenalty += 48;
+        coaching = coaching || (tBulge > 0
+          ? `Arch UPWARDS cleanly for ${outline.label} (∩) — not flat or dipping like W!`
+          : `Dip DOWNWARDS into a bowl for ${outline.label} (∪) — not an upward M arch or flat line!`);
+      }
+    } else if (Math.abs(tBulge) < 0.04 && Math.abs(pBulge) > 0.17) {
+      posPenalty += 42;
+      coaching = coaching || `Keep ${outline.label} straight and flat — not curved like M or W!`;
+    }
   }
 
   if (!coaching && reversedBetter) { posPenalty += 26; coaching = `Direction: ${outline.dirHint}`; }

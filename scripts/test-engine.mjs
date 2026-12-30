@@ -109,6 +109,18 @@ test('R must be drawn UPWARDS (reversed downward R fails)', () => {
   assert.match(bad.coaching, /UPWARDS/i);
 });
 
+test('M (arch), W (bowl), and D (flat) never cross-pass each other', () => {
+  assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.M).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.W.strokes, OUTLINES.W).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.D).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.W).passed, false, 'M arch must fail when W (WE) is requested');
+  assert.equal(gradeAttempt(OUTLINES.W.strokes, OUTLINES.M).passed, false, 'W bowl must fail when M (ME) is requested');
+  assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.W).passed, false, 'Flat D must fail when W is requested');
+  assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.M).passed, false, 'Flat D must fail when M is requested');
+  assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.D).passed, false, 'Arched M must fail when flat D is requested');
+  assert.equal(gradeAttempt(OUTLINES.W.strokes, OUTLINES.D).passed, false, 'Bowled W must fail when flat D is requested');
+});
+
 test('Butler p. 12 TO-DO (TD), TODAY (stepped T/D), and full-stop slash (/) grade cleanly', () => {
   assert.equal(gradeAttempt(OUTLINES['TO-DO'].strokes, OUTLINES['TO-DO']).passed, true);
   assert.equal(OUTLINES.TODAY.strokes.length, 2, 'TODAY must be 2 stepped horizontal strokes (T high + D stepped down), never one flat line');
