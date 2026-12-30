@@ -1931,7 +1931,7 @@ let progress = {
   miniBosses: {},
   blindExams: {},
   completedBeats: [],
-  unlockedCount: 2,
+  unlockedCount: 1,
   completedStages: [],
   skills: {},
   memory: {},
@@ -1970,7 +1970,7 @@ const QA_MODE = new URLSearchParams(location.search).get('qa') || '';
 function getUnlockedSigns(stageIdx = progress.selectedStage) {
   if (QA_MODE) return SIGN_ORDER.slice();
   const st = STAGES[stageIdx];
-  const count = st.poolCap !== null ? st.poolCap : Math.max(2, Math.min(SIGN_ORDER.length, progress.unlockedCount));
+  const count = st.poolCap !== null ? st.poolCap : Math.max(1, Math.min(SIGN_ORDER.length, progress.unlockedCount));
   return SIGN_ORDER.slice(0, count);
 }
 
@@ -2031,7 +2031,7 @@ function makeEmptyProgress() {
     miniBosses: {},
     blindExams: {},
     completedBeats: [],
-    unlockedCount: 2,
+    unlockedCount: 1,
     completedStages: [],
     skills: {},
     memory: {},
@@ -2087,7 +2087,7 @@ function loadProgress() {
     progress.miniBosses = (st.miniBosses && typeof st.miniBosses === 'object') ? st.miniBosses : {};
     progress.blindExams = (st.blindExams && typeof st.blindExams === 'object') ? st.blindExams : {};
     progress.completedBeats = Array.isArray(st.completedBeats) ? st.completedBeats : [];
-    progress.unlockedCount = Math.max(2, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 2));
+    progress.unlockedCount = Math.max(1, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 1));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
     // Clamp any legacy 20-rep saves cleanly to the unified PROGRESSION_MATRIX mastery cap
@@ -3045,7 +3045,7 @@ function renderStageGrid() {
   $('stat-phrases').textContent = `${totalPhrasesDone}/${WRITE_PHRASES.length}`;
   $('mastery-summary').textContent = trainedAny
     ? `${words.length} unlocked · ${masteredSigns} mastered (${MASTER_REPS}/${MASTER_REPS}★)`
-    : `Starts with T & D · 4-stage fade → blind (${MASTER_REPS}★ mastery)`;
+    : `Starts with T · one letter at a time (${MASTER_REPS}★ mastery)`;
 
   const intInfo = {
     off: { val: 'Trace First', desc: 'Shows a faint guide outline on every new sign & word.' },
@@ -3071,7 +3071,7 @@ function renderStageGrid() {
     strip.appendChild(chip);
   });
 
-  $('btn-reset-save').style.display = (!FIXED_SEED && (trainedAny || progress.unlockedCount > 2)) ? 'inline-block' : 'none';
+  $('btn-reset-save').style.display = (!FIXED_SEED && (trainedAny || progress.unlockedCount > 1)) ? 'inline-block' : 'none';
 }
 
 function renderInkBlots() {
