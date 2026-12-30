@@ -3190,9 +3190,28 @@ function build() {
     penLockedShake = 0.24;
   }
 
-  addEventListener('pointermove', () => {
+  let activePointerId = null;
+  const releaseMousePen = (e = null) => {
+    if (activePointerId !== null) {
+      try { renderer.domElement.releasePointerCapture(activePointerId); } catch {}
+      activePointerId = null;
+    }
+    if (pointerDown && drawSource === 'mouse') {
+      pointerDown = false;
+      finishActiveStroke();
+    } else if (activeStroke && drawSource === 'mouse') {
+      finishActiveStroke();
+    }
+  };
+
+  addEventListener('pointermove', e => {
+    pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     pointerMoved = true;
     if (!keyDrawing) drawSource = 'mouse';
+    // Trackpad safety: if OS/palm-rejection dropped pointerup, e.buttons bit 0 is already 0 — release immediately!
+    if (pointerDown && drawSource === 'mouse' && (e.buttons & 1) === 0) {
+      releaseMousePen(e);
+    }
     if (state === 'playing') {
       const hit = pickPlane(PAD_TOP_Y);
       pointerOnSheet = isPointOnSheet(hit);
@@ -3200,6 +3219,9 @@ function build() {
   });
   renderer.domElement.addEventListener('pointerdown', e => {
     if (e.button !== 0 || state !== 'playing') return;
+    // If a previous stroke somehow lingered, close it cleanly first
+    if (pointerDown && drawSource === 'mouse') releaseMousePen(e);
+    pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     pointerMoved = true;
     const hit = pickPlane(PAD_TOP_Y);
     pointerOnSheet = isPointOnSheet(hit);
@@ -3213,14 +3235,19 @@ function build() {
       return;
     }
     pointerDown = true; drawSource = 'mouse';
+    activePointerId = e.pointerId;
+    try { renderer.domElement.setPointerCapture(e.pointerId); } catch {}
     const [cx, cz] = clampToPad(hit.x, hit.z);
     penTargetPos.set(cx, PAD_TOP_Y, cz);
     beginStrokeAt(cx, cz);
   });
   addEventListener('pointerup', e => {
-    if (e.button !== 0) return;
-    if (pointerDown && drawSource === 'mouse') { pointerDown = false; finishActiveStroke(); }
+    if (activePointerId !== null && e.pointerId !== activePointerId && (e.buttons & 1) !== 0) return;
+    releaseMousePen(e);
   });
+  addEventListener('pointercancel', e => releaseMousePen(e));
+  renderer.domElement.addEventListener('lostpointercapture', e => releaseMousePen(e));
+  addEventListener('blur', () => releaseMousePen());
 
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
   $('btn-intro-speed-desk')?.addEventListener('click', () => {
