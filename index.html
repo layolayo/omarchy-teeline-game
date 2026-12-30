@@ -3661,6 +3661,22 @@ function triggerBossLifeLoss(livesLeft, livesMax) {
   }
 }
 
+function playSpeedClockCue(remSec) {
+  if (remSec === 60) {
+    // Crisp 1:00 start ping
+    sound(784, 0.10, 'sine', 1046, 0.11);
+  } else if (remSec === 50 || remSec === 40 || remSec === 30 || remSec === 20) {
+    // 10-second editorial milestone ping (50, 40, 30, 20)
+    sound(880, 0.09, 'sine', 1175, 0.10);
+  } else if (remSec <= 10 && remSec >= 4) {
+    // Final 10-second countdown ticks (10..4)
+    sound(660, 0.055, 'triangle', 580, 0.09);
+  } else if (remSec <= 3 && remSec >= 1) {
+    // Final 3-2-1 sharper pips!
+    sound(988, 0.075, 'triangle', 880, 0.13);
+  }
+}
+
 function updateBossPaceHud() {
   const sd = $('signoff-desk');
   const sdPace = $('sd-pace');
@@ -8734,6 +8750,9 @@ function reset() {
   const nextDesk = resolveDeskMode({ readModeOnly, roomNum: activeBossSpec?.stageNum || activeRoomNum });
   setDeskMode(nextDesk);
 
+  if (activeSpeedDesk || (activeBossSpec && activeBossSpec.speedTierId > 0)) {
+    playSpeedClockCue(60);
+  }
   if (deskMode === 'read') {
     advanceReadCard();
     $('combo-badge').style.display = 'none';
@@ -8787,6 +8806,11 @@ function update(dt) {
       const prevSec = Math.floor(elapsedShift);
       elapsedShift += dt;
       if (Math.floor(elapsedShift) !== prevSec) {
+        const timedDur = activeSpeedDesk ? (activeSpeedDesk.durationSec || 60) : (activeBossSpec && activeBossSpec.speedTierId > 0 ? 60 : 0);
+        if (timedDur > 0) {
+          const remSec = Math.max(0, timedDur - Math.floor(elapsedShift));
+          if (remSec > 0) playSpeedClockCue(remSec);
+        }
         if (activeSpeedDesk) updateEditionBar();
         else if (activeBossSpec) updateBossPaceHud();
       }
@@ -8889,6 +8913,11 @@ function update(dt) {
     const prevSecW = Math.floor(elapsedShift);
     elapsedShift += dt;
     if (Math.floor(elapsedShift) !== prevSecW) {
+      const timedDur = activeSpeedDesk ? (activeSpeedDesk.durationSec || 60) : (activeBossSpec && activeBossSpec.speedTierId > 0 ? 60 : 0);
+      if (timedDur > 0) {
+        const remSec = Math.max(0, timedDur - Math.floor(elapsedShift));
+        if (remSec > 0) playSpeedClockCue(remSec);
+      }
       if (activeSpeedDesk) updateEditionBar();
       else if (activeBossSpec) updateBossPaceHud();
     }
