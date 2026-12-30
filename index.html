@@ -71,64 +71,78 @@
   .sd-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
   .sd-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .sd-name { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: #fde68a; text-transform: uppercase; }
-  .sd-hearts {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 10px; border-radius: 999px;
-    background: rgba(15, 23, 42, 0.78);
-    border: 1.5px solid rgba(248, 113, 113, 0.42);
-    transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+  /* Dedicated Player Strikes Column (down the right side — clearly YOUR mistakes, never inside the Boss box!) */
+  #player-strikes {
+    position: fixed; right: 24px; top: 52%; transform: translateY(-50%);
+    z-index: 64; display: none; flex-direction: column; align-items: center; gap: 8px;
+    padding: 12px 11px; border-radius: 14px; pointer-events: none;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1.5px solid rgba(248, 113, 113, 0.40);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(8px);
   }
-  .sd-hearts .sd-lives-lbl {
-    font-size: 9.5px; font-weight: 900; letter-spacing: 0.12em;
-    color: #fca5a5; text-transform: uppercase; margin-right: 2px;
-  }
-  .sd-heart {
-    display: inline-block; font-size: 21px; line-height: 1;
-    transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
-  }
-  .sd-heart.full {
-    color: #ef4444;
-    text-shadow: 0 0 10px rgba(239, 68, 68, 0.78), 0 1px 2px rgba(0, 0, 0, 0.8);
-  }
-  .sd-heart.lost {
-    color: rgba(148, 163, 184, 0.34);
-    text-shadow: none;
-    transform: scale(0.84);
-  }
-  .sd-heart.shatter {
-    animation: heartShatter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .sd-hearts.danger {
+  #player-strikes.show { display: flex; }
+  #player-strikes.danger {
     border-color: #ef4444;
-    box-shadow: 0 0 16px rgba(239, 68, 68, 0.55);
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.45);
+  }
+  #player-strikes.hurt { animation: bossHitShake 0.42s ease; }
+  .ps-title {
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em;
+    color: #fca5a5; text-transform: uppercase; text-align: center; line-height: 1.2;
+  }
+  .ps-slots {
+    display: flex; flex-direction: column-reverse; gap: 9px; /* fills bottom -> top! */
+  }
+  .ps-slot {
+    width: 48px; height: 48px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900; line-height: 1;
+    border: 2px dashed rgba(148, 163, 184, 0.34);
+    background: rgba(30, 41, 59, 0.55);
+    color: rgba(148, 163, 184, 0.24);
+    transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .ps-slot.filled {
+    border: 2px solid #f87171;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.38), rgba(127, 29, 29, 0.88));
+    color: #fef2f2;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.92);
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.55), inset 0 0 10px rgba(254, 202, 202, 0.22);
+  }
+  .ps-slot.slam {
+    animation: strikeSlam 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ps-slot.last-open {
+    border-color: rgba(251, 191, 36, 0.78);
     animation: heartDangerPulse 0.85s ease-in-out infinite;
   }
-  .sd-hearts.hurt {
-    animation: bossHitShake 0.42s ease;
-    border-color: #ef4444;
-    box-shadow: 0 0 22px rgba(239, 68, 68, 0.82);
+  .ps-sub {
+    font-size: 10px; font-weight: 900; letter-spacing: 0.08em;
+    color: #cbd5e1; font-variant-numeric: tabular-nums;
   }
-  @keyframes heartShatter {
-    0% { transform: scale(1.75) rotate(-14deg); color: #ff2e4c; opacity: 1; }
-    45% { transform: scale(1.35) rotate(16deg); color: #f87171; opacity: 0.9; }
-    100% { transform: scale(0.84) rotate(0deg); color: rgba(148, 163, 184, 0.34); opacity: 1; }
+  #player-strikes.danger .ps-sub { color: #fde047; }
+  @keyframes strikeSlam {
+    0% { transform: scale(1.9) rotate(-18deg); background: #ef4444; }
+    55% { transform: scale(0.9) rotate(6deg); }
+    100% { transform: scale(1.0) rotate(0deg); }
   }
   @keyframes heartDangerPulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
+    50% { transform: scale(1.07); }
   }
   #sd-life-loss {
     position: fixed; left: 50%; top: 156px; transform: translateX(-50%) scale(0.7);
     z-index: 88; pointer-events: none; opacity: 0;
-    padding: 7px 16px; border-radius: 999px;
-    background: rgba(127, 29, 29, 0.95); border: 2px solid #f87171;
-    color: #fef2f2; font-size: 14px; font-weight: 900; letter-spacing: 0.08em;
-    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.52);
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(127, 29, 29, 0.96); border: 2px solid #f87171;
+    color: #fef2f2; font-size: 15px; font-weight: 900; letter-spacing: 0.08em;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.55);
   }
   #sd-life-loss.pop { animation: lifeLossPop 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   @keyframes lifeLossPop {
     0% { opacity: 0; transform: translate(-50%, 8px) scale(0.72); }
-    16% { opacity: 1; transform: translate(-50%, -4px) scale(1.12); }
+    16% { opacity: 1; transform: translate(-50%, -4px) scale(1.14); }
     72% { opacity: 1; transform: translate(-50%, -14px) scale(1.0); }
     100% { opacity: 0; transform: translate(-50%, -28px) scale(0.94); }
   }
@@ -1465,13 +1479,17 @@
 <div id="unlock-banner" aria-live="polite"></div>
 
 <!-- SENIOR EDITOR'S SIGN-OFF DESK (replaces Conveyor during Writing Sign-Off exams!) -->
-<div id="sd-life-loss" aria-live="assertive">💔 −1 LIFE</div>
+<div id="sd-life-loss" aria-live="assertive">✕ STRIKE 1/3</div>
+<aside id="player-strikes" aria-label="Your strikes remaining">
+  <div class="ps-title">YOUR<br>STRIKES</div>
+  <div id="ps-slots" class="ps-slots"></div>
+  <div id="ps-sub" class="ps-sub">0 / 3</div>
+</aside>
 <section id="signoff-desk" aria-label="Senior Editor Sign-Off Desk">
   <div id="sd-portrait" class="sd-portrait"></div>
   <div class="sd-info">
     <div class="sd-head">
       <span id="sd-name" class="sd-name">THE TYPESETTER</span>
-      <span id="sd-hearts" class="sd-hearts">♥♥♥</span>
     </div>
     <div id="sd-quip" class="sd-quip">“Show me clean strokes — no training wheels.”</div>
     <div class="sd-bar-row">
@@ -3375,14 +3393,17 @@ function renderInkBlots() {
 
 let lastRenderedBossLives = -1;
 function triggerBossLifeLoss(livesLeft, livesMax) {
-  // Unmistakable heart-break thud + floating "💔 -1 LIFE" callout
+  const strikes = Math.max(0, livesMax - livesLeft);
+  // Unmistakable red-pen strike slam thud + floating "✕ STRIKE X/Y" callout
   sound(240, 0.12, 'sawtooth', 95, 0.20);
   setTimeout(() => sound(132, 0.22, 'triangle', 64, 0.22), 85);
   const pop = $('sd-life-loss');
   if (pop) {
-    pop.textContent = livesLeft > 0
-      ? `💔 −1 LIFE · ${livesLeft}/${livesMax} LEFT`
-      : '💔 OUT OF LIVES!';
+    pop.textContent = livesLeft > 1
+      ? `✕ STRIKE ${strikes}/${livesMax}`
+      : livesLeft === 1
+        ? `✕ STRIKE ${strikes}/${livesMax} · LAST CHANCE!`
+        : `✕ SPIKED! ${livesMax}/${livesMax} STRIKES`;
     pop.classList.remove('pop');
     void pop.offsetWidth;
     pop.classList.add('pop');
@@ -3457,18 +3478,13 @@ function updateEditionBar() {
       bossHp = nextHp;
       const livesMax = activeBossSpec.lives || 3;
       const curLives = Math.max(0, inkBlots);
+      const strikes = Math.max(0, livesMax - curLives);
       const lostLife = lastRenderedBossLives >= 0 && curLives < lastRenderedBossLives;
-      const lostIdx = lostLife ? curLives : -1;
+      const newStrikeIdx = lostLife ? strikes - 1 : -1;
       lastRenderedBossLives = curLives;
-      const heartsText = `${'♥'.repeat(curLives)}${'♡'.repeat(Math.max(0, livesMax - curLives))}`;
-      const heartsHtml = `<span class="sd-lives-lbl">LIVES</span>` + Array.from({ length: livesMax }, (_, idx) => {
-        const isFull = idx < curLives;
-        const cls = isFull ? 'sd-heart full' : (idx === lostIdx ? 'sd-heart lost shatter' : 'sd-heart lost');
-        return `<span class="${cls}">${isFull ? '♥' : '♡'}</span>`;
-      }).join('');
       const speedBadge = activeBossSpec.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
       bossHud.classList.add('show');
-      $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge} · LIVES ${heartsText}`;
+      $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge}`;
       $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
       $('boss-hp-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
       const hpRatio = bossHp / Math.max(1, bossMaxHp);
@@ -3480,21 +3496,36 @@ function updateEditionBar() {
         void bossHud.offsetWidth;
         bossHud.classList.add('hit');
       }
+      // Update dedicated YOUR STRIKES column (fills bottom -> top on every miss!)
+      const psEl = $('player-strikes');
+      if (psEl) {
+        psEl.classList.add('show');
+        psEl.classList.toggle('danger', curLives === 1);
+        const slotsEl = $('ps-slots');
+        if (slotsEl) {
+          slotsEl.innerHTML = Array.from({ length: livesMax }, (_, idx) => {
+            const filled = idx < strikes;
+            const isSlam = idx === newStrikeIdx;
+            const isLastOpen = !filled && curLives === 1 && idx === livesMax - 1;
+            const cls = `ps-slot${filled ? ' filled' : ''}${isSlam ? ' slam' : ''}${isLastOpen ? ' last-open' : ''}`;
+            return `<span class="${cls}" aria-label="${filled ? 'Strike' : 'Blank'}">✕</span>`;
+          }).join('');
+        }
+        const subEl = $('ps-sub');
+        if (subEl) subEl.textContent = curLives === 1 ? 'LAST CHANCE' : `${strikes} / ${livesMax}`;
+        if (lostLife) {
+          psEl.classList.remove('hurt');
+          void psEl.offsetWidth;
+          psEl.classList.add('hurt');
+        }
+      }
       if (lostLife) triggerBossLifeLoss(curLives, livesMax);
-      // Update Senior Editor's Sign-Off Desk (dedicated no-conveyor exam screen for Writing Sign-Offs!)
+      // Update Senior Editor's Sign-Off Desk (strictly Boss info — zero player lives inside Boss bar!)
       const sd = $('signoff-desk');
       if (sd && deskMode === 'write') {
         sd.classList.add('show');
         $('sd-portrait').innerHTML = renderBossEmblemSvg(activeBossSpec.worldNum, activeBossSpec.stageNum, { lowHp, size: 62 });
         $('sd-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge}`;
-        const heartsEl = $('sd-hearts');
-        heartsEl.innerHTML = heartsHtml;
-        heartsEl.classList.toggle('danger', curLives === 1);
-        if (lostLife) {
-          heartsEl.classList.remove('hurt');
-          void heartsEl.offsetWidth;
-          heartsEl.classList.add('hurt');
-        }
         $('sd-quip').textContent = lowHp ? `“${activeBossSpec.lowHpQuip}”` : `“${activeBossSpec.introQuip}”`;
         $('sd-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
         $('sd-left').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
@@ -3509,6 +3540,8 @@ function updateEditionBar() {
     } else {
       lastRenderedBossLives = -1;
       bossHud.classList.remove('show', 'hit');
+      const psEl = $('player-strikes');
+      if (psEl) psEl.classList.remove('show', 'hurt', 'danger');
       const sd = $('signoff-desk');
       if (sd) sd.classList.remove('show', 'hit');
     }
