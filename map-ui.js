@@ -948,12 +948,12 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   // Highest unlocked incomplete floor (active frontier)
   const activeFloorIdx = Math.max(0, floorStates.findIndex(fs => fs.unlocked && !fs.complete));
 
-  // 5-Floor Fleet Street Newspaper Building Cross-Section (Floor 1 at bottom -> Floor 5 Penthouse at top! #47)
-  const floorRowY = { 5: 36, 4: 80, 3: 124, 2: 168, 1: 212 };
+  // 5-Floor Fleet Street Newspaper Building Cross-Section (Floor 1 at bottom -> Floor 5 at top! #47)
+  const floorRowY = { 5: 36, 4: 86, 3: 136, 2: 186, 1: 236 };
   const liftX = 76;
 
   const svgParts = [];
-  svgParts.push(`<svg class="ink-map-svg building-map-svg" viewBox="0 0 720 264" role="img" aria-label="Fleet Street Five-Floor Newspaper Office Map">`);
+  svgParts.push(`<svg class="ink-map-svg building-map-svg" viewBox="0 0 720 294" role="img" aria-label="Fleet Street Five-Floor Newspaper Office Map">`);
 
   // Art-Deco Fleet Street Press House Crown (clean unobstructed masthead pill above stepped parapet)
   svgParts.push(`
@@ -966,9 +966,9 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       </g>
       <rect x="206" y="4" width="308" height="18" rx="9" class="bldg-crown" />
       <text x="360" y="16" text-anchor="middle" class="bldg-sign">THE DAILY PRESS · FLEET STREET</text>
-      <rect x="22" y="28" width="676" height="228" rx="4" class="bldg-shell" />
-      <rect x="18" y="254" width="684" height="6" rx="2" class="bldg-plinth" />
-      <rect x="54" y="32" width="44" height="220" rx="4" class="bldg-shaft" />
+      <rect x="22" y="28" width="676" height="258" rx="4" class="bldg-shell" />
+      <rect x="18" y="284" width="684" height="6" rx="2" class="bldg-plinth" />
+      <rect x="54" y="32" width="44" height="250" rx="4" class="bldg-shaft" />
     </g>
   `);
 
@@ -976,8 +976,8 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   for (let i = 0; i < floorStates.length - 1; i++) {
     const a = floorStates[i];
     const b = floorStates[i + 1];
-    const y1 = floorRowY[a.node.num] + 20;
-    const y2 = floorRowY[b.node.num] + 20;
+    const y1 = floorRowY[a.node.num] + 22;
+    const y2 = floorRowY[b.node.num] + 22;
     const segClass = a.complete && b.unlocked
       ? 'trail-seg done'
       : (a.unlocked && (b.unlocked || i === activeFloorIdx))
@@ -986,46 +986,54 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
     svgParts.push(`<line class="${segClass}" x1="${liftX}" y1="${y1}" x2="${liftX}" y2="${y2}" />`);
   }
 
-  // Render Floors 5 down to 1 with Floor Boss emblems, 4-stage pips, and branching Office Side-Rooms
+  // Render Floors 5 down to 1 with clean 2-column layout (zero text collisions!):
+  //   Left:  Floor Name + Letter Scope
+  //   Right: Office Completion Pill (top) + Dedicated 5-Star WPM Grade Row (bottom)
   for (let i = floorStates.length - 1; i >= 0; i--) {
     const { node: w, unlocked, complete } = floorStates[i];
     const y = floorRowY[w.num];
-    const cy = y + 20;
+    const cy = y + 22;
     const selected = selectedNodeId === w.id;
     const isFrontier = i === activeFloorIdx && !complete;
     const cls = `map-world bldg-floor ${complete ? 'done' : unlocked ? 'unlocked' : 'locked'}${selected ? ' selected' : ''}${isFrontier ? ' frontier' : ''}`;
-    const wp = getWorldProgress(w.id, getSkill, progress);
-    const fb = getBossSpec(w.num, 4);
+    const { wp, steps } = getWorldSubMap(w.id, getSkill, progress);
+    const doneOffices = steps.filter(s => s.status === 'done').length;
+    const totalOffices = steps.length;
     const earnedStars = progress.worldMedals?.[w.id] || 0;
-    const starText = earnedStars > 0 ? '★'.repeat(earnedStars) : '';
     const liftBadge = complete ? '✓' : unlocked ? `F${w.num}` : '🔒';
 
     // Subtle floor divider slab
     if (w.num > 1) {
-      svgParts.push(`<line x1="26" y1="${y + 42}" x2="694" y2="${y + 42}" class="bldg-slab" />`);
+      svgParts.push(`<line x1="26" y1="${y + 47}" x2="694" y2="${y + 47}" class="bldg-slab" />`);
     }
 
-    // 4 stage pip indicators (Signs, Constructs, Fluency, Floor Boss)
-    const stageDoneFlags = [
-      wp.doneSigns >= wp.neededSigns && wp.miniCleared.includes(1),
-      wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2),
-      wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3),
-      wp.bossDefeated,
-    ];
-    const pips = stageDoneFlags.map((done, pIdx) => {
-      const px = 376 + pIdx * 14;
-      return `<circle cx="${px}" cy="${cy + 7}" r="4" class="bldg-pip${done ? ' done' : ''}" />`;
-    }).join('');
+    const lettersSub = w.num === 5
+      ? 'Blends, Affixes, Specials & Pairs'
+      : w.signs.join(' · ');
+
+    const statusBadge = !unlocked
+      ? '🔒 LOCKED'
+      : complete
+        ? `✓ ${totalOffices}/${totalOffices} OFFICES`
+        : `${doneOffices}/${totalOffices} OFFICES`;
+    const statusFill = !unlocked ? '#64748b' : complete ? '#34d399' : '#38bdf8';
+
+    // Dedicated 5-star WPM speed grade row (clear separation from office progress!)
+    const starsHtml = unlocked
+      ? [1, 2, 3, 4, 5].map(n =>
+          `<tspan fill="${n <= earnedStars ? '#fbbf24' : 'rgba(148,163,184,0.28)'}">★</tspan>`
+        ).join('')
+      : `<tspan fill="rgba(148,163,184,0.22)" font-size="8.5">PASS FLOOR ${w.num - 1} FIRST</tspan>`;
 
     svgParts.push(`
       <g class="${cls}" data-node="${w.id}" tabindex="${unlocked ? '0' : '-1'}" role="button" aria-label="${w.name}">
-        <circle class="node-ring" cx="${liftX}" cy="${cy}" r="14" />
+        <circle class="node-ring" cx="${liftX}" cy="${cy}" r="15" />
         <text class="node-num" style="font-size:11px" x="${liftX}" y="${cy + 4}" text-anchor="middle">${liftBadge}</text>
-        <rect class="bldg-room" x="114" y="${y + 2}" width="346" height="36" rx="7" />
-        <text class="bldg-floor-title" x="128" y="${y + 17}">${w.name}</text>
-        <text class="bldg-floor-sub" x="128" y="${y + 31}">${fb.icon} ${fb.name} (${fb.hp} quotes) · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneConstructs}/${wp.neededConstructs}C</text>
-        ${pips}
-        <text class="bldg-floor-pct" x="448" y="${y + 17}" text-anchor="end">${starText ? `${starText} ` : ''}${wp.pct}%</text>
+        <rect class="bldg-room" x="114" y="${y + 2}" width="352" height="40" rx="7" />
+        <text class="bldg-floor-title" x="128" y="${y + 18}">${w.name}</text>
+        <text class="bldg-floor-sub" x="128" y="${y + 34}">${lettersSub}</text>
+        <text x="454" y="${y + 17}" text-anchor="end" fill="${statusFill}" font-size="9.5" font-weight="900" letter-spacing="0.4">${statusBadge}</text>
+        <text x="454" y="${y + 34}" text-anchor="end" font-size="11.5" letter-spacing="1.5">${starsHtml}</text>
       </g>
     `);
 
@@ -1035,19 +1043,19 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       const sqUnlocked = isNodeUnlocked(sq, getSkill, progress);
       const sqSelected = selectedNodeId === sq.id;
       const sqCls = `map-sq bldg-side ${sqUnlocked ? 'unlocked' : 'locked'}${sqSelected ? ' selected' : ''}`;
-      svgParts.push(`<line class="trail-branch ${sqUnlocked ? 'unlocked' : 'locked'}" style="stroke: var(${sq.colourVar})" x1="460" y1="${cy}" x2="490" y2="${cy}" />`);
+      svgParts.push(`<line class="trail-branch ${sqUnlocked ? 'unlocked' : 'locked'}" style="stroke: var(${sq.colourVar})" x1="466" y1="${cy}" x2="494" y2="${cy}" />`);
       svgParts.push(`
         <g class="${sqCls}" data-node="${sq.id}" tabindex="${sqUnlocked ? '0' : '-1'}" role="button" aria-label="${sq.name}">
-          <rect class="bldg-side-room" x="490" y="${y + 5}" width="194" height="30" rx="7" style="--node-col: var(${sq.colourVar})" />
-          <text class="sq-icon" x="506" y="${cy + 4}" text-anchor="middle">${sqUnlocked ? '✦' : '🔒'}</text>
-          <text class="bldg-side-title" x="520" y="${cy + 4}">${sq.shortName}</text>
+          <rect class="bldg-side-room" x="494" y="${y + 7}" width="190" height="30" rx="7" style="--node-col: var(${sq.colourVar})" />
+          <text class="sq-icon" x="510" y="${cy + 4}" text-anchor="middle">${sqUnlocked ? '✦' : '🔒'}</text>
+          <text class="bldg-side-title" x="524" y="${cy + 4}">${sq.shortName}</text>
         </g>
       `);
     } else {
       svgParts.push(`
         <g class="bldg-decor">
-          <rect x="490" y="${y + 8}" width="194" height="24" rx="6" class="bldg-plaque" />
-          <text x="587" y="${cy + 4}" text-anchor="middle" class="bldg-plaque-txt">RECEPTION · START HERE</text>
+          <rect x="494" y="${y + 10}" width="190" height="24" rx="6" class="bldg-plaque" />
+          <text x="589" y="${cy + 4}" text-anchor="middle" class="bldg-plaque-txt">RECEPTION · START HERE</text>
         </g>
       `);
     }
