@@ -2525,6 +2525,18 @@ let activeSideQuest = null;
 let activeBossSpec = null;
 let activeSpeedDesk = null;
 let pendingSpeedDeskRetry = null;
+let overAltAction = null;
+function setOverAltButton(label, handler) {
+  const btn = $('btn-over-alt');
+  if (!btn) return;
+  overAltAction = handler || null;
+  if (label && handler) {
+    btn.textContent = label;
+    btn.style.display = 'inline-flex';
+  } else {
+    btn.style.display = 'none';
+  }
+}
 let activeRoomNum = null; // 1 = Signs (write), 2 = Constructs (write), 3 = Cold-Read (read), 4 = Corner Office (write)
 let deskMode = 'write';   // 'write' | 'read'
 let activeReadCard = null;
@@ -3248,19 +3260,6 @@ function build() {
   renderProfileSelector();
   $('btn-resume').addEventListener('click', () => { if (state === 'paused') show('playing'); });
   $('btn-pause-map').addEventListener('click', () => { if (state === 'paused') { renderStageGrid(); show('title'); } });
-let overAltAction = null;
-function setOverAltButton(label, handler) {
-  const btn = $('btn-over-alt');
-  if (!btn) return;
-  overAltAction = handler || null;
-  if (label && handler) {
-    btn.textContent = label;
-    btn.style.display = 'inline-flex';
-  } else {
-    btn.style.display = 'none';
-  }
-}
-
   $('btn-again').addEventListener('click', () => { if (state === 'over' || state === 'won') startRound(); });
   $('btn-over-alt').addEventListener('click', () => { if (overAltAction && (state === 'over' || state === 'won')) overAltAction(); });
   $('btn-menu').addEventListener('click', () => { if (state === 'over' || state === 'won') { renderStageGrid(); show('title'); } });
