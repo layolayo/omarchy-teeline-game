@@ -6022,7 +6022,19 @@ function pickNextGradientCard() {
   }
 
   const signs = getUnlockedSigns();
-  const activeWords = getActiveWordPool(signs);
+  const isSignOffice = !activeBossSpec && !activeSideQuest && (activeRoomNum === 11 || activeRoomNum === 12 || activeRoomNum === 1);
+  const isCoreJoinsOffice = !activeBossSpec && !activeSideQuest && activeRoomNum === 21;
+  // True pedagogical gradient:
+  //   1) Sign Offices (11/12/1): Single symbols ONLY (no words or multi-word phrases yet!)
+  //   2) Core Joins (21): 2-symbol joined words (no multi-word phrases yet!)
+  //   3) Mixed Joins (2): 3+ symbol words, disjoins & multi-word phrases!
+  const rawActiveWords = isSignOffice ? [] : getActiveWordPool(signs);
+  const activeWords = isCoreJoinsOffice
+    ? (() => {
+        const twoSym = rawActiveWords.filter(w => CURRICULUM.getTokenCount(w) <= 2);
+        return twoSym.length > 0 ? twoSym : rawActiveWords;
+      })()
+    : rawActiveWords;
   const activePool = [...signs, ...activeWords];
   const pendingIds = new Set([
     ...wireBlocks.map(b => b.card.id),
@@ -6058,8 +6070,8 @@ function pickNextGradientCard() {
 
   // Pure Writing Offices (1, 2, 4): zero interleaved reading cards — Reading lives in dedicated Office 3 Cold-Read Desk!
 
-  // Interleave a Multi-Word Writing Phrase/Clause/Sentence every 6 writes once ready (#9)
-  const readyWritePhrases = getReadyWritePhrases(signs);
+  // Multi-Word Writing Phrases ONLY unlock in Mixed Joins (Office 2) / Endless / general practice — never in Sign Offices or Core Joins!
+  const readyWritePhrases = (isSignOffice || isCoreJoinsOffice) ? [] : getReadyWritePhrases(signs);
   if (writesSincePhrase >= 6 && readyWritePhrases.length > 0 && reiterateIds.size === 0) {
     writesSincePhrase = 0;
     const sentences = readyWritePhrases.filter(p => p.kind === 'sentence');
@@ -6108,16 +6120,21 @@ function pickNextGradientCard() {
   const workingSigns = signs.filter(id => getSkill(id).reps < MASTER_REPS);
   const masteredSigns = signs.filter(id => getSkill(id).reps >= MASTER_REPS);
 
-  // GATE 2.5: Staleness retention refresher — keep older mastered letters (T, D...) & proven words
-  // popping back up whenever they haven't had a win in PROGRESSION_MATRIX.retention.staleTurns!
+  // GATE 2.5: FSRS-scaled staleness retention refresher — older mastered letters & proven words
+  // become naturally more distant as they are used inside other words (both lastSeen resets & stability grows)!
   const retCfg = PROGRESSION_MATRIX.retention || { staleTurns: 10, maxStaleTurns: 14 };
   const provenOlderWords = activeWords.filter(w => getSkill(w).reps >= PROGRESSION_MATRIX.categories.simpleWord.blindAtRep);
   const retentionPool = [...masteredSigns, ...provenOlderWords]
     .filter(id => notSameAsLast(id) && !pendingIds.has(id))
-    .map(id => ({ id, age: turnCounter - (getSkill(id).lastSeen || 0) }))
-    .filter(item => item.age >= retCfg.staleTurns)
-    .sort((a, b) => b.age - a.age);
-  if (retentionPool.length > 0 && (retentionPool[0].age >= retCfg.maxStaleTurns || random() < 0.65)) {
+    .map(id => {
+      const stab = getMemory(id)?.write?.stability || 0;
+      const limit = Math.min(36, Math.round(retCfg.staleTurns + stab * 2.2));
+      const age = turnCounter - (getSkill(id).lastSeen || 0);
+      return { id, age, limit };
+    })
+    .filter(item => item.age >= item.limit)
+    .sort((a, b) => (b.age - b.limit) - (a.age - a.limit));
+  if (retentionPool.length > 0 && (retentionPool[0].age >= retentionPool[0].limit + 4 || random() < 0.65)) {
     const pick = retentionPool[0].id;
     lastSpawnedId = pick;
     return makeCardForId(pick);
@@ -6270,29 +6287,31 @@ function checkGradientUnlock() {
   if (ug.requireAllSignsMastered && workingSigns.length > 0) return null;
   if (workingSigns.length >= MAX_WORKING || !workingSigns.every(id => getSkill(id).reps >= UNLOCK_REPS)) return null;
 
-  // 2) Combinatorial distinct-family & positional word gate:
-  //    Prove the newest letter BLIND inside N distinct outline families (not homograph duplicates)
-  //    spanning >= 2 join positions (initial vs medial/final) wherever available!
-  const newestSign = currentSigns[currentSigns.length - 1];
-  const wordsUsingNewest = getUnlockedWords(currentSigns).filter(w =>
-    CURRICULUM.getReqs(w).includes(newestSign) && CURRICULUM.isDisjoinedEligible(w, currentSigns, getSkill)
-  );
-  const availFams = new Set(), provenFams = new Set();
-  const availPos = new Set(), provenPos = new Set();
-  for (const w of wordsUsingNewest) {
-    const key = ug.distinctOutlineFamilies ? getWordOutlineKey(w) : w;
-    const pos = getSignPositionInWord(w, newestSign);
-    availFams.add(key);
-    availPos.add(pos);
-    const cat = PROGRESSION_MATRIX.categories[getOutlineCategory(w, getSkill)] || PROGRESSION_MATRIX.categories.simpleWord;
-    if (getSkill(w).reps >= cat.blindAtRep + ug.blindRecallsPerWord) {
-      provenFams.add(key);
-      provenPos.add(pos);
+  // 2) Combinatorial distinct-family & positional word gate (skipped inside single-symbol Sign Offices so
+  //    each 2-3 letter Sign Office progresses cleanly single-symbol -> single-symbol -> Typesetter Sign-Off!)
+  const inSignOffice = !activeBossSpec && !activeSideQuest && (activeRoomNum === 11 || activeRoomNum === 12 || activeRoomNum === 1);
+  if (!inSignOffice) {
+    const newestSign = currentSigns[currentSigns.length - 1];
+    const wordsUsingNewest = getUnlockedWords(currentSigns).filter(w =>
+      CURRICULUM.getReqs(w).includes(newestSign) && CURRICULUM.isDisjoinedEligible(w, currentSigns, getSkill)
+    );
+    const availFams = new Set(), provenFams = new Set();
+    const availPos = new Set(), provenPos = new Set();
+    for (const w of wordsUsingNewest) {
+      const key = ug.distinctOutlineFamilies ? getWordOutlineKey(w) : w;
+      const pos = getSignPositionInWord(w, newestSign);
+      availFams.add(key);
+      availPos.add(pos);
+      const cat = PROGRESSION_MATRIX.categories[getOutlineCategory(w, getSkill)] || PROGRESSION_MATRIX.categories.simpleWord;
+      if (getSkill(w).reps >= cat.blindAtRep + ug.blindRecallsPerWord) {
+        provenFams.add(key);
+        provenPos.add(pos);
+      }
     }
+    const neededFams = Math.min(getRequiredFamiliesForUnlock(currentSigns.length), availFams.size);
+    const neededPos = Math.min(ug.minJoinPositions, availPos.size);
+    if (provenFams.size < neededFams || provenPos.size < neededPos) return null;
   }
-  const neededFams = Math.min(getRequiredFamiliesForUnlock(currentSigns.length), availFams.size);
-  const neededPos = Math.min(ug.minJoinPositions, availPos.size);
-  if (provenFams.size < neededFams || provenPos.size < neededPos) return null;
 
   const prevWords = new Set(getUnlockedWords(currentSigns));
   progress.unlockedCount++;
