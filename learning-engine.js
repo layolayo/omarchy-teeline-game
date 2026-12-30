@@ -854,11 +854,15 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
   }
 
   // Corner Office Sign-Off (4): Comprehensive 24-40 quote All-Blind Floor Exam:
-  // ~70% All Floor Construct words (capped <=3 tokens on Floor 1, <=4 on Floor 2) + ~20% Blind Gold Briefs + ~10% Sign Contrasts!
+  // ~70% All Floor Construct words (favouring practised words + ~28% short transfer, capped <=3 tokens on Floor 1, <=4 on Floor 2) + ~20% Blind Gold Briefs + ~10% Sign Contrasts!
   const briefs = pickBriefItems(Math.max(4, Math.round(count * 0.20)));
   const contrasts = pickContrastItems(Math.max(2, Math.round(count * 0.10)));
   const wordNeed = Math.max(12, count - briefs.length - contrasts.length);
-  const cornerOpts = worldNum === 1 ? { maxTokens: 3 } : worldNum === 2 ? { maxTokens: 4 } : {};
+  const cornerOpts = worldNum === 1
+    ? { maxTokens: 3, preferPractised: true }
+    : worldNum === 2
+      ? { maxTokens: 4, preferPractised: true }
+      : { preferPractised: true };
   const words = buildBlindMasteryQueue(worldNum, getSkill, wordNeed, cornerOpts)
     .map(x => ({ ...x, kind: 'write', aspect: 'word', briefPrompt: x.id, blindBoss: true }));
   return { spec, items: shuffleNoRepeat([...words, ...briefs, ...contrasts].slice(0, count)) };
