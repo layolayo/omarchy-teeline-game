@@ -1970,7 +1970,14 @@ const QA_MODE = new URLSearchParams(location.search).get('qa') || '';
 
 function getFloorSignCeiling(nodeId = progress.selectedNodeId) {
   const floorCeilings = { w1: 6, w2: 13, w3: 21, w4: 30, w5: 30 };
-  return floorCeilings[nodeId] || SIGN_ORDER.length;
+  let cap = floorCeilings[nodeId] || SIGN_ORDER.length;
+  // Also cap strictly to the active Sign Batch office (e.g. Floor 1 Office 1 = T·D·H -> cap 3!)
+  if (activeRoomNum === 11 || activeRoomNum === 12 || activeRoomNum === 1) {
+    const { steps } = getWorldSubMap(nodeId, getSkill, progress);
+    const st = steps.find(s => s.num === activeRoomNum);
+    if (st && st.cumulativeSignCap) cap = Math.min(cap, st.cumulativeSignCap);
+  }
+  return cap;
 }
 
 function getUnlockedSigns(stageIdx = progress.selectedStage) {
@@ -7407,7 +7414,7 @@ function reset() {
   // If a Stage Sign-Off (1-3) or Floor Corner Office Sign-Off (4) is active (#45, #46), build its scaled queue!
   if (activeBossSpec) {
     const bossWorld = WORLD_NODES.find(w => w.id === activeBossSpec.worldId);
-    const { spec, items } = buildBossEncounterQueue(activeBossSpec.worldNum, activeBossSpec.stageNum, getSkill, bossWorld?.signs);
+    const { spec, items } = buildBossEncounterQueue(activeBossSpec.worldNum, activeBossSpec.stageNum, getSkill, activeBossSpec.roomSigns || bossWorld?.signs);
     if (items.length > 0) {
       bossMaxHp = items.length;
       bossHp = items.length;

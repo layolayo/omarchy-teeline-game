@@ -296,14 +296,15 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
     for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 7;
   }
   const constructed = makeSkillMap(passedMap);
-  const preBossProg = { unlockedCount: 6, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 21, 2, 3] }, blindExams: {} };
+  const preBossProg = { unlockedCount: 6, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [11, 1, 21, 2, 3] }, blindExams: {} };
   const wpPre = getWorldProgress('w1', constructed, preBossProg);
   assert.equal(wpPre.doneConstructs, 5, 'All 5 World 1 Construct Groups should be proven via representative words');
   assert.equal(wpPre.bossReady, true, 'Floor 1 Boss should unlock once Stages 1-3 and their Mini-Bosses are defeated');
   assert.equal(wpPre.isComplete, false, 'Floor 1 must stay locked until Floor Boss is actually defeated');
 
-  // Scaled HP: Floor 1 Mini-Bosses (12/16/12 HP) & Floor 1 Boss (24 HP) -> Floor 5 Editor-in-Chief (40 HP, 4 lives)
-  assert.equal(buildBossEncounterQueue(1, 1, constructed).items.length, 12, 'Stage 1 Typesetter should have 12 HP');
+  // Scaled Sign-Off quote counts: Sign Batch Typesetter (8-9) / Sub-Editor (16) / Proofreader (12) / Corner Office (24 -> 40)
+  assert.equal(buildBossEncounterQueue(1, 1, constructed).items.length, 9, 'Final Sign Batch Typesetter should have 9 quotes');
+  assert.equal(buildBossEncounterQueue(1, 11, constructed).items.length, 8, 'First Sign Batch Typesetter should have 8 quotes');
   assert.equal(buildBossEncounterQueue(1, 2, constructed).items.length, 16, 'Stage 2 Sub-Editor should have 16 HP');
   assert.equal(buildBossEncounterQueue(1, 3, constructed).items.length, 12, 'Stage 3 Proofreader should have 12 HP');
   assert.equal(buildBossEncounterQueue(1, 4, constructed).items.length, 24, 'Floor 1 Boss should have 24 HP');
@@ -323,9 +324,9 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
   assert.equal(getWorldProgress('w1', constructed, withReview).isComplete, false, 'Floor 1 must stay held for review while R has active lapse');
 
   const sub = getWorldSubMap('w1', constructed, postBossProg);
-  assert.equal(sub.steps.length, 5, 'Every floor should have 5 uniform offices (Signs -> Core Joins -> Mixed Joins -> Cold-Read -> Corner Office)');
-  assert.equal(sub.steps[4].title, 'Corner Office');
-  assert.equal(getWorldSubMap('w2', constructed, postBossProg).steps.length, 5, 'Floor 2+ should also have 5 offices');
+  assert.equal(sub.steps.length, 6, 'Floor 1 should have 6 offices (2 sign batches + 2 construct rooms + Cold-Read + Corner Office)');
+  assert.equal(sub.steps[5].title, 'Corner Office');
+  assert.equal(getWorldSubMap('w2', constructed, postBossProg).steps.length, 7, 'Floors 2-4 should have 7 offices (3 sign batches + 2 construct rooms + Cold-Read + Corner Office)');
   assert.equal(sub.steps.every(s => s.status === 'done'), true);
 });
 
@@ -368,7 +369,7 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
 });
 
 test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto skip-ahead credit (#43, #49, #52)', () => {
-  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 21, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
+  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [11, 1, 21, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
   assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete Floor 1 must stay in Studio only');
 

@@ -357,15 +357,35 @@ export const FLOOR_BOSSES = {
 };
 
 export const STAGE_MINIBOSSES = {
-  1: {
+  11: {
     name: 'The Typesetter',
-    role: 'Office 1 Sign-Off · Blind Signs',
-    hpByWorld: { 1: 12, 2: 14, 3: 16, 4: 18, 5: 18 },
+    role: 'Sign Batch 1 · Blind Sign-Off',
+    hpByWorld: { 1: 8, 2: 8, 3: 9, 4: 9, 5: 12 },
     lives: 3,
     icon: '✒',
-    introQuip: 'Every height and stroke direction — blind!',
+    introQuip: 'Just these first signs — clean height and direction, blind!',
+    lowHpQuip: 'Sharp strokes — these signs are locking in!',
+    defeatQuip: 'First sign batch signed off! Step into the next office.',
+  },
+  12: {
+    name: 'The Typesetter',
+    role: 'Sign Batch 2 · Blind Sign-Off',
+    hpByWorld: { 1: 8, 2: 9, 3: 9, 4: 9, 5: 12 },
+    lives: 3,
+    icon: '✒',
+    introQuip: 'Next batch of signs — show me every curve blind!',
+    lowHpQuip: 'Crisp lead type — nearly through this batch!',
+    defeatQuip: 'Second sign batch signed off! Onto the next room.',
+  },
+  1: {
+    name: 'The Typesetter',
+    role: 'Final Sign Batch · Blind Sign-Off',
+    hpByWorld: { 1: 9, 2: 9, 3: 9, 4: 9, 5: 16 },
+    lives: 3,
+    icon: '✒',
+    introQuip: 'Final signs for this floor — every height and direction, blind!',
     lowHpQuip: 'Crisp lead type… you’ve grooved these signs!',
-    defeatQuip: 'Letters locked in! Ready for core word joins.',
+    defeatQuip: 'All floor signs locked in! Ready for Core Joins.',
   },
   21: {
     name: 'The Copy Sub',
@@ -548,8 +568,8 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     return copy;
   };
 
-  if (stageNum === 1) {
-    // Stage 1 Mini-Boss (The Typesetter): blind base signs for this Floor, shuffled so it keeps you on your toes!
+  if (stageNum === 1 || stageNum === 11 || stageNum === 12) {
+    // Sign Batch Sign-Off (The Typesetter): blind base signs for this room/floor, shuffled!
     const baseSigns = worldSigns && worldSigns.length > 0
       ? worldSigns
       : (worldNum === 1 ? SIGN_ORDER.slice(0, 6)

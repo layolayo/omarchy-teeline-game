@@ -227,6 +227,32 @@ export function checkStageReadiness(worldId, getSkill, progress) {
   };
 }
 
+// Split each Floor's signs into small, chewable 2-3 letter Sign Offices (zero 7-9 letter dumps!)
+const WORLD_SIGN_BATCHES = {
+  1: [
+    { num: 11, signs: ['T', 'D', 'H'],      cap: 3 },
+    { num: 1,  signs: ['P', 'R', 'TH'],     cap: 6 },
+  ],
+  2: [
+    { num: 11, signs: ['C', 'S'],           cap: 8 },
+    { num: 12, signs: ['M', 'N', 'W'],      cap: 11 },
+    { num: 1,  signs: ['SH', 'L'],          cap: 13 },
+  ],
+  3: [
+    { num: 11, signs: ['B', 'F', 'G'],      cap: 16 },
+    { num: 12, signs: ['J', 'Q', 'Z'],      cap: 19 },
+    { num: 1,  signs: ['CH', 'WH'],         cap: 21 },
+  ],
+  4: [
+    { num: 11, signs: ['A', 'E', 'I'],      cap: 24 },
+    { num: 12, signs: ['O', 'U', 'K'],      cap: 27 },
+    { num: 1,  signs: ['V', 'X', 'Y'],      cap: 30 },
+  ],
+  5: [
+    { num: 1,  signs: SIGN_ORDER,           cap: 30 },
+  ],
+};
+
 export function getWorldProgress(worldId, getSkill, progress) {
   const idx = WORLD_NODES.findIndex(w => w.id === worldId);
   const w = idx >= 0 ? WORLD_NODES[idx] : WORLD_NODES[0];
@@ -236,6 +262,13 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqSignReps, reps: getSkill(s).reps }));
   const doneSigns = signStates.filter(s => s.done).length;
 
+  // Per-room 2-3 letter Sign Batches so no single office ever dumps 6-9 letters at once!
+  const signBatches = (WORLD_SIGN_BATCHES[w.num] || [{ num: 1, signs: w.signs, cap: 30 }]).map(b => {
+    const states = b.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqSignReps, reps: getSkill(s).reps }));
+    const doneCount = states.filter(s => s.done).length;
+    return { ...b, states, done: doneCount, target: b.signs.length, ready: doneCount >= b.signs.length };
+  });
+
   // Stage 2: Construct Group Mastery (#45 — driven directly by PROGRESSION_MATRIX)
   const constructs = getConstructGroupsForWorld(w.num, getSkill);
   const doneConstructs = constructs.filter(c => c.done).length;
@@ -244,7 +277,7 @@ export function getWorldProgress(worldId, getSkill, progress) {
   // Stage 3: Multi-Word Fluency (#44)
   const fluency = getWorldFluencySpec(w.num, progress);
 
-  // Stage Mini-Bosses (1 -> [21 on Floors 2-5] -> 2 -> 3) & Floor Boss (4 -> up to The Editor-in-Chief!) (#45, #46)
+  // Progressive Sign-Off sequence: Sign Batches (11 -> 12 -> 1) -> Core Joins (21) -> Mixed Joins (2) -> Cold-Read (3) -> Corner Office (4)
   const readiness = checkStageReadiness(w.id, getSkill, progress);
   const miniCleared = Array.isArray(progress?.miniBosses?.[w.id]) ? progress.miniBosses[w.id] : [];
   const hasCoreOffice = constructs.length >= 4;
@@ -254,6 +287,7 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const doneCoreConstructs = coreConstructs.filter(c => c.done).length;
   const doneMixedConstructs = mixedConstructs.filter(c => c.done).length;
 
+  const allSignBatchesCleared = signBatches.every(b => b.ready && miniCleared.includes(b.num));
   const stage1Done = doneSigns >= neededSigns;
   const coreDone = !hasCoreOffice || doneCoreConstructs >= coreConstructs.length;
   const stage2Done = doneConstructs >= neededConstructs;
@@ -263,12 +297,22 @@ export function getWorldProgress(worldId, getSkill, progress) {
 
   let nextBoss = null;
   if (readiness.ready && !bossDefeated) {
-    if (stage1Done && !miniCleared.includes(1)) nextBoss = { ...getBossSpec(w.num, 1), worldId: w.id };
-    else if (hasCoreOffice && coreDone && !miniCleared.includes(21)) nextBoss = { ...getBossSpec(w.num, 21), worldId: w.id };
-    else if (stage2Done && (!hasCoreOffice || miniCleared.includes(21)) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id };
-    else if (stage3Done && miniCleared.includes(2) && !miniCleared.includes(3)) nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id };
-    else if (stage1Done && stage2Done && stage3Done && miniCleared.includes(1) && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
-      nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id };
+    // Check Sign Batches in strict order (11 -> 12 -> 1)
+    let prevSignCleared = true;
+    for (const b of signBatches) {
+      if (prevSignCleared && b.ready && !miniCleared.includes(b.num)) {
+        nextBoss = { ...getBossSpec(w.num, b.num), worldId: w.id, roomSigns: b.signs };
+        break;
+      }
+      if (!miniCleared.includes(b.num)) { prevSignCleared = false; break; }
+    }
+    if (!nextBoss && allSignBatchesCleared) {
+      if (hasCoreOffice && coreDone && !miniCleared.includes(21)) nextBoss = { ...getBossSpec(w.num, 21), worldId: w.id };
+      else if (stage2Done && (!hasCoreOffice || miniCleared.includes(21)) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id };
+      else if (stage3Done && miniCleared.includes(2) && !miniCleared.includes(3)) nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id };
+      else if (stage1Done && stage2Done && stage3Done && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
+        nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id };
+      }
     }
   }
   const bossReady = !!(nextBoss && nextBoss.isWorldBoss);
@@ -285,6 +329,7 @@ export function getWorldProgress(worldId, getSkill, progress) {
     neededSigns,
     totalSigns: w.signs.length,
     reqSignReps,
+    signBatches,
     constructs,
     hasCoreOffice,
     coreConstructs,
@@ -316,7 +361,6 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const w = WORLD_NODES.find(n => n.id === worldId) || WORLD_NODES[0];
   const fluency = getWorldFluencySpec(w.num, progress);
   const fb = getBossSpec(w.num, 4);
-  const mb1 = getBossSpec(w.num, 1);
   const mb21 = getBossSpec(w.num, 21);
   const mb2 = getBossSpec(w.num, 2);
   const mb3 = getBossSpec(w.num, 3);
@@ -324,46 +368,58 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const fmtConstructs = list => list.map(c => `${c.done ? '✓' : '·'} ${c.name} (${c.proven}/${c.target})`).join(' · ');
   const shortConstructs = list => list.slice(0, 2).map(c => c.name.split(' ')[0]).join(' · ') + (list.length > 2 ? ' …' : '');
 
-  const step1Done = wp.doneSigns >= wp.neededSigns && wp.miniCleared.includes(1);
+  const steps = [];
+  let disp = 1;
+  let prevDone = true;
+  for (const b of wp.signBatches) {
+    const mbSign = { ...getBossSpec(w.num, b.num), roomSigns: b.signs };
+    const bDone = prevDone && b.ready && wp.miniCleared.includes(b.num);
+    const titleTxt = w.num === 5 ? 'Sign Review' : b.signs.join(' · ');
+    steps.push({
+      num: b.num,
+      displayNum: disp,
+      title: titleTxt,
+      roomLabel: `OFFICE ${disp} · ${w.num === 5 ? 'SIGN REVIEW' : `SIGNS ${titleTxt}`}`,
+      fullTitle: `${titleTxt} + ${mbSign.name} (${mbSign.hp} quotes)`,
+      done: b.done,
+      target: b.target,
+      signs: b.signs,
+      cumulativeSignCap: b.cap,
+      sub: prevDone ? b.signs.join(' · ') : `Locked — finish Office ${disp - 1} first`,
+      learns: w.num === 5 ? 'All 30 Teeline signs mastered' : `Base signs: ${b.signs.join(', ')}`,
+      passReq: `Master ${titleTxt} (${wp.reqSignReps}/${wp.reqSignReps} ★), then pass ${mbSign.name} (${mbSign.hp} blind) to open Office ${disp + 1}`,
+      boss: mbSign,
+      bossReady: prevDone && b.ready && !wp.miniCleared.includes(b.num),
+      bossDefeated: wp.miniCleared.includes(b.num),
+      status: bDone ? 'done' : (prevDone ? 'active' : 'locked'),
+      required: true,
+    });
+    prevDone = bDone;
+    disp++;
+  }
+
+  const step1Done = prevDone;
   const coreDone = !wp.hasCoreOffice || (step1Done && wp.doneCoreConstructs >= wp.coreConstructs.length && wp.miniCleared.includes(21));
   const step2Done = coreDone && wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2);
   const step3Done = step2Done && wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
   const step4Done = wp.bossDefeated;
 
-  const steps = [
-    {
-      num: 1,
-      displayNum: 1,
-      title: 'Signs',
-      roomLabel: 'OFFICE 1 · SIGNS',
-      fullTitle: `Base Signs + ${mb1.name} (${mb1.hp} quotes)`,
-      done: wp.doneSigns,
-      target: wp.neededSigns,
-      sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
-      learns: w.signs.join(', '),
-      passReq: `Master all ${wp.neededSigns} signs (${wp.reqSignReps}/${wp.reqSignReps} ★, last ${PROGRESSION_MATRIX.categories.sign.blindTargetReps} blind), then pass ${mb1.name} (${mb1.hp} blind) to open Office 2`,
-      boss: mb1,
-      bossReady: wp.doneSigns >= wp.neededSigns && !wp.miniCleared.includes(1),
-      bossDefeated: wp.miniCleared.includes(1),
-      status: step1Done ? 'done' : 'active',
-      required: true,
-    },
-  ];
-
   if (wp.hasCoreOffice) {
+    const dCore = disp++;
+    const dMixed = disp++;
     steps.push(
       {
         num: 21,
-        displayNum: 2,
+        displayNum: dCore,
         title: w.num === 5 ? 'Blends & Affixes' : 'Core Joins',
-        roomLabel: w.num === 5 ? 'OFFICE 2 · BLENDS' : 'OFFICE 2 · CORE JOINS',
+        roomLabel: `OFFICE ${dCore} · ${w.num === 5 ? 'BLENDS' : 'CORE JOINS'}`,
         fullTitle: `${w.num === 5 ? 'Blends & Affixes' : 'Core Joins'} + ${mb21.name} (${mb21.hp} quotes)`,
         done: wp.doneCoreConstructs,
         target: wp.coreConstructs.length,
-        sub: step1Done ? shortConstructs(wp.coreConstructs) : 'Locked — finish Office 1 first',
+        sub: step1Done ? shortConstructs(wp.coreConstructs) : `Locked — finish Office ${dCore - 1} first`,
         learns: fmtConstructs(wp.coreConstructs),
         constructIds: wp.coreConstructs.map(c => c.id),
-        passReq: `Prove all ${wp.coreConstructs.length} core join groups, then pass ${mb21.name} (${mb21.hp} blind) to open Office 3`,
+        passReq: `Prove all ${wp.coreConstructs.length} core join groups, then pass ${mb21.name} (${mb21.hp} blind) to open Office ${dMixed}`,
         boss: mb21,
         bossReady: step1Done && wp.doneCoreConstructs >= wp.coreConstructs.length && !wp.miniCleared.includes(21),
         bossDefeated: wp.miniCleared.includes(21),
@@ -372,16 +428,16 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       },
       {
         num: 2,
-        displayNum: 3,
+        displayNum: dMixed,
         title: w.num === 5 ? 'Specials & Pairs' : 'Mixed Joins',
-        roomLabel: w.num === 5 ? 'OFFICE 3 · SPECIALS' : 'OFFICE 3 · MIXED JOINS',
+        roomLabel: `OFFICE ${dMixed} · ${w.num === 5 ? 'SPECIALS' : 'MIXED JOINS'}`,
         fullTitle: `${w.num === 5 ? 'Specials & Pairs' : 'Mixed Joins'} + ${mb2.name} (${mb2.hp} quotes)`,
         done: wp.doneMixedConstructs,
         target: wp.mixedConstructs.length,
-        sub: coreDone ? shortConstructs(wp.mixedConstructs) : 'Locked — finish Office 2 first',
+        sub: coreDone ? shortConstructs(wp.mixedConstructs) : `Locked — finish Office ${dCore} first`,
         learns: fmtConstructs(wp.mixedConstructs),
         constructIds: wp.mixedConstructs.map(c => c.id),
-        passReq: `Prove all ${wp.mixedConstructs.length} mixed construct groups, then pass ${mb2.name} (${mb2.hp} blind) to open Office 4`,
+        passReq: `Prove all ${wp.mixedConstructs.length} mixed construct groups, then pass ${mb2.name} (${mb2.hp} blind) to open Office ${disp}`,
         boss: mb2,
         bossReady: coreDone && wp.doneConstructs >= wp.neededConstructs && !wp.miniCleared.includes(2),
         bossDefeated: wp.miniCleared.includes(2),
@@ -390,18 +446,19 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       },
     );
   } else {
+    const dCon = disp++;
     steps.push({
       num: 2,
-      displayNum: 2,
+      displayNum: dCon,
       title: 'Constructs',
-      roomLabel: 'OFFICE 2 · CONSTRUCTS',
+      roomLabel: `OFFICE ${dCon} · CONSTRUCTS`,
       fullTitle: `Constructs + ${mb2.name} (${mb2.hp} quotes)`,
       done: wp.doneConstructs,
       target: wp.neededConstructs,
-      sub: step1Done ? shortConstructs(wp.constructs) : 'Locked — finish Office 1 first',
+      sub: step1Done ? shortConstructs(wp.constructs) : `Locked — finish Office ${dCon - 1} first`,
       learns: fmtConstructs(wp.constructs),
       constructIds: wp.constructs.map(c => c.id),
-      passReq: `Prove all ${wp.neededConstructs} construct groups, then pass ${mb2.name} (${mb2.hp} blind) to open Office 3`,
+      passReq: `Prove all ${wp.neededConstructs} construct groups, then pass ${mb2.name} (${mb2.hp} blind) to open Office ${disp}`,
       boss: mb2,
       bossReady: step1Done && wp.doneConstructs >= wp.neededConstructs && !wp.miniCleared.includes(2),
       bossDefeated: wp.miniCleared.includes(2),
@@ -410,8 +467,8 @@ export function getWorldSubMap(worldId, getSkill, progress) {
     });
   }
 
-  const readDisp = wp.hasCoreOffice ? 4 : 3;
-  const bossDisp = wp.hasCoreOffice ? 5 : 4;
+  const readDisp = disp++;
+  const bossDisp = disp++;
   steps.push(
     {
       num: 3,
@@ -563,7 +620,7 @@ export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false,
   `;
 
   // Distinct Fleet Street character headgear & props per role & floor!
-  if (stageNum === 1) {
+  if (stageNum === 1 || stageNum === 11 || stageNum === 12) {
     // Stage 1: The Typesetter — green celluloid press eyeshade visor + round spectacles
     portrait += `
       <path d="M10.8 14.8c1-4.8 13.4-4.8 14.4 0" fill="${hair}"/>
@@ -656,21 +713,25 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
   const clearedAtSpeed = speedId > 0 ? getClearedSubLevelsForSpeed(worldId, speedId, progress) : [];
   const nextSub = speedId > 0 ? getNextSubLevelForSpeed(worldId, speedId, progress) : null;
 
-  // Architectural Office Floor Plan: 4 rooms (2x2) on Floor 1; 5 rooms (3 top + 2 bottom) on Floors 2-5!
-  const roomRects = steps.length === 5
-    ? [
-        { x: 96,  y: 20,  w: 162, h: 96, doorX: 165, doorY: 116, swingDir: 1,  desk: 'signs' },
-        { x: 266, y: 20,  w: 162, h: 96, doorX: 335, doorY: 116, swingDir: 1,  desk: 'constructs' },
-        { x: 436, y: 20,  w: 162, h: 96, doorX: 505, doorY: 116, swingDir: 1,  desk: 'constructs' },
-        { x: 96,  y: 148, w: 244, h: 96, doorX: 204, doorY: 148, swingDir: -1, desk: 'read' },
-        { x: 348, y: 148, w: 244, h: 96, doorX: 456, doorY: 148, swingDir: -1, desk: 'corner' },
-      ]
-    : [
-        { x: 96,  y: 20,  w: 244, h: 96, doorX: 204, doorY: 116, swingDir: 1,  desk: 'signs' },
-        { x: 348, y: 20,  w: 244, h: 96, doorX: 456, doorY: 116, swingDir: 1,  desk: 'constructs' },
-        { x: 96,  y: 148, w: 244, h: 96, doorX: 204, doorY: 148, swingDir: -1, desk: 'read' },
-        { x: 348, y: 148, w: 244, h: 96, doorX: 456, doorY: 148, swingDir: -1, desk: 'corner' },
-      ];
+  // Dynamic Architectural Office Floor Plan: lays out 4, 5, 6, or 7 offices cleanly on two rows along the Main Corridor!
+  const topCount = Math.ceil(steps.length / 2);
+  const botCount = steps.length - topCount;
+  const makeRow = (count, y, doorY, swingDir, startIdx) => {
+    const startX = 96, totalW = 502, gap = 8;
+    const wRoom = Math.floor((totalW - gap * (count - 1)) / count);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const x = startX + i * (wRoom + gap);
+      const step = steps[startIdx + i];
+      const desk = step?.num === 4 ? 'corner' : step?.num === 3 ? 'read' : (step?.num === 2 || step?.num === 21) ? 'constructs' : 'signs';
+      out.push({ x, y, w: wRoom, h: 96, doorX: Math.round(x + wRoom * 0.42), doorY, swingDir, desk });
+    }
+    return out;
+  };
+  const roomRects = [
+    ...makeRow(topCount, 20, 116, 1, 0),
+    ...makeRow(botCount, 148, 148, -1, topCount),
+  ];
 
   const roomMeta = steps.map((s, idx) => {
     const isLocked = s.status === 'locked';
@@ -725,20 +786,21 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
       ? `<line x1="${r.doorX}" y1="${r.doorY}" x2="${r.doorX + 24}" y2="${r.doorY}" stroke="#0b1220" stroke-width="4"/><path d="M${r.doorX} ${r.doorY} L${r.doorX} ${r.doorY - 20} A20 20 0 0 1 ${r.doorX + 20} ${r.doorY}" fill="none" stroke="${doorOpen ? stroke : 'rgba(148,163,184,0.35)'}" stroke-width="1.4" stroke-dasharray="${doorOpen ? '' : '3 2'}"/>`
       : `<line x1="${r.doorX}" y1="${r.doorY}" x2="${r.doorX + 24}" y2="${r.doorY}" stroke="#0b1220" stroke-width="4"/><path d="M${r.doorX} ${r.doorY} L${r.doorX} ${r.doorY + 20} A20 20 0 0 0 ${r.doorX + 20} ${r.doorY}" fill="none" stroke="${doorOpen ? stroke : 'rgba(148,163,184,0.35)'}" stroke-width="1.4" stroke-dasharray="${doorOpen ? '' : '3 2'}"/>`;
 
-    const barW = Math.max(78, r.w - 78);
-    const titleSize = r.w < 190 ? 11.2 : 13.5;
+    const barW = Math.max(58, r.w - (r.w < 140 ? 22 : 78));
+    const titleSize = r.w < 140 ? 10.2 : r.w < 190 ? 11.2 : 13.5;
+    const showDesk = r.w >= 145;
     return `
       <g class="fp-svg-room fp-room ${s.status}${!isLocked ? ' clickable' : ''}" data-room="${s.num}" data-room-speed="${nextRoomSpeed}" tabindex="${isLocked ? '-1' : '0'}" style="cursor:${isLocked ? 'default' : 'pointer'}">
         <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${isLocked ? 1.4 : 2.2}" stroke-dasharray="${isLocked ? '5 3' : ''}"/>
-        ${deskSvg}
+        ${showDesk ? deskSvg : ''}
         ${dArc}
-        <text x="${r.x + 10}" y="${r.y + 19}" fill="#94a3b8" font-size="7.5" font-weight="800" letter-spacing="0.8">OFFICE ${s.displayNum || s.num}${r.w >= 190 ? ` · ${modTag}` : ''}</text>
-        <text x="${r.x + 10}" y="${r.y + 37}" fill="${isLocked ? '#64748b' : '#f8fafc'}" font-size="${titleSize}" font-weight="900">${s.title.toUpperCase()}</text>
-        <text x="${r.x + r.w - 9}" y="${r.y + 19}" text-anchor="end" fill="${statusCol}" font-size="8.5" font-weight="900">${statusText}</text>
-        <rect x="${r.x + 10}" y="${r.y + 47}" width="${barW}" height="5" rx="2.5" fill="rgba(148,163,184,0.2)"/>
-        <rect x="${r.x + 10}" y="${r.y + 47}" width="${Math.round((barW * pct) / 100)}" height="5" rx="2.5" fill="${isDone ? '#34d399' : '#38bdf8'}"/>
-        <g transform="translate(${r.x + 9}, ${r.y + 59})">${renderBossEmblemSvg(wp.worldNum, s.num, { size: 26 })}</g>
-        <text x="${r.x + 40}" y="${r.y + 76}" fill="${isLocked ? '#64748b' : '#cbd5e1'}" font-size="9" font-weight="800">${bossShort}${isDone && subStars < 5 ? ` · ${nextRoomTier.short}` : ''}</text>
+        <text x="${r.x + 8}" y="${r.y + 18}" fill="#94a3b8" font-size="7.2" font-weight="800" letter-spacing="0.6">OFF. ${s.displayNum || s.num}${r.w >= 190 ? ` · ${modTag}` : ''}</text>
+        <text x="${r.x + 8}" y="${r.y + 36}" fill="${isLocked ? '#64748b' : '#f8fafc'}" font-size="${titleSize}" font-weight="900">${s.title.toUpperCase()}</text>
+        <text x="${r.x + r.w - 8}" y="${r.y + 18}" text-anchor="end" fill="${statusCol}" font-size="8" font-weight="900">${statusText}</text>
+        <rect x="${r.x + 8}" y="${r.y + 46}" width="${barW}" height="5" rx="2.5" fill="rgba(148,163,184,0.2)"/>
+        <rect x="${r.x + 8}" y="${r.y + 46}" width="${Math.round((barW * pct) / 100)}" height="5" rx="2.5" fill="${isDone ? '#34d399' : '#38bdf8'}"/>
+        <g transform="translate(${r.x + 7}, ${r.y + 58})">${renderBossEmblemSvg(wp.worldNum, s.num, { size: 24 })}</g>
+        <text x="${r.x + 35}" y="${r.y + 75}" fill="${isLocked ? '#64748b' : '#cbd5e1'}" font-size="8.4" font-weight="800">${bossShort}${isDone && subStars < 5 ? ` · ${nextRoomTier.short}` : ''}</text>
       </g>`;
   }).join('');
 
