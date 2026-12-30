@@ -124,14 +124,14 @@ test('Butler p. 12 TO-DO (TD), TODAY (stepped T/D), and full-stop slash (/) grad
 });
 
 // 2) Dynamic Mastery Target Tests (#25)
-test('Base signs target unified PROGRESSION_MATRIX mastery (10 reps, blind at 7); words scale dynamically (2 / 3 / 5 / 6)', () => {
-  assert.equal(computeTargetReps('T', makeSkillMap()), 10);
-  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 3, T: 3 })), 5);
-  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 7, T: 7 })), 3);
-  assert.equal(computeTargetReps('HIT', makeSkillMap({ H: 3, T: 3, HAT: 4 })), 2);
-  assert.equal(computeTargetReps('TO-DO', makeSkillMap({ T: 15, D: 15 })), 6);
-  assert.equal(REITERATE_WORD_STREAK, 3);
-  assert.equal(REITERATE_SIGN_STREAK, 5);
+test('Base signs & words follow unified 4-stage PROGRESSION_MATRIX (signs 9★, simple 6-7★, complex 8-10★, twins 4★)', () => {
+  assert.equal(computeTargetReps('T', makeSkillMap()), 9);
+  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 5, T: 5 })), 7);
+  assert.equal(computeTargetReps('HAT', makeSkillMap({ H: 9, T: 9 })), 6);
+  assert.equal(computeTargetReps('HIT', makeSkillMap({ H: 5, T: 5, HAT: 4 })), 4);
+  assert.equal(computeTargetReps('TO-DO', makeSkillMap({ T: 9, D: 9 })), 8);
+  assert.equal(REITERATE_WORD_STREAK, 1);
+  assert.equal(REITERATE_SIGN_STREAK, 2);
 });
 
 // 3) Beat 1 Continuous-Before-Disjoined & Homograph Twin Rotation (#1, #23)
@@ -139,14 +139,14 @@ test('Beat 1 gates disjoined pairs until 3 distinct continuous families are prov
   const beat1 = ['T', 'D', 'H', 'P', 'R', 'TH'];
   const readyEarly = computeReadyWords(beat1, {
     selectedStage: 0,
-    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4 }),
+    getSkill: makeSkillMap({ T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 }),
   });
   assert.equal(readyEarly[0], 'HAT');
   assert.equal(readyEarly.includes('TO-DO'), false);
 
   const readyAfter3 = computeReadyWords(beat1, {
     selectedStage: 0,
-    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, P: 4, R: 4, TH: 4, HAT: 2, TOP: 2, HER: 2 }),
+    getSkill: makeSkillMap({ T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6, HAT: 2, TOP: 2, HER: 2 }),
   });
   assert.equal(readyAfter3.includes('TO-DO'), true);
   assert.equal(readyAfter3.includes('DATE'), false); // Strictly 1-by-1!
@@ -155,7 +155,7 @@ test('Beat 1 gates disjoined pairs until 3 distinct continuous families are prov
 test('Homograph twin rotation surfaces HAD/HIT/HOT once HAT has 2+ reps', () => {
   const pool = computeActiveWordPool(['T', 'D', 'H'], {
     selectedStage: 0,
-    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, HAT: 2 }),
+    getSkill: makeSkillMap({ T: 6, D: 6, H: 6, HAT: 2 }),
   });
   assert.ok(pool.some(w => ['HAD', 'HIT', 'HOT', 'HEAD'].includes(w)), 'Expected homograph twin in pool: ' + pool.join(','));
 });
@@ -258,17 +258,17 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
   const halfSigns = makeSkillMap({ T: 6, D: 6, H: 6, P: 6, R: 6, TH: 6 });
   const dummyProg = { unlockedCount: 6, completedStages: [1], readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 }, writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 }, blindExams: {} };
   const w2 = WORLD_NODES.find(w => w.id === 'w2');
-  assert.equal(getWorldProgress('w1', halfSigns, dummyProg).doneSigns, 0, 'Signs at 6/10 must not count as mastered yet (blind recall starts at 7, mastery at 10)');
-  const signsOnly = makeSkillMap({ T: 10, D: 10, H: 10, P: 10, R: 10, TH: 10 });
+  assert.equal(getWorldProgress('w1', halfSigns, dummyProg).doneSigns, 0, 'Signs at 6/9 must not count as mastered yet (mastery is 9★)');
+  const signsOnly = makeSkillMap({ T: 9, D: 9, H: 9, P: 9, R: 9, TH: 9 });
   assert.equal(getWorldProgress('w1', signsOnly, dummyProg).isComplete, false, 'World 1 must not pass on signs alone');
   assert.equal(w2.isUnlocked(signsOnly, dummyProg), false, 'World 2 must stay locked until World 1 Boss is defeated');
 
   // Prove just 2-3 representative words per World 1 Construct Group (not all 313 words!)
-  const passedMap = { T: 10, D: 10, H: 10, P: 10, R: 10, TH: 10 };
+  const passedMap = { T: 9, D: 9, H: 9, P: 9, R: 9, TH: 9 };
   const w1Groups = getConstructGroupsForWorld(1, makeSkillMap({}));
   assert.equal(w1Groups.length, 5, 'World 1 should have 5 Construct Groups');
   for (const g of w1Groups) {
-    for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
+    for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 7;
   }
   const constructed = makeSkillMap(passedMap);
   const preBossProg = { unlockedCount: 6, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: {} };
@@ -346,9 +346,9 @@ test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
   assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete Floor 1 must stay in Studio only');
 
-  const passedMap = { T: 10, D: 10, H: 10, P: 10, R: 10, TH: 10 };
+  const passedMap = { T: 9, D: 9, H: 9, P: 9, R: 9, TH: 9 };
   for (const g of getConstructGroupsForWorld(1, makeSkillMap({}))) {
-    for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 3;
+    for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 7;
   }
   const passedW1 = makeSkillMap(passedMap);
   assert.equal(getMaxUnlockedSpeedTier('w1', passedW1, prog), 1, 'Passing Floor 1 Boss in Studio unlocks ★ 20 WPM');
@@ -384,9 +384,9 @@ test('Reading Desk modality separation, DWPM scoring, homograph-safe choices, an
   assert.equal(resolveDeskMode({ cardMode: 'read', readModeOnly: false, roomNum: 1 }), 'read');
   assert.equal(resolveDeskMode({ cardMode: 'learn', readModeOnly: true, roomNum: null }), 'read');
 
-  // Writing-first reading gate
-  assert.equal(canServeRead('T', { writeReps: 2 }), false, 'Outlines below 3 write reps must not be served for reading');
-  assert.equal(canServeRead('T', { writeReps: 3 }), true, 'Outlines with 3+ write reps are eligible for reading');
+  // Writing-first reading gate (driven by PROGRESSION_MATRIX.reading.minWriteReps = 6)
+  assert.equal(canServeRead('T', { writeReps: 5 }), false, 'Outlines below 6 write reps (1st blind write) must not be served for reading');
+  assert.equal(canServeRead('T', { writeReps: 6 }), true, 'Outlines with 6+ write reps are eligible for reading');
 
   // Homograph-safe read evaluation & attempt-degraded accuracy
   const wordCard = { id: 'HAT', choices: ['HAD', 'CAT', 'RED', 'TOP'], missCount: 0 };
@@ -452,7 +452,7 @@ test('TOP / TAP / TIP / TAPE and all audited homograph families share equivKeys 
   // Round-robin twin rotation: once HAT already has a sibling (HAD), TOP should get its sibling (TAP/TIP) next!
   const rrPool = computeActiveWordPool(['T', 'D', 'H', 'P'], {
     selectedStage: 0,
-    getSkill: makeSkillMap({ T: 4, D: 4, H: 4, P: 4, HAT: 3, HAD: 2, TOP: 3 }),
+    getSkill: makeSkillMap({ T: 6, D: 6, H: 6, P: 6, HAT: 4, HAD: 2, TOP: 4 }),
   });
   assert.ok(rrPool.includes('TAP') || rrPool.includes('TIP') || rrPool.includes('TAPE'), 'Round-robin twin rotation should surface a TOP sibling once HAT already has HAD');
 });

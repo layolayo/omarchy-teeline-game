@@ -4,13 +4,13 @@
 // prerequisite error attribution, blind-card gating, and adaptive WPM.
 // =============================================================================
 
-import { CURRICULUM, OUTLINES, SIGN_ORDER, READ_PASSAGES, BRIEF_MIN_REPS, UNLOCK_REPS } from './curriculum.js';
+import { CURRICULUM, OUTLINES, SIGN_ORDER, READ_PASSAGES, PROGRESSION_MATRIX, getOutlineCategory, BRIEF_MIN_REPS, UNLOCK_REPS } from './curriculum.js';
 import { generateDynamicPassages } from './sentence-generator.js';
 
 // FSRS-4.5 power-law forgetting curve: R(t, S) = (1 + t / (9 * S))^-1
 export const FSRS_DECAY_FACTOR = 9;
 export const DEFAULT_DIFFICULTY = 5.0; // 1.0 (easiest) .. 10.0 (hardest)
-export const MIN_BLIND_STABILITY = 10.0;
+export const MIN_BLIND_STABILITY = PROGRESSION_MATRIX.signOff.minFsrsStability;
 
 export function createChannelState() {
   return {
@@ -158,7 +158,7 @@ export function diagnoseFailure(id, { getMemory, getSkill }) {
 // =============================================================================
 // DUAL-CHANNEL BLIND-CARD GATING (Zero Blind-Card Ambushes)
 // =============================================================================
-export const READ_MIN_WRITE_REPS = 3;
+export const READ_MIN_WRITE_REPS = PROGRESSION_MATRIX.reading.minWriteReps;
 
 export function canServeBlind(id, { mem, reps = 0, seenBriefs = [], reiterateIds = new Set() }) {
   if (!id || reiterateIds.has(id)) return false;
@@ -455,12 +455,15 @@ export const WORLD_CONSTRUCT_SPECS = {
   ],
 };
 
-export function getConstructGroupsForWorld(worldNum, getSkill, minReps = 3) {
+export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
   const specs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
   return specs.map(spec => {
     const matched = CURRICULUM.words.filter(spec.match);
     const target = Math.min(spec.target, matched.length);
-    const proven = matched.filter(w => getSkill(w.id).reps >= minReps).length;
+    const proven = matched.filter(w => {
+      const req = minReps != null ? minReps : (PROGRESSION_MATRIX.categories[getOutlineCategory(w.id, getSkill)]?.constructProveReps || 5);
+      return getSkill(w.id).reps >= req;
+    }).length;
     const examples = CURRICULUM.sortWords(matched.map(w => w.id)).slice(0, 4);
     return {
       id: spec.id,

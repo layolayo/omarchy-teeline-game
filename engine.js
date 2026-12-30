@@ -13,6 +13,7 @@ import {
   getUnlockedPassages,
   getUnlockedWritePhrases,
   PROGRESSION_MATRIX,
+  getOutlineCategory,
   MASTER_REPS,
   BLIND_REPS,
   WORD_READY_REPS,
@@ -22,8 +23,8 @@ import { generateDynamicPassages } from './sentence-generator.js';
 
 const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
-export const REITERATE_WORD_STREAK = 3; // 3 clean hits in a row to clear a missed word
-export const REITERATE_SIGN_STREAK = 5; // 5 clean hits in a row to clear a missed base symbol
+export const REITERATE_WORD_STREAK = PROGRESSION_MATRIX.remediation.blindRecoveryRepsWord;
+export const REITERATE_SIGN_STREAK = PROGRESSION_MATRIX.remediation.blindRecoveryRepsSign;
 
 // =============================================================================
 // STROKE MATH & UK TEELINE RECOGNISER
@@ -190,16 +191,15 @@ export function gradeAttempt(playerStrokes, outline) {
 // DYNAMIC MASTERY TARGETS & PROGRESSION SELECTORS
 // =============================================================================
 export function computeTargetReps(id, getSkill) {
-  if (!CURRICULUM.isWord(id)) return PROGRESSION_MATRIX.sign.masteryReps;
+  const catKey = getOutlineCategory(id, getSkill);
+  const cfg = PROGRESSION_MATRIX.categories[catKey] || PROGRESSION_MATRIX.categories.sign;
+  if (catKey === 'sign') return cfg.masteryReps;
   const entry = CURRICULUM.get(id);
-  if (!entry) return PROGRESSION_MATRIX.word.baseTargetReps;
-  if (entry.disjoined || entry.specialHint) return PROGRESSION_MATRIX.word.specialTargetReps;
-  const fam = CURRICULUM.getFamily(id);
-  if (fam.some(w => w.id !== id && getSkill(w.id).reps >= PROGRESSION_MATRIX.word.constructProveReps)) {
-    return PROGRESSION_MATRIX.word.familyTwinReps;
+  if (entry && cfg.groovedMasteryReps) {
+    const allMastered = entry.reqs.every(r => getSkill(r).reps >= PROGRESSION_MATRIX.categories.sign.masteryReps);
+    if (allMastered) return cfg.groovedMasteryReps;
   }
-  const allGrooved = entry.reqs.every(r => getSkill(r).reps >= PROGRESSION_MATRIX.sign.unlockNextAtRep);
-  return allGrooved ? PROGRESSION_MATRIX.word.groovedTargetReps : PROGRESSION_MATRIX.word.baseTargetReps;
+  return cfg.masteryReps;
 }
 
 export function computeWordLengthCap(getSkill) {
@@ -222,7 +222,10 @@ export function computeReadyWords(signs, { selectedStage = 0, getSkill }) {
 export function computeActiveWordPool(signs, { selectedStage = 0, getSkill, reiterateIds = new Set() }) {
   const ready = computeReadyWords(signs, { selectedStage, getSkill });
   const known = ready.filter(w => getSkill(w).reps >= 1);
-  const stillGrooving = known.filter(w => getSkill(w).reps < Math.min(WORD_READY_REPS, computeTargetReps(w, getSkill)));
+  const stillGrooving = known.filter(w => {
+    const blindAt = PROGRESSION_MATRIX.categories[getOutlineCategory(w, getSkill)]?.blindAtRep || 4;
+    return getSkill(w).reps < Math.min(blindAt, computeTargetReps(w, getSkill));
+  });
   if (reiterateIds.size > 0 || stillGrooving.length >= 2) return known;
   const maxLen = computeWordLengthCap(getSkill);
   const groovingDisjoined = stillGrooving.some(w => CURRICULUM.isDisjoined(w));

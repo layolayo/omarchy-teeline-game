@@ -151,7 +151,7 @@ function simulatePersona(name, { seed, baseSkill, lapseBiasSigns = [], turns = 4
     if (!isBlind && !seenBriefs.includes(itemId)) seenBriefs.push(itemId);
 
     if (passed) {
-      sk.reps = Math.min(10, sk.reps + 1);
+      sk.reps = Math.min(9, sk.reps + 1);
       sk.streak++;
       if (reiterate.has(itemId)) {
         const left = reiterate.get(itemId) - 1;

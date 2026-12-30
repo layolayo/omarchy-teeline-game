@@ -1515,6 +1515,8 @@ import {
   WRITE_PHRASES,
   getUnlockedWritePhrases,
   PROGRESSION_MATRIX,
+  getOutlineCategory,
+  getGuideState,
   MASTER_REPS,
   BLIND_REPS,
   WORD_READY_REPS,
@@ -2976,7 +2978,7 @@ function renderStageGrid() {
   $('stat-phrases').textContent = `${totalPhrasesDone}/${WRITE_PHRASES.length}`;
   $('mastery-summary').textContent = trainedAny
     ? `${words.length} unlocked · ${masteredSigns} mastered (${MASTER_REPS}/${MASTER_REPS}★)`
-    : `Starts with T & D · ${BLIND_REPS} guided reps then blind (${MASTER_REPS}★ mastery)`;
+    : `Starts with T & D · 4-stage fade → blind (${MASTER_REPS}★ mastery)`;
 
   const intInfo = {
     off: { val: 'Trace First', desc: 'Shows a faint guide outline on every new sign & word.' },
@@ -3542,7 +3544,7 @@ function handleCutPasteSubmit() {
     showReadBreakdown(card);
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -2);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -3722,7 +3724,7 @@ function handleRedPenPick(pickedIdx) {
     btn.disabled = true;
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -2);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -4238,7 +4240,7 @@ function handleTypedSubmit() {
     }
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -2);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -4431,9 +4433,12 @@ function updateActivePromptHUD() {
   const sk = getSkill(card.id);
   const target = getTargetReps(card.id);
   const st = STAGES[progress.selectedStage];
-  const guideEnd = Math.min(target, BLIND_REPS);
-  const repsClamped = Math.min(guideEnd, sk.reps);
-  const guidePct = Math.max(0, Math.round((1 - repsClamped / Math.max(1, guideEnd)) * 100));
+  const gsHud = getGuideState(card.id, sk.reps, {
+    getSkill,
+    isLight: _light,
+    forceBlind: !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent,
+  });
+  const guidePct = gsHud.guidePct;
 
   $('stage-tag').textContent = card.mode === 'read' ? 'SUB-EDITOR' : (card.phraseTag || st.code);
   $('fade-meter').textContent = card.mode === 'read'
@@ -4474,11 +4479,20 @@ function updateActivePromptHUD() {
     modeEl.textContent = 'BLIND BRIEF';
     modeEl.className = 'badge gold';
   } else if (sk.reps >= target) {
-    modeEl.textContent = '★ PURE MEMORY';
+    modeEl.textContent = '★ MASTERED';
     modeEl.className = 'badge green';
+  } else if (gsHud.phase === 'blind') {
+    modeEl.textContent = 'BLIND RECALL';
+    modeEl.className = 'badge gold';
+  } else if (gsHud.phase === 'start_dot') {
+    modeEl.textContent = 'START DOT ONLY';
+    modeEl.className = 'badge';
+  } else if (gsHud.phase === 'faded') {
+    modeEl.textContent = 'FADING GUIDE';
+    modeEl.className = 'badge';
   } else {
-    modeEl.textContent = `GUIDE ${guidePct}%`;
-    modeEl.className = sk.reps === 0 ? 'badge green' : 'badge';
+    modeEl.textContent = 'TRACE GUIDE';
+    modeEl.className = 'badge green';
   }
 
   const posEl = $('pos-tag');
@@ -4697,22 +4711,12 @@ function syncActiveBlockGuideFromReps() {
   refreshWireBlockVisual(activeBlock);
   const card = activeBlock.card;
   const reps = getSkill(card.id).reps;
-  const target = getTargetReps(card.id);
-  const guideEnd = Math.min(target, BLIND_REPS);
-  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= guideEnd;
-  if (forceBlind) {
-    showGhost = false;
-    showDemoOrb = false;
-    ghostOpacityTarget = 0;
-    startOpacityTarget = 0;
-  } else {
-    const fadeT = Math.max(0, 1 - reps / Math.max(1, guideEnd));
-    showGhost = true;
-    showDemoOrb = reps <= PROGRESSION_MATRIX.sign.demoOrbUntilRep;
-    ghostOpacityTarget = 0.06 + fadeT * (_light ? 0.50 : 0.58);
-    const halfT = guideEnd * 0.5;
-    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, guideEnd - halfT)) * 0.81;
-  }
+  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent;
+  const gs = getGuideState(card.id, reps, { getSkill, isLight: _light, forceBlind });
+  showGhost = gs.showGhost;
+  showDemoOrb = gs.showDemoOrb;
+  ghostOpacityTarget = gs.ghostOpacity;
+  startOpacityTarget = gs.startOpacity;
   rebuildGhostGuide();
   updateActivePromptHUD();
 }
@@ -5601,25 +5605,14 @@ function setActiveBlock(block) {
     return;
   }
 
-  // Strictly NO guide lines on Senior Editor Sign-Offs, Gold Brief, Blind Intuition, Urgent, or once reps >= guideEnd (BLIND_REPS for signs)!
-  const target = getTargetReps(card.id);
-  const guideEnd = Math.min(target, BLIND_REPS);
-  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= guideEnd;
-  if (forceBlind) {
-    showGhost = false;
-    showDemoOrb = false;
-    ghostOpacityTarget = 0;
-    startOpacityTarget = 0;
-    flashGhostTimer = 0;
-  } else {
-    // Proportional dimming curve across 0..guideEnd until guide disappears completely!
-    const fadeT = Math.max(0, 1 - reps / Math.max(1, guideEnd));
-    showGhost = true;
-    showDemoOrb = reps <= PROGRESSION_MATRIX.sign.demoOrbUntilRep; // Moving demo nib for the first 2 reps only
-    ghostOpacityTarget = 0.06 + fadeT * (_light ? 0.50 : 0.58);
-    const halfT = guideEnd * 0.5;
-    startOpacityTarget = reps <= halfT ? 0.95 : 0.14 + (1 - (reps - halfT) / Math.max(1, guideEnd - halfT)) * 0.81;
-  }
+  // Strictly driven by PROGRESSION_MATRIX via getGuideState(): Full Trace -> Faded Ghost -> Start-Dot Only -> Blind Recall!
+  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent;
+  const gs = getGuideState(card.id, reps, { getSkill, isLight: _light, forceBlind });
+  showGhost = gs.showGhost;
+  showDemoOrb = gs.showDemoOrb;
+  ghostOpacityTarget = gs.ghostOpacity;
+  startOpacityTarget = gs.startOpacity;
+  if (gs.isBlind) flashGhostTimer = 0;
 
   directorHoldingCard = false;
   rebuildGhostGuide();
@@ -5632,7 +5625,7 @@ function setActiveBlock(block) {
 
   // Keyboard convenience: snap pen to start bead only when start bead is visible!
   if (drawSource !== 'mouse') {
-    if (!forceBlind) {
+    if (!gs.isBlind) {
       const s0 = OUTLINES[card.id].strokes[0][0];
       penTargetPos.copy(shorthandToWorld(s0[0], s0[1], 0.45));
     } else {
@@ -6464,7 +6457,7 @@ function handleReadChoice(choiceIdx) {
     showReadBreakdown(card);
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -2);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -6959,7 +6952,7 @@ function finishActiveStroke() {
     card.missCount = (card.missCount || 0) + 1;
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -2); // Getting it wrong drops double (-2)!
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty); // Getting it wrong drops double (-2)!
       markForReiterate(card);
       syncActiveBlockGuideFromReps();
       if (activeBossSpec) {
@@ -7047,7 +7040,7 @@ function enterCoachingHold(block) {
 
   if (!card.hadMiss) {
     card.hadMiss = true;
-    applyLetterScoreDelta(card, -2);
+    applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
     markForReiterate(card);
     queueRetrySoon(card.id, card.mode === 'read', card.passage || null);
   }
@@ -7118,7 +7111,7 @@ function handleDeadlineHit(block) {
   }
 
   // Deadline Bell hit drops double (-2) on component letter(s) & re-queues immediately!
-  if (!missedCard.hadMiss) applyLetterScoreDelta(missedCard, -2);
+  if (!missedCard.hadMiss) applyLetterScoreDelta(missedCard, -PROGRESSION_MATRIX.remediation.missRepPenalty);
   upcomingQueue.unshift(missedCard.passage ? makePassageReadCard(missedCard.passage) : (missedCard.mode === 'read' ? makeReadCard(missedCard.id) : makeCardForId(missedCard.id)));
   updateEditionBar();
 

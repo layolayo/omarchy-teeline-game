@@ -1705,55 +1705,187 @@ function getUnlockedPassages(signs) {
 }
 
 // =============================================================================
-// UNIFIED PROGRESSION MATRIX — Single Source of Truth for All Floors & Signs
+// HUMAN LEARNING PROGRESSION MATRIX — Single Source of Truth
+// Grounded in Fitts & Posner (1967), Schmidt's Guidance Hypothesis (1989),
+// Cowan (2001), Rohrer & Taylor (2007), and Rawson & Dunlosky (2011).
+//
+// Zero-indexed 4-stage scaffold curve per outline category:
+//   [0 .. fullTraceReps-1]                  -> Cognitive: Full guide + moving demo nib + start bead
+//   [fullTraceReps .. +fadedGuideReps-1]    -> Associative I: Faded ghost (~34%->18%) + start bead, no nib
+//   [.. blindAtRep-1]                       -> Associative II: Start-dot only (0% line, height cue: above/on/through)
+//   [blindAtRep .. masteryReps-1]           -> Autonomous: 100% blind interleaved retrieval
+//   [masteryReps]                           -> Mastered ★ (ready for blind Senior Desk Sign-Off)
 // =============================================================================
-// Every base sign follows the exact same 0 -> 10 mastery curve across all 5 floors:
-//   Reps 0..1  : Guided Trace   (blue guide + demo nib for 2 attempts only!)
-//   Rep  2+    : Blind Recall   (0% blue guide line! Pure memory from attempt 3 onwards)
-//   Rep  3+    : Words Ready    (words using this sign begin appearing; words also go blind after 2 attempts)
-//   Rep  5+    : Interleave     (next sign unlocks at 5/10; safe-hold ends; Gold Briefs activate)
-//   Rep  10/10 : Mastered ★     (Sign complete! All floor signs 10/10 ★ unlocks Room 1 Sign-Off)
 const PROGRESSION_MATRIX = Object.freeze({
-  sign: Object.freeze({
-    masteryReps: 10,
-    blindAtRep: 2,
-    briefAtRep: 5,
-    unlockNextAtRep: 5,
-    safeHoldUntilRep: 5,
-    wordsReadyAtRep: 3,
-    urgentAtRep: 8,
-    demoOrbUntilRep: 1,
-    maxWorkingSigns: 6,
+  categories: Object.freeze({
+    // 1-stroke base signs (T, D, H, P, R, TH, C, S, M, N, W, L, etc.)
+    // 2 full + 2 faded + 1 start-dot = blind at rep 5; +4 blind recalls = mastery at 9 ★
+    sign: Object.freeze({
+      fullTraceReps: 2,       // reps 0..1
+      fadedGuideReps: 2,      // reps 2..3
+      startDotOnlyReps: 1,    // rep 4 (height cue only)
+      blindAtRep: 5,          // rep 5+ = 100% blind
+      blindTargetReps: 4,     // 4 clean interleaved blind recalls (Rawson & Dunlosky)
+      masteryReps: 9,         // 5 scaffolded + 4 blind = 9 ★
+      unlockNextAtRep: 6,     // after 1st clean blind recall (rep 5 -> 6)
+      wordsReadyAtRep: 6,     // component signs pass 1st clean blind recall before joining
+      briefAtRep: 7,          // after 2nd clean blind recall (motor shape stable)
+      safeHoldUntilRep: 7,    // conveyor waits until 2 blind recalls complete
+      urgentAtRep: 8,         // timed speed pressure only after 3rd blind recall
+      maxWorkingSigns: 4,     // Cowan's 4-chunk working-memory cap for interleaving
+    }),
+
+    // Simple 2–3 consonant joined words built from known signs (HAT, TOP, DIP)
+    // 2 full + 1 faded + 1 start-dot = blind at rep 4; +2..3 blind recalls = 6..7 ★
+    simpleWord: Object.freeze({
+      fullTraceReps: 2,       // reps 0..1
+      fadedGuideReps: 1,      // rep 2
+      startDotOnlyReps: 1,    // rep 3 (height cue only)
+      blindAtRep: 4,          // rep 4+ = 100% blind
+      blindTargetReps: 3,     // 3 blind recalls while signs still working
+      masteryReps: 7,         // 4 scaffolded + 3 blind
+      groovedMasteryReps: 6,  // 4 scaffolded + 2 blind when all component signs are mastered
+      constructProveReps: 5,  // 4 scaffolded + 1 clean blind recall proves construct transfer
+    }),
+
+    // Complex / disjoined / blends / affixes / NCTJ special outlines (TODAY, PART, GOVERNMENT)
+    // 3 full + 2 faded + 1 start-dot = blind at rep 6; +2..4 blind recalls = 8..10 ★
+    complexWord: Object.freeze({
+      fullTraceReps: 3,       // reps 0..2 (higher element interactivity / disjoin placement)
+      fadedGuideReps: 2,      // reps 3..4
+      startDotOnlyReps: 1,    // rep 5 (height cue only)
+      blindAtRep: 6,          // rep 6+ = 100% blind
+      blindTargetReps: 4,     // 4 blind recalls
+      masteryReps: 10,        // 6 scaffolded + 4 blind
+      groovedMasteryReps: 8,  // 6 scaffolded + 2 blind when all component signs are mastered
+      constructProveReps: 7,  // 6 scaffolded + 1 clean blind recall proves disjoin/special rule
+    }),
+
+    // Homograph twins sharing an already-proven outline (HAD/HIT/HOT after HAT)
+    // 0 full + 1 faded + 1 start-dot = blind at rep 2; +2 blind recalls = 4 ★
+    familyTwin: Object.freeze({
+      fullTraceReps: 0,
+      fadedGuideReps: 1,      // rep 0 (lexical confirmation — motor pattern already known)
+      startDotOnlyReps: 1,    // rep 1 (height confirmation)
+      blindAtRep: 2,          // rep 2+ = 100% blind
+      blindTargetReps: 2,     // 2 blind lexical retrievals
+      masteryReps: 4,         // 2 scaffolded + 2 blind
+      constructProveReps: 3,  // 2 scaffolded + 1 blind recall
+    }),
   }),
+
   word: Object.freeze({
-    skeletonFadeReps: 4,
-    baseTargetReps: 5,
-    groovedTargetReps: 3,
-    familyTwinReps: 2,
-    specialTargetReps: 6,
-    constructProveReps: 3,
+    skeletonFadeReps: 4,      // Word-skeleton hint fades out at 4 reps
   }),
-  floors: Object.freeze({
-    1: Object.freeze({ signsNeeded: 6,  reqSignReps: 10 }),
-    2: Object.freeze({ signsNeeded: 7,  reqSignReps: 10 }),
-    3: Object.freeze({ signsNeeded: 8,  reqSignReps: 10 }),
-    4: Object.freeze({ signsNeeded: 9,  reqSignReps: 10 }),
-    5: Object.freeze({ signsNeeded: 24, reqSignReps: 10 }),
+
+  remediation: Object.freeze({
+    missRepPenalty: 1,        // -1 rep on miss (avoids punishing downward spirals)
+    scaffoldRepsOnMiss: 1,    // 1 immediate faded-guide re-groove rep after a miss
+    minSpacingTurns: 2,       // at least 2 intervening turns before blind recovery test
+    blindRecoveryRepsSign: 2, // 2 clean spaced blind recalls to clear a missed sign
+    blindRecoveryRepsWord: 1, // 1 clean spaced blind recall to clear a missed word
+  }),
+
+  reading: Object.freeze({
+    minWriteReps: 6,                // outline must have >= 1 clean blind write before Cold-Read
+    singlesToUnlockPairs: 5,        // 5 clean single-outline reads -> unlock 2-word pairs
+    pairsToUnlockStatements: 8,     // 8 clean 2-word pairs -> unlock 3-word statements
+    statementsToUnlockSentences: 8, // 8 clean 3-word statements -> unlock 4+ word sentences
+  }),
+
+  writingPhrases: Object.freeze({
+    provenWordsToUnlockPairs: 6,
+    pairsToUnlockClauses: 6,
+    clausesToUnlockSentences: 6,
+  }),
+
+  signOff: Object.freeze({
+    reqSignReps: 9,           // 100% of floor signs mastered (categories.sign.masteryReps)
+    minAccuracy: 85,          // NCTJ-aligned blind sign-off pass threshold (%)
+    minFsrsStability: 6.0,    // aligned with 4 clean blind recalls in FSRS-4.5
   }),
 });
 
-const MASTER_REPS = PROGRESSION_MATRIX.sign.masteryReps;
-const BLIND_REPS = PROGRESSION_MATRIX.sign.blindAtRep;
-const WORD_READY_REPS = PROGRESSION_MATRIX.sign.wordsReadyAtRep;
-const SAFE_ACQUISITION_REPS = PROGRESSION_MATRIX.sign.safeHoldUntilRep;
+function getOutlineCategory(id, getSkill = null) {
+  if (!CURRICULUM.isWord(id)) return 'sign';
+  const entry = CURRICULUM.get(id);
+  if (!entry) return 'simpleWord';
+  if (entry.disjoined || entry.specialHint || entry.featureTag) return 'complexWord';
+  if (typeof getSkill === 'function') {
+    const fam = CURRICULUM.getFamily(id);
+    if (fam.some(w => w.id !== id && getSkill(w.id).reps >= PROGRESSION_MATRIX.categories.simpleWord.blindAtRep)) {
+      return 'familyTwin';
+    }
+  }
+  return 'simpleWord';
+}
+
+function getGuideState(id, reps, { getSkill = null, isLight = false, forceBlind = false, isMissScaffold = false } = {}) {
+  if (forceBlind) {
+    return { phase: 'blind', showGhost: false, showDemoOrb: false, ghostOpacity: 0, startOpacity: 0, guidePct: 0, isBlind: true };
+  }
+  if (isMissScaffold) {
+    return { phase: 'faded', showGhost: true, showDemoOrb: false, ghostOpacity: isLight ? 0.30 : 0.36, startOpacity: 0.90, guidePct: 35, isBlind: false };
+  }
+  const catKey = getOutlineCategory(id, getSkill);
+  const cfg = PROGRESSION_MATRIX.categories[catKey] || PROGRESSION_MATRIX.categories.sign;
+  const fullEnd = cfg.fullTraceReps;
+  const fadedEnd = fullEnd + cfg.fadedGuideReps;
+  const blindAt = cfg.blindAtRep;
+
+  if (reps < fullEnd) {
+    const t = fullEnd > 1 ? 1 - (reps / fullEnd) * 0.22 : 1;
+    return {
+      phase: 'full',
+      showGhost: true,
+      showDemoOrb: true,
+      ghostOpacity: (isLight ? 0.54 : 0.64) * t,
+      startOpacity: 0.95,
+      guidePct: Math.round(100 - (reps / Math.max(1, blindAt)) * 100),
+      isBlind: false,
+    };
+  }
+  if (reps < fadedEnd) {
+    const step = reps - fullEnd;
+    const span = Math.max(1, cfg.fadedGuideReps);
+    const fadeFrac = 1 - step / span; // 1.0 -> 0.5 across faded reps
+    return {
+      phase: 'faded',
+      showGhost: true,
+      showDemoOrb: false,
+      ghostOpacity: (isLight ? 0.16 : 0.20) + fadeFrac * (isLight ? 0.16 : 0.18),
+      startOpacity: 0.88,
+      guidePct: Math.round(100 - (reps / Math.max(1, blindAt)) * 100),
+      isBlind: false,
+    };
+  }
+  if (reps < blindAt) {
+    // Associative II: Start-dot only — 0% blue line, height cue only (above / on / through)!
+    return {
+      phase: 'start_dot',
+      showGhost: false,
+      showDemoOrb: false,
+      ghostOpacity: 0,
+      startOpacity: 0.92,
+      guidePct: 10,
+      isBlind: false,
+    };
+  }
+  return { phase: 'blind', showGhost: false, showDemoOrb: false, ghostOpacity: 0, startOpacity: 0, guidePct: 0, isBlind: true };
+}
+
+const MASTER_REPS = PROGRESSION_MATRIX.categories.sign.masteryReps;
+const BLIND_REPS = PROGRESSION_MATRIX.categories.sign.blindAtRep;
+const WORD_READY_REPS = PROGRESSION_MATRIX.categories.sign.wordsReadyAtRep;
+const SAFE_ACQUISITION_REPS = PROGRESSION_MATRIX.categories.sign.safeHoldUntilRep;
 const SKELETON_FADE_REPS = PROGRESSION_MATRIX.word.skeletonFadeReps;
-const BRIEF_MIN_REPS = PROGRESSION_MATRIX.sign.briefAtRep;
-const URGENT_MIN_REPS = PROGRESSION_MATRIX.sign.urgentAtRep;
-const UNLOCK_REPS = PROGRESSION_MATRIX.sign.unlockNextAtRep;
-const MAX_WORKING = PROGRESSION_MATRIX.sign.maxWorkingSigns;
+const BRIEF_MIN_REPS = PROGRESSION_MATRIX.categories.sign.briefAtRep;
+const URGENT_MIN_REPS = PROGRESSION_MATRIX.categories.sign.urgentAtRep;
+const UNLOCK_REPS = PROGRESSION_MATRIX.categories.sign.unlockNextAtRep;
+const MAX_WORKING = PROGRESSION_MATRIX.categories.sign.maxWorkingSigns;
 
 const STAGES = [
-  { id: 0, code: 'GRADIENT', name: 'Cumulative Course', sub: 'Write + Read-Back · 2 guided reps then blind', poolCap: null, shiftGoal: 24, readOnly: false, endless: false },
+  { id: 0, code: 'GRADIENT', name: 'Cumulative Course', sub: 'Write + Read-Back · 4-stage scaffold → blind mastery', poolCap: null, shiftGoal: 24, readOnly: false, endless: false },
   { id: 1, code: 'BEAT 1', name: 'Core 6 + 30 Words', sub: 'T·D·H·P·R·TH · 1-stroke joins → disjoined', poolCap: 6, shiftGoal: 24, readOnly: false, endless: false },
   { id: 2, code: 'BEAT 2', name: 'Core + Curves (13)', sub: '+ C·S·M·N·W·SH·L (115+ words)', poolCap: 13, shiftGoal: 26, readOnly: false, endless: false },
   { id: 3, code: 'BEAT 3', name: 'Rare & Blends (21)', sub: '+ B·F·G·J·Q·Z·CH·WH (185+ words)', poolCap: 21, shiftGoal: 28, readOnly: false, endless: false },
@@ -1826,6 +1958,8 @@ export {
   WRITE_PHRASES,
   getUnlockedWritePhrases,
   PROGRESSION_MATRIX,
+  getOutlineCategory,
+  getGuideState,
   MASTER_REPS,
   BLIND_REPS,
   WORD_READY_REPS,

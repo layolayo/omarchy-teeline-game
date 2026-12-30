@@ -231,14 +231,13 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const idx = WORLD_NODES.findIndex(w => w.id === worldId);
   const w = idx >= 0 ? WORLD_NODES[idx] : WORLD_NODES[0];
   const nextW = idx >= 0 && idx + 1 < WORLD_NODES.length ? WORLD_NODES[idx + 1] : null;
-  const floorRule = PROGRESSION_MATRIX.floors[w.num] || PROGRESSION_MATRIX.floors[1];
-  const reqSignReps = floorRule.reqSignReps;
-  const neededSigns = floorRule.signsNeeded;
+  const reqSignReps = PROGRESSION_MATRIX.signOff.reqSignReps;
+  const neededSigns = w.signs.length;
   const signStates = w.signs.map(s => ({ id: s, done: getSkill(s).reps >= reqSignReps, reps: getSkill(s).reps }));
   const doneSigns = signStates.filter(s => s.done).length;
 
-  // Stage 2: Construct Group Mastery (#45 — prove 2-3 words per construct instead of grinding 4,421 words!)
-  const constructs = getConstructGroupsForWorld(w.num, getSkill, PROGRESSION_MATRIX.word.constructProveReps);
+  // Stage 2: Construct Group Mastery (#45 — driven directly by PROGRESSION_MATRIX)
+  const constructs = getConstructGroupsForWorld(w.num, getSkill);
   const doneConstructs = constructs.filter(c => c.done).length;
   const neededConstructs = constructs.length;
 
@@ -327,7 +326,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       target: wp.neededSigns,
       sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
       learns: w.signs.join(', '),
-      passReq: `Master all ${wp.neededSigns} signs (${wp.reqSignReps}/${wp.reqSignReps} ★, last ${wp.reqSignReps - PROGRESSION_MATRIX.sign.blindAtRep} blind), then pass ${mb1.name} (${mb1.hp} blind) to open Office 2`,
+      passReq: `Master all ${wp.neededSigns} signs (${wp.reqSignReps}/${wp.reqSignReps} ★, last ${PROGRESSION_MATRIX.categories.sign.blindTargetReps} blind), then pass ${mb1.name} (${mb1.hp} blind) to open Office 2`,
       boss: mb1,
       bossReady: wp.doneSigns >= wp.neededSigns && !wp.miniCleared.includes(1),
       bossDefeated: wp.miniCleared.includes(1),
