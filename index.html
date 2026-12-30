@@ -7847,11 +7847,25 @@ function finishShiftWin() {
     const speedTierObj = spec.speedTierId > 0 ? (roomTiers[spec.speedTierId] || roomTiers[1]) : null;
     const minAccNeeded = speedTierObj ? speedTierObj.minAcc : BLIND_EXAM_MIN_ACC;
     const minWpmNeeded = speedTierObj ? speedTierObj.targetWpm : 0;
-    const passedBoss = avgAcc >= minAccNeeded && wpm >= minWpmNeeded;
+    // On a 1-minute Speed Sign-Off, credit ANY speed tier you genuinely beat (e.g. 36 WPM on a 40 WPM boss still earns ★ 20 WPM!)
+    let achievedTierId = 0;
+    if (speedTierObj) {
+      for (let t = 1; t < roomTiers.length; t++) {
+        if (wpm >= roomTiers[t].targetWpm && avgAcc >= roomTiers[t].minAcc) {
+          achievedTierId = t;
+        }
+      }
+    }
+    const achievedTierObj = achievedTierId > 0 ? roomTiers[achievedTierId] : null;
+    const passedBoss = speedTierObj
+      ? (avgAcc >= minAccNeeded && wpm >= minWpmNeeded)
+      : (avgAcc >= minAccNeeded);
+    const partialStarEarned = !!(speedTierObj && !passedBoss && achievedTierObj);
     let starMsg = '';
-    if (passedBoss && speedTierObj) {
-      const res = recordSubLevelSpeedClear(progress, selNode.id, speedTierObj.id, spec.stageNum, { achievedWpm: wpm, avgAcc });
-      const creditedObj = roomTiers[res.highestCredited] || speedTierObj;
+    if (speedTierObj && (passedBoss || partialStarEarned)) {
+      const tierToRecord = passedBoss ? Math.max(speedTierObj.id, achievedTierId) : achievedTierId;
+      const res = recordSubLevelSpeedClear(progress, selNode.id, tierToRecord, spec.stageNum, { achievedWpm: wpm, avgAcc });
+      const creditedObj = roomTiers[res.highestCredited] || achievedTierObj || speedTierObj;
       starMsg = res.allCleared
         ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (2/2 Capstones)!`
         : ` · ${creditedObj.label} certified!`;
@@ -7903,6 +7917,11 @@ function finishShiftWin() {
         emblemHtml: renderBossEmblemSvg(spec.worldNum, spec.stageNum, { size: 58 }),
         nextNodeId: (spec.isWorldBoss && !speedTierObj && nextFloor) ? nextFloor.id : null,
       };
+    } else if (partialStarEarned) {
+      pendingTransition = null;
+      activeBossSpec = spec; // Keep the higher target boss (e.g. 40 WPM) ready to retry!
+      fireCelebrationSparks(false);
+      playCelebrationFanfare(false);
     } else {
       pendingTransition = null;
       if (speedTierObj) {
@@ -7920,7 +7939,7 @@ function finishShiftWin() {
             ? '★ Visit Floor 6 Desks (Space)'
             : `Enter ${nextRoomName} (Space)`)
       : (speedTierObj
-          ? `★ Retry ${spec.name} (${speedTierObj.short} · Space)`
+          ? `★ Retry ${spec.name} for ${speedTierObj.short} (Space)`
           : 'Practise & Retry (Space)');
     if (speedTierObj) {
       setOverAltButton(`⏱ 1-Min Office ${spec.displayNum || spec.stageNum} Speed Run`, () => {
@@ -7935,15 +7954,19 @@ function finishShiftWin() {
     } else {
       setOverAltButton(null, null);
     }
-    const failReasonTitle = (speedTierObj && wpm < minWpmNeeded && avgAcc >= minAccNeeded)
-      ? `⏱ ${spec.name.toUpperCase()} NEEDS ${minWpmNeeded}+ ${wpmUnit} (HIT ${wpm})`
-      : `✎ ${spec.name.toUpperCase()} WANTS CLEANER COPY (${avgAcc}%)`;
-    const failReasonDetail = (speedTierObj && wpm < minWpmNeeded && avgAcc >= minAccNeeded)
-      ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need at least ${minWpmNeeded} ${wpmUnit} to solidify your ${speedTierObj.short} star! Your office speed stays saved.`
-      : (speedTierObj && wpm < minWpmNeeded)
-        ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need ${minWpmNeeded}+ ${wpmUnit} and ${minAccNeeded}%+ accuracy to solidify ${speedTierObj.short}!`
-        : `Need ${minAccNeeded}%+ accuracy for ${spec.name}’s sign-off${reviewNote}`;
-    endRound(passedBoss, {
+    const failReasonTitle = partialStarEarned
+      ? `★ ${wpm} ${wpmUnit} · ${achievedTierObj.label} EARNED!`
+      : (speedTierObj && wpm < minWpmNeeded && avgAcc >= minAccNeeded)
+        ? `⏱ ${spec.name.toUpperCase()} NEEDS ${minWpmNeeded}+ ${wpmUnit} (HIT ${wpm})`
+        : `✎ ${spec.name.toUpperCase()} WANTS CLEANER COPY (${avgAcc}%)`;
+    const failReasonDetail = partialStarEarned
+      ? `Scored ${wpm} ${wpmUnit} at ${avgAcc}% — certified ${achievedTierObj.short}! Hit ${minWpmNeeded}+ ${wpmUnit} (${minAccNeeded}%+) to also solidify ${speedTierObj.short}.`
+      : (speedTierObj && wpm < minWpmNeeded && avgAcc >= minAccNeeded)
+        ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need at least ${minWpmNeeded} ${wpmUnit} to solidify your ${speedTierObj.short} star! Your office speed stays saved.`
+        : (speedTierObj && wpm < minWpmNeeded)
+          ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need ${minWpmNeeded}+ ${wpmUnit} and ${minAccNeeded}%+ accuracy to solidify ${speedTierObj.short}!`
+          : `Need ${minAccNeeded}%+ accuracy for ${spec.name}’s sign-off${reviewNote}`;
+    endRound(passedBoss || partialStarEarned, {
       title: passedBoss
         ? (spec.isWorldBoss ? `🛗 PROMOTED BY ${spec.name.toUpperCase()}!` : `✓ SIGNED OFF BY ${spec.name.toUpperCase()}!`)
         : failReasonTitle,
@@ -7955,7 +7978,9 @@ function finishShiftWin() {
         ? (spec.isWorldBoss
             ? { text: nextFloor ? '🛗 LIFT KEY EARNED' : '★ FLEET STREET PRO', cls: 'promote' }
             : { text: '✓ COPY SIGNED OFF', cls: 'pass' })
-        : { text: '✎ MORE PRACTICE NEEDED', cls: 'retry' },
+        : partialStarEarned
+          ? { text: `★ ${achievedTierObj.short}`, cls: 'promote' }
+          : { text: '✎ MORE PRACTICE NEEDED', cls: 'retry' },
     });
     return;
   }
