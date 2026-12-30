@@ -529,39 +529,39 @@ const DISTINGUISHING_IDS = new Set([
 
 export const WORLD_CONSTRUCT_SPECS = {
   1: [
-    { id: 'w1_td_joins',   name: 'T/D Height Joins',     target: 2, match: w => w.tier === 1 && !w.disjoined && !w.reqs.includes('H') && !w.reqs.includes('R') && !w.reqs.includes('TH') },
-    { id: 'w1_hp_joins',   name: 'H/P Downstroke Joins', target: 2, match: w => w.tier === 1 && !w.disjoined && (w.reqs.includes('H') || w.reqs.includes('P')) && (w.reqs.includes('T') || w.reqs.includes('D')) },
-    { id: 'w1_r_joins',    name: 'Upward R Joins',       target: 2, match: w => w.tier === 1 && !w.disjoined && w.reqs.includes('R') },
-    { id: 'w1_rt_disjoin', name: 'R/T & R/D Disjoins',   target: 3, match: w => w.tier === 1 && !!w.disjoined },
-    { id: 'w1_th_joins',   name: 'TH Blend Joins',       target: 2, match: w => w.tier === 1 && w.reqs.includes('TH') },
+    { id: 'w1_td_joins',   name: 'T/D Height Joins',     target: 3, match: w => w.tier === 1 && !w.disjoined && !w.reqs.includes('H') && !w.reqs.includes('R') && !w.reqs.includes('TH') },
+    { id: 'w1_hp_joins',   name: 'H/P Downstroke Joins', target: 4, match: w => w.tier === 1 && !w.disjoined && (w.reqs.includes('H') || w.reqs.includes('P')) && (w.reqs.includes('T') || w.reqs.includes('D')) },
+    { id: 'w1_r_joins',    name: 'Upward R Joins',       target: 5, match: w => w.tier === 1 && !w.disjoined && w.reqs.includes('R') },
+    { id: 'w1_rt_disjoin', name: 'R/T & R/D Disjoins',   target: 6, match: w => w.tier === 1 && !!w.disjoined },
+    { id: 'w1_th_joins',   name: 'TH Blend Joins',       target: 4, match: w => w.tier === 1 && w.reqs.includes('TH') },
   ],
   2: [
-    { id: 'w2_s_circle',   name: 'S-Circle Joins',       target: 3, match: w => w.tier === 2 && w.reqs.includes('S') },
-    { id: 'w2_l_sweep',    name: 'Sweeping L Joins',     target: 3, match: w => w.tier === 2 && w.reqs.includes('L') },
-    { id: 'w2_c_crescent', name: 'C / CK Crescent Joins',target: 3, match: w => w.tier === 2 && w.reqs.includes('C') },
-    { id: 'w2_mw_curves',  name: 'M & W Arch-Bowls',     target: 3, match: w => w.tier === 2 && (w.reqs.includes('M') || w.reqs.includes('W')) },
-    { id: 'w2_n_hook',     name: 'N Hook Joins',         target: 3, match: w => w.tier === 2 && w.reqs.includes('N') },
-    { id: 'w2_sh_wave',    name: 'SH Wave Joins',        target: 2, match: w => w.tier === 2 && w.reqs.includes('SH') },
+    { id: 'w2_s_circle',   name: 'S-Circle Joins',       target: 5, match: w => w.tier === 2 && w.reqs.includes('S') },
+    { id: 'w2_l_sweep',    name: 'Sweeping L Joins',     target: 5, match: w => w.tier === 2 && w.reqs.includes('L') },
+    { id: 'w2_c_crescent', name: 'C / CK Crescent Joins',target: 5, match: w => w.tier === 2 && w.reqs.includes('C') },
+    { id: 'w2_mw_curves',  name: 'M & W Arch-Bowls',     target: 5, match: w => w.tier === 2 && (w.reqs.includes('M') || w.reqs.includes('W')) },
+    { id: 'w2_n_hook',     name: 'N Hook Joins',         target: 5, match: w => w.tier === 2 && w.reqs.includes('N') },
+    { id: 'w2_sh_wave',    name: 'SH Wave Joins',        target: 4, match: w => w.tier === 2 && w.reqs.includes('SH') },
   ],
   3: [
-    { id: 'w3_bf_loops',   name: 'B & F Tall Loops',     target: 3, match: w => w.tier === 3 && (w.reqs.includes('B') || w.reqs.includes('F')) },
-    { id: 'w3_gj_desc',    name: 'G & J Descenders',     target: 3, match: w => w.tier === 3 && (w.reqs.includes('G') || w.reqs.includes('J')) },
-    { id: 'w3_qz_rare',    name: 'Q & Z Through-Lines',  target: 2, match: w => w.tier === 3 && (w.reqs.includes('Q') || w.reqs.includes('Z')) },
-    { id: 'w3_ch_wh',      name: 'CH & WH Digraphs',     target: 3, match: w => w.tier === 3 && (w.reqs.includes('CH') || w.reqs.includes('WH')) },
-    { id: 'w3_disj',       name: 'Tier-3 Disjoins',      target: 3, match: w => w.tier === 3 && !!w.disjoined },
+    { id: 'w3_bf_loops',   name: 'B & F Tall Loops',     target: 5, match: w => w.tier === 3 && (w.reqs.includes('B') || w.reqs.includes('F')) },
+    { id: 'w3_gj_desc',    name: 'G & J Descenders',     target: 5, match: w => w.tier === 3 && (w.reqs.includes('G') || w.reqs.includes('J')) },
+    { id: 'w3_qz_rare',    name: 'Q & Z Through-Lines',  target: 4, match: w => w.tier === 3 && (w.reqs.includes('Q') || w.reqs.includes('Z')) },
+    { id: 'w3_ch_wh',      name: 'CH & WH Digraphs',     target: 5, match: w => w.tier === 3 && (w.reqs.includes('CH') || w.reqs.includes('WH')) },
+    { id: 'w3_disj',       name: 'Tier-3 Disjoins',      target: 5, match: w => w.tier === 3 && !!w.disjoined },
   ],
   4: [
-    { id: 'w4_vowels',     name: 'Initial/Final Vowels', target: 3, match: w => w.tier === 4 && ['A', 'E', 'I', 'O', 'U'].some(v => w.reqs.includes(v)) },
-    { id: 'w4_k_angle',    name: 'K Sharp Angle Joins',  target: 3, match: w => w.tier === 4 && w.reqs.includes('K') },
-    { id: 'w4_v_tick',     name: 'V Upright Joins',      target: 3, match: w => w.tier === 4 && w.reqs.includes('V') },
-    { id: 'w4_x_cross',    name: 'X Crossing Strokes',   target: 2, match: w => w.tier === 4 && w.reqs.includes('X') },
-    { id: 'w4_y_tail',     name: 'Y Dip Joins',          target: 2, match: w => w.tier === 4 && w.reqs.includes('Y') },
+    { id: 'w4_vowels',     name: 'Initial/Final Vowels', target: 5, match: w => w.tier === 4 && ['A', 'E', 'I', 'O', 'U'].some(v => w.reqs.includes(v)) },
+    { id: 'w4_k_angle',    name: 'K Sharp Angle Joins',  target: 5, match: w => w.tier === 4 && w.reqs.includes('K') },
+    { id: 'w4_v_tick',     name: 'V Upright Joins',      target: 5, match: w => w.tier === 4 && w.reqs.includes('V') },
+    { id: 'w4_x_cross',    name: 'X Crossing Strokes',   target: 4, match: w => w.tier === 4 && w.reqs.includes('X') },
+    { id: 'w4_y_tail',     name: 'Y Dip Joins',          target: 4, match: w => w.tier === 4 && w.reqs.includes('Y') },
   ],
   5: [
-    { id: 'w5_blends',     name: 'Core NCTJ Blends',     target: 5, match: w => w.featureTag === 'blend' },
-    { id: 'w5_affixes',    name: 'Prefixes & Suffixes',  target: 5, match: w => w.featureTag === 'affix' },
-    { id: 'w5_specials',   name: 'NCTJ Special Outlines',target: 10, match: w => w.featureTag === 'special' || !!w.specialHint },
-    { id: 'w5_dist',       name: 'Distinguishing Pairs', target: 6, match: w => DISTINGUISHING_IDS.has(w.id) },
+    { id: 'w5_blends',     name: 'Core NCTJ Blends',     target: 6, match: w => w.featureTag === 'blend' },
+    { id: 'w5_affixes',    name: 'Prefixes & Suffixes',  target: 6, match: w => w.featureTag === 'affix' },
+    { id: 'w5_specials',   name: 'NCTJ Special Outlines',target: 12, match: w => w.featureTag === 'special' || !!w.specialHint },
+    { id: 'w5_dist',       name: 'Distinguishing Pairs', target: 8, match: w => DISTINGUISHING_IDS.has(w.id) },
   ],
 };
 
@@ -569,21 +569,31 @@ export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
   const specs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
   return specs.map(spec => {
     const matched = CURRICULUM.words.filter(spec.match);
-    const target = Math.min(spec.target, matched.length);
-    const progressScores = matched.map(w => {
+    // Group by distinct Teeline outline shape (equivKey) so homograph twins like HAT/HAD cannot double-count as 2 join configurations!
+    const famBestScore = new Map();
+    const famRepWord = new Map();
+    for (const w of matched) {
+      const famKey = w.equivKey || w.id;
       const req = minReps != null ? minReps : (PROGRESSION_MATRIX.categories[getOutlineCategory(w.id, getSkill)]?.constructProveReps || 5);
-      return Math.min(1, getSkill(w.id).reps / Math.max(1, req));
-    }).sort((a, b) => b - a);
+      const sc = Math.min(1, getSkill(w.id).reps / Math.max(1, req));
+      if (!famBestScore.has(famKey) || sc > famBestScore.get(famKey)) {
+        famBestScore.set(famKey, sc);
+        famRepWord.set(famKey, w.id);
+      }
+    }
+    const distinctCount = famBestScore.size;
+    const target = Math.min(spec.target, distinctCount);
+    const progressScores = [...famBestScore.values()].sort((a, b) => b - a);
     const proven = progressScores.filter(s => s >= 1).length;
     const partialUnits = progressScores.slice(0, target).reduce((a, b) => a + b, 0);
-    const examples = CURRICULUM.sortWords(matched.map(w => w.id)).slice(0, 4);
+    const examples = CURRICULUM.sortWords([...famRepWord.values()]).slice(0, Math.max(6, target + 2));
     return {
       id: spec.id,
       name: spec.name,
       proven: Math.min(proven, target),
       partialUnits: Math.min(target, partialUnits),
       target,
-      totalInGroup: matched.length,
+      totalInGroup: distinctCount,
       done: target > 0 && proven >= target,
       examples,
     };
