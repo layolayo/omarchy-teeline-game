@@ -440,60 +440,60 @@ export const STAGE_MINIBOSSES = {
   11: {
     name: 'The Apprentice Setter',
     role: 'Sign Batch 1 · Blind Sign-Off',
-    hpByWorld: { 1: 8, 2: 8, 3: 9, 4: 9, 5: 12 },
+    hpByWorld: { 1: 14, 2: 14, 3: 16, 4: 16, 5: 18 },
     lives: 3,
     icon: '🖋',
-    introQuip: 'Just these first signs — clean height and direction, blind!',
+    introQuip: 'Letters, briefs, and first joins — show me every height and direction, blind!',
     lowHpQuip: 'Sharp strokes — these signs are locking in!',
     defeatQuip: 'First sign batch signed off! Step into the next office.',
   },
   12: {
     name: 'The Linotype Operator',
     role: 'Sign Batch 2 · Blind Sign-Off',
-    hpByWorld: { 1: 8, 2: 9, 3: 9, 4: 9, 5: 12 },
+    hpByWorld: { 1: 16, 2: 16, 3: 16, 4: 16, 5: 18 },
     lives: 3,
     icon: '⚙',
-    introQuip: 'Next batch of signs — show me every curve blind!',
+    introQuip: 'Next batch, briefs, contrasts, and joins — show me every curve blind!',
     lowHpQuip: 'Crisp lead type — nearly through this batch!',
     defeatQuip: 'Second sign batch signed off! Onto the next room.',
   },
   1: {
     name: 'The Typesetter',
     role: 'Final Sign Batch · Blind Sign-Off',
-    hpByWorld: { 1: 9, 2: 9, 3: 9, 4: 9, 5: 16 },
+    hpByWorld: { 1: 18, 2: 18, 3: 18, 4: 18, 5: 24 },
     lives: 3,
     icon: '✒',
-    introQuip: 'Final signs for this floor — every height and direction, blind!',
+    introQuip: 'Full floor sign-off: letters, briefs, contrasts, and first words — all blind!',
     lowHpQuip: 'Crisp lead type… you’ve grooved these signs!',
     defeatQuip: 'All floor signs locked in! Ready for Core Joins.',
   },
   21: {
     name: 'The Copy Sub',
     role: 'Core Word Joins · Blind Sign-Off',
-    hpByWorld: { 1: 12, 2: 14, 3: 16, 4: 16, 5: 18 },
+    hpByWorld: { 1: 16, 2: 18, 3: 18, 4: 20, 5: 22 },
     lives: 3,
     icon: '✎',
-    introQuip: 'Let’s test your core joins before we mix the full floor!',
+    introQuip: 'Core joins, briefs, and sharp sign contrasts — prove them all blind!',
     lowHpQuip: 'Clean strokes — these core joins are sticking!',
     defeatQuip: 'Core joins signed off! Step through to Mixed Joins.',
   },
   2: {
     name: 'The Sub-Editor',
     role: 'Constructs Sign-Off · Blind Words',
-    hpByWorld: { 1: 16, 2: 18, 3: 20, 4: 20, 5: 22 },
+    hpByWorld: { 1: 20, 2: 22, 3: 24, 4: 24, 5: 26 },
     lives: 3,
     icon: '✂',
-    introQuip: 'Show me you know the rules — not just memorised words.',
+    introQuip: 'Mixed joins, core retention, and blind briefs — show me you know every rule!',
     lowHpQuip: 'My red pen has nothing left to slash!',
     defeatQuip: 'Clean joins across every construct. Pass to Proofreading.',
   },
   3: {
     name: 'The Proofreader',
     role: 'Cold-Read Sign-Off · Transcription',
-    hpByWorld: { 1: 12, 2: 14, 3: 14, 4: 16, 5: 16 },
+    hpByWorld: { 1: 16, 2: 18, 3: 18, 4: 20, 5: 20 },
     lives: 3,
     icon: '🔍',
-    introQuip: 'Writing’s only half the job — read this back cold!',
+    introQuip: 'Isolated outlines and full passages — read every bit back cold!',
     lowHpQuip: 'Sharp eyes — barely a pause between outlines!',
     defeatQuip: 'Cold-reading cleared! The Corner Office awaits.',
   },
@@ -685,41 +685,138 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
   };
 
   if (stageNum === 1 || stageNum === 11 || stageNum === 12) {
-    // Sign Batch Sign-Off (The Typesetter): resolve exact batch signs from WORLD_SIGN_BATCHES when worldSigns omitted!
-    const batchEntry = (WORLD_SIGN_BATCHES[worldNum] || []).find(b => b.num === stageNum);
+    // Sign Batch Sign-Off (Apprentice Setter / Linotype Operator / Typesetter):
+    // Thorough multi-aspect exam covering: (1) direct letters, (2) blind Gold Briefs,
+    // (3) prior-batch floor contrasts (e.g. H vs P, T vs TH), and (4) simple joined words!
+    const batches = WORLD_SIGN_BATCHES[worldNum] || [];
+    const batchIdx = batches.findIndex(b => b.num === stageNum);
+    const batchEntry = batchIdx >= 0 ? batches[batchIdx] : null;
     const resolved = (worldSigns && worldSigns.length > 0) ? worldSigns : (batchEntry ? batchEntry.signs : SIGN_ORDER);
-    // Shuffle BEFORE slicing so Floor 5 (30 signs, 16 quotes) samples all 30 signs instead of only T..G!
-    const shuffledSigns = shuffleNoRepeat(resolved.map(id => ({ id }))).map(x => x.id);
+    const priorFloorSigns = batchIdx > 0
+      ? batches.slice(0, batchIdx).flatMap(b => b.signs)
+      : [];
+    const unlockedCap = batchEntry ? batchEntry.cap : SIGN_ORDER.length;
+    const allowedAllSigns = SIGN_ORDER.slice(0, unlockedCap);
+    const allowedSet = new Set(allowedAllSigns);
+    const batchSet = new Set(resolved);
+
     const out = [];
-    for (let i = 0; i < count; i++) {
-      out.push({ id: shuffledSigns[i % shuffledSigns.length], kind: 'write', blindBoss: true });
+    const shuffledSigns = shuffleNoRepeat(resolved.map(id => ({ id }))).map(x => x.id);
+
+    // 1) Direct letter recall: 2x per sign in batch (or sampled up to ~45% on Floor 5)
+    const letterCap = Math.min(shuffledSigns.length * 2, Math.ceil(count * 0.45));
+    for (let i = 0; i < letterCap; i++) {
+      const sid = shuffledSigns[i % shuffledSigns.length];
+      out.push({ id: sid, kind: 'write', aspect: 'letter', briefPrompt: sid, blindBoss: true });
     }
-    return { spec, items: shuffleNoRepeat(out) };
+
+    // 2) Blind Brief / Special-Form recall (e.g. TO -> T, HE -> H, PEOPLE -> P, THE -> TH)
+    const briefSigns = shuffledSigns.filter(sid => !!CURRICULUM.getBriefPrompt(sid));
+    const briefTarget = Math.min(Math.max(briefSigns.length, 3), Math.ceil(count * 0.25));
+    for (let i = 0; i < briefTarget && briefSigns.length > 0; i++) {
+      const sid = briefSigns[i % briefSigns.length];
+      out.push({ id: sid, kind: 'write', aspect: 'brief', briefPrompt: CURRICULUM.getBriefPrompt(sid), blindBoss: true });
+    }
+
+    // 3) Prior-batch contrast retention on Batch 2 / Final Batch (e.g. H vs P, T vs TH on Floor 1)
+    if (priorFloorSigns.length > 0) {
+      const shuffledPrior = shuffleNoRepeat(priorFloorSigns.map(id => ({ id }))).map(x => x.id);
+      const contrastTarget = Math.min(shuffledPrior.length, 3);
+      for (let i = 0; i < contrastTarget; i++) {
+        const sid = shuffledPrior[i];
+        const bp = CURRICULUM.getBriefPrompt(sid);
+        const useBrief = bp && i % 2 === 1;
+        out.push({ id: sid, kind: 'write', aspect: 'contrast', briefPrompt: useBrief ? bp : sid, blindBoss: true });
+      }
+    }
+
+    // 4) Simple joined-word transfer using strictly unlocked signs (and at least one from this batch)
+    const transferWords = CURRICULUM.sortWords(
+      CURRICULUM.words
+        .filter(w =>
+          w.verified &&
+          !w.disjoined &&
+          CURRICULUM.getTokenCount(w.id) <= 3 &&
+          w.reqs.every(r => allowedSet.has(r)) &&
+          w.reqs.some(r => batchSet.has(r))
+        )
+        .map(w => w.id)
+    );
+    const wordTarget = Math.min(transferWords.length, Math.max(2, Math.floor(count * 0.22)));
+    for (let i = 0; i < wordTarget; i++) {
+      const wid = transferWords[i];
+      out.push({ id: wid, kind: 'write', aspect: 'word', briefPrompt: wid, blindBoss: true });
+    }
+
+    // Top up any remaining slots with alternating letters & briefs from the current batch
+    let topIdx = 0;
+    while (out.length < count) {
+      const sid = shuffledSigns[topIdx % shuffledSigns.length];
+      const bp = CURRICULUM.getBriefPrompt(sid);
+      const useBrief = bp && topIdx % 2 === 1;
+      out.push({ id: sid, kind: 'write', aspect: useBrief ? 'brief' : 'letter', briefPrompt: useBrief ? bp : sid, blindBoss: true });
+      topIdx++;
+    }
+
+    return { spec, items: shuffleNoRepeat(out.slice(0, count)) };
   }
 
+  // Helper to sample Floor-scoped Gold Briefs & contrast signs for multi-aspect Join & Corner Office exams
+  const floorSignList = (WORLD_SIGN_BATCHES[worldNum] || []).flatMap(b => b.signs);
+  const floorBriefSigns = floorSignList.filter(sid => !!CURRICULUM.getBriefPrompt(sid));
+  const pickBriefItems = n => {
+    const sh = shuffleNoRepeat(floorBriefSigns.map(id => ({ id }))).map(x => x.id);
+    const res = [];
+    for (let i = 0; i < Math.min(n, sh.length); i++) {
+      res.push({ id: sh[i], kind: 'write', aspect: 'brief', briefPrompt: CURRICULUM.getBriefPrompt(sh[i]), blindBoss: true });
+    }
+    return res;
+  };
+  const pickContrastItems = n => {
+    const sh = shuffleNoRepeat(floorSignList.map(id => ({ id }))).map(x => x.id);
+    const res = [];
+    for (let i = 0; i < Math.min(n, sh.length); i++) {
+      res.push({ id: sh[i], kind: 'write', aspect: 'contrast', briefPrompt: sh[i], blindBoss: true });
+    }
+    return res;
+  };
+
   if (stageNum === 21) {
-    // Core Joins (21): strictly Core Construct Groups (and <= 2 tokens, !disjoined on Floors 1-4; Blends & Affixes on Floor 5)!
+    // Core Joins (21): Core Construct words (~65%) + Blind Gold Briefs (~20%) + Sign Contrasts (~15%)!
+    // On Floors 1-4 words remain strictly <= 2 tokens & non-disjoined; Floor 5 tests Blends & Affixes.
     const allSpecs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
     const splitIdx = Math.ceil(allSpecs.length / 2);
     const coreSpecs = allSpecs.slice(0, splitIdx);
     const opts = worldNum === 5
       ? { specs: coreSpecs }
       : { specs: coreSpecs, maxTokens: 2, excludeDisjoined: true };
-    const items = buildBlindMasteryQueue(worldNum, getSkill, count, opts).map(x => ({ ...x, kind: 'write', blindBoss: true }));
-    return { spec, items: shuffleNoRepeat(items) };
+    const briefs = pickBriefItems(Math.max(2, Math.round(count * 0.20)));
+    const contrasts = pickContrastItems(Math.max(2, Math.round(count * 0.15)));
+    const wordNeed = Math.max(4, count - briefs.length - contrasts.length);
+    const words = buildBlindMasteryQueue(worldNum, getSkill, wordNeed, opts)
+      .map(x => ({ ...x, kind: 'write', aspect: 'word', briefPrompt: x.id, blindBoss: true }));
+    return { spec, items: shuffleNoRepeat([...words, ...briefs, ...contrasts].slice(0, count)) };
   }
 
   if (stageNum === 2) {
-    // Mixed Joins (2): strictly Mixed Construct Groups (disjoins, 3+ sym, specials & pairs)!
+    // Mixed Joins (2): Mixed Constructs (~65%) + Core Join Retention (~20%) + Blind Gold Briefs (~15%)!
     const allSpecs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
     const splitIdx = Math.ceil(allSpecs.length / 2);
+    const coreSpecs = allSpecs.slice(0, splitIdx);
     const mixedSpecs = allSpecs.slice(splitIdx);
-    const items = buildBlindMasteryQueue(worldNum, getSkill, count, { specs: mixedSpecs }).map(x => ({ ...x, kind: 'write', blindBoss: true }));
-    return { spec, items: shuffleNoRepeat(items) };
+    const briefs = pickBriefItems(Math.max(2, Math.round(count * 0.15)));
+    const coreCount = Math.max(3, Math.round(count * 0.20));
+    const coreOpts = worldNum === 5 ? { specs: coreSpecs } : { specs: coreSpecs, maxTokens: 2, excludeDisjoined: true };
+    const coreWords = buildBlindMasteryQueue(worldNum, getSkill, coreCount, coreOpts)
+      .map(x => ({ ...x, kind: 'write', aspect: 'contrast', briefPrompt: x.id, blindBoss: true }));
+    const mixedNeed = Math.max(6, count - briefs.length - coreWords.length);
+    const mixedWords = buildBlindMasteryQueue(worldNum, getSkill, mixedNeed, { specs: mixedSpecs })
+      .map(x => ({ ...x, kind: 'write', aspect: 'word', briefPrompt: x.id, blindBoss: true }));
+    return { spec, items: shuffleNoRepeat([...mixedWords, ...coreWords, ...briefs].slice(0, count)) };
   }
 
   if (stageNum === 3) {
-    // Cold-Read Sign-Off (The Proofreader): filter passages to match the Floor's fluency tier!
+    // Cold-Read Sign-Off (The Proofreader): ~70% Floor-tier passages + ~30% isolated cold-read outlines!
     const unlockedCount = worldNum === 1 ? 6 : worldNum === 2 ? 13 : worldNum === 3 ? 21 : 30;
     const floorSigns = SIGN_ORDER.slice(0, unlockedCount);
     const signSet = new Set(floorSigns);
@@ -730,21 +827,28 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     const dynPassages = generateDynamicPassages(floorSigns, { maxPerKind: 16, seed: Date.now() & 0xffff }).readPassages
       .filter(p => allowedKinds.has(p.kind));
     const passages = shuffleNoRepeat([...curatedPassages, ...dynPassages]);
+    const passageTarget = Math.min(passages.length, Math.ceil(count * 0.70));
     const items = [];
-    for (let i = 0; i < Math.min(passages.length, count); i++) {
+    for (let i = 0; i < passageTarget; i++) {
       const p = passages[i];
-      items.push({ id: p.id, passage: p, kind: 'read', blindBoss: true, wordCount: p.outlines.length });
+      items.push({ id: p.id, passage: p, kind: 'read', aspect: 'passage', blindBoss: true, wordCount: p.outlines.length });
     }
-    if (items.length < count) {
-      const readWords = buildBlindMasteryQueue(worldNum, getSkill, count - items.length);
+    const singleNeed = count - items.length;
+    if (singleNeed > 0) {
+      const readWords = buildBlindMasteryQueue(worldNum, getSkill, singleNeed);
       for (const w of readWords) {
-        items.push({ id: w.id, kind: 'read', blindBoss: true, wordCount: 1 });
+        items.push({ id: w.id, kind: 'read', aspect: 'word', blindBoss: true, wordCount: 1 });
       }
     }
     return { spec, items: shuffleNoRepeat(items.slice(0, count)) };
   }
 
-  // Corner Office Sign-Off (4): full 24-40 quote All-Blind Mastery Exam across all Floor constructs!
-  const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
-  return { spec, items: shuffleNoRepeat(items) };
+  // Corner Office Sign-Off (4): Comprehensive 24-40 quote All-Blind Floor Exam:
+  // ~70% All Floor Construct words + ~20% Blind Gold Briefs + ~10% Sign Contrasts!
+  const briefs = pickBriefItems(Math.max(4, Math.round(count * 0.20)));
+  const contrasts = pickContrastItems(Math.max(2, Math.round(count * 0.10)));
+  const wordNeed = Math.max(12, count - briefs.length - contrasts.length);
+  const words = buildBlindMasteryQueue(worldNum, getSkill, wordNeed)
+    .map(x => ({ ...x, kind: 'write', aspect: 'word', briefPrompt: x.id, blindBoss: true }));
+  return { spec, items: shuffleNoRepeat([...words, ...briefs, ...contrasts].slice(0, count)) };
 }

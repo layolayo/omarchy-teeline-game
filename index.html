@@ -7551,6 +7551,10 @@ function reset() {
         if (item.kind === 'read') {
           return item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
         }
+        const aspectTag = item.aspect === 'brief' ? '★ BRIEF SIGN-OFF'
+          : item.aspect === 'word' ? '★ JOIN SIGN-OFF'
+          : item.aspect === 'contrast' ? '★ CONTRAST CHECK'
+          : (spec.isWorldBoss ? '★ CORNER OFFICE' : '★ SIGN-OFF');
         return {
           id: item.id,
           repsSnapshot: 20,
@@ -7560,8 +7564,8 @@ function reset() {
           briefIntro: false,
           blindBoss: true,
           mode: 'brief',
-          briefPrompt: item.id,
-          phraseTag: spec.isWorldBoss ? '★ CORNER OFFICE' : `★ SIGN-OFF`,
+          briefPrompt: item.briefPrompt || item.id,
+          phraseTag: aspectTag,
         };
       });
     }

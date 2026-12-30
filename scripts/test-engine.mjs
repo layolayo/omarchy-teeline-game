@@ -307,12 +307,12 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
   assert.equal(wpPre.bossReady, true, 'Floor 1 Boss should unlock once Stages 1-3 and their Mini-Bosses are defeated');
   assert.equal(wpPre.isComplete, false, 'Floor 1 must stay locked until Floor Boss is actually defeated');
 
-  // Scaled Sign-Off quote counts: Sign Batch Typesetter (8-9) / Sub-Editor (16) / Proofreader (12) / Corner Office (24 -> 40)
-  assert.equal(buildBossEncounterQueue(1, 1, constructed).items.length, 9, 'Final Sign Batch Typesetter should have 9 quotes');
-  assert.equal(buildBossEncounterQueue(1, 11, constructed).items.length, 8, 'First Sign Batch Typesetter should have 8 quotes');
-  assert.equal(buildBossEncounterQueue(1, 2, constructed).items.length, 16, 'Stage 2 Sub-Editor should have 16 HP');
-  assert.equal(buildBossEncounterQueue(1, 3, constructed).items.length, 12, 'Stage 3 Proofreader should have 12 HP');
-  assert.equal(buildBossEncounterQueue(1, 4, constructed).items.length, 24, 'Floor 1 Boss should have 24 HP');
+  // Scaled Sign-Off quote counts: Apprentice Setter (14) / Typesetter (18) / Sub-Editor (20) / Proofreader (16) / Corner Office (24 -> 40)
+  assert.equal(buildBossEncounterQueue(1, 1, constructed).items.length, 18, 'Final Sign Batch Typesetter should have 18 quotes');
+  assert.equal(buildBossEncounterQueue(1, 11, constructed).items.length, 14, 'First Sign Batch Apprentice Setter should have 14 quotes');
+  assert.equal(buildBossEncounterQueue(1, 2, constructed).items.length, 20, 'Stage 2 Sub-Editor should have 20 quotes');
+  assert.equal(buildBossEncounterQueue(1, 3, constructed).items.length, 16, 'Stage 3 Proofreader should have 16 quotes');
+  assert.equal(buildBossEncounterQueue(1, 4, constructed).items.length, 24, 'Floor 1 Boss should have 24 quotes');
   const editor = getBossSpec(5, 4);
   assert.equal(editor.name, 'The Editor-in-Chief');
   assert.equal(editor.hp, 40);
@@ -633,19 +633,35 @@ test('Whole-building invariants: Floor stageIdx, scoped Sign-Offs, Floor 5 non-a
     assert.equal(w.stageIdx, 0, `${w.id} must use stageIdx 0 so Sign Office caps apply`);
   }
 
-  // 2) Scoped Sign Batch Sign-Offs (without needing explicit worldSigns)
+  // 2) Scoped Multi-Aspect Sign Batch Sign-Offs (letters, briefs, contrasts & simple joins; never unseen letters!)
   const sk0 = makeSkillMap();
   const q11 = buildBossEncounterQueue(1, 11, sk0);
-  assert.ok(q11.items.every(i => ['T', 'D', 'H'].includes(i.id)), 'Floor 1 Office 11 Sign-Off must test only T, D, H');
+  const f1b1Set = new Set(['T', 'D', 'H']);
+  assert.ok(q11.items.length >= 14, `Floor 1 Office 11 Sign-Off should have >= 14 items (got ${q11.items.length})`);
+  assert.ok(q11.items.every(i => CURRICULUM.getReqs(i.id).every(r => f1b1Set.has(r))), 'Floor 1 Office 11 Sign-Off must only use T, D, H');
+  assert.ok(q11.items.some(i => i.aspect === 'brief'), 'Floor 1 Office 11 Sign-Off must test Gold Briefs');
+  assert.ok(q11.items.some(i => i.aspect === 'word'), 'Floor 1 Office 11 Sign-Off must test simple joined words');
+
   const q1 = buildBossEncounterQueue(1, 1, sk0);
-  assert.ok(q1.items.every(i => ['P', 'R', 'TH'].includes(i.id)), 'Floor 1 Office 1 Sign-Off must test only P, R, TH');
+  const f1AllSet = new Set(['T', 'D', 'H', 'P', 'R', 'TH']);
+  assert.ok(q1.items.length >= 18, `Floor 1 Office 1 Typesetter Sign-Off should have >= 18 items (got ${q1.items.length})`);
+  assert.ok(q1.items.every(i => CURRICULUM.getReqs(i.id).every(r => f1AllSet.has(r))), 'Floor 1 Office 1 Typesetter must only use Floor 1 signs (T..TH)');
+  assert.ok(q1.items.some(i => i.aspect === 'brief'), 'Floor 1 Typesetter must test Gold Briefs');
+  assert.ok(q1.items.some(i => i.aspect === 'contrast'), 'Floor 1 Typesetter must include prior-batch contrast checks (T, D, H)');
+  assert.ok(q1.items.some(i => i.aspect === 'word'), 'Floor 1 Typesetter must include simple joined-word transfer');
 
-  // 3) Core Joins (21) Sign-Off on Floors 1-4 tests strictly <=2 token non-disjoined words
+  // 3) Core Joins (21), Mixed Joins (2), Cold-Read (3), and Corner Office (4) are all multi-aspect
   const q21 = buildBossEncounterQueue(1, 21, sk0);
-  assert.ok(q21.items.every(i => !CURRICULUM.isDisjoined(i.id) && CURRICULUM.getTokenCount(i.id) <= 2), 'Floor 1 Core Joins (21) Sign-Off must only serve 2-symbol continuous joins');
+  assert.ok(q21.items.filter(i => i.aspect === 'word').every(i => !CURRICULUM.isDisjoined(i.id) && CURRICULUM.getTokenCount(i.id) <= 2), 'Floor 1 Core Joins (21) words must be <=2-symbol continuous joins');
+  assert.ok(q21.items.some(i => i.aspect === 'brief') && q21.items.some(i => i.aspect === 'contrast'), 'Core Joins Sign-Off must cover briefs & contrasts too');
+  const q2 = buildBossEncounterQueue(1, 2, sk0);
+  assert.ok(q2.items.some(i => i.aspect === 'word') && q2.items.some(i => i.aspect === 'brief'), 'Mixed Joins Sign-Off must cover words & briefs');
+  const q4 = buildBossEncounterQueue(1, 4, sk0);
+  assert.ok(q4.items.some(i => i.aspect === 'word') && q4.items.some(i => i.aspect === 'brief') && q4.items.some(i => i.aspect === 'contrast'), 'Corner Office Final Boss must cover construct words, Gold Briefs, and sign contrasts');
 
-  // 4) Floor 1 Cold-Read (3) Sign-Off serves only pair passages
+  // 4) Floor 1 Cold-Read (3) Sign-Off serves pair passages + isolated cold-read outlines
   const q3 = buildBossEncounterQueue(1, 3, sk0);
+  assert.ok(q3.items.some(i => i.passage) && q3.items.some(i => !i.passage), 'Cold-Read Sign-Off must test both passages and isolated outlines');
   assert.ok(q3.items.filter(i => i.passage).every(i => i.passage.kind === 'pair'), 'Floor 1 Cold-Read Sign-Off must serve pair passages only');
 
   // 5) Floor 5 Office 1 never auto-completes on arrival; completes at 15 reviewed briefs
