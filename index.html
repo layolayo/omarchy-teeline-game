@@ -1617,6 +1617,7 @@ import {
   selectSubGameForItem,
   getBossSpec,
   buildBossEncounterQueue,
+  getConstructGroupsForWorld,
   BLIND_EXAM_MIN_ACC,
 } from './learning-engine.js';
 
@@ -6108,8 +6109,21 @@ function pickNextGradientCard() {
     CURRICULUM.getReqs(w).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(w))
   );
 
-  // GATE 3: Incorporate into Active Word Frontier — Phase 2 (~50%) & Phase 3 Solidification (~75%)!
-  const wordChance = newestWordsNeedingSolidify.length > 0 && workingSigns.length === 0
+  // Office 2 (Constructs) focus: keep the conveyor laser-focused on the CURRENT Floor's unfinished
+  // Construct Groups before introducing homograph twins (like HIT/HOT) or older-floor variations!
+  const curFloorNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
+  const office2ConstructWords = new Set();
+  if (activeRoomNum === 2 && curFloorNode && !activeBossSpec && !activeSideQuest) {
+    const groups = getConstructGroupsForWorld(curFloorNode.num, getSkill);
+    for (const g of groups) {
+      if (!g.done) {
+        for (const ex of g.examples) office2ConstructWords.add(ex);
+      }
+    }
+  }
+
+  // GATE 3: Incorporate into Active Word Frontier — Phase 2 (~50%), Phase 3 Solidification (~75%), or Office 2 Constructs (~75%)!
+  const wordChance = (office2ConstructWords.size > 0 || (newestWordsNeedingSolidify.length > 0 && workingSigns.length === 0))
     ? 0.75
     : (newestWordsNeedingSolidify.length > 0 && getSkill(newestSign).reps >= WORD_READY_REPS)
       ? 0.50
@@ -6119,6 +6133,12 @@ function pickNextGradientCard() {
     const effectivePool = pool.length > 0 ? pool : activeWords.filter(notSameAsLast);
     const workingSet = new Set(workingSigns);
     const wordCands = effectivePool.sort((a, b) => {
+      // In Office 2, strongly prioritise the current Floor's unfinished core Construct words first!
+      if (office2ConstructWords.size > 0) {
+        const aC = office2ConstructWords.has(a) ? 0 : 1;
+        const bC = office2ConstructWords.has(b) ? 0 : 1;
+        if (aC !== bC) return aC - bC;
+      }
       // Strongly prioritise unproven distinct-family words exercising the newest letter (and missing join positions)!
       const aNew = CURRICULUM.getReqs(a).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(a)) ? 0 : 1;
       const bNew = CURRICULUM.getReqs(b).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(b)) ? 0 : 1;
@@ -6142,7 +6162,9 @@ function pickNextGradientCard() {
       ? (getSkill(wordCands[0]).reps === 0 ? wordCands[0] : wordCands[Math.floor(random() * Math.min(3, wordCands.length))])
       : null;
     if (rawPick) {
-      const pick = rotateFamilyMember(rawPick);
+      // Do not rotate into unrequested homograph twins (e.g. HIT/HOT) while proving core Office 2 constructs!
+      const allowRotate = office2ConstructWords.size === 0 || !office2ConstructWords.has(rawPick);
+      const pick = allowRotate ? rotateFamilyMember(rawPick) : rawPick;
       lastSpawnedId = pick;
       return makeCardForId(pick);
     }
