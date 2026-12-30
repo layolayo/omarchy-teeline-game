@@ -950,6 +950,24 @@
   }
 
   /* Full-Screen Office <-> Senior Desk Sign-Off Transition Curtain */
+  #over-misses {
+    display: none; flex-direction: column; gap: 8px; width: 100%;
+    margin: 12px 0 4px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(248, 113, 113, 0.35);
+    text-align: left;
+  }
+  #over-misses.show { display: flex; }
+  .om-head { font-size: 10px; font-weight: 900; letter-spacing: 0.14em; color: #fca5a5; text-transform: uppercase; }
+  .om-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .om-card {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    width: 118px; padding: 7px 8px; border-radius: 8px;
+    background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.24);
+  }
+  .om-word { font-size: 11px; font-weight: 900; letter-spacing: 0.05em; color: #fde68a; text-align: center; }
+  .om-svg { width: 88px; height: 58px; border-radius: 5px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.18); }
+  .om-rule { font-size: 9.5px; color: #cbd5e1; text-align: center; line-height: 1.25; }
+
   #boss-transition {
     position: fixed; inset: 0; z-index: 60; pointer-events: none;
     display: flex; align-items: center; justify-content: center;
@@ -1786,6 +1804,7 @@
   <h1 id="over-title">FRONT PAGE PRINTED!</h1>
   <p id="over-detail"></p>
   <p id="over-best" class="key"></p>
+  <div id="over-misses" aria-label="Correct outlines for missed items"></div>
   <div class="title-actions">
     <button id="btn-again" class="primary-btn" type="button">Next Shift (Space)</button>
     <button id="btn-menu" class="tool-btn" type="button">Building Map</button>
@@ -2537,7 +2556,7 @@ let penTargetPos = new THREE.Vector3(0, PAD_TOP_Y + 0.48, BASELINE_Z);
 let penCurrentPos = new THREE.Vector3(0, PAD_TOP_Y + 0.48, BASELINE_Z);
 let demoPhase = 0, showGhost = true, flashGhostTimer = 0;
 let pageFlipAnim = 0, feedbackTimer = 0, scratchCooldown = 0, idleDemoTimer = 0;
-let recentMarginStamps = [], capturedWords = [];
+let recentMarginStamps = [], capturedWords = [], bossMissedItems = [];
 let boltAnim = { active: false, t: 0, start: new THREE.Vector3(), end: new THREE.Vector3(), color: PALETTE.yellow };
 
 // Shared block geometry & materials cache
@@ -8048,6 +8067,9 @@ function finishActiveStroke() {
     }
     // During a Sign-Off exam, EVERY missed attempt costs a Strike (never infinite free retries!)
     if (activeBossSpec) {
+      if (!bossMissedItems.some(m => m.id === card.id && m.prompt === (card.briefPrompt || card.id))) {
+        bossMissedItems.push({ id: card.id, prompt: card.briefPrompt || card.id });
+      }
       inkBlots = Math.max(0, inkBlots - 1);
       updateEditionBar();
       const pCard = $('sd-prompt-card');
@@ -8356,6 +8378,7 @@ function reset() {
   pageFlipAnim = 0;
   recentMarginStamps = [];
   capturedWords = [];
+  bossMissedItems = [];
   boltAnim.active = false;
   boltMesh.visible = false;
   clearGroup(prevOutlinesGroup);
@@ -9074,6 +9097,27 @@ function startRound() {
   openModuleLauncher();
 }
 
+function renderOutlineMiniSvg(outlineId) {
+  const o = OUTLINES[outlineId];
+  if (!o || !o.strokes?.length) return '';
+  // Map Teeline coords: x in [-1.5, 1.5] -> [8, 80], y in [-1.15, 1.85] -> [52, 6]
+  const W = 88, H = 58;
+  const mapX = x => +(W / 2 + x * 24).toFixed(1);
+  const mapY = y => +(36 - y * 15).toFixed(1);
+  const tLineY = mapY(1.25), baseY = mapY(0);
+  const paths = o.strokes.map((st, idx) => {
+    const d = st.map((p, i) => `${i === 0 ? 'M' : 'L'}${mapX(p[0])} ${mapY(p[1])}`).join(' ');
+    const sx = mapX(st[0][0]), sy = mapY(st[0][1]);
+    const col = idx === 0 ? '#38bdf8' : '#fde047';
+    return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${sx}" cy="${sy}" r="2.8" fill="#34d399"/>`;
+  }).join('');
+  return `<svg class="om-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <line x1="4" y1="${tLineY}" x2="${W - 4}" y2="${tLineY}" stroke="rgba(56,189,248,0.32)" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="4" y1="${baseY}" x2="${W - 4}" y2="${baseY}" stroke="rgba(226,232,240,0.45)" stroke-width="1.2"/>
+    ${paths}
+  </svg>`;
+}
+
 function endRound(won, { title, detail, emblemHtml = '', stamp = null } = {}) {
   if (state !== 'playing') return;
   const isBest = BEST_IS === 'lower' ? won && (best === null || score < best) : score > (best ?? 0);
@@ -9089,6 +9133,27 @@ function endRound(won, { title, detail, emblemHtml = '', stamp = null } = {}) {
     } else {
       embEl.innerHTML = '';
       embEl.classList.remove('show');
+    }
+  }
+  const missEl = $('over-misses');
+  if (missEl) {
+    const validMisses = bossMissedItems.filter(m => OUTLINES[m.id]?.strokes?.length).slice(0, 6);
+    if (validMisses.length > 0) {
+      const cardsHtml = validMisses.map(m => {
+        const o = OUTLINES[m.id];
+        const titleTxt = m.prompt !== m.id ? `${m.prompt} → ${m.id}` : o.label;
+        const posShort = POS_LABEL[o.pos] || 'ON BASELINE';
+        return `<div class="om-card">
+          <div class="om-word">${titleTxt}</div>
+          ${renderOutlineMiniSvg(m.id)}
+          <div class="om-rule">${o.tokens ? o.tokens.join(' + ') : m.id} · ${posShort}</div>
+        </div>`;
+      }).join('');
+      missEl.innerHTML = `<div class="om-head">✎ CORRECT OUTLINES FOR YOUR MISSES (GREEN DOT = START)</div><div class="om-grid">${cardsHtml}</div>`;
+      missEl.classList.add('show');
+    } else {
+      missEl.innerHTML = '';
+      missEl.classList.remove('show');
     }
   }
   $('over-title').textContent = title ?? (won ? 'YOU WIN' : 'GAME OVER');
