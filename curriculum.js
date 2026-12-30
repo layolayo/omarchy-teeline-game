@@ -900,7 +900,14 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     return rawTwo.map(st => st.map(([x, y]) => [(x - cxMid) * scale, y * scale + yShift]));
   }
 
-  // Split into continuous stroke groups on '/', disjoined affixes, or adjacent horizontal T<->D steps (Butler p. 12)
+  // General UK Teeline Horizontal-to-Horizontal Disjoin Rule (Teeline Gold Word List pp. 165–166):
+  // Any stroke ending horizontally (T, D, TR, DR, ST, STR) followed by a stroke starting horizontally
+  // (T, D, TR, DR, TH) MUST lift and step (up for T/TR/TH, down for D/DR) so the two bars never merge!
+  const ENDS_HORIZ = new Set(['T', 'D', 'TR', 'DR', 'ST', 'STR']);
+  const STARTS_HORIZ = new Set(['T', 'D', 'TR', 'DR', 'TH']);
+  const STEP_DOWN_HORIZ = new Set(['D', 'DR']);
+
+  // Split into continuous stroke groups on '/', disjoined affixes, or adjacent horizontal-to-horizontal steps
   const groups = [[]];
   const groupModes = ['main'];
   let lastAddedTok = null;
@@ -921,12 +928,12 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
       }
       lastAddedTok = tok;
     } else {
-      const sameHorizontal = (lastAddedTok === 'T' && tok === 'D') || (lastAddedTok === 'D' && tok === 'T');
+      const sameHorizontal = lastAddedTok && ENDS_HORIZ.has(lastAddedTok) && STARTS_HORIZ.has(tok);
       const sameVertical = (lastAddedTok === 'H' || lastAddedTok === 'P') && (tok === 'H' || tok === 'P');
       const sameDiagR = lastAddedTok === 'R' && tok === 'R';
       if (sameHorizontal) {
         groups.push([tok]);
-        groupModes.push(tok === 'D' ? 'step_down_d' : 'step_up_t');
+        groupModes.push(STEP_DOWN_HORIZ.has(tok) ? 'step_down_d' : 'step_up_t');
       } else if (sameVertical || sameDiagR) {
         groups.push([tok]);
         groupModes.push('step_right');

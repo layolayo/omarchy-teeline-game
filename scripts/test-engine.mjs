@@ -294,6 +294,15 @@ test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL,
   assert.equal(OUTLINES.GROUP.strokes.length, 2, 'GROUP must use 2-stroke R-principle (P through G)');
   assert.equal(OUTLINES.START.pos, 'above', 'START (STR + / + T) sits above the line');
   assert.equal(OUTLINES.STREET.strokes.length, 2, 'STREET (STR + / + T) uses disjoined T');
+
+  // General Horizontal-to-Horizontal Disjoin Rule (Teeline Gold Word List pp. 165–166):
+  // TRUTH (TR+TH), TRIED (TR+D), TREAT (TR+T), STATE (ST+T), TEETH (T+TH) must step cleanly as 2-stroke outlines!
+  for (const hw of ['TRUTH', 'TRIED', 'TREAT', 'STATE', 'TEETH']) {
+    const o = OUTLINES[hw];
+    assert.ok(o, `Expected ${hw} in lexicon`);
+    assert.equal(o.strokes.length, 2, `${hw} (${o.tokens.join('+')}) must be a 2-stroke stepped outline`);
+    assert.equal(gradeAttempt(o.strokes, o).passed, true, `Clean trace of stepped ${hw} must pass`);
+  }
 });
 
 // 6) 12,000-Word Sharded Lexicon (#30, #31), Distinguishing Outlines (#32), & Newsroom Beats (#33)
