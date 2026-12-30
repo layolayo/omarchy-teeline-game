@@ -388,9 +388,16 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   const step3Done = step2Done && wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
   const step4Done = wp.bossDefeated;
 
+  const sumProven = list => list.reduce((s, c) => s + Math.min(c.target, c.proven), 0);
+  const sumTarget = list => list.reduce((s, c) => s + Math.max(1, c.target), 0);
+
   if (wp.hasCoreOffice) {
     const dCore = disp++;
     const dMixed = disp++;
+    const coreWordsDone = sumProven(wp.coreConstructs);
+    const coreWordsTarget = sumTarget(wp.coreConstructs);
+    const mixedWordsDone = sumProven(wp.mixedConstructs);
+    const mixedWordsTarget = sumTarget(wp.mixedConstructs);
     steps.push(
       {
         num: 21,
@@ -398,12 +405,12 @@ export function getWorldSubMap(worldId, getSkill, progress) {
         title: w.num === 5 ? 'Blends & Affixes' : 'Core Joins',
         roomLabel: `OFFICE ${dCore} · ${w.num === 5 ? 'BLENDS' : 'CORE JOINS'}`,
         fullTitle: `${w.num === 5 ? 'Blends & Affixes' : 'Core Joins'} + ${mb21.name} (${mb21.hp} quotes)`,
-        done: wp.doneCoreConstructs,
-        target: wp.coreConstructs.length,
+        done: coreWordsDone,
+        target: coreWordsTarget,
         sub: step1Done ? shortConstructs(wp.coreConstructs) : `Locked — finish Office ${dCore - 1} first`,
         learns: fmtConstructs(wp.coreConstructs),
         constructIds: wp.coreConstructs.map(c => c.id),
-        passReq: `Prove all ${wp.coreConstructs.length} core join groups, then pass ${mb21.name} (${mb21.hp} blind) to open Office ${dMixed}`,
+        passReq: `Prove ${coreWordsTarget} core join words across ${wp.coreConstructs.length} groups, then pass ${mb21.name} (${mb21.hp} blind) to open Office ${dMixed}`,
         boss: mb21,
         bossReady: step1Done && wp.doneCoreConstructs >= wp.coreConstructs.length && !wp.miniCleared.includes(21),
         bossDefeated: wp.miniCleared.includes(21),
@@ -416,12 +423,12 @@ export function getWorldSubMap(worldId, getSkill, progress) {
         title: w.num === 5 ? 'Specials & Pairs' : 'Mixed Joins',
         roomLabel: `OFFICE ${dMixed} · ${w.num === 5 ? 'SPECIALS' : 'MIXED JOINS'}`,
         fullTitle: `${w.num === 5 ? 'Specials & Pairs' : 'Mixed Joins'} + ${mb2.name} (${mb2.hp} quotes)`,
-        done: wp.doneMixedConstructs,
-        target: wp.mixedConstructs.length,
+        done: mixedWordsDone,
+        target: mixedWordsTarget,
         sub: coreDone ? shortConstructs(wp.mixedConstructs) : `Locked — finish Office ${dCore} first`,
         learns: fmtConstructs(wp.mixedConstructs),
         constructIds: wp.mixedConstructs.map(c => c.id),
-        passReq: `Prove all ${wp.mixedConstructs.length} mixed construct groups, then pass ${mb2.name} (${mb2.hp} blind) to open Office ${disp}`,
+        passReq: `Prove ${mixedWordsTarget} mixed words across ${wp.mixedConstructs.length} groups, then pass ${mb2.name} (${mb2.hp} blind) to open Office ${disp}`,
         boss: mb2,
         bossReady: coreDone && wp.doneConstructs >= wp.neededConstructs && !wp.miniCleared.includes(2),
         bossDefeated: wp.miniCleared.includes(2),
