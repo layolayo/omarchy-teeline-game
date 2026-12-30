@@ -2262,6 +2262,7 @@ const pointer = new THREE.Vector2(), _clicks = new Set(), _stepClicks = new Set(
 const wasClicked = (button = 0) => (_inStep ? _stepClicks : _clicks).has(button);
 renderer.domElement.addEventListener('pointermove', event => pointer.set(event.clientX / innerWidth * 2 - 1, -(event.clientY / innerHeight) * 2 + 1));
 renderer.domElement.addEventListener('pointerdown', event => { _clicks.add(event.button); _stepClicks.add(event.button); _unlockSound(); });
+addEventListener('pointerdown', _unlockSound, { passive: true });
 renderer.domElement.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('mousedown', event => { if (event.target.closest('button')) event.preventDefault(); });
 function pick(objects) {
@@ -4172,12 +4173,16 @@ function triggerReadWinStar() {
 }
 
 function playTypewriterDing(isMajor = false) {
+  _unlockSound();
   triggerReadWinStar();
-  sound(1760, 0.28, 'sine', 1760, 0.085);
-  sound(2637, 0.24, 'sine', 2637, 0.055);
-  setTimeout(() => noise(0.065, 0.045, 1400), 55);
+  // Crisp, unmistakable two-note Fleet Street bell chime (audible on laptop speakers!)
+  sound(880, 0.16, 'triangle', 880, 0.18);
+  setTimeout(() => {
+    sound(1318.5, 0.28, 'sine', 1318.5, 0.20);
+    sound(2637, 0.22, 'sine', 2637, 0.09);
+  }, 65);
   if (isMajor) {
-    setTimeout(() => sound(3520, 0.28, 'sine', 3520, 0.055), 85);
+    setTimeout(() => sound(1760, 0.30, 'sine', 1760, 0.16), 135);
   }
 }
 
