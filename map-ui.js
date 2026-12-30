@@ -483,7 +483,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       displayNum: bossDisp,
       title: w.num === 5 ? 'Editor’s Office' : 'Corner Office',
       roomLabel: w.num === 5 ? 'CORNER OFFICE · EDITOR' : 'CORNER OFFICE · SIGN-OFF',
-      fullTitle: `${fb.name} (${fb.hp} quotes · ${fb.lives} ♥)`,
+      fullTitle: `${fb.name} (${fb.hp} quotes · ${fb.lives} ✕ strikes)`,
       done: step4Done ? 1 : 0,
       target: 1,
       sub: step4Done ? `Signed off (${wp.bossBestAcc}%)` : (wp.bossReady ? 'Door open — prove yourself!' : `Locked — finish Offices 1–${readDisp}`),
@@ -863,7 +863,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
       : wp.isComplete
         ? `✓ Floor ${wp.worldNum} Signed Off (${wp.bossBestAcc}%) — Lift door open! Click any office to earn <strong>★ → ★★★★★ Copy Grades</strong>.`
         : wp.nextBoss
-          ? `★ <strong>${wp.nextBoss.isWorldBoss ? 'CORNER OFFICE SIGN-OFF' : `OFFICE ${wp.nextBoss.displayNum || wp.nextBoss.stageNum} SIGN-OFF`} READY:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} Quotes · ${wp.nextBoss.lives} ♥)`
+          ? `★ <strong>${wp.nextBoss.isWorldBoss ? 'CORNER OFFICE SIGN-OFF' : `OFFICE ${wp.nextBoss.displayNum || wp.nextBoss.stageNum} SIGN-OFF`} READY:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} Quotes · ${wp.nextBoss.lives} ✕ strikes)`
           : `Click an unlocked office room on the floor plan to begin — earn each sign-off to unlock the next door through to the lift.`;
 
   containerEl.innerHTML = `
