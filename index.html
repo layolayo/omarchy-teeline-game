@@ -5439,6 +5439,7 @@ function spawnWireBlock(card, startX = RAIL_START_X) {
   mesh.position.set(startX, 0.64, RAIL_Z);
   mesh.rotation.x = 0.42;
   mesh.castShadow = true;
+  mesh.visible = !activeBossSpec && startX <= RAIL_START_X + 0.25;
   scene.add(mesh);
 
   const isBossThrown = !!activeBossSpec;
@@ -7047,7 +7048,7 @@ function refillWireBlocks() {
   // Pre-buffer up to 5 blocks smoothly off the right chute so rapid 60-100 WPM streaks NEVER empty the belt!
   const isFixedLength = !isEndlessMode && !!(activeBossSpec || activeSideQuest);
   const remainingNeeded = isFixedLength ? Math.max(0, totalEditionCards - capturedCount - wireBlocks.length) : 99;
-  const maxBuffered = activeBossSpec ? 3 : 5;
+  const maxBuffered = (activeSpeedDesk || progress.selectedSpeedTier > 0 || isEndlessMode) && !activeBossSpec ? 5 : 3;
   while (wireBlocks.length < maxBuffered && (upcomingQueue.length > 0 || remainingNeeded > 0)) {
     if (isFixedLength && (capturedCount + wireBlocks.length) >= totalEditionCards) break;
     const rightmostBlock = wireBlocks.length > 0 ? wireBlocks.reduce((a, b) => (b.x > a.x ? b : a)) : null;
@@ -8542,6 +8543,15 @@ function update(dt) {
         }
         b.x = targetX;
         b.mesh.position.x = b.x;
+        // Clip queued blocks cleanly inside the right dispenser chute so they NEVER stick out past the conveyor!
+        const chuteEdge = RAIL_START_X + 0.25;
+        b.mesh.visible = b.x <= chuteEdge;
+        if (b.mesh.visible && b.x > RAIL_START_X - 0.65) {
+          const emerge = THREE.MathUtils.clamp((chuteEdge - b.x) / 0.90, 0.05, 1.0);
+          b.mesh.scale.set(emerge, 0.85 + emerge * 0.15, 1.0);
+        } else if (b.mesh.visible) {
+          b.mesh.scale.set(1, 1, 1);
+        }
       }
     }
   }
