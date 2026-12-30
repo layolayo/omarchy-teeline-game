@@ -70,6 +70,17 @@
   }
   .sd-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
   .sd-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sd-pace {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 11px; font-weight: 900; letter-spacing: 0.3px;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    background: rgba(15, 23, 42, 0.78); color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+  .sd-pace.on-pace { color: #34d399; border-color: rgba(52, 211, 153, 0.6); background: rgba(16, 185, 129, 0.16); }
+  .sd-pace.behind { color: #fbbf24; border-color: rgba(251, 191, 36, 0.6); background: rgba(251, 191, 36, 0.14); }
+  .sd-pace.over-par { color: #f87171; border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.18); }
   .sd-name { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: #fde68a; text-transform: uppercase; }
   /* BIG, UNMISTAKABLE 1-MINUTE SPEED RUN COUNTDOWN HUD (#72) */
   #speed-run-hud {
@@ -1576,6 +1587,7 @@
   <div class="sd-info">
     <div class="sd-head">
       <span id="sd-name" class="sd-name">THE TYPESETTER</span>
+      <span id="sd-pace" class="sd-pace">⏱ 0:00 · 0 WPM</span>
     </div>
     <div id="sd-quip" class="sd-quip">“Show me clean strokes — no training wheels.”</div>
     <div class="sd-bar-row">
@@ -1721,7 +1733,7 @@
   <div id="boss-hp-hud" aria-label="Boss Health">
     <div id="boss-hp-portrait"></div>
     <div class="boss-hp-body">
-      <div class="boss-hp-head"><span id="boss-hp-name">★ FLOOR 1 SIGN-OFF</span><span id="boss-hp-val">24 / 24 LEFT</span></div>
+      <div class="boss-hp-head"><span id="boss-hp-name">★ FLOOR 1 SIGN-OFF</span><span id="boss-hp-pace" class="sd-pace"></span><span id="boss-hp-val">24 / 24 LEFT</span></div>
       <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
       <div id="boss-hp-quip" class="boss-hp-quip"></div>
     </div>
@@ -3560,7 +3572,39 @@ function triggerBossLifeLoss(livesLeft, livesMax) {
   }
 }
 
+function updateBossPaceHud() {
+  const sdPace = $('sd-pace');
+  const hpPace = $('boss-hp-pace');
+  if (!activeBossSpec || state !== 'playing') {
+    if (sdPace) sdPace.textContent = '';
+    if (hpPace) hpPace.textContent = '';
+    return;
+  }
+  const elSec = Math.max(0, Math.floor(elapsedShift));
+  const mm = Math.floor(elSec / 60), ss = String(elSec % 60).padStart(2, '0');
+  const unit = deskMode === 'read' ? 'DWPM' : 'WPM';
+  const liveWpm = capturedCount > 0
+    ? computeReadWpm(Math.max(capturedCount, capturedWordUnits), Math.max(1.5, elapsedShift))
+    : 0;
+  let txt = `⏱ ${mm}:${ss} · ${liveWpm} ${unit}`;
+  let cls = 'sd-pace';
+  if (activeBossSpec.speedTierId > 0) {
+    const roomTiers = getSpeedTiersForRoom(activeBossSpec.stageNum);
+    const tObj = roomTiers[activeBossSpec.speedTierId] || roomTiers[1];
+    const targetWpm = tObj.targetWpm || 20;
+    const parSec = Math.max(5, Math.round((Math.max(1, totalEditionCards) / targetWpm) * 60));
+    const pmm = Math.floor(parSec / 60), pss = String(parSec % 60).padStart(2, '0');
+    txt = `⏱ ${mm}:${ss}/${pmm}:${pss} · ${liveWpm}/${targetWpm} ${unit}`;
+    if (elapsedShift > parSec) cls = 'sd-pace over-par';
+    else if (capturedCount === 0 || liveWpm >= targetWpm) cls = 'sd-pace on-pace';
+    else cls = 'sd-pace behind';
+  }
+  if (sdPace) { sdPace.textContent = txt; sdPace.className = cls; }
+  if (hpPace) { hpPace.textContent = txt; hpPace.className = cls; }
+}
+
 function updateEditionBar() {
+  updateBossPaceHud();
   const signs = getUnlockedSigns();
   const words = getUnlockedWords(signs);
   const selWorldNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
@@ -8559,13 +8603,14 @@ function update(dt) {
     if (!directorFrozen && !readAdvanceTimer) {
       const prevSec = Math.floor(elapsedShift);
       elapsedShift += dt;
-      if (activeSpeedDesk) {
-        if (Math.floor(elapsedShift) !== prevSec) updateEditionBar();
-        if (elapsedShift >= (activeSpeedDesk.durationSec || 60)) {
-          sound(880, 0.22, 'triangle', 660, 0.16);
-          finishShiftWin();
-          return;
-        }
+      if (Math.floor(elapsedShift) !== prevSec) {
+        if (activeSpeedDesk) updateEditionBar();
+        else if (activeBossSpec) updateBossPaceHud();
+      }
+      if (activeSpeedDesk && elapsedShift >= (activeSpeedDesk.durationSec || 60)) {
+        sound(880, 0.22, 'triangle', 660, 0.16);
+        finishShiftWin();
+        return;
       }
       if (readCardTimeLimit > 0 && activeReadCard) {
         readCardElapsed += dt;
@@ -8655,13 +8700,14 @@ function update(dt) {
   if (!directorFrozen) {
     const prevSecW = Math.floor(elapsedShift);
     elapsedShift += dt;
-    if (activeSpeedDesk) {
-      if (Math.floor(elapsedShift) !== prevSecW) updateEditionBar();
-      if (elapsedShift >= (activeSpeedDesk.durationSec || 60)) {
-        sound(880, 0.22, 'triangle', 660, 0.16);
-        finishShiftWin();
-        return;
-      }
+    if (Math.floor(elapsedShift) !== prevSecW) {
+      if (activeSpeedDesk) updateEditionBar();
+      else if (activeBossSpec) updateBossPaceHud();
+    }
+    if (activeSpeedDesk && elapsedShift >= (activeSpeedDesk.durationSec || 60)) {
+      sound(880, 0.22, 'triangle', 660, 0.16);
+      finishShiftWin();
+      return;
     }
     if (!activeBossSpec) {
       // Gentle, steady catch-up only if the lead card is still far over on the right edge
