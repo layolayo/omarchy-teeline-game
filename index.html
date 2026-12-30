@@ -3151,14 +3151,49 @@ function renderInkBlots() {
 function updateEditionBar() {
   const signs = getUnlockedSigns();
   const words = getUnlockedWords(signs);
+  const selWorldNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
   if (!isEndlessMode && reiterateIds.size > 0) {
     const list = [...reiterateIds].slice(0, 3).join(' · ');
     $('edition-label').textContent = `✎ PRACTISE: ${list} (new outlines paused)`;
     $('edition-fill').style.width = `${Math.min(100, (capturedCount / Math.max(1, totalEditionCards)) * 100)}%`;
+  } else if (selWorldNode && !isEndlessMode && !activeBossSpec && !activeSideQuest && (activeRoomNum === 21 || activeRoomNum === 2)) {
+    // Live Core Joins (21) / Mixed Joins (2) Office progress bar — moves on EVERY clean word!
+    const { steps: floorSteps } = getWorldSubMap(selWorldNode.id, getSkill, progress);
+    const activeStep = floorSteps.find(s => s.num === activeRoomNum);
+    const allowedIds = activeStep?.constructIds ? new Set(activeStep.constructIds) : null;
+    const allGroups = getConstructGroupsForWorld(selWorldNode.num, getSkill);
+    const roomGroups = allowedIds ? allGroups.filter(g => allowedIds.has(g.id)) : allGroups;
+    const doneGroups = roomGroups.filter(g => g.done).length;
+    const totalTargets = roomGroups.reduce((s, g) => s + Math.max(1, g.target), 0);
+    let partialUnits = 0;
+    for (const g of roomGroups) {
+      if (g.done) { partialUnits += g.target; continue; }
+      const exReps = g.examples.slice(0, g.target).map(id => {
+        const req = PROGRESSION_MATRIX.categories[getOutlineCategory(id, getSkill)]?.constructProveReps || 5;
+        return Math.min(1, getSkill(id).reps / Math.max(1, req));
+      });
+      partialUnits += Math.max(g.proven, exReps.reduce((a, b) => a + b, 0));
+    }
+    const pct = Math.min(100, Math.round((partialUnits / Math.max(1, totalTargets)) * 100));
+    const nextGroup = roomGroups.find(g => !g.done);
+    const roomTag = activeRoomNum === 21 ? 'CORE JOINS' : 'MIXED JOINS';
+    $('edition-label').textContent = nextGroup
+      ? `${roomTag}: ${doneGroups}/${roomGroups.length} · ${nextGroup.name} (${nextGroup.proven}/${nextGroup.target})`
+      : `${roomTag}: ${doneGroups}/${roomGroups.length} READY FOR SIGN-OFF!`;
+    $('edition-fill').style.width = `${pct}%`;
+  } else if (selWorldNode && !isEndlessMode && !activeBossSpec && !activeSideQuest && activeRoomNum === 3) {
+    // Live Cold-Read Office (3) progress bar
+    const wp = getWorldProgress(selWorldNode.id, getSkill, progress);
+    const pct = Math.min(100, Math.round((wp.doneFluency / Math.max(1, wp.neededFluency)) * 100));
+    $('edition-label').textContent = `COLD-READ: ${wp.doneFluency}/${wp.neededFluency} passages transcribed`;
+    $('edition-fill').style.width = `${pct}%`;
   } else if (progress.selectedStage === 0 && progress.unlockedCount < SIGN_ORDER.length) {
     const nextSign = SIGN_ORDER[progress.unlockedCount];
     const working = signs.filter(id => getSkill(id).reps < MASTER_REPS);
-    if (working.length >= MAX_WORKING) {
+    if (working.length === 0) {
+      $('edition-label').textContent = `ALL ${signs.length} SIGNS MASTERED ★ · READY FOR SIGN-OFF`;
+      $('edition-fill').style.width = '100%';
+    } else if (working.length >= MAX_WORKING) {
       const closest = [...working].sort((a, b) => getSkill(b).reps - getSkill(a).reps)[0];
       const topReps = getSkill(closest).reps;
       const pct = Math.round((topReps / MASTER_REPS) * 100);
@@ -6243,8 +6278,8 @@ function pickNextGradientCard() {
     CURRICULUM.getReqs(w).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(w))
   );
 
-  // Office 2 (Core Joins) / Office 3 (Mixed Joins) focus: keep the conveyor laser-focused on
-  // the CURRENT Office's unfinished Construct Groups before introducing homograph twins or older-floor variations!
+  // Office 3 / Core Joins (21) & Mixed Joins (2) focus: keep the conveyor laser-focused on
+  // the CURRENT Office's unfinished Construct Groups and inject them directly into activeWords so they can NEVER starve!
   const curFloorNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
   const office2ConstructWords = new Set();
   if ((activeRoomNum === 2 || activeRoomNum === 21) && curFloorNode && !activeBossSpec && !activeSideQuest) {
@@ -6252,19 +6287,27 @@ function pickNextGradientCard() {
     const activeStep = floorSteps.find(s => s.num === activeRoomNum);
     const allowedIds = activeStep?.constructIds ? new Set(activeStep.constructIds) : null;
     const groups = getConstructGroupsForWorld(curFloorNode.num, getSkill);
+    const signSetNow = new Set(signs);
     for (const g of groups) {
       if (!g.done && (!allowedIds || allowedIds.has(g.id))) {
-        for (const ex of g.examples) office2ConstructWords.add(ex);
+        for (const ex of g.examples) {
+          if (CURRICULUM.getReqs(ex).every(r => signSetNow.has(r))) {
+            office2ConstructWords.add(ex);
+            if (!activeWords.includes(ex)) activeWords.push(ex);
+          }
+        }
       }
     }
   }
 
-  // GATE 3: Incorporate into Active Word Frontier — Phase 2 (~50%), Phase 3 Solidification (~75%), or Office 2 Constructs (~75%)!
-  const wordChance = (office2ConstructWords.size > 0 || (newestWordsNeedingSolidify.length > 0 && workingSigns.length === 0))
-    ? 0.75
-    : (newestWordsNeedingSolidify.length > 0 && getSkill(newestSign).reps >= WORD_READY_REPS)
-      ? 0.50
-      : (signs.length >= 10 ? 0.44 : workingSigns.length >= MAX_WORKING ? 0.42 : 0.34);
+  // GATE 3: Incorporate into Active Word Frontier — Core/Mixed Joins (~90%), Phase 3 Solidification (~75%), or Phase 2 (~50%)!
+  const wordChance = office2ConstructWords.size > 0
+    ? 0.90
+    : (newestWordsNeedingSolidify.length > 0 && workingSigns.length === 0)
+      ? 0.75
+      : (newestWordsNeedingSolidify.length > 0 && getSkill(newestSign).reps >= WORD_READY_REPS)
+        ? 0.50
+        : (signs.length >= 10 ? 0.44 : workingSigns.length >= MAX_WORKING ? 0.42 : 0.34);
   if (activeWords.length > 0 && random() < wordChance) {
     const pool = activeWords.filter(id => notSameAsLast(id) && (!lastSpawnedId || !isSameTeelineOutline(id, lastSpawnedId)));
     const effectivePool = pool.length > 0 ? pool : activeWords.filter(notSameAsLast);
