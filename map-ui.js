@@ -280,23 +280,28 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const mixedDisp = signBatches.length + (hasCoreOffice ? 2 : 1);
   const readDisp = signBatches.length + (hasCoreOffice ? 3 : 2);
   const cornerDisp = signBatches.length + (hasCoreOffice ? 4 : 3);
-  if (readiness.ready && !bossDefeated) {
+  if (!bossDefeated) {
     // Check Sign Batches in strict order (11 -> 12 -> 1)
-    let prevSignCleared = true;
-    for (const b of signBatches) {
-      if (prevSignCleared && b.ready && !miniCleared.includes(b.num)) {
-        nextBoss = { ...getBossSpec(w.num, b.num), worldId: w.id, roomSigns: b.signs, displayNum: b.displayNum };
-        break;
+    if (readiness.ready) {
+      let prevSignCleared = true;
+      for (const b of signBatches) {
+        if (prevSignCleared && b.ready && !miniCleared.includes(b.num)) {
+          nextBoss = { ...getBossSpec(w.num, b.num), worldId: w.id, roomSigns: b.signs, displayNum: b.displayNum };
+          break;
+        }
+        if (!miniCleared.includes(b.num)) { prevSignCleared = false; break; }
       }
-      if (!miniCleared.includes(b.num)) { prevSignCleared = false; break; }
+      if (!nextBoss && allSignBatchesCleared) {
+        if (hasCoreOffice && coreDone && !miniCleared.includes(21)) nextBoss = { ...getBossSpec(w.num, 21), worldId: w.id, displayNum: coreDisp };
+        else if (stage2Done && (!hasCoreOffice || miniCleared.includes(21)) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id, displayNum: mixedDisp };
+      }
     }
-    if (!nextBoss && allSignBatchesCleared) {
-      if (hasCoreOffice && coreDone && !miniCleared.includes(21)) nextBoss = { ...getBossSpec(w.num, 21), worldId: w.id, displayNum: coreDisp };
-      else if (stage2Done && (!hasCoreOffice || miniCleared.includes(21)) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id, displayNum: mixedDisp };
-      else if (stage3Done && miniCleared.includes(2) && !miniCleared.includes(3)) nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id, displayNum: readDisp };
-      else if (stage1Done && stage2Done && stage3Done && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
-        nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id, displayNum: cornerDisp };
-      }
+    // Cold-Read Office (3) is pen-locked: never let a stale writing-channel reiterate block The Proofreader Sign-Off once 100% is hit!
+    if (!nextBoss && allSignBatchesCleared && stage3Done && miniCleared.includes(2) && !miniCleared.includes(3)) {
+      nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id, displayNum: readDisp };
+    }
+    if (!nextBoss && readiness.ready && allSignBatchesCleared && stage1Done && stage2Done && stage3Done && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
+      nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id, displayNum: cornerDisp };
     }
   }
   const bossReady = !!(nextBoss && nextBoss.isWorldBoss);

@@ -8,35 +8,66 @@ import { CURRICULUM, OUTLINES } from './curriculum.js';
 
 // Semantic word banks — each item is checked live against OUTLINES & unlockedSigns
 const ADJ_THINGS = [
-  { id: 'RED',    txt: 'red',    tags: ['hat', 'car'] },
-  { id: 'TOP',    txt: 'top',    tags: ['hat', 'story', 'report', 'plan'] },
-  { id: 'HARD',   txt: 'hard',   tags: ['path', 'road', 'work'] },
-  { id: 'THIRD',  txt: 'third',  tags: ['report', 'paper', 'story', 'plan', 'part'] },
-  { id: 'HOT',    txt: 'hot',    tags: ['tea', 'story'] },
-  { id: 'LOCAL',  txt: 'local',  tags: ['news', 'press', 'council', 'police', 'court', 'report', 'paper', 'story', 'office', 'street'] },
-  { id: 'NEW',    txt: 'new',    tags: ['paper', 'report', 'story', 'plan', 'office', 'road', 'car', 'book', 'work'] },
-  { id: 'GOOD',   txt: 'good',   tags: ['news', 'plan', 'story', 'report', 'work', 'book', 'car', 'tea'] },
-  { id: 'BAD',    txt: 'bad',    tags: ['news', 'road', 'plan', 'work'] },
-  { id: 'BIG',    txt: 'big',    tags: ['story', 'plan', 'city', 'office', 'car'] },
-  { id: 'BLACK',  txt: 'black',  tags: ['hat', 'car', 'book'] },
-  { id: 'BRIEF',  txt: 'brief',  tags: ['report', 'story', 'plan'] },
-  { id: 'GREAT',  txt: 'great',  tags: ['story', 'news', 'plan', 'work', 'city'] },
-  { id: 'FIRST',  txt: 'first',  tags: ['report', 'paper', 'story', 'plan', 'part'] },
-  { id: 'LAST',   txt: 'last',   tags: ['report', 'paper', 'story', 'plan', 'part'] },
-  { id: 'FULL',   txt: 'full',   tags: ['report', 'story', 'truth', 'plan'] },
-  { id: 'PUBLIC', txt: 'public', tags: ['report', 'plan', 'office', 'court', 'road'] },
-  { id: 'NORTH',  txt: 'north',  tags: ['road', 'street', 'port'] },
-  { id: 'WEST',   txt: 'west',   tags: ['road', 'street', 'port'] },
+  { id: 'RED',    txt: 'red',    tags: ['hat', 'car', 'door', 'tape', 'tie', 'pot', 'tea'] },
+  { id: 'TOP',    txt: 'top',    tags: ['hat', 'story', 'report', 'plan', 'tip', 'rate', 'part', 'paper'] },
+  { id: 'HARD',   txt: 'hard',   tags: ['path', 'road', 'work', 'part', 'route', 'tour'] },
+  { id: 'THIRD',  txt: 'third',  tags: ['report', 'paper', 'story', 'plan', 'part', 'door', 'hour'] },
+  { id: 'HOT',    txt: 'hot',    tags: ['tea', 'story', 'pie', 'pot', 'air', 'tip'] },
+  { id: 'RIGHT',  txt: 'right',  tags: ['route', 'door', 'idea', 'date', 'part', 'road', 'path', 'paper'] },
+  { id: 'TIGHT',  txt: 'tight',  tags: ['rope', 'hat', 'tie', 'date', 'rate'] },
+  { id: 'DEEP',   txt: 'deep',   tags: ['road', 'area', 'heat', 'idea', 'heart'] },
+  { id: 'POOR',   txt: 'poor',   tags: ['area', 'air', 'road', 'rate', 'report', 'paper'] },
+  { id: 'TIRED',  txt: 'tired',  tags: ['head', 'heart', 'hero'] },
+  { id: 'RARE',   txt: 'rare',   tags: ['tea', 'paper', 'idea', 'tour', 'pair', 'book', 'story'] },
+  { id: 'PURE',   txt: 'pure',   tags: ['air', 'tea', 'heart', 'truth'] },
+  { id: 'ODD',    txt: 'odd',    tags: ['idea', 'pair', 'hat', 'story', 'report'] },
+  { id: 'DEAR',   txt: 'dear',   tags: ['heart', 'daughter', 'hero'] },
+  { id: 'LOCAL',  txt: 'local',  tags: ['news', 'press', 'council', 'police', 'court', 'report', 'paper', 'story', 'office', 'street', 'area'] },
+  { id: 'NEW',    txt: 'new',    tags: ['paper', 'report', 'story', 'plan', 'office', 'road', 'car', 'book', 'work', 'route', 'idea'] },
+  { id: 'GOOD',   txt: 'good',   tags: ['news', 'plan', 'story', 'report', 'work', 'book', 'car', 'tea', 'idea', 'tip'] },
+  { id: 'BAD',    txt: 'bad',    tags: ['news', 'road', 'plan', 'work', 'idea', 'air'] },
+  { id: 'BIG',    txt: 'big',    tags: ['story', 'plan', 'city', 'office', 'car', 'area', 'door'] },
+  { id: 'BLACK',  txt: 'black',  tags: ['hat', 'car', 'book', 'tie', 'tea'] },
+  { id: 'BRIEF',  txt: 'brief',  tags: ['report', 'story', 'plan', 'tour'] },
+  { id: 'GREAT',  txt: 'great',  tags: ['story', 'news', 'plan', 'work', 'city', 'idea', 'hero'] },
+  { id: 'FIRST',  txt: 'first',  tags: ['report', 'paper', 'story', 'plan', 'part', 'date'] },
+  { id: 'LAST',   txt: 'last',   tags: ['report', 'paper', 'story', 'plan', 'part', 'hour'] },
+  { id: 'FULL',   txt: 'full',   tags: ['report', 'story', 'truth', 'plan', 'pot'] },
+  { id: 'PUBLIC', txt: 'public', tags: ['report', 'plan', 'office', 'court', 'road', 'area'] },
+  { id: 'NORTH',  txt: 'north',  tags: ['road', 'street', 'port', 'route', 'area'] },
+  { id: 'WEST',   txt: 'west',   tags: ['road', 'street', 'port', 'route', 'area'] },
 ];
 
 const NOUNS = [
   { id: 'HAT',     txt: 'hat',     tag: 'hat',     kinds: ['physical'] },
-  { id: 'PAPER',   txt: 'paper',   tag: 'paper',   kinds: ['read_doc', 'physical'] },
+  { id: 'PAPER',   txt: 'paper',   tag: 'paper',   kinds: ['read_doc', 'physical', 'write_doc'] },
   { id: 'REPORT',  txt: 'report',  tag: 'report',  kinds: ['read_doc', 'spoken', 'write_doc'] },
   { id: 'PATH',    txt: 'path',    tag: 'path',    kinds: ['route'] },
   { id: 'ROAD',    txt: 'road',    tag: 'road',    kinds: ['route'] },
+  { id: 'ROUTE',   txt: 'route',   tag: 'route',   kinds: ['route'] },
   { id: 'PORT',    txt: 'port',    tag: 'port',    kinds: ['venue'] },
   { id: 'PART',    txt: 'part',    tag: 'part',    kinds: ['abstract'] },
+  { id: 'DOOR',    txt: 'door',    tag: 'door',    kinds: ['physical'] },
+  { id: 'IDEA',    txt: 'idea',    tag: 'idea',    kinds: ['abstract', 'spoken'] },
+  { id: 'AREA',    txt: 'area',    tag: 'area',    kinds: ['venue'] },
+  { id: 'AIR',     txt: 'air',     tag: 'air',     kinds: ['abstract'] },
+  { id: 'HAIR',    txt: 'hair',    tag: 'hair',    kinds: ['physical'] },
+  { id: 'HEAD',    txt: 'head',    tag: 'head',    kinds: ['physical'] },
+  { id: 'HEART',   txt: 'heart',   tag: 'heart',   kinds: ['abstract'] },
+  { id: 'HEAT',    txt: 'heat',    tag: 'heat',    kinds: ['abstract'] },
+  { id: 'DATE',    txt: 'date',    tag: 'date',    kinds: ['abstract'] },
+  { id: 'TAPE',    txt: 'tape',    tag: 'tape',    kinds: ['physical', 'spoken'] },
+  { id: 'TIE',     txt: 'tie',     tag: 'tie',     kinds: ['physical'] },
+  { id: 'PIE',     txt: 'pie',     tag: 'pie',     kinds: ['physical'] },
+  { id: 'POT',     txt: 'pot',     tag: 'pot',     kinds: ['physical'] },
+  { id: 'ROPE',    txt: 'rope',    tag: 'rope',    kinds: ['physical'] },
+  { id: 'TIP',     txt: 'tip',     tag: 'tip',     kinds: ['spoken', 'read_doc'] },
+  { id: 'RATE',    txt: 'rate',    tag: 'rate',    kinds: ['abstract'] },
+  { id: 'TOUR',    txt: 'tour',    tag: 'tour',    kinds: ['route', 'abstract'] },
+  { id: 'PAIR',    txt: 'pair',    tag: 'pair',    kinds: ['physical'] },
+  { id: 'HOUR',    txt: 'hour',    tag: 'hour',    kinds: ['abstract'] },
+  { id: 'HERO',    txt: 'hero',    tag: 'hero',    kinds: ['person'] },
+  { id: 'DAUGHTER',txt: 'daughter',tag: 'daughter',kinds: ['person'] },
   { id: 'NEWS',    txt: 'news',    tag: 'news',    kinds: ['read_doc', 'spoken'] },
   { id: 'STORY',   txt: 'story',   tag: 'story',   kinds: ['read_doc', 'spoken', 'write_doc'] },
   { id: 'PRESS',   txt: 'press',   tag: 'press',   kinds: ['org'] },
@@ -69,6 +100,8 @@ const ROLES = [
 const VERBS_IMP = [
   { id: 'READ',  txt: 'read',  kinds: ['read_doc'] },
   { id: 'WRITE', txt: 'write', kinds: ['write_doc'] },
+  { id: 'HEAR',  txt: 'hear',  kinds: ['spoken'] },
+  { id: 'HIDE',  txt: 'hide',  kinds: ['physical', 'read_doc'] },
   { id: 'CALL',  txt: 'call',  kinds: ['org'] },
   { id: 'MEET',  txt: 'meet',  kinds: ['org'] },
   { id: 'FIND',  txt: 'find',  kinds: ['truth', 'physical', 'read_doc'] },
@@ -82,7 +115,10 @@ const VERBS_IMP = [
 const VERBS_PAST = [
   { id: 'HAD',   txt: 'had',   kinds: ['physical', 'read_doc', 'abstract'] },
   { id: 'READ',  txt: 'read',  kinds: ['read_doc'] },
+  { id: 'WROTE', txt: 'wrote', kinds: ['write_doc'] },
   { id: 'HEARD', txt: 'heard', kinds: ['spoken'] },
+  { id: 'PAID',  txt: 'paid',  kinds: ['person'] },
+  { id: 'HIRED', txt: 'hired', kinds: ['person'] },
   { id: 'FOUND', txt: 'found', kinds: ['truth', 'physical', 'read_doc'] },
   { id: 'TOLD',  txt: 'told',  kinds: ['org'] },
   { id: 'MADE',  txt: 'made',  kinds: ['abstract'] },
@@ -170,6 +206,7 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
   const hasTH = isOutlineUnlocked('TH', signSet);
   const hasH = isOutlineUnlocked('H', signSet);
   const hasHER = isOutlineUnlocked('HER', signSet);
+  const hasOUR = isOutlineUnlocked('OUR', signSet);
   const hasTHEIR = isOutlineUnlocked('THEIR', signSet);
   const hasWEWILL = isOutlineUnlocked('WE-WILL', signSet);
   const hasIWILL = isOutlineUnlocked('I-WILL', signSet);
@@ -186,7 +223,7 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
     arr.push(item);
   };
 
-  // 1) 2-WORD PAIRS (Adj + Noun, Possessive + Noun)
+  // 1) 2-WORD PAIRS (Adj + Noun, Possessive + Noun, Verb + Noun)
   for (const a of adjs) {
     for (const n of nouns) {
       if (!a.tags.includes(n.tag)) continue;
@@ -196,9 +233,15 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
     }
   }
   if (hasHER) {
-    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'physical', 'abstract']))) {
+    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'physical', 'abstract', 'person']))) {
       const outlines = ['HER', n.id];
       pushUnique(pairs, { id: `GEN_P_HER_${n.id}`, kind: 'pair', outlines, text: capFirst(`her ${n.txt}`), reqs: uniqueReqs(outlines) });
+    }
+  }
+  if (hasOUR) {
+    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'route', 'venue', 'abstract', 'person']))) {
+      const outlines = ['OUR', n.id];
+      pushUnique(pairs, { id: `GEN_P_OUR_${n.id}`, kind: 'pair', outlines, text: capFirst(`our ${n.txt}`), reqs: uniqueReqs(outlines) });
     }
   }
   if (hasTHEIR) {
@@ -207,8 +250,48 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
       pushUnique(pairs, { id: `GEN_P_THEIR_${n.id}`, kind: 'pair', outlines, text: capFirst(`their ${n.txt}`), reqs: uniqueReqs(outlines) });
     }
   }
+  for (const v of vImp) {
+    for (const n of nouns) {
+      if (!nounMatchesKinds(n, v.kinds)) continue;
+      const outlines = [v.id, n.id];
+      pushUnique(pairs, { id: `GEN_P_${v.id}_${n.id}`, kind: 'pair', outlines, text: capFirst(`${v.txt} ${n.txt}`), reqs: uniqueReqs(outlines) });
+    }
+  }
 
-  // 2) 3-WORD STATEMENTS / CLAUSES (Verb + the + Noun, Prep + Adj + Place)
+  // 2) 3-WORD STATEMENTS / CLAUSES (Possessive + Adj + Noun, Verb + Possessive/the + Noun, He + VerbPast + Noun, Prep + Adj + Place)
+  const possList = [
+    ...(hasHER ? [{ id: 'HER', txt: 'her' }] : []),
+    ...(hasOUR ? [{ id: 'OUR', txt: 'our' }] : []),
+  ];
+  for (const pos of possList) {
+    for (const a of adjs) {
+      for (const n of nouns) {
+        if (!a.tags.includes(n.tag)) continue;
+        const outlines = [pos.id, a.id, n.id];
+        const text = capFirst(`${pos.txt} ${a.txt} ${n.txt}`);
+        pushUnique(statements, { id: `GEN_S_${pos.id}_${a.id}_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+      }
+    }
+    for (const v of vImp) {
+      for (const n of nouns) {
+        if (!nounMatchesKinds(n, v.kinds)) continue;
+        const outlines = [v.id, pos.id, n.id];
+        const text = capFirst(`${v.txt} ${pos.txt} ${n.txt}`);
+        pushUnique(statements, { id: `GEN_S_${v.id}_${pos.id}_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+      }
+    }
+  }
+  if (hasH) {
+    for (const v of vPast) {
+      for (const n of nouns) {
+        if (!nounMatchesKinds(n, v.kinds)) continue;
+        if (v.id === 'HAD' && !['tea', 'pie', 'news', 'work', 'paper', 'truth', 'heat', 'time'].includes(n.tag)) continue;
+        const outlines = ['H', v.id, n.id];
+        const text = capFirst(`he ${v.txt} ${n.txt}`);
+        pushUnique(statements, { id: `GEN_S_H_${v.id}_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+      }
+    }
+  }
   if (hasTH) {
     for (const v of vImp) {
       for (const n of nouns) {

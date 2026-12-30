@@ -400,7 +400,7 @@ const _dynPassageCache = new Map();
 function getCachedDynamicPassages(signs) {
   const key = [...signs].sort().join(',');
   if (!_dynPassageCache.has(key)) {
-    _dynPassageCache.set(key, generateDynamicPassages(signs, { maxPerKind: 36, seed: 1337 }));
+    _dynPassageCache.set(key, generateDynamicPassages(signs, { maxPerKind: 48, seed: 1337 }));
   }
   return _dynPassageCache.get(key);
 }
@@ -412,8 +412,21 @@ export function computeReadyPassages(signs, { readModeOnly = false, readStats = 
   const dynamic = getCachedDynamicPassages(signs).readPassages;
   const seenTxt = new Set(curated.map(p => p.text.toLowerCase()));
   const combined = [...curated, ...dynamic.filter(p => !seenTxt.has(p.text.toLowerCase()))];
+  const signSet = new Set(signs);
+  const isFloor1Only = signs.length <= 10;
+  const outlineReadable = oid => {
+    if (getSkill(oid).reps >= minOutlineReps) return true;
+    // In Cold-Read mode, any unlocked word built purely from already-practised signs is readable!
+    // (Prevents Office 5 from collapsing to 4 repeated pairs when a player hasn't written every noun yet.)
+    if (readModeOnly && CURRICULUM.isWord(oid)) {
+      const reqs = CURRICULUM.getReqs(oid);
+      if (isFloor1Only && CURRICULUM.getTokenCount(oid) > 3) return false;
+      return reqs.length > 0 && reqs.every(r => signSet.has(r) && getSkill(r).reps >= 2);
+    }
+    return false;
+  };
   const ready = combined.filter(p => {
-    if (!p.outlines.every(oid => getSkill(oid).reps >= minOutlineReps)) return false;
+    if (!p.outlines.every(outlineReadable)) return false;
     if (p.kind === 'pair' && rs.singles < READ_PAIR_UNLOCK_SINGLES) return false;
     if (p.kind === 'statement' && (rs.singles < READ_PAIR_UNLOCK_SINGLES || rs.pairs < READ_STATEMENT_UNLOCK_PAIRS)) return false;
     if (p.kind === 'sentence' && (rs.singles < READ_PAIR_UNLOCK_SINGLES || rs.pairs < READ_STATEMENT_UNLOCK_PAIRS || rs.statements < READ_SENTENCE_UNLOCK_STATEMENTS)) return false;

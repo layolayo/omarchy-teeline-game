@@ -3766,7 +3766,7 @@ function updateEditionBar() {
         $('whp-label').textContent = `${activeStep.roomLabel} (${activeStep.done}/${activeStep.target})`;
         $('whp-pct').textContent = `${roomPct}%${clarityStr}`;
         $('whp-fill').style.width = `${roomPct}%`;
-        if (activeStep.done >= activeStep.target && wp.readiness?.needsReview) {
+        if (activeStep.done >= activeStep.target && wp.readiness?.needsReview && activeStep.num !== 3) {
           $('whp-signs').innerHTML = `<span class="whp-s">⚠ Sharpen ${wp.readiness.reviewItems.slice(0, 3).join(', ')} to unlock Sign-Off</span>`;
         } else if (activeStep.num === 11 || activeStep.num === 12 || activeStep.num === 1) {
           const batch = wp.signBatches.find(b => b.num === activeStep.num);
@@ -6556,30 +6556,46 @@ function pickReadCardFromPool(excludeId = null) {
 
   const rememberRead = id => {
     readRecentIds.push(id);
-    if (readRecentIds.length > 8) readRecentIds.shift();
+    if (readRecentIds.length > 20) readRecentIds.shift();
   };
 
   // COACHING PRIORITY (#39): Reiterate any failed Read-Back passage or outline until solid again!
   if (reiterateIds.size > 0) {
-    const failedPassage = passages.find(p => reiterateIds.has(p.id));
+    const failedPassage = allPassages.find(p => p.id !== excludeId && reiterateIds.has(p.id));
     if (failedPassage) { rememberRead(failedPassage.id); return makePassageReadCard(failedPassage); }
-    const failedOutline = [...readySigns, ...knownWords].find(id => id !== excludeId && reiterateIds.has(id));
+    const allReadableOutlines = [...new Set([...readySigns, ...knownWords, ...CURRICULUM.getUnlockedWords(signs)])];
+    const failedOutline = allReadableOutlines.find(id => id !== excludeId && reiterateIds.has(id));
     if (failedOutline) { rememberRead(failedOutline); return makeReadCard(failedOutline); }
   }
 
   // Sliding window (#39): sort by READ-channel reps & lastTurn (not write reps!) so every passage rotates freshly!
-  if (passages.length > 0 && random() < 0.56) {
+  // In Cold-Read Office (3), serve 82% passages and prioritise the Floor's target fluency kind so players see rich variety!
+  const selWorldNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
+  const targetKind = selWorldNode
+    ? (selWorldNode.num === 1 ? 'pair' : (selWorldNode.num <= 3 ? 'statement' : 'sentence'))
+    : null;
+  const passageChance = activeRoomNum === 3 ? 0.84 : 0.56;
+  if (passages.length > 0 && random() < passageChance) {
     const pairs = passages.filter(p => p.kind === 'pair');
     const statements = passages.filter(p => p.kind === 'statement');
     const sentences = passages.filter(p => p.kind === 'sentence');
-    const pool = (sentences.length > 0 && random() < 0.45) ? sentences
-      : (statements.length > 0 && random() < 0.55) ? statements
-      : (pairs.length > 0 ? pairs : passages);
+    let pool = passages;
+    if (activeRoomNum === 3 && targetKind) {
+      const targetPool = targetKind === 'pair' ? pairs : (targetKind === 'statement' ? statements : sentences);
+      const secondaryPool = targetKind === 'pair' ? statements : (targetKind === 'statement' ? sentences : statements);
+      if (targetPool.length > 0 && (secondaryPool.length < 4 || random() < 0.78)) pool = targetPool;
+      else if (secondaryPool.length >= 4) pool = secondaryPool;
+      else pool = passages;
+    } else {
+      pool = (sentences.length >= 4 && random() < 0.45) ? sentences
+        : (statements.length >= 4 && random() < 0.55) ? statements
+        : (pairs.length > 0 ? pairs : passages);
+    }
     const ranked = [...pool].sort((a, b) => {
       const ma = getMemory(a.id).read, mb = getMemory(b.id).read;
       return (ma.reps - mb.reps) || (ma.lastTurn - mb.lastTurn);
     });
-    const chosen = ranked[Math.floor(random() * Math.min(6, ranked.length))];
+    const chosen = ranked[Math.floor(random() * Math.min(12, ranked.length))];
     if (chosen) { rememberRead(chosen.id); return makePassageReadCard(chosen); }
   }
 
