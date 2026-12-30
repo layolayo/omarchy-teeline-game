@@ -3688,9 +3688,11 @@ function updateEditionBar() {
           : activeStep.roomLabel;
         $('fh-office').textContent = officeTxt;
         const unit = deskMode === 'read' ? 'DWPM' : 'WPM';
-        $('fh-role').textContent = activeTier.stars > 0
-          ? `${deskMode === 'read' ? 'READ-BACK · ' : ''}${activeTier.rank.toUpperCase()} · ${activeTier.targetWpm} ${unit}`
-          : (deskMode === 'read' ? 'READ-BACK · DRAFT' : 'DRAFT');
+        $('fh-role').textContent = activeSpeedDesk
+          ? '⏱ 1-MIN SPEED RUN'
+          : activeTier.stars > 0
+            ? `${deskMode === 'read' ? 'READ-BACK · ' : ''}${activeTier.rank.toUpperCase()} · ${activeTier.targetWpm} ${unit}`
+            : (deskMode === 'read' ? 'READ-BACK · DRAFT' : 'DRAFT');
       } else {
         $('fh-floor').textContent = (selMapNode.badge || 'FLEET STREET').toUpperCase();
         $('fh-office').textContent = selMapNode.name.toUpperCase();
@@ -3704,7 +3706,7 @@ function updateEditionBar() {
   // Main-Board Room Progress Bar (driven directly by activeStep — exact scope for every 5/6/7-office Floor!)
   const whp = $('world-hud-progress');
   if (whp) {
-    if (state === 'playing' && !activeBossSpec) {
+    if (state === 'playing' && !activeBossSpec && !activeSpeedDesk) {
       whp.classList.add('show');
       if (isWorld && wpNow && activeStep) {
         const wp = wpNow;
