@@ -868,6 +868,23 @@ function getStrokeForToken(tok, signById) {
   return (signById ? signById[tok] : OUTLINES[tok]).strokes[0];
 }
 
+// General UK Teeline Horizontal-to-Horizontal Disjoin Rule (Teeline Gold Word List pp. 165–166):
+// Any stroke ending horizontally (T, D, TR, DR, ST, STR) followed by a stroke starting horizontally
+// (T, D, TR, DR, TH) MUST lift and step (up for T/TR/TH, down for D/DR) so the two bars never merge!
+const ENDS_HORIZ_TOKS = new Set(['T', 'D', 'TR', 'DR', 'ST', 'STR']);
+const STARTS_HORIZ_TOKS = new Set(['T', 'D', 'TR', 'DR', 'TH']);
+const STEP_DOWN_HORIZ_TOKS = new Set(['D', 'DR']);
+
+function hasSteppedDisjoin(cleanTokens) {
+  for (let i = 1; i < cleanTokens.length; i++) {
+    const a = cleanTokens[i - 1], b = cleanTokens[i];
+    if (ENDS_HORIZ_TOKS.has(a) && STARTS_HORIZ_TOKS.has(b)) return true;
+    if ((a === 'H' || a === 'P') && (b === 'H' || b === 'P')) return true;
+    if (a === 'R' && b === 'R') return true;
+  }
+  return false;
+}
+
 // =============================================================================
 // AUTHENTIC UK TEELINE WORD COMPOSER (Joins base Teeline letters, blends & affixes
 // following Harry Butler's continuous-join, T-position, descender & disjoined rules!)
@@ -900,13 +917,6 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     return rawTwo.map(st => st.map(([x, y]) => [(x - cxMid) * scale, y * scale + yShift]));
   }
 
-  // General UK Teeline Horizontal-to-Horizontal Disjoin Rule (Teeline Gold Word List pp. 165–166):
-  // Any stroke ending horizontally (T, D, TR, DR, ST, STR) followed by a stroke starting horizontally
-  // (T, D, TR, DR, TH) MUST lift and step (up for T/TR/TH, down for D/DR) so the two bars never merge!
-  const ENDS_HORIZ = new Set(['T', 'D', 'TR', 'DR', 'ST', 'STR']);
-  const STARTS_HORIZ = new Set(['T', 'D', 'TR', 'DR', 'TH']);
-  const STEP_DOWN_HORIZ = new Set(['D', 'DR']);
-
   // Split into continuous stroke groups on '/', disjoined affixes, or adjacent horizontal-to-horizontal steps
   const groups = [[]];
   const groupModes = ['main'];
@@ -928,12 +938,12 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
       }
       lastAddedTok = tok;
     } else {
-      const sameHorizontal = lastAddedTok && ENDS_HORIZ.has(lastAddedTok) && STARTS_HORIZ.has(tok);
+      const sameHorizontal = lastAddedTok && ENDS_HORIZ_TOKS.has(lastAddedTok) && STARTS_HORIZ_TOKS.has(tok);
       const sameVertical = (lastAddedTok === 'H' || lastAddedTok === 'P') && (tok === 'H' || tok === 'P');
       const sameDiagR = lastAddedTok === 'R' && tok === 'R';
       if (sameHorizontal) {
         groups.push([tok]);
-        groupModes.push(STEP_DOWN_HORIZ.has(tok) ? 'step_down_d' : 'step_up_t');
+        groupModes.push(STEP_DOWN_HORIZ_TOKS.has(tok) ? 'step_down_d' : 'step_up_t');
       } else if (sameVertical || sameDiagR) {
         groups.push([tok]);
         groupModes.push('step_right');
@@ -1213,7 +1223,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     if (byId[word]) continue;
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
-    const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin);
+    const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens);
     const disjoinIdx = tokens.indexOf('/');
     const disjoinChar = disjoinIdx > 0 && tokens[disjoinIdx - 1] === 'R' ? tokens[disjoinIdx + 1] : null;
     const tier = Math.max(4, ...reqs.map(r => signTierById[r] || 1));
@@ -1272,7 +1282,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
     const disjoinIdx = tokens.indexOf('/');
-    const hasDisjoin = disjoinIdx !== -1 || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin);
+    const hasDisjoin = disjoinIdx !== -1 || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens);
     const disjoinChar = disjoinIdx !== -1 ? tokens[disjoinIdx + 1] : null;
     const skeletonHint = hasDisjoin && disjoinChar
       ? `${tokens.slice(0, disjoinIdx).join(' + ')} + disjoined ${disjoinChar} (${disjoinChar === 'T' ? 'HIGH' : 'LOW'})`

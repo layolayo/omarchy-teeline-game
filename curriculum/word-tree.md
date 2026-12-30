@@ -31,8 +31,8 @@
 | **TODAY** | `T / D` | Disjoined (2-stroke) | 4 | ✓ | Butler p. 12 / Teeline Gold |
 | **DOING** | `D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DATING** | `D + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DATED** | `D + T + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TATTOOED** | `T + T + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DATED** | `D + T + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TATTOOED** | `T + T + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 3: `H` (on · Brief: "HE") — Unlocks 24 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -41,7 +41,7 @@
 | **HAD** | `H + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HIT** | `H + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HOT** | `H + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HUH** | `H + H` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HUH** | `H + H` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HEAD** | `H + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HATE** | `H + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HIDE** | `H + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -53,13 +53,13 @@
 | **HEED** | `H + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HIDING** | `H + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HEADING** | `H + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **HEADED** | `H + D + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HATED** | `H + T + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HEADED** | `H + D + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HATED** | `H + T + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HITTING** | `H + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HEATING** | `H + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HATING** | `H + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **HEATED** | `H + T + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HIDEOUT** | `H + D + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HEATED** | `H + T + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HIDEOUT** | `H + D + T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HOOTING** | `H + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 
 ### Step 4: `P` (through · Brief: "POLICE / PAGE") — Unlocks 45 words
@@ -73,36 +73,36 @@
 | **TIP** | `T + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DIP** | `D + P` | Continuous | 1 | Pending | Butler Ex. 4 (auto-composed) |
 | **DEEP** | `D + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HOPE** | `H + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HOPE** | `H + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PAID** | `P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **POP** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **POP** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TAPE** | `T + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PETE** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **POT** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **PIPE** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PIPE** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PIT** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **POPE** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HOP** | `H + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HIP** | `H + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **POPE** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HOP** | `H + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HIP** | `H + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DOPE** | `D + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **POET** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PAD** | `P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **POOP** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **POOP** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **POD** | `P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HEAP** | `H + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **PEEP** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **PEP** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HEAP** | `H + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PEEP** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PEP** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PEED** | `P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **PIP** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **PUP** | `P + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **POOH** | `P + H` | Continuous | 1 | ✓ | teeline.online (curated outline) |
+| **PIP** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PUP** | `P + P` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **POOH** | `P + H` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (curated outline) |
 | **PITT** | `P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PUTTING** | `P + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HOPING** | `H + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **HOPED** | `H + P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **POPPED** | `P + P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HOPED** | `H + P + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **POPPED** | `P + P + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PUDDING** | `P + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PUPPET** | `P + P + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PUPPET** | `P + P + T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **POPPING** | `P + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **TAPPING** | `T + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **TIPPED** | `T + P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -128,7 +128,7 @@
 | **HEAR** | `H + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DOOR** | `D + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
 | **DEAR** | `D + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
-| **TRIED** | `TR + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRIED** | `TR + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HOUR** | `H + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
 | **POOR** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HAIR** | `H + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -137,8 +137,8 @@
 | **DARE** | `D + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
 | **WROTE** | `R / T` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
 | **RID** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TREAT** | `TR + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **TRADE** | `TR + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TREAT** | `TR + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRADE** | `TR + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PAIR** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TOUR** | `T + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
 | **HIGHER** | `H + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
@@ -148,7 +148,7 @@
 | **PURE** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PRIDE** | `PR + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TEAR** | `T + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
-| **RARE** | `R + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **RARE** | `R + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **ROUTE** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RUDE** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HIRE** | `H + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -161,7 +161,7 @@
 | **PIERRE** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TIRE** | `T + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
 | **ROOT** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **REAR** | `R + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **REAR** | `R + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RAP** | `R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RAID** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **ROD** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -174,31 +174,31 @@
 | **RODE** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RIOT** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PREP** | `PR + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **DRIED** | `DR + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DRIED** | `DR + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **REID** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PIER** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **ROAR** | `R + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **ROAR** | `R + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TROOP** | `TR + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RIPE** | `R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **WRIGHT** | `R / T` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
 | **REP** | `R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PROP** | `PR + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **TREAD** | `TR + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **TROUT** | `TR + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TREAD** | `TR + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TROUT** | `TR + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PRATT** | `PR + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HARE** | `H + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TAR** | `T + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
-| **DREAD** | `DR + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DREAD** | `DR + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PAR** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **DROUGHT** | `DR + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DROUGHT** | `DR + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DIRE** | `D + R` | Continuous | 1 | ✓ | teeline.online (curated outline) |
 | **RUT** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TROUPE** | `TR + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RITE** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PEAR** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PEER** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TRIAD** | `TR + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **PAPER** | `P + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TRIAD** | `TR + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PAPER** | `P + P + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HARD** | `H + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PART** | `P + R / T` | Disjoined (2-stroke) | 1 | ✓ | Butler p. 25 |
 | **PORT** | `P + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -206,7 +206,7 @@
 | **READING** | `R / D + -ING` | Disjoined (2-stroke) | 4 | ✓ | Teeline for Journalists Unit 10 |
 | **WRITING** | `R / T + -ING` | Disjoined (2-stroke) | 4 | ✓ | Teeline for Journalists Unit 10 |
 | **HEART** | `H + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **DAUGHTER** | `D + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DAUGHTER** | `D + T + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HURT** | `H + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TIRED** | `T + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DURING** | `D + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -219,28 +219,28 @@
 | **PROPER** | `PR + P + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HIRED** | `H + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RIDING** | `R / D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TREATED** | `TR + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TREATED** | `TR + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TRAPPED** | `TR + P + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **WRITER** | `R / T + R` | Disjoined (2-stroke) | 1 | Pending | Auto-composed (Teeline rules) |
 | **DIRT** | `D + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TRAITOR** | `TR + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRAITOR** | `TR + T + R` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RAPED** | `R + P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DROPPING** | `DR + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RIPPED** | `R + P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DEEPER** | `D + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TREATING** | `TR + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RADAR** | `R / D + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HORROR** | `H + R + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HORROR** | `H + R + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **WRAPPED** | `R + P + D` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
 | **REPAIR** | `R + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TERROR** | `T + R + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TERROR** | `T + R + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PARADE** | `P + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **HAPPIER** | `H + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPIER** | `H + P + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **ROARING** | `R + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PEPPER** | `P + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PEPPER** | `P + P + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RETIRE** | `R / T + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PIRATE** | `P + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **PIPER** | `P + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PIPER** | `P + P + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TRADING** | `TR + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **POURING** | `P + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HERD** | `H + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -255,20 +255,20 @@
 | **POURED** | `P + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PARROT** | `P + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HART** | `H + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TUTOR** | `T + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TUTOR** | `T + T + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DARING** | `D + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HOTTER** | `H + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RIPPING** | `R + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TRADED** | `TR + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRADED** | `TR + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **READER** | `R / D + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DRIPPING** | `DR + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ROTTING** | `R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **TART** | `T + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TIGHTER** | `T + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TIGHTER** | `T + T + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PADRE** | `P + D + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DART** | `D + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HURRAH** | `H + R + H` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **DETOUR** | `D + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DETOUR** | `D + T + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TIRING** | `T + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **WRAPPING** | `R + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HEATER** | `H + T + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -278,8 +278,8 @@
 | **RAIDED** | `R / D + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RAPING** | `R + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RATING** | `R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TRADER** | `TR + D + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **HOPPER** | `H + P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TRADER** | `TR + D + R` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **HOPPER** | `H + P + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **TOURING** | `T + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ROOTING** | `R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HERRING** | `H + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -295,8 +295,8 @@
 | **PORTER** | `P + R / T + R` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DETROIT** | `D + T + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **REPEATING** | `R + P + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **REPEATED** | `R + P + T + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **PREDATOR** | `PR + D + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **REPEATED** | `R + P + T + D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **PREDATOR** | `PR + D + T + R` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **REPAIRED** | `R + P + R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **DEPART** | `D + P + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PATRIOT** | `P + T + R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -319,14 +319,14 @@
 | **THAT** | `TH + T` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
 | **THERE** | `TH + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
 | **THEIR** | `TH + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **TRUTH** | `TR + TH` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRUTH** | `TR + TH` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **THING** | `TH + -ING` | Disjoined (2-stroke) | 5 | Pending | Auto-composed (Teeline rules) |
 | **THOUGHT** | `TH + T` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **THROUGH** | `TH + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
-| **DEATH** | `D + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TEETH** | `T + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **DEATH** | `D + TH` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TEETH** | `T + TH` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RUTH** | `R + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
-| **TOOTH** | `T + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **TOOTH** | `T + TH` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **THUD** | `TH + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HATH** | `H + TH` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **THOROUGH** | `TH + R` | Continuous | 1 | Pending | Auto-composed (Teeline rules) |
@@ -418,10 +418,10 @@
 | **CARD** | `C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECIDE** | `D + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PICKED** | `P + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CAREER** | `C + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CREDIT** | `CR + D + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **CAREER** | `C + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CREDIT** | `CR + D + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TICKET** | `T + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CREATED** | `CR + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **CREATED** | `CR + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **POCKET** | `P + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PICKING** | `P + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CARRIED** | `C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -461,7 +461,7 @@
 | **TRACED** | `TR + C + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HEROIC** | `H + R + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HACKED** | `H + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CARRIER** | `C + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CARRIER** | `C + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PICKUP** | `P + C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TERRACE** | `T + R + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CREATOR** | `CR + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -469,7 +469,7 @@
 | **CARROT** | `C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WRECKED** | `R + C + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **ROCKING** | `R + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **COURIER** | `C + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COURIER** | `C + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PACKET** | `P + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HORACE** | `H + R + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CUTTER** | `C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -477,7 +477,7 @@
 | **HACKER** | `H + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RECITE** | `R + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRITIC** | `CR + T + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **CADET** | `C + D + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CADET** | `C + D + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECKER** | `D + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRACKER** | `CR + C + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **POETIC** | `P + T + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -496,7 +496,7 @@
 | **COPING** | `C + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DOCTOR** | `D + C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PICTURE** | `P + C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DECIDED** | `D + C + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DECIDED** | `D + C + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROTECT** | `PR + T + C + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RECORD** | `R + C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTACT** | `CON- + T + C + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -525,7 +525,7 @@
 | **CORRUPT** | `C + R + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REDUCED** | `R / D + C + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PREDICT** | `PR + D + C + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **DETECT** | `D + T + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETECT** | `D + T + C + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRODUCING** | `PR + D + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RECRUIT** | `R + C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRACTOR** | `TR + C + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -533,12 +533,12 @@
 | **REACTOR** | `R + C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECIDING** | `D + C + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CARDIAC** | `C + R / D + C` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DEDICATE** | `D + D + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEDICATE** | `D + D + C + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PIERCED** | `P + R + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **REACTED** | `R + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **REACTED** | `R + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CATERING** | `C + T + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DECORATE** | `D + C + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DICTATE** | `D + C + T + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DICTATE** | `D + C + T + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TACTIC** | `T + C + T + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROCEEDING** | `PR + C + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **COCKPIT** | `C + C + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -549,31 +549,31 @@
 | **PROTECTING** | `PR + T + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RECORDING** | `R + C + R / D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CAPTURED** | `C + P + T + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PROTECTED** | `PR + T + C + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PROTECTED** | `PR + T + C + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RECORDED** | `R + C + R / D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DIRECTED** | `D + R + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CORRECTED** | `C + R + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DEDICATED** | `D + D + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DIRECTED** | `D + R + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CORRECTED** | `C + R + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEDICATED** | `D + D + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORPORATE** | `C + R + P + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRACTICING** | `PR + C + T + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CONTACTED** | `CON- + T + C + T + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DECORATED** | `D + C + R / T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DETECTED** | `D + T + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETECTED** | `D + T + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RECORDER** | `R + C + R / D + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PREDICTED** | `PR + D + C + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PREDICTED** | `PR + D + C + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONDUCTED** | `CON- + D + C + T + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CONDUCTING** | `CON- + D + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CONDUCTOR** | `CON- + D + C + T + R` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PROTECTOR** | `PR + T + C + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **DETECTOR** | `D + T + C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETECTOR** | `D + T + C + T + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTRACTOR** | `CON- + TR + C + T + R` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PRACTICED** | `PR + C + T + C + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RECRUITED** | `R + C + R / T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DIRECTING** | `D + R + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PATRIOTIC** | `P + T + R / T + C` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CORRUPTED** | `C + R + P + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CORRUPTED** | `C + R + P + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RECRUITING** | `R + C + R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DICTATOR** | `D + C + T + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DICTATOR** | `D + C + T + T + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PICTURED** | `P + C + T + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COOPERATING** | `C + P + R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HARDCORE** | `H + R / D + C + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -606,9 +606,9 @@
 | **SIGHS** | `S + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **SICK** | `S + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SEEING** | `S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **STRAIGHT** | `STR + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRAIGHT** | `STR + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **STEP** | `ST + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **STATE** | `ST + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATE** | `ST + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PASS** | `P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STAR** | `ST + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **STICK** | `ST + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -632,7 +632,7 @@
 | **RISE** | `R + S` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **SOUP** | `S + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SAT** | `S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STOOD** | `ST + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STOOD** | `ST + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PISS** | `P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DIES** | `D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STOCK** | `ST + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -679,12 +679,12 @@
 | **DES** | `D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STEER** | `ST + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RUSS** | `R + S` | Continuous | 2 | ✓ | teeline.online (curated outline) |
-| **STEED** | `ST + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STEED** | `ST + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PAUSE** | `P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HUGHES** | `H + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **STRAP** | `STR + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PEAS** | `P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STUD** | `ST + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUD** | `ST + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PIES** | `P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **THIGHS** | `TH + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **SUING** | `S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -727,7 +727,7 @@
 | **CARS** | `C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPEED** | `S + P + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STORIES** | `ST + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **STATES** | `ST + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATES** | `ST + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SUPER** | `S + P + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **DRESSED** | `DR + S + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SUICIDE** | `S + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -737,7 +737,7 @@
 | **CARES** | `C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCOTT** | `S + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPARE** | `S + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STREETS** | `STR + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STREETS** | `STR + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DOORS** | `D + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUCCESS** | `S + C + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **THOUGHTS** | `TH + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -783,29 +783,29 @@
 | **SUITS** | `S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRICKS** | `TR + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CATS** | `C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STATUS** | `ST + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATUS** | `ST + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PURSE** | `P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPIT** | `S + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRACKS** | `TR + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SEATS** | `S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HEROES** | `H + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HOPES** | `H + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HOPES** | `H + P + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HOST** | `H + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SETS** | `S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HERS** | `H + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RATS** | `R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DATES** | `D + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DATES** | `D + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HIGHEST** | `H + S + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **SUCCEED** | `S + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STUDIES** | `ST + D + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **STUDIED** | `ST + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUDIES** | `ST + D + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUDIED** | `ST + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PASSES** | `P + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPER** | `S + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DRESSING** | `DR + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PROPOSE** | `PR + P + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CITIES** | `C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAUSING** | `C + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TITS** | `T + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TITS** | `T + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STEPPED** | `ST + P + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SOCKS** | `S + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **ROADS** | `R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -816,17 +816,17 @@
 | **CAUSES** | `C + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RISING** | `R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CUTS** | `C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **POPS** | `P + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **POPS** | `P + P + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **ROSES** | `R + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CROSSING** | `CR + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CAESAR** | `C + S + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RAISING** | `R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SOCCER** | `S + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DEATHS** | `D + TH + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEATHS** | `D + TH + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCOUT** | `S + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCAR** | `S + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COPIES** | `C + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DUTIES** | `D + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DUTIES** | `D + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TAPES** | `T + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STUART** | `ST + R / T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SITS** | `S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -844,8 +844,8 @@
 | **TRACES** | `TR + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **ROAST** | `R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRICES** | `PR + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **STATIC** | `ST + T + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **ROARS** | `R + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **STATIC** | `ST + T + C` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **ROARS** | `R + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPITE** | `S + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HATS** | `H + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **THEIRS** | `TH + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -854,7 +854,7 @@
 | **READS** | `R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SEEDS** | `S + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STEPPING** | `ST + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **SEATED** | `S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SEATED** | `S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STRESSED** | `STR + S + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PICKS** | `P + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRIPS** | `TR + P + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -862,7 +862,7 @@
 | **HEIGHTS** | `H + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPIES** | `S + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUCKING** | `S + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DEEDS** | `D + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEEDS** | `D + D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POSSESS** | `P + S + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **THEORIES** | `TH + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESSING** | `PR + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -870,13 +870,13 @@
 | **SITES** | `S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HOUSING** | `H + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HISSING** | `H + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TREATS** | `TR + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TREATS** | `TR + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CREATES** | `CR + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CODES** | `C + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRACKS** | `CR + C + S` | Continuous | 5 | ✓ | teeline.online (curated outline) |
 | **CUPS** | `C + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COCKS** | `C + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PIPES** | `P + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PIPES** | `P + P + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DUCKS** | `D + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **ROPES** | `R + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESSED** | `PR + S + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -888,7 +888,7 @@
 | **TRAPS** | `TR + P + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PISSING** | `P + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **THATS** | `TH + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HIPS** | `H + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HIPS** | `H + P + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TOSSED** | `T + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STRIPPER** | `STR + P + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **STARRING** | `ST + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -897,7 +897,7 @@
 | **RIGHTEOUS** | `R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPICE** | `S + P + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAIRS** | `H + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TATTOOS** | `T + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TATTOOS** | `T + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CREEPS** | `CR + P + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SCOOP** | `S + C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPEAR** | `S + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -914,25 +914,25 @@
 | **COATS** | `C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STORED** | `ST + R / D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PACKS** | `P + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PUPPIES** | `P + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STATED** | `ST + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PUPPIES** | `P + P + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **STATED** | `ST + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CROSSES** | `CR + S + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **STRIPPED** | `STR + P + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CROPS** | `CR + P + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SCOPE** | `S + C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SUITED** | `S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SUITED** | `S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STOCKS** | `ST + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DARES** | `D + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DOCKS** | `D + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STRIPES** | `STR + P + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CRUST** | `CR + S + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **THESIS** | `TH + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DADS** | `D + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DADS** | `D + D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISC** | `D + S + C` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **POTS** | `P + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DOTS** | `D + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STATUES** | `ST + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **STUDIOS** | `ST + D + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DOTS** | `D + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **STATUES** | `ST + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUDIOS** | `ST + D + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RECESS** | `R + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **ROUTES** | `R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RAISES** | `R + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -956,7 +956,7 @@
 | **HISSES** | `H + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STARED** | `ST + R / D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PADS** | `P + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TITUS** | `T + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TITUS** | `T + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRUSADE** | `CR + S + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PEST** | `P + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRUISER** | `CR + S + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -985,7 +985,7 @@
 | **CRUISING** | `CR + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SCOOT** | `S + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CASTE** | `C + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TRUTHS** | `TR + TH + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRUTHS** | `TR + TH + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SEASIDE** | `S + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CASSETTE** | `C + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WRAPS** | `R + P + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
@@ -998,9 +998,9 @@
 | **STOCKING** | `ST + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **REASSURE** | `R + S + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RAIDS** | `R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TEDIOUS** | `T + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TEDIOUS** | `T + D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HARASS** | `H + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STATUTE** | `ST + T + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATUTE** | `ST + T + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **STARTED** | `ST + R / T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SISTER** | `S + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPOSED** | `S + P + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1011,7 +1011,7 @@
 | **STARTS** | `ST + R / T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SPIRIT** | `S + P + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSIDER** | `CON- + S + D + R` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PAPERS** | `P + P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PAPERS** | `P + P + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISCUSS** | `D + S + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HURTS** | `H + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CARDS** | `C + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1029,7 +1029,7 @@
 | **DESPITE** | `D + S + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARTIES** | `P + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPECIES** | `S + P + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TRUSTED** | `TR + S + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRUSTED** | `TR + S + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CREATURES** | `CR + T + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **COSTS** | `C + S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SACRED** | `S + C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1041,19 +1041,19 @@
 | **RESIST** | `R + S + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TASTES** | `T + S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORPSE** | `C + R + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DAUGHTERS** | `D + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SUPERIOR** | `S + P + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **POTATOES** | `P + T + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DAUGHTERS** | `D + T + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SUPERIOR** | `S + P + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **POTATOES** | `P + T + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STRUCTURE** | `STR + C + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DESSERT** | `D + S + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SORTS** | `S + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUITCASE** | `S + T + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TESTED** | `T + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TESTED** | `T + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POCKETS** | `P + C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPIDER** | `S + P + D + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEPOSIT** | `D + P + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **POSTED** | `P + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SPOTTED** | `S + P + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **POSTED** | `P + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SPOTTED** | `S + P + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROTEST** | `PR + T + S + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CURSED** | `C + R + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CURTIS** | `C + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1075,7 +1075,7 @@
 | **TROUSERS** | `TR + S + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SCARES** | `S + C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESTING** | `R + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **HESITATE** | `H + S + T + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HESITATE** | `H + S + T + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PERSUADE** | `P + R + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PASTOR** | `P + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DESPAIR** | `D + S + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1086,12 +1086,12 @@
 | **POSTER** | `P + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESCUED** | `R + S + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WRITERS** | `R / T + R + S` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
-| **SUCCEEDED** | `S + C + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SUCCEEDED** | `S + C + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SORTED** | `S + R / T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TOURIST** | `T + R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TASTED** | `T + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TASTED** | `T + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRUSTING** | `TR + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **HAPPIEST** | `H + P + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPIEST** | `H + P + S + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCORED** | `S + C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COURTS** | `C + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCARS** | `S + C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1103,7 +1103,7 @@
 | **SECURED** | `S + C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCRAP** | `S + C + R + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **THIRST** | `TH + R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TRAITORS** | `TR + T + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRAITORS** | `TR + T + R + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HOTTEST** | `H + T + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCOUTS** | `S + C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DESPISE** | `D + S + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1146,7 +1146,7 @@
 | **RESTS** | `R + S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOUTHEAST** | `S + TH + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRODUCES** | `PR + D + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **CAREERS** | `C + R + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CAREERS** | `C + R + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRIORITIES** | `PR + R / T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RIDERS** | `R / D + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HARASSING** | `H + R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -1157,15 +1157,15 @@
 | **SPEARS** | `S + P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PETERS** | `P + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTRAST** | `CON- + TR + S + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **CREDITS** | `CR + D + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **CREDITS** | `CR + D + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HOSTING** | `H + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **TASTING** | `T + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PERIODS** | `P + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARASITE** | `P + R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PURSUED** | `P + R + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **ROASTED** | `R + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **ROASTED** | `R + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPOSING** | `S + P + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PUPPETS** | `P + P + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PUPPETS** | `P + P + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DARTS** | `D + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRITICISE** | `CR + T + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TOASTER** | `T + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1176,15 +1176,15 @@
 | **SPEEDS** | `S + P + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPRESS** | `S + P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POSTING** | `P + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **RESTED** | `R + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RESTED** | `R + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CUTEST** | `C + T + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCARCE** | `S + C + R + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSTRUCT** | `CON- + STR + C + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DRASTIC** | `DR + S + T + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HOSTS** | `H + S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPADES** | `S + P + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PEPPERS** | `P + P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HORRORS** | `H + R + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PEPPERS** | `P + P + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HORRORS** | `H + R + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESCUING** | `R + S + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RECIPES** | `R + C + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESOURCE** | `R + S + R + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1202,7 +1202,7 @@
 | **PROSPER** | `PR + S + P + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PROCESSES** | `PR + C + S + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PRESCOTT** | `PR + S + C + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **PERHAPS** | `P + R + H + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PERHAPS** | `P + R + H + P + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SURPRISE** | `S + R + P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESPECT** | `R + S + P + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **PICTURES** | `P + C + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1222,7 +1222,7 @@
 | **SCRIPT** | `S + C + R + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPIRITS** | `S + P + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PASSPORT** | `P + S + P + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TERRORIST** | `T + R + R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TERRORIST** | `T + R + R + S + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SEPARATED** | `S + P + R / T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEPRESSED** | `D + P + R + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESOURCES** | `R + S + R + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1232,7 +1232,7 @@
 | **PRODUCTS** | `PR + D + C + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONTACTS** | `CON- + T + C + T + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DISCUSSING** | `D + S + C + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PROSTITUTE** | `PR + S + T + T + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PROSTITUTE** | `PR + S + T + T + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HARDEST** | `H + R / D + S + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPREADING** | `S + P + R / D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DISTRESS** | `D + S + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1262,11 +1262,11 @@
 | **SPIDERS** | `S + P + D + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STARTERS** | `ST + R / T + R + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PROTECTS** | `PR + T + C + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **PERSUADED** | `P + R + S + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PERSUADED** | `P + R + S + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REHEARSING** | `R + H + R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PROSPECT** | `PR + S + P + C + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RECEIPTS** | `R + C + P + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SUPERIORS** | `S + P + R + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SUPERIORS** | `S + P + R + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STRUCTURES** | `STR + C + T + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPORTS** | `S + P + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPREADS** | `S + P + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1279,30 +1279,30 @@
 | **RECRUITS** | `R + C + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESISTING** | `R + S + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CIRCUITS** | `C + R + C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TOOTHPASTE** | `T + TH + P + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TOOTHPASTE** | `T + TH + P + S + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEPOSITS** | `D + P + S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUITCASES** | `S + T + C + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TERRITORIES** | `T + R / T + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONCERTS** | `CON- + C + R / T + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PARASITES** | `P + R + S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROTESTING** | `PR + T + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **SORCERER** | `S + R + C + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SORCERER** | `S + R + C + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TORPEDOES** | `T + R + P + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROTESTS** | `PR + T + S + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONSIDERS** | `CON- + S + D + R + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **RESISTED** | `R + S + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DEPOSITED** | `D + P + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RESISTED** | `R + S + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEPOSITED** | `D + P + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SEPARATING** | `S + P + R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CONSISTS** | `CON- + S + S + T + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DISRUPT** | `D + S + R + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SURPRISED** | `S + R + P + R + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISTRICT** | `D + S + T + R + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUSPECTS** | `S + S + P + C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SUSPECTED** | `S + S + P + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TERRORISTS** | `T + R + R + S + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SUSPECTED** | `S + S + P + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TERRORISTS** | `T + R + R + S + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SURPRISING** | `S + R + P + R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SURPRISES** | `S + R + P + R + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **RESPECTED** | `R + S + P + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RESPECTED** | `R + S + P + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REPORTERS** | `R + P + R / T + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESPECTS** | `R + S + P + C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISTRACT** | `D + S + T + R + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1311,7 +1311,7 @@
 | **PASSPORTS** | `P + S + P + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPERSTAR** | `S + P + R + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POSTCARD** | `P + S + T + C + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STATISTICS** | `ST + T + S + T + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATISTICS** | `ST + T + S + T + C + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HAIRDRESSER** | `H + R / D + R + S + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPORTERS** | `S + P + R / T + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SARCASTIC** | `S + R + C + S + T + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1451,7 +1451,7 @@
 | **STORM** | `ST + R + M` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SMITH** | `S + M + TH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MADAME** | `M + D + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MIRROR** | `M + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MIRROR** | `M + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TREATMENT** | `TR + T + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ROOMS** | `R + M + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DUMP** | `D + M + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1502,7 +1502,7 @@
 | **PIMP** | `P + M + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MISSES** | `M + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TUMOR** | `T + M + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STADIUM** | `ST + D + M` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STADIUM** | `ST + D + M` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RESUME** | `R + S + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCAM** | `S + C + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESUME** | `PR + S + M` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -1568,7 +1568,7 @@
 | **MATTERS** | `M + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MISTER** | `M + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEMORIES** | `M + M + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COMMITTED** | `COM- + M + T + D` | Continuous | 5 | ✓ | Teeline blend/affix rule |
+| **COMMITTED** | `COM- + M + T + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **TERMS** | `T + R + M + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCREAM** | `S + C + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DRAMATIC** | `DR + M + T + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -1599,7 +1599,7 @@
 | **CUSTOM** | `C + S + T + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MODEST** | `M + D + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEREDITH** | `M + R / D + TH` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PROMOTED** | `PR + M + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PROMOTED** | `PR + M + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MATTRESS** | `M + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MADRID** | `M + D + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MUTTERING** | `M + T + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -1609,7 +1609,7 @@
 | **TOMATOES** | `T + M + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMITTING** | `COM- + M + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MASSACRE** | `M + S + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MIRRORS** | `M + R + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MIRRORS** | `M + R + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISMISS** | `D + S + M + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRUMPET** | `TR + M + P + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HARASSMENT** | `H + R + S + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -1654,7 +1654,7 @@
 | **DISARM** | `D + S + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROMOTING** | `PR + M + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HAMMERED** | `H + M + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CREMATED** | `CR + M + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **CREMATED** | `CR + M + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MERCER** | `M + R + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HOMESICK** | `H + M + S + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOMETIMES** | `S + M + T + M + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1681,17 +1681,17 @@
 | **SEMESTER** | `S + M + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MUSTARD** | `M + S + T + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCREAMED** | `S + C + R + M + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TERRORISM** | `T + R + R + S + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TERRORISM** | `T + R + R + S + M` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTEMPT** | `CON- + T + M + P + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PERMITTED** | `P + R + M + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TEMPTED** | `T + M + P + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PERMITTED** | `P + R + M + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TEMPTED** | `T + M + P + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HOMECOMING** | `H + M + C + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RESTROOM** | `R + S + T + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TEMPTING** | `T + M + P + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CRITICISM** | `CR + T + C + S + M` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **STEPMOTHER** | `ST + P + M + TH + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PERMITS** | `P + R + M + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COMPETITOR** | `COM- + P + T + T + R` | Continuous | 5 | ✓ | Teeline blend/affix rule |
+| **COMPETITOR** | `COM- + P + T + T + R` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SARCASM** | `S + R + C + S + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAMSTER** | `H + M + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MORTIMER** | `M + R / T + M + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1706,7 +1706,7 @@
 | **HEADMASTER** | `H + D + M + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SMARTEST** | `S + M + R / T + S + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MATHEMATICS** | `M + TH + M + T + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COMPETITORS** | `COM- + P + T + T + R + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
+| **COMPETITORS** | `COM- + P + T + T + R + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SPECTRUM** | `S + P + C + T + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEMOCRATS** | `D + M + C + R / T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MICROSCOPE** | `M + C + R + S + C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1842,7 +1842,7 @@
 | **TURN** | `T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAND** | `H + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **MINUTE** | `M + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HAPPEN** | `H + P + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPEN** | `H + P + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DAMN** | `D + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEANS** | `M + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POINT** | `P + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
@@ -1858,7 +1858,7 @@
 | **HUMAN** | `H + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DANCE** | `D + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SENSE** | `S + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **NEEDED** | `N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **NEEDED** | `N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEANT** | `M + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MONTH** | `M + N + TH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **ROUND** | `R + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1988,7 +1988,7 @@
 | **MANIAC** | `M + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DINER** | `D + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SENATE** | `S + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STRAIGHTEN** | `STR + T + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRAIGHTEN** | `STR + T + N` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PENSION** | `P + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CANS** | `C + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HENCE** | `H + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2006,7 +2006,7 @@
 | **CANT** | `C + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RUNNER** | `R + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MINING** | `M + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **NOTED** | `N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **NOTED** | `N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NORM** | `N + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SENOR** | `S + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CUNNING** | `C + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2064,17 +2064,17 @@
 | **NICKED** | `N + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUCTION** | `S + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PENNIES** | `P + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TITAN** | `T + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TITAN** | `T + T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DRONES** | `DR + N + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **KNOCKOUT** | `N + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **PRECAUTION** | `PR + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TIGHTEN** | `T + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TIGHTEN** | `T + T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MENACE** | `M + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TEENS** | `T + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TERRAIN** | `T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DOMAIN** | `D + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STRAINING** | `STR + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **NEARER** | `N + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **NEARER** | `N + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SINNED** | `S + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MOONS** | `M + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NORRIS** | `N + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2118,7 +2118,7 @@
 | **HENS** | `H + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONNER** | `CON- + N + R` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MINISTER** | `M + N + S + TR` | Continuous | 4 | ✓ | Teeline Gold Word List p. 96 |
-| **HAPPENED** | `H + P + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPENED** | `H + P + N + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MORNING** | `M + R + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SECOND** | `S + C + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PERSON** | `P + R + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2127,7 +2127,7 @@
 | **MONTHS** | `M + N + TH + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAPTAIN** | `C + P + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOUNDS** | `S + N + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HAPPENS** | `H + P + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPENS** | `H + P + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RETURN** | `R / T + R + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TURNED** | `T + R + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAPPENING** | `H + P + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2147,7 +2147,7 @@
 | **PARDON** | `P + R / D + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DANCING** | `D + N + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MARTIN** | `M + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STUDENT** | `ST + D + N + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUDENT** | `ST + D + N + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **NOTICED** | `N + T + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CENTRE** | `C + N + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCIENCE** | `S + C + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2155,7 +2155,7 @@
 | **TURNING** | `T + R + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PRETEND** | `PR + T + N + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **COMMAND** | `COM- + M + N + D` | Continuous | 5 | ✓ | Teeline blend/affix rule |
-| **HAPPINESS** | `H + P + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPINESS** | `H + P + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEDICINE** | `M + D + C + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SENDING** | `S + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **REMIND** | `R + M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2197,7 +2197,7 @@
 | **RECENT** | `R + C + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **PRINTS** | `PR + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONSTRUCTION** | `CON- + STR + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **SOUNDED** | `S + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SOUNDED** | `S + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PATIENCE** | `P + T + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOMETHIN** | `S + M + TH + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PATTERN** | `P + T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2210,7 +2210,7 @@
 | **DANCER** | `D + N + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARENT** | `P + R + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RANDOM** | `R + N + D + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PAINTED** | `P + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PAINTED** | `P + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONNECT** | `CON- + N + C + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MAINTAIN** | `M + N + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POSSESSION** | `P + S + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2221,7 +2221,7 @@
 | **MADNESS** | `M + D + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NORMAN** | `N + R + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RECEPTION** | `R + C + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **HANDED** | `H + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HANDED** | `H + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MANNERS** | `M + N + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CENTS** | `C + N + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COUNTER** | `C + N + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2233,7 +2233,7 @@
 | **SENSES** | `S + N + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTINUED** | `CON- + T + N + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CARSON** | `C + R + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STATIONS** | `ST + T + N + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATIONS** | `ST + T + N + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SIRENS** | `S + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **THREATEN** | `TH + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REMAINING** | `R + M + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2253,16 +2253,16 @@
 | **SCENT** | `S + C + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSENT** | `CON- + S + N + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HARRISON** | `H + R + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **POINTED** | `P + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **POINTED** | `P + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CURTAIN** | `C + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REMAINED** | `R + M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROSECUTION** | `PR + S + C + -TION` | Disjoined (2-stroke) | 5 | Pending | Auto-composed (Teeline rules) |
 | **TOURNAMENT** | `T + R + N + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **HAUNTED** | `H + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HAUNTED** | `H + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POINTING** | `P + N + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MINIMUM** | `M + N + M + M` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **CARMEN** | `C + R + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **RENTED** | `R + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RENTED** | `R + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RANSOM** | `R + N + S + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NURSES** | `N + R + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POUNDING** | `P + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2289,7 +2289,7 @@
 | **HUDSON** | `H + D + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORONER** | `C + R + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORRUPTION** | `C + R + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **COUNTED** | `C + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUNTED** | `C + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MARINES** | `M + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMPASSION** | `COM- + P + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MUTANT** | `M + T + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2302,7 +2302,7 @@
 | **HAMMOND** | `H + M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTAINED** | `CON- + T + N + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PANICKED** | `P + N + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PRINTED** | `PR + N + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PRINTED** | `PR + N + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DANCES** | `D + N + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HURRICANE** | `H + R + C + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SNAPS** | `S + N + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2328,11 +2328,11 @@
 | **SOUNDING** | `S + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PRESTON** | `PR + S + T + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **POISONOUS** | `P + S + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HUNTED** | `H + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HUNTED** | `H + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SNAPPED** | `S + N + P + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NUISANCE** | `N + S + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SESSIONS** | `S + S + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **NINETIETH** | `N + N + T + TH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **NINETIETH** | `N + N + T + TH` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CARTOON** | `C + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NUMEROUS** | `N + M + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PREPARATION** | `PR + P + R + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2356,23 +2356,23 @@
 | **PENDING** | `P + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HONORS** | `H + N + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECEPTION** | `D + C + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **STRANDED** | `STR + N + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRANDED** | `STR + N + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SANDS** | `S + N + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SEMINAR** | `S + M + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMENCE** | `COM- + M + N + C` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **MORTON** | `M + R / T + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TITANIC** | `T + T + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TITANIC** | `T + T + N + C` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TENANT** | `T + N + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEDICATION** | `D + D + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **STANTON** | `ST + N + T + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MORRISON** | `M + R + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PENTHOUSE** | `P + N + TH + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DONATED** | `D + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DONATED** | `D + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HARNESS** | `H + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DINNERS** | `D + N + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PATRON** | `P + T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PANTHER** | `P + N + TH + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STATIONED** | `ST + T + N + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATIONED** | `ST + T + N + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **REPENT** | `R + P + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SINNERS** | `S + N + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SERMON** | `S + R + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2387,7 +2387,7 @@
 | **CANTEEN** | `C + N + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMPOSITION** | `COM- + P + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SATURN** | `S + T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DETAINED** | `D + T + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETAINED** | `D + T + N + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEDITATION** | `M + D + T + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DOUGHNUTS** | `D + N + T + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **HAUNTING** | `H + N + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2407,7 +2407,7 @@
 | **NOTICES** | `N + T + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMUNION** | `COM- + M + N + N` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **SURNAME** | `S + R + N + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MOUNTED** | `M + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MOUNTED** | `M + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RENTING** | `R + N + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HESITATION** | `H + S + T + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **NINETEEN** | `N + N + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2427,23 +2427,23 @@
 | **NEPTUNE** | `N + P + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PERSIAN** | `P + R + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RATIONS** | `R / T + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **REUNITED** | `R + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **REUNITED** | `R + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEMONIC** | `D + M + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SENSING** | `S + N + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MATRON** | `M + T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CANDACE** | `C + N + D + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REASONING** | `R + S + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CORONATION** | `C + R + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TAINTED** | `T + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TAINTED** | `T + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTAINMENT** | `CON- + T + N + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **KNICKERS** | `N + C + R + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **PENANCE** | `P + N + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RENDER** | `R + N + D + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PIANIST** | `P + N + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PEARSON** | `P + R + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DETONATE** | `D + T + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETONATE** | `D + T + N + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECORATION** | `D + C + R + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **MINDED** | `M + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MINDED** | `M + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUMMONS** | `S + M + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RENOUNCE** | `R + N + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PAINTS** | `P + N + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2452,7 +2452,7 @@
 | **RADIANT** | `R / D + N + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DUCKMAN** | `D + C + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DOMINION** | `D + M + N + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **ROUNDED** | `R + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **ROUNDED** | `R + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPOONS** | `S + P + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HARMON** | `H + R + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAUCASIAN** | `C + C + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2469,7 +2469,7 @@
 | **MONSTER** | `M + N + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NONSENSE** | `N + N + S + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONCERNED** | `CON- + C + R + N + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **STUDENTS** | `ST + D + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUDENTS** | `ST + D + N + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DISTANCE** | `D + S + T + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **THOUSANDS** | `TH + S + N + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HANDSOME** | `H + N + D + S + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2495,7 +2495,7 @@
 | **REMINDS** | `R + M + N + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISTANT** | `D + S + T + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STANDARD** | `ST + N + D + R / D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
-| **SURROUNDED** | `S + R + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SURROUNDED** | `S + R + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESPONSE** | `R + S + P + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESENTS** | `PR + S + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONSCIENCE** | `CON- + S + C + N + C` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2514,8 +2514,8 @@
 | **SPENCER** | `S + P + N + C + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPERMAN** | `S + P + R + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONCERNS** | `CON- + C + R + N + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **CANDIDATE** | `C + N + D + D + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DETERMINE** | `D + T + R + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CANDIDATE** | `C + N + D + D + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETERMINE** | `D + T + R + M + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMUNICATE** | `COM- + M + N + C + T` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **POSITIONS** | `P + S + T + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMUNIST** | `COM- + M + N + S + T` | Continuous | 5 | ✓ | Teeline blend/affix rule |
@@ -2523,7 +2523,7 @@
 | **RESIDENCE** | `R + S + D + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DESTINATION** | `D + S + T + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SUSPICION** | `S + S + P + C + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **REMINDED** | `R + M + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **REMINDED** | `R + M + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MANHATTAN** | `M + N + H + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DENTIST** | `D + N + T + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEPRESSION** | `D + P + R + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2531,11 +2531,11 @@
 | **TREMENDOUS** | `TR + M + N + D + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **THOMPSON** | `TH + M + P + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESENTATION** | `PR + S + N + T + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PRESENTED** | `PR + S + N + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PRESENTED** | `PR + S + N + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **NIGHTMARES** | `N + T + M + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HUNTERS** | `H + N + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SIMPSON** | `S + M + P + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SITUATIONS** | `S + T + T + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SITUATIONS** | `S + T + T + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORPORATION** | `C + R + P + R + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PATTERNS** | `P + T + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISCOUNT** | `D + S + C + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
@@ -2546,9 +2546,9 @@
 | **CURTAINS** | `C + R / T + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORNERS** | `C + R + N + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMENTS** | `COM- + M + N + T + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
-| **POPCORN** | `P + P + C + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **POPCORN** | `P + P + C + R + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEMANDING** | `D + M + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PRETENDED** | `PR + T + N + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PRETENDED** | `PR + T + N + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONSIDERATION** | `CON- + S + D + R + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SUSTAINED** | `S + S + T + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTINENT** | `CON- + T + N + N + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2571,9 +2571,9 @@
 | **SUSPENSION** | `S + S + P + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **COMPARISON** | `COM- + P + R + S + N` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **COMMANDING** | `COM- + M + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TRADITIONS** | `TR + D + T + N + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRADITIONS** | `TR + D + T + N + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **COMMANDS** | `COM- + M + N + D + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
-| **DEMANDED** | `D + M + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEMANDED** | `D + M + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONNECTING** | `CON- + N + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SANDERS** | `S + N + D + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROSTITUTION** | `PR + S + T + T + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2620,7 +2620,7 @@
 | **MONITORS** | `M + N + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DESCEND** | `D + S + C + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POSTMAN** | `P + S + T + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **NOMINATED** | `N + M + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **NOMINATED** | `N + M + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSUMPTION** | `CON- + S + M + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DOMINANT** | `D + M + N + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MANDARIN** | `M + N + D + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2630,8 +2630,8 @@
 | **MAINTAINING** | `M + N + T + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CARTOONS** | `C + R / T + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCREENS** | `S + C + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COMMANDED** | `COM- + M + N + D + D` | Continuous | 5 | ✓ | Teeline blend/affix rule |
-| **DOMINATED** | `D + M + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COMMANDED** | `COM- + M + N + D + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
+| **DOMINATED** | `D + M + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRANSMIT** | `TR + N + S + M + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CURRENTS** | `C + R + N + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SNORTING** | `S + N + R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2658,19 +2658,19 @@
 | **PINPOINT** | `P + N + P + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PANTHERS** | `P + N + TH + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRETENTIOUS** | `PR + T + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **DEPENDED** | `D + P + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEPENDED** | `D + P + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HANDICAP** | `H + N + D + C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HORSEMAN** | `H + R + S + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CEREMONIES** | `C + R + M + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRECEDENT** | `PR + C + D + N + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RESTAURANT** | `R + S + T + R + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HUNDREDS** | `H + N + D + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DISAPPOINTED** | `D + S + P + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DISAPPOINTED** | `D + S + P + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COINCIDENCE** | `C + N + C + D + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARTNERS** | `P + R / T + N + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONCENTRATE** | `CON- + C + N + T + R / T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DOCUMENTS** | `D + C + M + N + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DETERMINED** | `D + T + R + M + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETERMINED** | `D + T + R + M + N + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REPRESENT** | `R + P + R + S + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRANSPORT** | `TR + N + S + P + R / T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DESTRUCTION** | `D + S + T + R + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2679,27 +2679,27 @@
 | **RESISTANCE** | `R + S + S + T + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DESCRIPTION** | `D + S + C + R + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PERMANENT** | `P + R + M + N + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
-| **SUSPENDED** | `S + S + P + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SUSPENDED** | `S + S + P + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSCIOUSNESS** | `CON- + S + C + S + N + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DIRECTIONS** | `D + R + C + T + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONNECTIONS** | `CON- + N + C + T + N + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **STANDARDS** | `ST + N + D + R / D + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **COORDINATES** | `C + R / D + N + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRANSMISSION** | `TR + N + S + M + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **STATEMENTS** | `ST + T + M + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATEMENTS** | `ST + T + M + N + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PRESCRIPTION** | `PR + S + C + R + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CONSISTENT** | `CON- + S + S + T + N + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RESIDENTS** | `R + S + D + N + T + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **MAINTENANCE** | `M + N + T + N + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SENTENCED** | `S + N + T + N + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONCENTRATION** | `CON- + C + N + T + R + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **RECOMMENDED** | `R + C + M + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RECOMMENDED** | `R + C + M + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISAPPOINTMENT** | `D + S + P + N + T + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DISAPPEARANCE** | `D + S + P + R + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESPONDING** | `R + S + P + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HENDERSON** | `H + N + D + R + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISTRACTION** | `D + S + T + R + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **CANDIDATES** | `C + N + D + D + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CANDIDATES** | `C + N + D + D + T + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RECOMMENDATION** | `R + C + M + N + D + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RECONSIDER** | `R + C + N + S + D + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CENTIMETRE** | `C + N + T + M + T + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
@@ -2711,17 +2711,17 @@
 | **PREPARATIONS** | `PR + P + R / T + N + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TRANSMITTER** | `TR + N + S + M + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DETERMINATION** | `D + T + R + M + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **RESPONDED** | `R + S + P + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RESPONDED** | `R + S + P + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MINISTERS** | `M + N + S + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUSPICIONS** | `S + S + P + C + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPONTANEOUS** | `S + P + N + T + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MEDITERRANEAN** | `M + D + T + R + N + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MEDITERRANEAN** | `M + D + T + R + N + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISTINCT** | `D + S + T + N + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMANDANT** | `COM- + M + N + D + N + T` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **CONNECTICUT** | `CON- + N + C + T + C + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DEPENDENT** | `D + P + N + D + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESTRAINING** | `R + S + T + R + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TREATMENTS** | `TR + T + M + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TREATMENTS** | `TR + T + M + N + T + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONTAMINATED** | `CON- + T + M + N + T + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DIMENSIONS** | `D + M + N + S + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMUNICATING** | `COM- + M + N + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2729,16 +2729,16 @@
 | **SURRENDERED** | `S + R + N + D + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECORATIONS** | `D + C + R / T + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTESTANT** | `CON- + T + S + T + N + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DESCENDED** | `D + S + C + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DESCENDED** | `D + S + C + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HANDICAPPED** | `H + N + D + C + P + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TENDERNESS** | `T + N + D + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISTINCTION** | `D + S + T + N + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SUPERSTITION** | `S + P + R + S + T + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **COMPONENTS** | `COM- + P + N + N + T + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **SPONSORED** | `S + P + N + S + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TERMINATED** | `T + R + M + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TERMINATED** | `T + R + M + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESIDENTS** | `PR + S + D + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **COMMENTATOR** | `COM- + M + N + T + T + R` | Continuous | 5 | ✓ | Teeline blend/affix rule |
+| **COMMENTATOR** | `COM- + M + N + T + T + R` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **POSTPONED** | `P + S + T + P + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORRECTIONS** | `C + R + C + T + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISCUSSIONS** | `D + S + C + S + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2746,7 +2746,7 @@
 | **DISCONNECT** | `D + S + C + N + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MAINSTREAM** | `M + N + S + T + R + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTINENTS** | `CON- + T + N + N + T + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TRANSMITTED** | `TR + N + S + M + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRANSMITTED** | `TR + N + S + M + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DISTANCES** | `D + S + T + N + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPONSORS** | `S + P + N + S + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARTICIPATION** | `P + R / T + C + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2844,7 +2844,7 @@
 | **WEATHER** | `W + TH + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SNOW** | `S + N + W` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WOODS** | `W + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WAITED** | `W + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WAITED** | `W + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WOUND** | `W + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WINNER** | `W + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DAWN** | `D + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2858,7 +2858,7 @@
 | **SWEAT** | `S + W + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DRAWING** | `DR + W + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **WORRIES** | `W + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WARRIOR** | `W + R + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WARRIOR** | `W + R + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WARD** | `W + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (curated outline) |
 | **WIDOW** | `W + D + W` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DRAWN** | `DR + W + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -2906,7 +2906,7 @@
 | **WAND** | `W + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MARROW** | `M + R + W` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PAWS** | `P + W + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WEDDED** | `W + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WEDDED** | `W + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WEEDS** | `W + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAWAIIAN** | `H + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WIPING** | `W + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -2918,7 +2918,7 @@
 | **WIRING** | `W + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RENEW** | `R + N + W` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SEAWEED** | `S + W + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WANTED** | `W + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WANTED** | `W + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WANTS** | `W + N + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WORDS** | `W + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WONDER** | `W + N + D + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2942,11 +2942,11 @@
 | **SWIMMING** | `S + W + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **COWARD** | `C + W + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WARNED** | `W + R + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WOUNDED** | `W + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WOUNDED** | `W + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TOWARD** | `T + W + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WASTED** | `W + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WASTED** | `W + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WOUNDS** | `W + N + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MATTHEW** | `M + T + TH + W` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **MATTHEW** | `M + T + TH + W` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
 | **POWDER** | `P + W + D + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WATERS** | `W + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TWINS** | `T + W + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2957,7 +2957,7 @@
 | **DROWNED** | `DR + W + N + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **WATSON** | `W + T + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WARDEN** | `W + R / D + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WARRIORS** | `W + R + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WARRIORS** | `W + R + R + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SWEATER** | `S + W + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WINDS** | `W + N + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WAITRESS** | `W + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2967,7 +2967,7 @@
 | **STEWART** | `ST + W + R / T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DROWNING** | `DR + W + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SWAMP** | `S + W + M + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CROWDED** | `CR + W + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **CROWDED** | `CR + W + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **THROWS** | `TH + R + W + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WANDER** | `W + N + D + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SWEATING** | `S + W + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -3020,7 +3020,7 @@
 | **WINDOWS** | `W + N + D + W + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WESTERN** | `W + S + T + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WONDERED** | `W + N + D + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TWISTED** | `T + W + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TWISTED** | `T + W + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCREWING** | `S + C + R + W + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **WANDERING** | `W + N + D + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **WINSTON** | `W + N + S + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3029,7 +3029,7 @@
 | **WITNESSED** | `W + T + N + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SWORDS** | `S + W + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WONDERS** | `W + N + D + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MATTHEWS** | `M + T + TH + W + S` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **MATTHEWS** | `M + T + TH + W + S` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
 | **HARDWARE** | `H + R / D + W + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SWEETEST** | `S + W + T + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REWARDED** | `R + W + R / D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3044,9 +3044,9 @@
 | **REWARDS** | `R + W + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TWISTING** | `T + W + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MANPOWER** | `M + N + P + W + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **NEWSPAPER** | `N + W + S + P + P + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **NEWSPAPER** | `N + W + S + P + P + R` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
 | **DOWNTOWN** | `D + W + N + T + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COUNTDOWN** | `C + N + T + D + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COUNTDOWN** | `C + N + T + D + W + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NORTHWEST** | `N + R + TH + W + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WITHDRAWN** | `W + TH + D + R + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WISCONSIN** | `W + S + C + N + S + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3157,7 +3157,7 @@
 | **SHINES** | `SH + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DANISH** | `D + N + SH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SHIPPED** | `SH + P + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SHOUTED** | `SH + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SHOUTED** | `SH + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SHAPES** | `SH + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PERISH** | `P + R + SH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRUSHING** | `CR + SH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -3420,7 +3420,7 @@
 | **PARLIAMENT** | `P + L + -MENT` | Disjoined (2-stroke) | 4 | ✓ | Teeline Gold / LLTT |
 | **CALLING** | `C + L + -ING` | Disjoined (2-stroke) | 4 | ✓ | Teeline for Journalists Unit 10 |
 | **CLEARLY** | `CL + R + -LY` | Continuous | 4 | ✓ | Teeline Gold Word List pp. 15-16 |
-| **PEOPLE** | `P + P + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
+| **PEOPLE** | `P + P + L` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
 | **LITTLE** | `L + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HELP** | `H + L + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LAST** | `L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3480,7 +3480,7 @@
 | **STOLEN** | `ST + L + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SURELY** | `S + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SELLING** | `S + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TOTAL** | `T + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TOTAL** | `T + T + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOCIAL** | `S + C + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **DANIEL** | `D + N + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LATELY** | `L + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -3519,11 +3519,11 @@
 | **LOSER** | `L + S + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SALT** | `S + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLIP** | `S + L + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DETAIL** | `D + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETAIL** | `D + T + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOLID** | `S + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAROL** | `C + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LETS** | `L + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TITLE** | `T + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TITLE** | `T + T + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLICKS** | `CL + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CLOSET** | `CL + S + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPLY** | `S + P + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -3539,7 +3539,7 @@
 | **LUCAS** | `L + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLINIC** | `CL + N + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MILLER** | `M + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **LOADED** | `L + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LOADED** | `L + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLEANED** | `CL + N + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RUSSELL** | `R + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PLACED** | `PL + C + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -3572,10 +3572,10 @@
 | **WEALTH** | `W + L + TH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PLATES** | `PL + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **LEMON** | `L + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HAPPILY** | `H + P + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPILY** | `H + P + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CLICKING** | `CL + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SLUT** | `S + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DEADLY** | `D + D + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DEADLY** | `D + D + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SLIDE** | `S + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MOTEL** | `M + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POLISH** | `P + L + SH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3637,7 +3637,7 @@
 | **REPLY** | `R + P + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TALES** | `T + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LIONS** | `L + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **RARELY** | `R + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **RARELY** | `R + R + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **LUST** | `L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WELLS** | `W + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLIMATE** | `CL + M + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -3765,7 +3765,7 @@
 | **TELLER** | `T + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LOTUS** | `L + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DIALING** | `D + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PUPIL** | `P + P + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PUPIL** | `P + P + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRADLE** | `CR + D + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **WILLIS** | `W + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DRILLING** | `DR + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -3780,7 +3780,7 @@
 | **PLUMBING** | `PL + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **COLLISION** | `C + L + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CONSOLE** | `CON- + S + L` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **CLEARER** | `CL + R + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **CLEARER** | `CL + R + R` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SALOON** | `S + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PLAINS** | `PL + N + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MORALE** | `M + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3789,11 +3789,11 @@
 | **DWELL** | `D + W + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PLEASES** | `PL + S + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **LITTER** | `L + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **LTD** | `L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LTD** | `L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLINT** | `CL + N + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SLASH** | `S + L + SH` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COLLEEN** | `C + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TIGHTLY** | `T + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TIGHTLY** | `T + T + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SLOAN** | `S + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PLOTTING** | `PL + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PLACING** | `PL + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -3832,7 +3832,7 @@
 | **WAILS** | `W + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLAMP** | `CL + M + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **NEURAL** | `N + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **RURAL** | `R + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RURAL** | `R + R + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POLLUTION** | `P + L + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SICILY** | `S + C + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CUDDLE** | `C + D + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3904,7 +3904,7 @@
 | **MURIEL** | `M + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLING** | `S + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HAULING** | `H + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **STEADILY** | `ST + D + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STEADILY** | `ST + D + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MEDDLE** | `M + D + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRAILS** | `TR + L + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CLUELESS** | `CL + L + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -3944,7 +3944,7 @@
 | **SLOWLY** | `S + L + W + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SLEPT** | `S + L + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SILENCE** | `S + L + N + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DETAILS** | `D + T + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETAILS** | `D + T + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CASTLE** | `C + S + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WALTER** | `W + L + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DELICIOUS** | `D + L + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3958,7 +3958,7 @@
 | **PROPERLY** | `PR + P + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MOSTLY** | `M + S + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SILENT** | `S + L + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **POPULAR** | `P + P + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **POPULAR** | `P + P + L + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MATERIAL** | `M + T + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RELEASED** | `R + L + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HELPS** | `H + L + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3980,14 +3980,14 @@
 | **PLASTIC** | `PL + S + T + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CANCEL** | `C + N + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SMILING** | `S + M + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **RELATED** | `R + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RELATED** | `R + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LANDING** | `L + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PLEASANT** | `PL + S + N + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **REPLACE** | `R + P + L + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SMALLER** | `S + M + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SHELTER** | `SH + L + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SAMPLE** | `S + M + P + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **LANDED** | `L + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LANDED** | `L + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLIGHTLY** | `S + L + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PLANTS** | `PL + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PRECISELY** | `PR + C + S + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -4014,12 +4014,12 @@
 | **SATELLITE** | `S + T + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROPOSAL** | `PR + P + S + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CATHOLIC** | `C + TH + L + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DELIGHTED** | `D + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **LIMITED** | `L + M + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DELIGHTED** | `D + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LIMITED** | `L + M + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DELICATE** | `D + L + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HOLMES** | `H + L + M + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MARSHAL** | `M + R + SH + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COMPLETED** | `COM- + PL + T + D` | Continuous | 5 | ✓ | Teeline blend/affix rule |
+| **COMPLETED** | `COM- + PL + T + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SWALLOW** | `S + W + L + W` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMPLAINING** | `COM- + PL + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **LEONARD** | `L + N + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4031,9 +4031,9 @@
 | **LIMITS** | `L + M + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LECTURE** | `L + C + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PURPLE** | `P + R + P + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **LOCATED** | `L + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PLANTED** | `PL + N + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **HOPELESS** | `H + P + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LOCATED** | `L + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PLANTED** | `PL + N + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
+| **HOPELESS** | `H + P + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HELMET** | `H + L + M + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MODELS** | `M + D + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PLANETS** | `PL + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -4078,7 +4078,7 @@
 | **POLAND** | `P + L + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LESTER** | `L + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLATTERING** | `CL + T + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **LASTED** | `L + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LASTED** | `L + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NAPOLEON** | `N + P + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RADICAL** | `R / D + C + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SMILES** | `S + M + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4100,8 +4100,8 @@
 | **CONSULT** | `CON- + S + L + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **TWILIGHT** | `T + W + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUNLIGHT** | `S + N + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DEADLINE** | `D + D + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **LISTED** | `L + S + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DEADLINE** | `D + D + L + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LISTED** | `L + S + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HOLLAND** | `H + L + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PILOTS** | `P + L + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPILLED** | `S + P + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4126,7 +4126,7 @@
 | **SLIPPING** | `S + L + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **NEEDLES** | `N + D + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLAMORING** | `CL + M + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DETAILED** | `D + T + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DETAILED** | `D + T + L + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CARELESS** | `C + R + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPELLS** | `S + P + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SELECT** | `S + L + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4150,9 +4150,9 @@
 | **HUMILIATION** | `H + M + L + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HUSTLE** | `H + S + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOLOMON** | `S + L + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MELTED** | `M + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MELTED** | `M + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PENELOPE** | `P + N + L + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PEOPLES** | `P + P + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PEOPLES** | `P + P + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SETTLING** | `S + T + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **COMPLAINED** | `COM- + PL + N + D` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **NAPLES** | `N + P + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4166,7 +4166,7 @@
 | **PRICELESS** | `PR + C + L + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PARLOR** | `P + R + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PALADIN** | `P + L + D + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PUPILS** | `P + P + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PUPILS** | `P + P + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARTLY** | `P + R / T + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DECLINE** | `D + C + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PICKLES** | `P + C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4209,7 +4209,7 @@
 | **SCOLD** | `S + C + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REMOTELY** | `R + M + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **POLICIES** | `P + L + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SOLITUDE** | `S + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SOLITUDE** | `S + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LEARNS** | `L + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MACLEOD** | `M + C + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MADELEINE** | `M + D + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4221,7 +4221,7 @@
 | **MILORD** | `M + L + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NICOLAS** | `N + C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REPLIED** | `R + P + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **DELETED** | `D + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DELETED** | `D + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUICIDAL** | `S + C + D + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WIRELESS** | `W + R + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLIDING** | `S + L + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -4245,7 +4245,7 @@
 | **WENDELL** | `W + N + D + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMPELLING** | `COM- + P + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DOLORES** | `D + L + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TITLES** | `T + T + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TITLES** | `T + T + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAPITOL** | `C + P + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLATER** | `S + L + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WRESTLE** | `R + S + T + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
@@ -4282,7 +4282,7 @@
 | **THROTTLE** | `TH + R / T + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MAMMALS** | `M + M + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLEEPER** | `S + L + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PIPELINE** | `P + P + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PIPELINE** | `P + P + L + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MINIMAL** | `M + N + M + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLOWED** | `S + L + W + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLAMMING** | `S + L + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -4345,7 +4345,7 @@
 | **HONESTLY** | `H + N + S + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RECENTLY** | `R + C + N + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RESULTS** | `R + S + L + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COMPLICATED** | `COM- + PL + C + T + D` | Continuous | 5 | ✓ | Teeline blend/affix rule |
+| **COMPLICATED** | `COM- + PL + C + T + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **POLITICAL** | `P + L + T + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CENTRAL** | `C + N + T + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DIRECTLY** | `D + R + C + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -4358,14 +4358,14 @@
 | **LISTENED** | `L + S + T + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMERCIAL** | `COM- + M + R + C + L` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **MALCOLM** | `M + L + C + L + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TALENTED** | `T + L + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **TALENTED** | `T + L + N + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSTANTLY** | `CON- + ST + N + T + -LY` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SHOULDERS** | `SH + L + D + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CURRENTLY** | `C + R + N + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MULTIPLE** | `M + L + T + P + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **NECESSARILY** | `N + C + S + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **LINCOLN** | `L + N + C + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TRADITIONAL** | `TR + D + T + N + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRADITIONAL** | `TR + D + T + N + L` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SPIRITUAL** | `S + P + R / T + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCANDAL** | `S + C + N + D + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REHEARSAL** | `R + H + R + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4389,7 +4389,7 @@
 | **CIRCLES** | `C + R + C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MADEMOISELLE** | `M + D + M + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TURTLES** | `T + R / T + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
-| **COLLECTED** | `C + L + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COLLECTED** | `C + L + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAMILTON** | `H + M + L + T + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COLLECTING** | `C + L + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DECLARED** | `D + C + L + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4412,11 +4412,11 @@
 | **REPLACEMENT** | `R + P + L + C + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **WRESTLING** | `R + S + T + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SLIGHTEST** | `S + L + T + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HUMILIATED** | `H + M + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HUMILIATED** | `H + M + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SWALLOWED** | `S + W + L + W + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CARDINAL** | `C + R / D + N + L` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POINTLESS** | `P + N + T + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SELECTED** | `S + L + C + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SELECTED** | `S + L + C + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LONELINESS** | `L + N + L + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPOSEDLY** | `S + P + S + D + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DISPOSAL** | `D + S + P + S + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4443,7 +4443,7 @@
 | **SLIPPERS** | `S + L + P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SMALLEST** | `S + M + L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RUSTLING** | `R + S + T + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **REPEATEDLY** | `R + P + T + D + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **REPEATEDLY** | `R + P + T + D + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MANIPULATE** | `M + N + P + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPLITTING** | `S + P + L + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CATHEDRAL** | `C + TH + D + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4506,14 +4506,14 @@
 | **DECLINED** | `D + C + L + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DUPLICATE** | `D + P + L + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TEMPORAL** | `T + M + P + R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **WALLPAPER** | `W + L + P + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **WALLPAPER** | `W + L + P + P + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MORTALS** | `M + R / T + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LOCKHART** | `L + C + H + R / T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PISTOLS** | `P + S + T + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CALDWELL** | `C + L + D + W + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DELUSIONS** | `D + L + S + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PENCILS** | `P + N + C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **RESULTED** | `R + S + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **RESULTED** | `R + S + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WRESTLER** | `R + S + T + L + R` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **COUNSELLOR** | `C + N + S + L + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISCLOSE** | `D + S + C + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4545,7 +4545,7 @@
 | **PARTICULAR** | `P + R / T + C + L + R` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
 | **HELICOPTER** | `H + L + C + P + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCOTLAND** | `S + C + T + L + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SPLENDID** | `S + P + L + N + D + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SPLENDID** | `S + P + L + N + D + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISCIPLINE** | `D + S + C + P + L + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POLITICIANS** | `P + L + T + C + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HOSPITALS** | `H + S + P + T + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4558,7 +4558,7 @@
 | **HISTORICAL** | `H + S + T + R + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARTICLES** | `P + R / T + C + L + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMPLIMENTS** | `COM- + PL + M + N + T + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
-| **TEMPORARILY** | `T + M + P + R + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TEMPORARILY** | `T + M + P + R + R + -LY` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **WILDERNESS** | `W + L + D + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DIPLOMATIC** | `D + P + L + M + T + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESIDENTIAL** | `PR + S + D + N + T + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -4566,7 +4566,7 @@
 | **WORLDWIDE** | `W + R + L + D + W + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONSULTANT** | `CON- + S + L + T + N + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **TRANSLATOR** | `TR + N + S + L + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **TRANSLATED** | `TR + N + S + L + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRANSLATED** | `TR + N + S + L + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PORTLAND** | `P + R / T + L + N + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCULPTURE** | `S + C + L + P + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMPLICATIONS** | `COM- + PL + C + T + N + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
@@ -4574,8 +4574,8 @@
 | **SENSATIONAL** | `S + N + S + T + N + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COMMERCIALS** | `COM- + M + R + C + L + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **MCDONALD** | `M + C + D + N + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CALCULATED** | `C + L + C + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **MANIPULATED** | `M + N + P + L + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CALCULATED** | `C + L + C + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MANIPULATED** | `M + N + P + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WITHDRAWAL** | `W + TH + D + R + W + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPECTACLE** | `S + P + C + T + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REHEARSALS** | `R + H + R + S + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4585,7 +4585,7 @@
 | **MATHEMATICAL** | `M + TH + M + T + C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RELUCTANT** | `R + L + C + T + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RELENTLESS** | `R + L + N + T + L + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **LIMITATIONS** | `L + M + T + T + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **LIMITATIONS** | `L + M + T + T + N + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTINENTAL** | `CON- + T + N + N + T + L` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **COUNCILMAN** | `C + N + C + L + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WINDSHIELD** | `W + N + D + SH + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4597,7 +4597,7 @@
 | **MISPLACED** | `M + S + P + L + C + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MOTHERLAND** | `M + TH + R + L + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MANIPULATING** | `M + N + P + L + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **MELTDOWN** | `M + L + T + D + W + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **MELTDOWN** | `M + L + T + D + W + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COLLECTORS** | `C + L + C + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAPITALIST** | `C + P + T + L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
@@ -4904,7 +4904,7 @@
 | **BACKED** | `B + C + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BURIAL** | `B + R + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BLUNT** | `BL + N + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **BARRIER** | `B + R + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BARRIER** | `B + R + R` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BLOCKING** | `BL + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BOSSES** | `B + S + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PROBATION** | `PR + B + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -4977,7 +4977,7 @@
 | **BEAMS** | `B + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRUISING** | `BR + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BOILER** | `B + L + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **BAGHDAD** | `B + D + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BAGHDAD** | `B + D + D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
 | **BERRIES** | `B + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BEADS** | `B + D + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRUNETTE** | `BR + N + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -5022,7 +5022,7 @@
 | **BUMMED** | `B + M + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRUSHING** | `BR + SH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BLUSHING** | `BL + SH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **BEARER** | `B + R + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BEARER** | `B + R + R` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRUSHED** | `BR + SH + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BOWEL** | `B + W + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BREWING** | `BR + W + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -5055,7 +5055,7 @@
 | **NEIGHBORS** | `N + B + R + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **DOORBELL** | `D + R + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BERLIN** | `B + R + L + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **BUSTED** | `B + S + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BUSTED** | `B + S + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOSTON** | `B + S + T + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOTHERING** | `B + TH + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **STUBBORN** | `ST + B + R + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -5095,7 +5095,7 @@
 | **BUBBLES** | `B + B + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BEHOLD** | `B + H + L + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BATTLES** | `B + T + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DATABASE** | `D + T + B + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DATABASE** | `D + T + B + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BILLIONS** | `B + L + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BANDS** | `B + N + D + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REBELS** | `R + B + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5110,7 +5110,7 @@
 | **CLIMBED** | `CL + M + B + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BUMPED** | `B + M + P + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **COMBINED** | `COM- + B + N + D` | Continuous | 5 | ✓ | Teeline blend/affix rule |
-| **BANDIT** | `B + N + D + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BANDIT** | `B + N + D + T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PUBLISH** | `P + B + L + SH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BURTON** | `B + R / T + N` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BEASTS** | `B + S + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5123,7 +5123,7 @@
 | **HANNIBAL** | `H + N + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOMBER** | `B + M + B + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BATTALION** | `B + T + L + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **BEDTIME** | `B + D + T + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BEDTIME** | `B + D + T + M` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUPERB** | `S + P + R + B` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SCRUB** | `S + C + R + B` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **ROBBERS** | `R + B + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5142,7 +5142,7 @@
 | **BOURBON** | `B + R + B + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LISBON** | `L + S + B + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **TROUBLING** | `TR + B + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **BLASTED** | `BL + S + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **BLASTED** | `BL + S + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONTRIBUTE** | `CON- + TR + B + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BISCUIT** | `B + S + C + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUNDLE** | `B + N + D + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5155,14 +5155,14 @@
 | **CARIBBEAN** | `C + R + B + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HEBREW** | `H + B + R + W` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HERBS** | `H + R + B + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **BLINDED** | `BL + N + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **BLINDED** | `BL + N + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TABLET** | `T + B + L + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOMBED** | `B + M + B + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BABBLING** | `B + B + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DIABETES** | `D + B + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DOUBLED** | `D + B + L + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DEBORAH** | `D + B + R + H` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DOUBTED** | `D + B + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DOUBTED** | `D + B + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PROBABLE** | `PR + B + B + L` | Continuous | 5 | Pending | Auto-composed (Teeline rules) |
 | **BARRELS** | `B + R + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUMPER** | `B + M + P + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5203,7 +5203,7 @@
 | **BLOSSOMS** | `BL + S + M + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BALLARD** | `B + L + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUCKETS** | `B + C + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **HABITAT** | `H + B + T + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **HABITAT** | `H + B + T + T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOLTS** | `B + L + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BATTLING** | `B + T + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **HUBERT** | `H + B + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5221,7 +5221,7 @@
 | **CABARET** | `C + B + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOULDER** | `B + L + D + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOWMAN** | `B + W + M + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **BONDED** | `B + N + D + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BONDED** | `B + N + D + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BROWNIES** | `BR + W + N + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BUBBLING** | `B + B + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BACKSIDE** | `B + C + S + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5262,7 +5262,7 @@
 | **HEARTBEAT** | `H + R / T + B + T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LOBSTER** | `L + B + S + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **WARDROBE** | `W + R / D + R + B` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
-| **BANDITS** | `B + N + D + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BANDITS** | `B + N + D + T + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUBMARINE** | `S + B + M + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOUNDARIES** | `B + N + D + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MUMBLING** | `M + M + B + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -5276,7 +5276,7 @@
 | **NIGHTCLUB** | `N + T + C + L + B` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BROTHERHOOD** | `BR + TH + R + H + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PUBLICLY** | `P + B + L + C + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **TOOTHBRUSH** | `T + TH + B + R + SH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **TOOTHBRUSH** | `T + TH + B + R + SH` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HERBERT** | `H + R + B + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PUBLISHER** | `P + B + L + SH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **TREMBLING** | `TR + M + B + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -5292,17 +5292,17 @@
 | **BEDROOMS** | `B + D + R + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **COLUMBUS** | `C + L + M + B + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **TABLETS** | `T + B + L + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **SUBMITTED** | `S + B + M + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **SUBMITTED** | `S + B + M + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MUMBLES** | `M + M + B + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DELIBERATE** | `D + L + B + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOMBERS** | `B + M + B + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **PROHIBITED** | `PR + H + B + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PROHIBITED** | `PR + H + B + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BENEDICT** | `B + N + D + C + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **STRAWBERRIES** | `STR + W + B + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SUBURBS** | `S + B + R + B + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUDDHIST** | `B + D + H + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BURSTING** | `B + R + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **SUBTITLE** | `S + B + T + T + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **SUBTITLE** | `S + B + T + T + L` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PORTABLE** | `P + R / T + B + L` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LIBERATED** | `L + B + R / T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BACKWARD** | `B + C + W + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5314,7 +5314,7 @@
 | **RESEMBLE** | `R + S + M + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BIBLICAL** | `B + B + L + C + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BALDWIN** | `B + L + D + W + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **LIBRARIAN** | `L + B + R + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **LIBRARIAN** | `L + B + R + R + N` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SLUMBER** | `S + L + M + B + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BATHROOMS** | `B + TH + R + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BLACKSMITH** | `BL + C + S + M + TH` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -5337,7 +5337,7 @@
 | **BARBARIAN** | `B + R + B + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BASTARDS** | `B + S + T + R / D + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REMEMBERED** | `R + M + M + B + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
-| **SUBTITLES** | `S + B + T + T + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **SUBTITLES** | `S + B + T + T + L + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SEPTEMBER** | `S + P + T + M + B + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **BACKWARDS** | `B + C + W + R / D + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CELEBRATING** | `C + L + B + R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -5353,7 +5353,7 @@
 | **SUBSTANCE** | `S + B + S + T + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REMEMBERING** | `R + M + M + B + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **REPUBLICAN** | `R + P + B + L + C + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **SUBSTITUTE** | `S + B + S + T + T + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **SUBSTITUTE** | `S + B + S + T + T + T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CELEBRATED** | `C + L + B + R / T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DISTRIBUTION** | `D + S + T + R + B + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CONSIDERABLE** | `CON- + S + D + R + B + L` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -5668,7 +5668,7 @@
 | **FINALE** | `F + N + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SNIFF** | `S + N + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRIEFLY** | `BR + F + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **FLOODED** | `FL + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **FLOODED** | `FL + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CUFFS** | `C + F + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CALF** | `C + L + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FADES** | `F + D + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5697,10 +5697,10 @@
 | **RUFUS** | `R + F + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FLIPPING** | `FL + P + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **FLAMING** | `FL + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **FITTED** | `F + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FITTED** | `F + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SPHERE** | `S + F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **FAIRIES** | `F + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **FADED** | `F + D + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FADED** | `F + D + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CLIFFS** | `CL + F + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FLAWS** | `FL + W + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FLOODING** | `FL + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -5802,7 +5802,7 @@
 | **PROFESSION** | `PR + F + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **FORMED** | `F + R + M + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FILMING** | `F + L + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DEFEATED** | `D + F + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEFEATED** | `D + F + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PERFUME** | `P + R + F + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FORBID** | `F + R + B + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FRANCS** | `FR + N + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -5816,7 +5816,7 @@
 | **CONFESSED** | `CON- + F + S + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **FELLOWS** | `F + L + W + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FOLLOWS** | `F + L + W + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DREADFUL** | `DR + D + F + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DREADFUL** | `DR + D + F + L` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FIGHTERS** | `F + T + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FLORENCE** | `FL + R + N + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FOREHEAD** | `F + R + H + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5824,7 +5824,7 @@
 | **FULFILL** | `F + L + F + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **WELFARE** | `W + L + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CLASSIFIED** | `CL + S + F + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **LIFTED** | `L + F + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **LIFTED** | `L + F + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REFERRING** | `R + F + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **FEATHERS** | `F + TH + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRIEFCASE** | `BR + F + C + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -5852,7 +5852,7 @@
 | **FINALS** | `F + N + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FEMALES** | `F + M + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REFORM** | `R + F + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **FAINTED** | `F + N + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FAINTED** | `F + N + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FORMATION** | `F + R + M + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BELIEFS** | `B + L + F + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MORPHINE** | `M + R + F + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
@@ -5866,10 +5866,10 @@
 | **FOURTEEN** | `F + R / T + N` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DWARF** | `D + W + R + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REFUSING** | `R + F + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **FIFTIETH** | `F + F + T + TH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FIFTIETH** | `F + F + T + TH` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FORTIETH** | `F + R / T + TH` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LIFTING** | `L + F + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **FOUNDED** | `F + N + D + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FOUNDED** | `F + N + D + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FREDERICK** | `FR + D + R + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **REFERRED** | `R + F + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RIFLES** | `R + F + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5917,14 +5917,14 @@
 | **FINISHES** | `F + N + SH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **STEPHENS** | `ST + F + N + S` | Continuous | 5 | ✓ | Teeline blend/affix rule |
 | **RIGHTFUL** | `R / T + F + L` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
-| **HOPEFUL** | `H + P + F + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **HOPEFUL** | `H + P + F + L` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MEMPHIS** | `M + M + F + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **REFINED** | `R + F + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FAULTS** | `F + L + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MODIFIED** | `M + D + F + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FOWLER** | `F + W + L + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FURNACE** | `F + R + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **FOLDED** | `F + L + D + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FOLDED** | `F + L + D + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FERTILE** | `F + R / T + L` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **WAFFLES** | `W + F + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DEFECT** | `D + F + C + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5932,7 +5932,7 @@
 | **NIGHTFALL** | `N + T + F + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LIFTS** | `L + F + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FAILURES** | `F + L + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **SHIFTED** | `SH + F + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **SHIFTED** | `SH + F + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SHIFTING** | `SH + F + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **FEARFUL** | `F + R + F + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CLIFFORD** | `CL + F + R / D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -5944,9 +5944,9 @@
 | **FASTEN** | `F + S + T + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BAREFOOT** | `B + R + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FANFARE** | `F + N + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DRAFTED** | `DR + F + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DRAFTED** | `DR + F + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FOLDER** | `F + L + D + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **TRUTHFUL** | `TR + TH + F + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRUTHFUL** | `TR + TH + F + L` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FOUNDING** | `F + N + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **REFRAIN** | `R + F + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FORFEIT** | `F + R + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5965,7 +5965,7 @@
 | **PLAINTIFF** | `PL + N + T + F` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FAIRNESS** | `F + R + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REFRESH** | `R + F + R + SH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DRIFTED** | `DR + F + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **DRIFTED** | `DR + F + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FIELDING** | `F + L + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BONFIRE** | `B + N + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REFERS** | `R + F + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6026,7 +6026,7 @@
 | **DOLPHINS** | `D + L + F + N + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **FIREPLACE** | `F + R + P + L + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CONFRONTED** | `CON- + FR + N + T + D` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DEFENDED** | `D + F + N + D + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DEFENDED** | `D + F + N + D + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REFRESHING** | `R + F + R + SH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PHILOSOPHER** | `F + L + S + F + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WILDLIFE** | `W + L + D + L + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6046,7 +6046,7 @@
 | **PHENOMENAL** | `F + N + M + N + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **FORTUNES** | `F + R / T + N + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DEFENDER** | `D + F + N + D + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **FIREARMS** | `F + R + R + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FIREARMS** | `F + R + R + M + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FUNERALS** | `F + N + R + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FRACTURES** | `FR + C + T + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **WATERFALL** | `W + T + R + F + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6098,7 +6098,7 @@
 | **PROFESSIONALS** | `PR + F + S + N + L + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FUNCTIONS** | `F + N + C + T + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUTTERFLIES** | `B + T + R + F + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **FASCINATED** | `F + S + C + N + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FASCINATED** | `F + S + C + N + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CATASTROPHE** | `C + T + S + T + R + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **REFERENCES** | `R + F + R + N + C + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FURTHERMORE** | `F + R + TH + R + M + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6110,13 +6110,13 @@
 | **MALFUNCTION** | `M + L + F + N + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BEFOREHAND** | `B + F + R + H + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUPERFICIAL** | `S + P + R + F + C + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **REFLECTED** | `R + F + L + C + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **REFLECTED** | `R + F + L + C + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **TRANSFERRING** | `TR + N + S + F + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **FUNCTIONAL** | `F + N + C + T + N + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SACRIFICING** | `S + C + R + F + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **REFLECTS** | `R + F + L + C + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MANUFACTURE** | `M + N + F + C + T + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
-| **FOUNDATIONS** | `F + N + D + T + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FOUNDATIONS** | `F + N + D + T + N + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FERDINAND** | `F + R / D + N + N + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BLINDFOLD** | `BL + N + D + F + L + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 
@@ -6359,7 +6359,7 @@
 | **LUNG** | `L + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CONGRESS** | `CON- + GR + S` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **GLORIOUS** | `GL + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **GRADUATE** | `GR + D + T` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **GRADUATE** | `GR + D + T` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **GENUINE** | `G + N + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GWEN** | `G + W + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PASSAGE** | `P + S + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6454,7 +6454,7 @@
 | **RAGS** | `R + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GRILLED** | `GR + L + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BING** | `B + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GUIDED** | `G + D + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GUIDED** | `G + D + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GALLAGHER** | `G + L + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **NAGGING** | `N + G + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **STAGED** | `ST + G + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -6593,7 +6593,7 @@
 | **FIGURES** | `F + G + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GIFTS** | `G + F + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SURGEON** | `S + R + G + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GRANTED** | `GR + N + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **GRANTED** | `GR + N + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HOSTAGE** | `H + S + T + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BANGING** | `B + N + G + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **GROWLS** | `GR + W + L + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -6623,15 +6623,15 @@
 | **GENETIC** | `G + N + T + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RANGER** | `R + N + G + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LENGTH** | `L + N + G + TH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **NEGOTIATE** | `N + G + T + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **NEGOTIATE** | `N + G + T + T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SHOTGUN** | `SH + T + G + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DOUGLAS** | `D + G + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GRATITUDE** | `GR + T + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **GRATITUDE** | `GR + T + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DISGUISE** | `D + S + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GAMBLE** | `G + M + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GESTURE** | `G + S + T + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LOGICAL** | `L + G + C + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GRADUATED** | `GR + D + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **GRADUATED** | `GR + D + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TEENAGER** | `T + N + G + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REGARD** | `R + G + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **STRONGLY** | `STR + N + G + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -6644,7 +6644,7 @@
 | **HANGS** | `H + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DRAGONS** | `DR + G + N + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **ROGERS** | `R + G + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GROUNDED** | `GR + N + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **GROUNDED** | `GR + N + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **GERALD** | `G + R + L + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GARLIC** | `G + R + L + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MAGNUM** | `M + G + N + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6655,7 +6655,7 @@
 | **STRANGELY** | `STR + N + G + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TRIANGLE** | `TR + N + G + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BANGS** | `B + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GIFTED** | `G + F + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GIFTED** | `G + F + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GANGS** | `G + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FORGED** | `F + R + G + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PENGUIN** | `P + N + G + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6683,7 +6683,7 @@
 | **GUARDED** | `G + R / D + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GENDER** | `G + N + D + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GARRISON** | `G + R + S + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **STRATEGIC** | `STR + T + G + C` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRATEGIC** | `STR + T + G + C` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BANGED** | `B + N + G + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REGIONAL** | `R + G + N + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SAUSAGES** | `S + S + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6760,7 +6760,7 @@
 | **LUDWIG** | `L + D + W + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DIGITS** | `D + G + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REGAINED** | `R + G + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **MAGISTRATE** | `M + G + S + TR + T` | Continuous | 4 | ✓ | Teeline Gold Word List p. 91 |
+| **MAGISTRATE** | `M + G + S + TR + T` | Disjoined (2-stroke) | 4 | ✓ | Teeline Gold Word List p. 91 |
 | **DANGEROUS** | `D + N + G + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FEELINGS** | `F + L + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SERGEANT** | `S + R + G + N + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6780,7 +6780,7 @@
 | **PHOTOGRAPH** | `F + T + G + R + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **GAMBLING** | `G + M + B + L + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MEETINGS** | `M + T + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **SUGGESTED** | `S + G + S + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **SUGGESTED** | `S + G + S + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LARGEST** | `L + R + G + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUGGESTING** | `S + G + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **GRANDSON** | `GR + N + D + S + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -6804,8 +6804,8 @@
 | **REGRETS** | `R + G + R / T + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BIOLOGICAL** | `B + L + G + C + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LEGITIMATE** | `L + G + T + M + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GUARANTEED** | `G + R + N + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GRANDDAUGHTER** | `GR + N + D + T + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **GUARANTEED** | `G + R + N + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
+| **GRANDDAUGHTER** | `GR + N + D + T + R` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MAGNETIC** | `M + G + N + T + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CONGRESSMAN** | `CON- + GR + S + M + N` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MORTGAGE** | `M + R / T + G + G` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6842,7 +6842,7 @@
 | **BACKSTAGE** | `B + C + S + T + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BURGLAR** | `B + R + G + L + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RESIGNED** | `R + S + G + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **TARGETED** | `T + R + G + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **TARGETED** | `T + R + G + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DISGUST** | `D + S + G + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SINGAPORE** | `S + N + G + P + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SINGERS** | `S + N + G + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6934,7 +6934,7 @@
 | **MEANINGLESS** | `M + N + N + G + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FOREIGNERS** | `F + R + G + N + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HASTINGS** | `H + S + T + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **NEGOTIATIONS** | `N + G + T + T + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **NEGOTIATIONS** | `N + G + T + T + N + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUGGESTIONS** | `S + G + S + T + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUNGLASSES** | `S + N + G + L + S + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FRAGMENTS** | `FR + G + M + N + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -6943,17 +6943,17 @@
 | **PERCENTAGE** | `P + R + C + N + T + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MEANINGFUL** | `M + N + N + G + F + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FINDINGS** | `F + N + D + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **NEGLECTED** | `N + G + L + C + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **NEGLECTED** | `N + G + L + C + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MORNINGS** | `M + R + N + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SIGNATURES** | `S + G + N + T + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DESIGNERS** | `D + S + G + N + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PROCEEDINGS** | `PR + C + D + N + G + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **DESIGNATED** | `D + S + G + N + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DESIGNATED** | `D + S + G + N + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PHOTOGRAPHED** | `F + T + G + R + F + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **COPENHAGEN** | `C + P + N + H + G + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GUNPOWDER** | `G + N + P + W + D + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **WELLINGTON** | `W + L + N + G + T + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DISGUSTED** | `D + S + G + S + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DISGUSTED** | `D + S + G + S + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DISREGARD** | `D + S + R + G + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PILGRIMAGE** | `P + L + G + R + M + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PILGRIMS** | `P + L + G + R + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7032,7 +7032,7 @@
 | **JEANS** | `J + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **JULIET** | `J + L + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **JONAS** | `J + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **JUDITH** | `J + D + TH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **JUDITH** | `J + D + TH` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **JANICE** | `J + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **JEWEL** | `J + W + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **JAMMED** | `J + M + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7090,7 +7090,7 @@
 | **PROJECTION** | `PR + J + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **JOHNSON** | `J + H + N + S + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BENJAMIN** | `B + N + J + M + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **REJECTED** | `R + J + C + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **REJECTED** | `R + J + C + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HALLELUJAH** | `H + L + L + J + H` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PROJECTS** | `PR + J + C + T + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **JERUSALEM** | `J + R + S + L + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7163,7 +7163,7 @@
 | **QUESTIONS** | `Q + S + T + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **QUARTERS** | `Q + R / T + R + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **QUESTIONING** | `Q + S + T + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **REQUESTED** | `R + Q + S + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **REQUESTED** | `R + Q + S + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **QUESTIONED** | `Q + S + T + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REQUESTS** | `R + Q + S + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SQUADRON** | `S + Q + D + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7350,16 +7350,16 @@
 | **FETCH** | `F + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PITCH** | `P + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHARM** | `CH + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **CHEATED** | `CH + T + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **CHEATED** | `CH + T + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHIPS** | `CH + P + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **STRETCH** | `STR + T + CH` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRETCH** | `STR + T + CH` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CHOICES** | `CH + C + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HEADACHE** | `H + D + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BRANCH** | `BR + N + CH` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CHECKS** | `CH + C + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PATCH** | `P + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHICKS** | `CH + C + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DUTCH** | `D + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DUTCH** | `D + T + CH` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RANCH** | `R + N + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BENCH** | `B + N + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHASED** | `CH + S + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7367,7 +7367,7 @@
 | **SCHEME** | `S + CH + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHAMP** | `CH + M + P` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHAIRS** | `CH + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DITCH** | `D + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **DITCH** | `D + T + CH` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHUCKLE** | `CH + C + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHANG** | `CH + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHIMES** | `CH + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7395,7 +7395,7 @@
 | **COACHES** | `C + CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BATCH** | `B + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DUCHESS** | `D + CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **STITCH** | `ST + T + CH` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STITCH** | `ST + T + CH` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CHOPPED** | `CH + P + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUTCH** | `B + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHERISH** | `CH + R + SH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7508,7 +7508,7 @@
 | **MATCHED** | `M + T + CH + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SPEECHES** | `S + P + CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHARTS** | `CH + R / T + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
-| **STITCHES** | `ST + T + CH + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STITCHES** | `ST + T + CH + S` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PUNCHING** | `P + N + CH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SCHOLAR** | `S + CH + L + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SNATCH** | `S + N + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7520,7 +7520,7 @@
 | **SANCHEZ** | `S + N + CH + Z` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RICHEST** | `R + CH + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PARACHUTE** | `P + R + CH + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **STRETCHED** | `STR + T + CH + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRETCHED** | `STR + T + CH + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PITCHER** | `P + T + CH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHARMS** | `CH + R + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHARTER** | `CH + R / T + R` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7542,7 +7542,7 @@
 | **SCHEMES** | `S + CH + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHAPLAIN** | `CH + P + L + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PITCHED** | `P + T + CH + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **STRETCHER** | `STR + T + CH + R` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRETCHER** | `STR + T + CH + R` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **LUNCHEON** | `L + N + CH + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SPINACH** | `S + P + N + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PATCHES** | `P + T + CH + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7578,7 +7578,7 @@
 | **MERCHANT** | `M + R + CH + N + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHANDLER** | `CH + N + D + L + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHALLENGING** | `CH + L + N + G + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **SCHMIDT** | `S + CH + M + D + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **SCHMIDT** | `S + CH + M + D + T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SCHULTZ** | `S + CH + L + T + Z` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DISCHARGE** | `D + S + CH + R + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MECHANISM** | `M + CH + N + S + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7755,7 +7755,7 @@
 | **ARM** | `A + R + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADAM** | `A + D + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALTHOUGH** | `A + L + TH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **PAPA** | `P + P + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **PAPA** | `P + P + A` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AWARE** | `A + W + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANNA** | `A + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACCESS** | `A + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -7767,7 +7767,7 @@
 | **LAURA** | `L + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CHINA** | `CH + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSUME** | `A + S + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **DATA** | `D + T + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DATA** | `D + T + A` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AFFAIR** | `A + F + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PIZZA** | `P + Z + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPEAR** | `A + P + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -7794,7 +7794,7 @@
 | **APPEAL** | `A + P + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SODA** | `S + D + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GLORIA** | `GL + R + A` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **ADDED** | `A + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADDED** | `A + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUDITION** | `A + D + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DANA** | `D + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASHES** | `A + SH + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -7960,7 +7960,7 @@
 | **ARMED** | `A + R + M + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACTOR** | `A + C + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANGER** | `A + N + G + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ATTITUDE** | `A + T + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ATTITUDE** | `A + T + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPROACH** | `A + P + R + CH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACTUAL** | `A + C + T + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALERT** | `A + L + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -7996,7 +7996,7 @@
 | **AMBER** | `A + M + B + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ABROAD** | `A + B + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSUMED** | `A + S + M + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ACTED** | `A + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACTED** | `A + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CARLA** | `C + R + L + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALIENS** | `A + L + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSUMING** | `A + S + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8009,7 +8009,7 @@
 | **ATTACKING** | `A + T + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MELISSA** | `M + L + S + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSOCIATION** | `A + S + C + -TION` | Disjoined (2-stroke) | 5 | Pending | Auto-composed (Teeline rules) |
-| **APPETITE** | `A + P + T + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APPETITE** | `A + P + T + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALISON** | `A + L + S + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GOTCHA** | `G + T + CH + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BRENDA** | `BR + N + D + A` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -8118,7 +8118,7 @@
 | **ATTACKER** | `A + T + C + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **JAMAICA** | `J + M + C + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MARCIA** | `M + R + C + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **AURORA** | `A + R + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AURORA** | `A + R + R + A` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CETERA** | `C + T + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANIMATION** | `A + N + M + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ARMOUR** | `A + R + M + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8166,7 +8166,7 @@
 | **ANIMALS** | `A + N + M + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APOLOGISE** | `A + P + L + G + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GRANDMA** | `GR + N + D + M + A` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **ARRESTED** | `A + R + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ARRESTED** | `A + R + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GRANDPA** | `GR + N + D + P + A` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **ANCIENT** | `A + N + C + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARTIST** | `A + R / T + S + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8176,7 +8176,7 @@
 | **ANNOUNCER** | `A + N + N + C + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALCOHOL** | `A + L + C + H + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANDREW** | `A + N + D + R + W` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ACCEPTED** | `A + C + P + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACCEPTED** | `A + C + P + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ATTEMPT** | `A + T + M + P + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AGENTS** | `A + G + N + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPROACHING** | `A + P + R + CH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8197,7 +8197,7 @@
 | **APPEARANCE** | `A + P + R + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACTORS** | `A + C + T + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ABANDON** | `A + B + N + D + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ADMITTED** | `A + D + M + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADMITTED** | `A + D + M + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ABSURD** | `A + B + S + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADULTS** | `A + D + L + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SAMANTHA** | `S + M + N + TH + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8208,9 +8208,9 @@
 | **APPLICATION** | `A + P + L + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **AFRICAN** | `A + F + R + C + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSIGNED** | `A + S + G + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ADOPTED** | `A + D + P + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADOPTED** | `A + D + P + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SANDRA** | `S + N + D + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **AFFECTED** | `A + F + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AFFECTED** | `A + F + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MIRANDA** | `M + R + N + D + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSHOLES** | `A + S + SH + L + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **FORMULA** | `F + R + M + L + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8228,9 +8228,9 @@
 | **AMBITIOUS** | `A + M + B + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUTOGRAPH** | `A + T + G + R + F` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ABILITIES** | `A + B + L + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ADDITIONAL** | `A + D + T + N + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADDITIONAL** | `A + D + T + N + L` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADJUST** | `A + D + J + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **APPOINTED** | `A + P + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APPOINTED** | `A + P + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MARIJUANA** | `M + R + J + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPROACHED** | `A + P + R + CH + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARIZONA** | `A + R + Z + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8242,20 +8242,20 @@
 | **ASSOCIATES** | `A + S + C + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ATTRACTION** | `A + T + R + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **PATRICIA** | `P + T + R + C + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ASSOCIATED** | `A + S + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASSOCIATED** | `A + S + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AMOUNTS** | `A + M + N + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ASSAULTED** | `A + S + L + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASSAULTED** | `A + S + L + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BACTERIA** | `B + C + T + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSASSINATION** | `A + S + S + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **CAROLINA** | `C + R + L + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ANTIDOTE** | `A + N + T + D + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ANTIDOTE** | `A + N + T + D + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASPECT** | `A + S + P + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASPIRIN** | `A + S + P + R + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUTHENTIC** | `A + TH + N + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AFFECTS** | `A + F + C + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACQUIRED** | `A + C + Q + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ATTENDED** | `A + T + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ADDICTED** | `A + D + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ATTENDED** | `A + T + N + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADDICTED** | `A + D + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CAFETERIA** | `C + F + T + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPARENT** | `A + P + R + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPLAUDING** | `A + P + L + D + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8267,7 +8267,7 @@
 | **ADDRESSES** | `A + D + R + S + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADMISSION** | `A + D + M + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ALTERED** | `A + L + T + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ALTITUDE** | `A + L + T + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ALTITUDE** | `A + L + T + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADMIRED** | `A + D + M + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADDRESSED** | `A + D + R + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MONTANA** | `M + N + T + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8285,7 +8285,7 @@
 | **ASTHMA** | `A + S + TH + M + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CRISTINA** | `CR + S + T + N + A` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PNEUMONIA** | `P + N + M + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **AUDITIONS** | `A + D + T + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AUDITIONS** | `A + D + T + N + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADMITTING** | `A + D + M + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ALARMS** | `A + L + R + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ATHLETIC** | `A + TH + L + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8314,23 +8314,23 @@
 | **ARSENAL** | `A + R + S + N + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DIPLOMA** | `D + P + L + M + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANTIQUES** | `A + N + T + Q + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ADMIRER** | `A + D + M + R + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADMIRER** | `A + D + M + R + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALLIGATOR** | `A + L + G + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AIRLINES** | `A + R + L + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALARMED** | `A + L + R + M + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AMATEURS** | `A + M + T + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **AGITATED** | `A + G + T + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AGITATED** | `A + G + T + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MINNESOTA** | `M + N + S + T + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CATALINA** | `C + T + L + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALLEGEDLY** | `A + L + G + D + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **ADAPTED** | `A + D + P + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ADAPTED** | `A + D + P + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANTENNA** | `A + N + T + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALLERGIES** | `A + L + R + G + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUSPICIOUS** | `A + S + P + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANNOUNCING** | `A + N + N + C + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ALBUMS** | `A + L + B + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACCEPTS** | `A + C + P + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ACCOUNTED** | `A + C + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACCOUNTED** | `A + C + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GODZILLA** | `G + D + Z + L + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADDICTS** | `A + D + C + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SIGNORA** | `S + G + N + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8343,8 +8343,8 @@
 | **DHARMA** | `D + H + R + M + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADMIRING** | `A + D + M + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ARRANGING** | `A + R + N + G + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **AUTOMATED** | `A + T + M + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ACCOMMODATE** | `A + C + M + D + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AUTOMATED** | `A + T + M + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACCOMMODATE** | `A + C + M + D + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUDIENCES** | `A + D + N + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AMBROSE** | `A + M + B + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MUSTAFA** | `M + S + T + F + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8355,7 +8355,7 @@
 | **AUGUSTUS** | `A + G + S + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSASSINATE** | `A + S + S + N + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **BOLOGNA** | `B + L + G + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ACQUITTED** | `A + C + Q + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACQUITTED** | `A + C + Q + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PHENOMENA** | `F + N + M + N + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ABSOLUTELY** | `A + B + S + L + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **AFTERNOON** | `A + F + T + R + N + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8377,9 +8377,9 @@
 | **CHRISTINA** | `CH + R + S + T + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASSISTANCE** | `A + S + S + T + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANDERSON** | `A + N + D + R + S + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ATTRACTED** | `A + T + R + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ATTRACTED** | `A + T + R + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AIRCRAFT** | `A + R + C + R + F + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ATTEMPTED** | `A + T + M + P + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ATTEMPTED** | `A + T + M + P + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ATLANTIC** | `A + T + L + N + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AFGHANISTAN** | `A + F + N + S + T + N` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ALTOGETHER** | `A + L + T + G + TH + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8390,12 +8390,12 @@
 | **ARTIFICIAL** | `A + R / T + F + C + L` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACCOMPLISH** | `A + C + M + P + L + SH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACCOMPLICE** | `A + C + M + P + L + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ABDUCTED** | `A + B + D + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ABDUCTED** | `A + B + D + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARTICLES** | `A + R / T + C + L + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACKNOWLEDGE** | `A + C + N + W + L + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **PHILADELPHIA** | `F + L + D + L + F + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ASTRONAUT** | `A + S + T + R + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **APPRECIATED** | `A + P + R + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **APPRECIATED** | `A + P + R + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALONGSIDE** | `A + L + N + G + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARTISTIC** | `A + R / T + S + T + C` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACCEPTABLE** | `A + C + P + T + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8407,7 +8407,7 @@
 | **ACCUSATIONS** | `A + C + S + T + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PROPAGANDA** | `PR + P + G + N + D + A` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CASSANDRA** | `C + S + N + D + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ACQUAINTED** | `A + C + Q + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACQUAINTED** | `A + C + Q + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPEARANCES** | `A + P + R + N + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASTONISHING** | `A + S + T + N + SH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ATLANTIS** | `A + T + L + N + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8449,7 +8449,7 @@
 | **ARTIFACT** | `A + R / T + F + C + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADJUSTING** | `A + D + J + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ANTICIPATION** | `A + N + T + C + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **ASSASSINATED** | `A + S + S + N + T + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ASSASSINATED** | `A + S + S + N + T + D` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
 | **AUSCHWITZ** | `A + S + CH + W + T + Z` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AFFECTIONATE** | `A + F + C + T + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
@@ -8516,7 +8516,7 @@
 | **EAGLE** | `E + G + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EATS** | `E + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELLIOT** | `E + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ERROR** | `E + R + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ERROR** | `E + R + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMOTION** | `E + M + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ERA** | `E + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELEMENT** | `E + L + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8529,14 +8529,14 @@
 | **ELITE** | `E + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EPIC** | `E + P + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ECHOING** | `E + CH + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **EDITH** | `E + D + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDITH** | `E + D + TH` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EUGENE** | `E + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELLIS** | `E + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDITION** | `E + D + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ETC** | `E + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EIGHTEEN** | `E + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDEN** | `E + D + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EIGHTIETH** | `E + T + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EIGHTIETH** | `E + T + TH` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ETHEL** | `E + TH + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EQUATION** | `E + Q + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EST** | `E + S + T` | Continuous | 4 | ✓ | teeline.online (curated outline) |
@@ -8549,7 +8549,7 @@
 | **EMMETT** | `E + M + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EWING** | `E + W + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EARRING** | `E + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **EDIT** | `E + D + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDIT** | `E + D + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELIOT** | `E + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ETA** | `E + T + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMILE** | `E + M + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8561,14 +8561,14 @@
 | **ESCAPE** | `E + S + C + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EARLIER** | `E + R + L + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENGINE** | `E + N + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ENDED** | `E + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENDED** | `E + N + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENDS** | `E + N + D + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENTER** | `E + N + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENEMIES** | `E + N + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EFFORT** | `E + F + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EQUIPMENT** | `E + Q + P + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EMPIRE** | `E + M + P + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ESTATE** | `E + S + T + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESTATE** | `E + S + T + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EPISODE** | `E + P + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDUCATION** | `E + D + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DEGREE** | `D + G + R + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8576,7 +8576,7 @@
 | **EARNED** | `E + R + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELENA** | `E + L + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELDER** | `E + L + D + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EDITOR** | `E + D + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDITOR** | `E + D + T + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EUROPEAN** | `E + R + P + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENSURE** | `E + N + S + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENGAGE** | `E + N + G + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8609,10 +8609,10 @@
 | **DECREE** | `D + C + R + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ETHICAL** | `E + TH + C + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDUCATE** | `E + D + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EDITED** | `E + D + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDITED** | `E + D + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EARTHLY** | `E + R + TH + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SPREE** | `S + P + R + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ERRORS** | `E + R + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ERRORS** | `E + R + R + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDWIN** | `E + D + W + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ERECTION** | `E + R + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ETHNIC** | `E + TH + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8623,7 +8623,7 @@
 | **ENGLISH** | `E + N + G + L + SH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ESCAPED** | `E + S + C + P + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELIZABETH** | `E + L + Z + B + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EMPEROR** | `E + M + P + R + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMPEROR** | `E + M + P + R + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENGAGED** | `E + N + G + G + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMOTIONAL** | `E + M + T + N + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENTIRELY** | `E + N + T + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -8647,9 +8647,9 @@
 | **ENDLESS** | `E + N + D + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DISAGREE** | `D + S + G + R + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ECONOMIC** | `E + C + N + M + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ELECTED** | `E + L + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELECTED** | `E + L + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ESSENTIAL** | `E + S + N + T + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EDUCATED** | `E + D + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDUCATED** | `E + D + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELIMINATE** | `E + L + M + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELEGANT** | `E + L + G + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EINSTEIN** | `E + N + S + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8662,7 +8662,7 @@
 | **ELDERLY** | `E + L + D + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **ELABORATE** | `E + L + B + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENTERS** | `E + N + T + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ENTITLE** | `E + N + T + T + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTITLE** | `E + N + T + T + L` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ESTIMATE** | `E + S + T + M + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ERNEST** | `E + R + N + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMPRESS** | `E + M + P + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8681,8 +8681,8 @@
 | **ENDURED** | `E + N + D + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELISABETH** | `E + L + S + B + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELIGIBLE** | `E + L + G + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EMPTIED** | `E + M + P + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EMBEDDED** | `E + M + B + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMPTIED** | `E + M + P + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EMBEDDED** | `E + M + B + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELBOWS** | `E + L + B + W + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENGAGING** | `E + N + G + G + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ERNST** | `E + R + N + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8692,7 +8692,7 @@
 | **ENHANCE** | `E + N + H + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ESTEEMED** | `E + S + T + M + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDINBURGH** | `E + D + N + B + R` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EDITORIAL** | `E + D + T + R + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EDITORIAL** | `E + D + T + R + L` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CAREFREE** | `C + R + F + R + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENGLAND** | `E + N + G + L + N + D` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **EMBARRASSING** | `E + M + B + R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8701,11 +8701,11 @@
 | **ELECTRIC** | `E + L + C + T + R + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ELEMENTS** | `E + L + M + N + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENGINEERING** | `E + N + G + N + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **ENTITLED** | `E + N + T + T + L + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTITLED** | `E + N + T + T + L + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENCOUNTER** | `E + N + C + N + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ESTABLISH** | `E + S + T + B + L + SH` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ENFORCEMENT** | `E + N + F + R + C + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **ELIMINATED** | `E + L + M + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELIMINATED** | `E + L + M + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENTERTAIN** | `E + N + T + R / T + N` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ELEPHANTS** | `E + L + F + N + T + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ENGINEERS** | `E + N + G + N + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8715,12 +8715,12 @@
 | **EDWARDS** | `E + D + W + R / D + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMBARRASSMENT** | `E + M + B + R + S + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ENCOURAGING** | `E + N + C + R + G + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **ESTIMATED** | `E + S + T + M + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ESTIMATED** | `E + S + T + M + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDUCATIONAL** | `E + D + C + T + N + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ECCENTRIC** | `E + C + N + T + R + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ECONOMICS** | `E + C + N + M + C + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ENCHANTED** | `E + N + CH + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ENLISTED** | `E + N + L + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENCHANTED** | `E + N + CH + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENLISTED** | `E + N + L + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENCOURAGEMENT** | `E + N + C + R + G + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EMBRACED** | `E + M + B + R + C + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENLIGHTENMENT** | `E + N + L + T + N + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8764,7 +8764,7 @@
 | **QUIET** | `Q + I + T` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
 | **IDEA** | `I + D + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ITS** | `I + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **IDIOT** | `I + D + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **IDIOT** | `I + D + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EDDIE** | `E + D + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IDEAS** | `I + D + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FBI** | `F + B + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8855,21 +8855,21 @@
 | **INSIDE** | `I + N + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMAGINE** | `I + M + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CHARLIE** | `CH + R + L + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INDEED** | `I + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INDEED** | `I + N + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSANE** | `I + N + S + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INDIAN** | `I + N + D + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ITALIAN** | `I + T + L + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INDIA** | `I + N + D + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ILLEGAL** | `I + L + G + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IGNORE** | `I + G + N + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **IDIOTS** | `I + D + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **IDIOTS** | `I + D + T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUNTIE** | `A + N + T + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALIBI** | `A + L + B + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMAGES** | `I + M + G + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NATALIE** | `N + T + L + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ILLNESS** | `I + L + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LESLIE** | `L + S + L + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **IMMEDIATE** | `I + M + D + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **IMMEDIATE** | `I + M + D + T` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
 | **INCHES** | `I + N + CH + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ITEMS** | `I + T + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ISRAEL** | `I + S + R + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8888,7 +8888,7 @@
 | **ARTIE** | `A + R / T + I` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IRONIC** | `I + R + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HENRI** | `H + N + R + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **FERRARI** | `F + R + R + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **FERRARI** | `F + R + R + I` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ISLAM** | `I + S + L + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSIGHT** | `I + N + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ISOLATION** | `I + S + L + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8897,14 +8897,14 @@
 | **IDEALS** | `I + D + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INMATE** | `I + N + M + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTUITION** | `I + N + T + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **IDIOTIC** | `I + D + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **IDIOTIC** | `I + D + T + C` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IGNITION** | `I + G + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INPUT** | `I + N + P + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMMATURE** | `I + M + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMPOSE** | `I + M + P + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RITCHIE** | `R / T + CH + I` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ILLINOIS** | `I + L + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INITIATE** | `I + N + T + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INITIATE** | `I + N + T + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BIRDIE** | `B + R / D + I` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ISOLATE** | `I + S + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMMORAL** | `I + M + R + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8918,9 +8918,9 @@
 | **BROCCOLI** | `BR + C + L + I` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BAMBI** | `B + M + B + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GIRLIE** | `G + R + L + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INSTEAD** | `I + N + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INSTEAD** | `I + N + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ISLAND** | `I + S + L + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **IMMEDIATELY** | `I + M + D + T + -LY` | Continuous | 5 | Pending | Auto-composed (Teeline rules) |
+| **IMMEDIATELY** | `I + M + D + T + -LY` | Disjoined (2-stroke) | 5 | Pending | Auto-composed (Teeline rules) |
 | **INNOCENT** | `I + N + C + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ITSELF** | `I + T + S + L + F` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTEND** | `I + N + T + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8944,13 +8944,13 @@
 | **INHALES** | `I + N + H + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INNOCENCE** | `I + N + C + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INDICATE** | `I + N + D + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ISOLATED** | `I + S + L + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ISOLATED** | `I + S + L + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INAUDIBLE** | `I + N + D + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTACT** | `I + N + T + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMMORTAL** | `I + M + R / T + L` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IGNORED** | `I + G + N + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IRELAND** | `I + R + L + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INTERIOR** | `I + N + T + R + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INTERIOR** | `I + N + T + R + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTENT** | `I + N + T + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INCOMING** | `I + N + C + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INJECTION** | `I + N + J + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -8968,7 +8968,7 @@
 | **MARTINI** | `M + R / T + N + I` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSPIRE** | `I + N + S + P + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INHERIT** | `I + N + H + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **IMITATES** | `I + M + T + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **IMITATES** | `I + M + T + T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INFANT** | `I + N + F + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ITALIANS** | `I + T + L + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INDIANA** | `I + N + D + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8985,7 +8985,7 @@
 | **IMMINENT** | `I + M + N + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IRRITATING** | `I + R / T + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INFAMOUS** | `I + N + F + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INFERIOR** | `I + N + F + R + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INFERIOR** | `I + N + F + R + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CHRISTIE** | `CH + R + S + T + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSERT** | `I + N + S + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INGENIOUS** | `I + N + G + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8994,7 +8994,7 @@
 | **ICELAND** | `I + C + L + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IRRATIONAL** | `I + R / T + N + L` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LINGERIE** | `L + N + G + R + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INITIATED** | `I + N + T + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INITIATED** | `I + N + T + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INDOORS** | `I + N + D + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMPORT** | `I + M + P + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTRUDE** | `I + N + T + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9025,17 +9025,17 @@
 | **INFORMED** | `I + N + F + R + M + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSTANCE** | `I + N + S + T + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTERNAL** | `I + N + T + R + N + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INTENDED** | `I + N + T + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INTENDED** | `I + N + T + N + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTERFERE** | `I + N + T + R + F + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSPIRED** | `I + N + S + P + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IDENTIFIED** | `I + D + N + T + F + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSTANT** | `I + N + S + T + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INFECTED** | `I + N + F + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INSISTED** | `I + N + S + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INFECTED** | `I + N + F + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INSISTED** | `I + N + S + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ISLANDS** | `I + S + L + N + D + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INSTITUTE** | `I + N + S + T + T + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INSTITUTE** | `I + N + S + T + T + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSPIRATION** | `I + N + S + P + R + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **INCLUDED** | `I + N + C + L + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INCLUDED** | `I + N + C + L + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSTRUMENT** | `I + N + S + T + R + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INCREASED** | `I + N + C + R + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTERROGATION** | `I + N + T + R + G + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -9043,7 +9043,7 @@
 | **INSECTS** | `I + N + S + C + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSTITUTION** | `I + N + S + T + T + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **IGNORANT** | `I + G + N + R + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INSULTED** | `I + N + S + L + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INSULTED** | `I + N + S + L + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSPECTION** | `I + N + S + P + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INCLUDES** | `I + N + C + L + D + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INCREASING** | `I + N + C + R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -9066,11 +9066,11 @@
 | **INTRIGUING** | `I + N + T + R + G + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INTERROGATE** | `I + N + T + R + G + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMPORTED** | `I + M + P + R / T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INDICATED** | `I + N + D + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INDICATED** | `I + N + D + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSULTS** | `I + N + S + L + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INSPECT** | `I + N + S + P + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INJECTED** | `I + N + J + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **IDENTITIES** | `I + D + N + T + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INJECTED** | `I + N + J + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **IDENTITIES** | `I + D + N + T + T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTRIGUED** | `I + N + T + R + G + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INDICTMENT** | `I + N + D + C + T + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INSISTING** | `I + N + S + S + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -9079,7 +9079,7 @@
 | **IMMIGRANT** | `I + M + G + R + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMPOTENT** | `I + M + P + T + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INFRARED** | `I + N + F + R + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INTIMIDATE** | `I + N + T + M + D + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INTIMIDATE** | `I + N + T + M + D + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INFORMER** | `I + N + F + R + M + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INCORRECT** | `I + N + C + R + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INTELLECT** | `I + N + T + L + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9163,9 +9163,9 @@
 | **OURS** | `O + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OCEAN** | `O + C + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PIANO** | `P + N + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **STUDIO** | `ST + D + O` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUDIO** | `ST + D + O` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **OPTION** | `O + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **TATTOO** | `T + T + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TATTOO** | `T + T + O` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ODDS** | `O + D + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OCCASION** | `O + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **DIEGO** | `D + G + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9259,7 +9259,7 @@
 | **OWNED** | `O + W + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OPERATE** | `O + P + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CASINO** | `C + S + N + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **POTATO** | `P + T + T + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **POTATO** | `P + T + T + O` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BINGO** | `B + N + G + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CARGO** | `C + R + G + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ORGAN** | `O + R + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9315,7 +9315,7 @@
 | **JUMBO** | `J + M + B + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OPPOSING** | `O + P + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **MOROCCO** | `M + R + C + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **OUTDOOR** | `O + T + D + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **OUTDOOR** | `O + T + D + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RHINO** | `R + H + N + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ORACLE** | `O + R + C + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OUTPUT** | `O + T + P + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9351,7 +9351,7 @@
 | **OPERATING** | `O + P + R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **OPERATOR** | `O + P + R / T + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OLDEST** | `O + L + D + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **OFFENDED** | `O + F + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **OFFENDED** | `O + F + N + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OWNERS** | `O + W + N + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OPPONENT** | `O + P + N + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OFFICIALS** | `O + F + C + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9398,7 +9398,7 @@
 | **ORIGINS** | `O + R + G + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CASTRO** | `C + S + T + R + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OBSCURE** | `O + B + S + C + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **OUTDOORS** | `O + T + D + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **OUTDOORS** | `O + T + D + R + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OBSCENE** | `O + B + S + C + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARTURO** | `A + R / T + R + O` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OBEDIENT** | `O + B + D + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9472,7 +9472,7 @@
 | **LEAGUE** | `L + G + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **USES** | `U + S + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UPPER** | `U + P + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **STATUE** | `ST + T + U` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STATUE** | `ST + T + U` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MENU** | `M + N + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BUREAU** | `B + R + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TISSUE** | `T + S + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9501,7 +9501,7 @@
 | **UNLESS** | `U + N + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UPSET** | `U + P + S + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CONTINUE** | `CON- + T + N + U` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **UNITED** | `U + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UNITED** | `U + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TONGUE** | `T + N + G + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **USELESS** | `U + S + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RESCUE** | `R + S + C + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9518,7 +9518,7 @@
 | **UPBEAT** | `U + P + B + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PURSUE** | `P + R + S + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MORGUE** | `M + R + G + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **UPDATE** | `U + P + D + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UPDATE** | `U + P + D + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UNTO** | `U + N + T + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UNTIE** | `U + N + T + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UTTERLY** | `U + T + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -9562,8 +9562,8 @@
 | **UNCLEAR** | `U + N + C + L + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENRIQUE** | `E + N + R + Q + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DOMINIQUE** | `D + M + N + Q + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **UPDATED** | `U + P + D + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **UPSTATE** | `U + P + S + T + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UPDATED** | `U + P + D + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UPSTATE** | `U + P + S + T + T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UPRISING** | `U + P + R + S + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **URSULA** | `U + R + S + L + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ULTRA** | `U + L + T + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9584,9 +9584,9 @@
 | **URGENTLY** | `U + R + G + N + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **UNCERTAIN** | `U + N + C + R / T + N` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UNDRESSED** | `U + N + D + R + S + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **UNLIMITED** | `U + N + L + M + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UNLIMITED** | `U + N + L + M + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UNFAITHFUL** | `U + N + F + TH + F + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **UNWANTED** | `U + N + W + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UNWANTED** | `U + N + W + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UNRELIABLE** | `U + N + R + L + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UNNECESSARILY** | `U + N + C + S + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **UPWARDS** | `U + P + W + R / D + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10078,7 +10078,7 @@
 | **PERKINS** | `P + R + K + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANKLES** | `A + N + K + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CARETAKER** | `C + R / T + K + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **HOPKINS** | `H + P + K + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **HOPKINS** | `H + P + K + N + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **KRISTEN** | `K + R + S + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SNEAKERS** | `S + N + K + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **REMARKS** | `R + M + R + K + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10104,7 +10104,7 @@
 | **AWKWARD** | `A + W + K + W + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **REMARKABLE** | `R + M + R + K + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BASKETBALL** | `B + S + K + T + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **PAPERWORK** | `P + P + R + W + R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **PAPERWORK** | `P + P + R + W + R + K` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FIREWORKS** | `F + R + W + R + K + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **KILOMETERS** | `K + L + M + T + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BANKRUPT** | `B + N + K + R + P + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10290,7 +10290,7 @@
 | **TRAVIS** | `TR + V + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SEVERE** | `S + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VITAL** | `V + T + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **VOTED** | `V + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **VOTED** | `V + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VESSEL** | `V + S + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VISUAL** | `V + S + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VAULT** | `V + L + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10473,9 +10473,9 @@
 | **SOLVED** | `S + L + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COVERING** | `C + V + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **LEVELS** | `L + V + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **VISITED** | `V + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **VISITED** | `V + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RECOVER** | `R + C + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **PROVIDED** | `PR + V + D + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PROVIDED** | `PR + V + D + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SLAVES** | `S + L + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AVENUE** | `A + V + N + U` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **REVERSE** | `R + V + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10507,10 +10507,10 @@
 | **RESERVE** | `R + S + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BEVERLY** | `B + V + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SERVES** | `S + R + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **DEVOTED** | `D + V + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEVOTED** | `D + V + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EVOLUTION** | `E + V + L + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **VALERIE** | `V + L + R + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **DIVIDED** | `D + V + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DIVIDED** | `D + V + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EVANS** | `E + V + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DRIVERS** | `DR + V + R + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **TRAVELS** | `TR + V + L + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -10562,10 +10562,10 @@
 | **PROVIDES** | `PR + V + D + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **VANILLA** | `V + N + L + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VULGAR** | `V + L + G + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **VIOLATED** | `V + L + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **VIOLATED** | `V + L + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VESSELS** | `V + S + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GIOVANNI** | `G + V + N + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **AVOIDED** | `A + V + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **AVOIDED** | `A + V + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SEVERELY** | `S + V + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **NOVELS** | `N + V + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VINTAGE** | `V + N + T + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10626,7 +10626,7 @@
 | **MELVIN** | `M + L + V + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RIVALS** | `R + V + L + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GUSTAV** | `G + S + T + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **VIDEOTAPE** | `V + D + T + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **VIDEOTAPE** | `V + D + T + P` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DECISIVE** | `D + C + S + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EVOLVE** | `E + V + L + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FORGAVE** | `F + R + G + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10675,10 +10675,10 @@
 | **GOVERN** | `G + V + R + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FESTIVE** | `F + S + T + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VIRTUES** | `V + R / T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **DETECTIVE** | `D + T + C + T + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DETECTIVE** | `D + T + C + T + V` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OBVIOUSLY** | `O + B + V + S + -LY` | Continuous | 5 | Pending | Auto-composed (Teeline rules) |
 | **CONVERSATION** | `CON- + V + R + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **INVITED** | `I + N + V + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INVITED** | `I + N + V + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UNIVERSE** | `U + N + V + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VICTIMS** | `V + C + T + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AVAILABLE** | `A + V + L + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10760,14 +10760,14 @@
 | **OVERTIME** | `O + V + R / T + M` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACTIVATE** | `A + C + T + V + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VEGETABLE** | `V + G + T + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INITIATIVE** | `I + N + T + T + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INITIATIVE** | `I + N + T + T + V` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SURVIVING** | `S + R + V + V + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **COMPETITIVE** | `COM- + P + T + T + V` | Continuous | 5 | ✓ | Teeline blend/affix rule |
+| **COMPETITIVE** | `COM- + P + T + T + V` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **INVENT** | `I + N + V + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VIETNAMESE** | `V + T + N + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VEGETARIAN** | `V + G + T + R + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RESOLVED** | `R + S + L + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **SEVENTIETH** | `S + V + N + T + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **SEVENTIETH** | `S + V + N + T + TH` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RELATIVELY** | `R + L + T + V + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **ADVISOR** | `A + D + V + S + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COLLECTIVE** | `C + L + C + T + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10775,13 +10775,13 @@
 | **POSITIVELY** | `P + S + T + V + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **CONVENIENCE** | `CON- + V + N + N + C` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **SEVENTEEN** | `S + V + N + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INVADED** | `I + N + V + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INVADED** | `I + N + V + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VIBRATING** | `V + B + R / T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **RECOVERING** | `R + C + V + R + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **FAVORITES** | `F + V + R / T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OVERHEAD** | `O + V + R + H + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PRESERVED** | `PR + S + R + V + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **MOTIVATED** | `M + T + V + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **MOTIVATED** | `M + T + V + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NERVOUSLY** | `N + R + V + S + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HANGOVER** | `H + N + G + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADVOCATE** | `A + D + V + C + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10793,7 +10793,7 @@
 | **PRIVILEGED** | `PR + V + L + G + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **BOULEVARD** | `B + L + V + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VLADIMIR** | `V + L + D + M + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **PREVENTED** | `PR + V + N + T + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PREVENTED** | `PR + V + N + T + D` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SOVEREIGN** | `S + V + R + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARCHIVES** | `A + R + CH + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VOLCANIC** | `V + L + C + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10814,9 +10814,9 @@
 | **OVERDUE** | `O + V + R / D + U` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INVITES** | `I + N + V + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SUPERVISION** | `S + P + R + V + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **ELEVATED** | `E + L + V + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ELEVATED** | `E + L + V + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PROVISIONS** | `PR + V + S + N + S` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **EVACUATED** | `E + V + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EVACUATED** | `E + V + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PROGRESSIVE** | `PR + G + R + S + V` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **VETERANS** | `V + T + R + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LIVESTOCK** | `L + V + S + T + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10859,12 +10859,12 @@
 | **ENVIRONMENT** | `E + N + V + R + N + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **ADVENTURE** | `A + D + V + N + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INDIVIDUAL** | `I + N + D + V + D + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **INVENTED** | `I + N + V + N + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INVENTED** | `I + N + V + N + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INVISIBLE** | `I + N + V + S + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ADVANCED** | `A + D + V + N + C + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FORGIVENESS** | `F + R + G + V + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INVESTMENT** | `I + N + V + S + T + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **DETECTIVES** | `D + T + C + T + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DETECTIVES** | `D + T + C + T + V + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VULNERABLE** | `V + L + N + R + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SERVANTS** | `S + R + V + N + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ACTIVITIES** | `A + C + T + V + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10879,12 +10879,12 @@
 | **NEVERTHELESS** | `N + V + R + TH + L + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **UNIVERSAL** | `U + N + V + R + S + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IMPROVED** | `I + M + P + R + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INVESTED** | `I + N + V + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **INVESTED** | `I + N + V + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **IRRELEVANT** | `I + R + L + V + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INVOLVES** | `I + N + V + L + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RENDEZVOUS** | `R + N + D + Z + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ACTIVATED** | `A + C + T + V + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **DEVASTATED** | `D + V + S + T + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ACTIVATED** | `A + C + T + V + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DEVASTATED** | `D + V + S + T + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INVOLVING** | `I + N + V + L + V + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **OVERBOARD** | `O + V + R + B + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **INVOLVEMENT** | `I + N + V + L + V + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -10915,7 +10915,7 @@
 | **VOLUNTARILY** | `V + L + N + T + R + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DISCOVERIES** | `D + S + C + V + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CONVERTIBLE** | `CON- + V + R / T + B + L` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **GRAVITATIONAL** | `GR + V + T + T + N + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **GRAVITATIONAL** | `GR + V + T + T + N + L` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **UNSOLVED** | `U + N + S + L + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OBSERVER** | `O + B + S + R + V + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OVERLOOKED** | `O + V + R + L + K + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11015,7 +11015,7 @@
 | **TRYING** | `TR + Y + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **BABY** | `B + B + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **READY** | `R / D + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **HAPPY** | `H + P + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **HAPPY** | `H + P + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PRETTY** | `PR + T + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **DAYS** | `D + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SAYING** | `S + Y + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -11033,7 +11033,7 @@
 | **BOYS** | `B + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HURRY** | `H + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FUNNY** | `F + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **DADDY** | `D + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DADDY** | `D + D + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LUCKY** | `L + C + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BUSY** | `B + S + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MARRY** | `M + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11051,13 +11051,13 @@
 | **TYPE** | `T + Y + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DANNY** | `D + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PLAYED** | `PL + Y + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **DUTY** | `D + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DUTY** | `D + T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **JIMMY** | `J + M + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **WAYS** | `W + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TONY** | `T + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SILLY** | `S + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SKY** | `S + K + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **STUDY** | `ST + D + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUDY** | `ST + D + Y` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HEAVY** | `H + V + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MUMMY** | `M + M + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BILLY** | `B + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11107,10 +11107,10 @@
 | **SALLY** | `S + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BURY** | `B + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NAVY** | `N + V + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **STEADY** | `ST + D + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STEADY** | `ST + D + Y` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MIGHTY** | `M + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PUSSY** | `P + S + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **TEDDY** | `T + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TEDDY** | `T + D + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GYM** | `G + Y + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **KITTY** | `K + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BETTY** | `B + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11154,7 +11154,7 @@
 | **BENNY** | `B + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TRACY** | `TR + C + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **LAYING** | `L + Y + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **PUPPY** | `P + P + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **PUPPY** | `P + P + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RELY** | `R + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FREDDY** | `FR + D + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PEGGY** | `P + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11217,11 +11217,11 @@
 | **HALEY** | `H + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **YELLED** | `Y + L + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BRADY** | `BR + D + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
-| **TREATY** | `TR + T + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TREATY** | `TR + T + Y` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FURY** | `F + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **STICKY** | `ST + C + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FERRY** | `F + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **TIDY** | `T + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TIDY** | `T + D + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CLASSY** | `CL + S + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SHERRY** | `SH + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **STACY** | `ST + C + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -11231,7 +11231,7 @@
 | **BOOTY** | `B + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FATTY** | `F + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COZY** | `C + Z + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **POPPY** | `P + P + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **POPPY** | `P + P + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BRYAN** | `BR + Y + N` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **LILLY** | `L + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FLOYD** | `FL + Y + D` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -11262,7 +11262,7 @@
 | **RAINY** | `R + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GRADY** | `GR + D + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **FUZZY** | `F + Z + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **TRUDY** | `TR + D + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRUDY** | `TR + D + Y` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **RELAY** | `R + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DEFY** | `D + F + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CHEEKY** | `CH + K + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11352,7 +11352,7 @@
 | **NOBODY** | `N + B + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FINALLY** | `F + N + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GOODBYE** | `G + D + B + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **TOTALLY** | `T + T + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TOTALLY** | `T + T + L + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ARMY** | `A + R + M + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENJOY** | `E + N + J + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LAWYER** | `L + W + Y + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11415,7 +11415,7 @@
 | **WORTHY** | `W + R + TH + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **STANLEY** | `ST + N + L + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SANDY** | `S + N + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **STRATEGY** | `STR + T + G + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STRATEGY** | `STR + T + G + Y` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **ASHLEY** | `A + SH + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **WHISKEY** | `WH + S + K + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **SALARY** | `S + L + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11629,7 +11629,7 @@
 | **SLIMY** | `S + L + M + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HYGIENE** | `H + Y + G + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **JUMPY** | `J + M + P + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **DUDLEY** | `D + D + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **DUDLEY** | `D + D + L + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **YEARBOOK** | `Y + R + B + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NINETY** | `N + N + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ORGY** | `O + R + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11704,15 +11704,15 @@
 | **TWENTY** | `T + W + N + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DESTINY** | `D + S + T + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NORMALLY** | `N + R + M + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **LIBRARY** | `L + B + R + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **LIBRARY** | `L + B + R + R + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AUTHORITY** | `A + TH + R / T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AGENCY** | `A + G + N + C + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HOLLYWOOD** | `H + L + Y + W + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ABILITY** | `A + B + L + T + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **CUSTODY** | `C + S + T + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **CUSTODY** | `C + S + T + D + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NATURALLY** | `N + T + R + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DELIVERY** | `D + L + V + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **HOPEFULLY** | `H + P + F + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **HOPEFULLY** | `H + P + F + L + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **THURSDAY** | `TH + R + S + D + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **ANYTIME** | `A + N + Y + T + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CEREMONY** | `C + R + M + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11721,7 +11721,7 @@
 | **CRYSTAL** | `CR + Y + S + T + L` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **ENJOYED** | `E + N + J + Y + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OFFICIALLY** | `O + F + C + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **UNHAPPY** | `U + N + H + P + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **UNHAPPY** | `U + N + H + P + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TERRITORY** | `T + R / T + R + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APOLOGY** | `A + P + L + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANTHONY** | `A + N + TH + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11766,7 +11766,7 @@
 | **HONESTY** | `H + N + S + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALMIGHTY** | `A + L + M + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MONKEYS** | `M + N + K + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **FEBRUARY** | `F + B + R + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **FEBRUARY** | `F + B + R + R + Y` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
 | **MAJORITY** | `M + J + R / T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CAPACITY** | `C + P + C + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BICYCLE** | `B + C + Y + C + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11827,7 +11827,7 @@
 | **SECRECY** | `S + C + R + C + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **COWBOYS** | `C + W + B + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMPLOY** | `E + M + P + L + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **STUPIDITY** | `ST + P + D + T + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **STUPIDITY** | `ST + P + D + T + Y` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **MORALITY** | `M + R + L + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PSYCHOTIC** | `S + Y + CH + T + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **SCENERY** | `S + C + N + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11841,11 +11841,11 @@
 | **KENTUCKY** | `K + N + T + C + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HUMPHREY** | `H + M + F + R + Y` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **PASTRY** | `P + S + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **PROTOTYPE** | `PR + T + T + Y + P` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **PROTOTYPE** | `PR + T + T + Y + P` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **SIDEWAYS** | `S + D + W + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **NECESSITY** | `N + C + S + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LIABILITY** | `L + B + L + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **LITERARY** | `L + T + R + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **LITERARY** | `L + T + R + R + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MARTYR** | `M + R / T + Y + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **JEOPARDY** | `J + P + R / D + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **STANDBY** | `ST + N + D + B + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -11875,7 +11875,7 @@
 | **MCCARTHY** | `M + C + R + TH + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HUNGARY** | `H + N + G + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CASUALTY** | `C + S + L + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **QUANTITY** | `Q + N + T + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **QUANTITY** | `Q + N + T + T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SYRINGE** | `S + Y + R + N + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OYSTER** | `O + Y + S + T + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **BRUTALITY** | `BR + T + L + T + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -11887,12 +11887,12 @@
 | **ALLERGY** | `A + L + R + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SORORITY** | `S + R + R / T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PARTIALLY** | `P + R / T + L + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **ENTITY** | `E + N + T + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ENTITY** | `E + N + T + T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANARCHY** | `A + N + R + CH + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SEVENTY** | `S + V + N + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MISSIONARY** | `M + S + N + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HUMILITY** | `H + M + L + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **TRUTHFULLY** | `TR + TH + F + L + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
+| **TRUTHFULLY** | `TR + TH + F + L + Y` | Disjoined (2-stroke) | 5 | ✓ | teeline.online (disemvowel rule) |
 | **HYDRA** | `H + Y + D + R + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASTRAY** | `A + S + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FORGERY** | `F + R + G + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11923,7 +11923,7 @@
 | **MYSTERY** | `M + Y + S + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TECHNOLOGY** | `T + CH + N + L + G + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ORDINARY** | `O + R / D + N + R + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **IDENTITY** | `I + D + N + T + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **IDENTITY** | `I + D + N + T + T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **POSSIBILITY** | `P + S + B + L + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MYSTERIOUS** | `M + Y + S + T + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PRACTICALLY** | `PR + C + T + C + L + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
@@ -11935,7 +11935,7 @@
 | **TECHNICALLY** | `T + CH + N + C + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TESTIMONY** | `T + S + T + M + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMPLOYEES** | `E + M + P + L + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **TEMPORARY** | `T + M + P + R + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **TEMPORARY** | `T + M + P + R + R + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **DISCOVERY** | `D + S + C + V + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANALYSIS** | `A + N + L + Y + S + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EMPLOYEE** | `E + M + P + L + Y + E` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12015,7 +12015,7 @@
 | **EFFICIENCY** | `E + F + C + N + C + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PROBABILITY** | `PR + B + B + L + T + Y` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **PYRAMIDS** | `P + Y + R + M + D + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **MANDATORY** | `M + N + D + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **MANDATORY** | `M + N + D + T + R + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RASPBERRY** | `R + S + P + B + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ATTORNEYS** | `A + T + R + N + Y + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **POPULARITY** | `P + P + L + R / T + Y` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12154,7 +12154,7 @@
 | **TEXTS** | `T + X + T + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SIXTEEN** | `S + X + T + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **CONTEXT** | `CON- + T + X + T` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **SIXTIETH** | `S + X + T + TH` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **SIXTIETH** | `S + X + T + TH` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MAXWELL** | `M + X + W + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SIXTY** | `S + X + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RELAXING** | `R + L + X + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
@@ -12174,7 +12174,7 @@
 | **EXACTLY** | `E + X + C + T + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **EXPLAIN** | `E + X + P + L + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPECT** | `E + X + P + C + T` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
-| **EXCITED** | `E + X + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXCITED** | `E + X + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXAMPLE** | `E + X + M + P + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCITING** | `E + X + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXCHANGE** | `E + X + CH + N + G` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
@@ -12192,8 +12192,8 @@
 | **EXPLODE** | `E + X + P + L + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCITEMENT** | `E + X + C + T + -MENT` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXCUSES** | `E + X + C + S + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXISTED** | `E + X + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXECUTED** | `E + X + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXISTED** | `E + X + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXECUTED** | `E + X + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCEPTION** | `E + X + C + P + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXPLORE** | `E + X + P + L + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANXIETY** | `A + N + X + T + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12227,18 +12227,18 @@
 | **OBNOXIOUS** | `O + B + N + X + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TEXTBOOK** | `T + X + T + B + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXTRAS** | `E + X + T + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXTERIOR** | `E + X + T + R + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXTERIOR** | `E + X + T + R + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **APPENDIX** | `A + P + N + D + X` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPORT** | `E + X + P + R / T` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPERIENCE** | `E + X + P + R + N + C` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **EXCELLENT** | `E + X + C + L + N + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPECTING** | `E + X + P + C + T + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
-| **EXPECTED** | `E + X + P + C + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXPECTED** | `E + X + P + C + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPENSIVE** | `E + X + P + N + S + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXTREMELY** | `E + X + T + R + M + -LY` | Continuous | 5 | ✓ | teeline.online (disemvowel rule) |
 | **EXPLANATION** | `E + X + P + L + N + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXISTENCE** | `E + X + S + T + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXHAUSTED** | `E + X + H + S + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXHAUSTED** | `E + X + H + S + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALEXANDER** | `A + L + X + N + D + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPRESSION** | `E + X + P + R + S + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXPLAINED** | `E + X + P + L + N + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12248,8 +12248,8 @@
 | **EXPERTS** | `E + X + P + R / T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPLAINING** | `E + X + P + L + N + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXPLOSIVE** | `E + X + P + L + S + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXPLODED** | `E + X + P + L + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXTENDED** | `E + X + T + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXPLODED** | `E + X + P + L + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXTENDED** | `E + X + T + N + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCLAIMS** | `E + X + C + L + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCLAIMING** | `E + X + C + L + M + -ING` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXPERTISE** | `E + X + P + R / T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12273,10 +12273,10 @@
 | **EXPLORATION** | `E + X + P + L + R + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXTRACTION** | `E + X + T + R + C + -TION` | Disjoined (2-stroke) | 5 | ✓ | Teeline blend/affix rule |
 | **EXAGGERATED** | `E + X + G + R / T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXPLORER** | `E + X + P + L + R + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXPLOITED** | `E + X + P + L + T + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXPLORER** | `E + X + P + L + R + R` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXPLOITED** | `E + X + P + L + T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXECUTIVES** | `E + X + C + T + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXPANDED** | `E + X + P + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **EXPANDED** | `E + X + P + N + D + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCELLENCE** | `E + X + C + L + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ## Homograph Outline Families (Context-Disambiguated)
