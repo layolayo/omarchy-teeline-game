@@ -2386,7 +2386,7 @@ function makeQuoteCardTexture(card) {
   const pct = Math.max(0, Math.round((1 - Math.min(target, reps) / target) * 100));
   const isNew = isNewOutlineCard(card);
   const tag = card.mode === 'read' ? (card.passage ? (card.passage.kind === 'sentence' ? 'SENTENCE' : card.passage.kind === 'pair' ? '2-WORD READ' : 'STATEMENT') : 'READ-BACK')
-    : card.writePhrase ? `WRITE ${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
+    : card.writePhrase ? `${card.writePhrase.outlines.length}-WORD PHRASE · ${card.stepIdx + 1}/${card.writePhrase.outlines.length}`
     : isNew ? (CURRICULUM.isWord(card.id) ? '★ NEW WORD ★' : '★ NEW LETTER ★')
     : card.intuition ? '★ INTUITION 2.5×'
     : card.urgent ? 'URGENT 2×'
@@ -2395,24 +2395,57 @@ function makeQuoteCardTexture(card) {
     : `GUIDE ${pct}%`;
   ctx.fillText(tag, 128, 21);
 
-  const mainText = card.mode === 'read' ? (card.passage ? '? DECODE ?' : '? READ ?')
-    : card.writePhrase ? (card.id === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(card.id) || (o ? o.label : card.id)))
-    : (card.mode === 'brief' && card.briefPrompt ? card.briefPrompt : o.label);
-  ctx.fillStyle = _light ? PALETTE.foreground : '#ffffff';
-  ctx.font = mainText.length > 6 ? 'bold 30px ui-monospace, monospace' : mainText.length > 4 ? 'bold 38px ui-monospace, monospace' : 'bold 48px ui-monospace, monospace';
-  ctx.fillText(mainText, 128, 86);
+  if (card.writePhrase) {
+    // Draw ALL words of the phrase side-by-side as clear pills right on the 3D conveyor card!
+    const toks = card.writePhrase.outlines;
+    const idx = card.stepIdx ?? 0;
+    const labels = toks.map(t => t === '/' ? '/' : (CURRICULUM.getBriefPrompt(t) || t));
+    // For 4+ word sentences, show a sliding window of up to 3 pills around idx so text stays crisp
+    const winStart = labels.length > 3 ? Math.max(0, Math.min(idx - 1, labels.length - 3)) : 0;
+    const visible = labels.slice(winStart, winStart + 3);
+    const padX = 10, gap = 6;
+    const pillW = Math.floor((256 - padX * 2 - gap * (visible.length - 1)) / visible.length);
+    const pillY = 42, pillH = 48;
+    visible.forEach((lbl, vi) => {
+      const realIdx = winStart + vi;
+      const px = padX + vi * (pillW + gap);
+      const isDone = realIdx < idx;
+      const isCur = realIdx === idx;
+      ctx.fillStyle = isDone ? 'rgba(16, 185, 129, 0.28)' : isCur ? 'rgba(251, 191, 36, 0.34)' : 'rgba(148, 163, 184, 0.14)';
+      ctx.strokeStyle = isDone ? '#10b981' : isCur ? '#fbbf24' : 'rgba(148, 163, 184, 0.45)';
+      ctx.lineWidth = isCur ? 3 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(px, pillY, pillW, pillH, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = isDone ? '#6ee7b7' : isCur ? '#ffffff' : (_light ? '#475569' : '#94a3b8');
+      const disp = (isDone ? '✓' : '') + lbl;
+      const fSize = disp.length > 7 ? 14 : disp.length > 5 ? 17 : visible.length === 2 ? 24 : 19;
+      ctx.font = `900 ${fSize}px ui-monospace, monospace`;
+      ctx.fillText(disp, px + pillW / 2, pillY + 31);
+    });
+    const curLbl = labels[idx] || card.id;
+    ctx.fillStyle = accentHex;
+    ctx.font = 'bold 13px ui-monospace, monospace';
+    ctx.fillText(`NOW: ${curLbl} (WORD ${idx + 1} OF ${labels.length})`, 128, 112);
+  } else {
+    const mainText = card.mode === 'read' ? (card.passage ? '? DECODE ?' : '? READ ?')
+      : (card.mode === 'brief' && card.briefPrompt ? card.briefPrompt : o.label);
+    ctx.fillStyle = _light ? PALETTE.foreground : '#ffffff';
+    ctx.font = mainText.length > 6 ? 'bold 30px ui-monospace, monospace' : mainText.length > 4 ? 'bold 38px ui-monospace, monospace' : 'bold 48px ui-monospace, monospace';
+    ctx.fillText(mainText, 128, 86);
 
-  ctx.fillStyle = accentHex;
-  ctx.font = 'bold 14px ui-monospace, monospace';
-  const sub = card.mode === 'read' ? (card.passage ? `${card.passage.outlines.length} OUTLINES (1–4)` : 'PICK WORD (1–4)')
-    : card.writePhrase ? card.writePhrase.text.toUpperCase().slice(0, 22)
-    : card.intuition ? 'TRY BLIND FIRST!'
-    : card.urgent ? 'FAST WIRE · +INK'
-    : card.briefIntro ? `TEELINE BRIEF · WRITE ${o.label}`
-    : card.mode === 'brief' ? 'TEELINE BRIEF · NO GUIDE'
-    : reps >= target ? `NO GUIDE · ${target}/${target}`
-    : `FADING · ${reps}/${target}`;
-  ctx.fillText(sub, 128, 112);
+    ctx.fillStyle = accentHex;
+    ctx.font = 'bold 14px ui-monospace, monospace';
+    const sub = card.mode === 'read' ? (card.passage ? `${card.passage.outlines.length} OUTLINES (1–4)` : 'PICK WORD (1–4)')
+      : card.intuition ? 'TRY BLIND FIRST!'
+      : card.urgent ? 'FAST WIRE · +INK'
+      : card.briefIntro ? `TEELINE BRIEF · WRITE ${o.label}`
+      : card.mode === 'brief' ? 'TEELINE BRIEF · NO GUIDE'
+      : reps >= target ? `NO GUIDE · ${target}/${target}`
+      : `FADING · ${reps}/${target}`;
+    ctx.fillText(sub, 128, 112);
+  }
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
