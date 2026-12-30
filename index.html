@@ -6107,6 +6107,21 @@ function pickNextGradientCard() {
 
   const workingSigns = signs.filter(id => getSkill(id).reps < MASTER_REPS);
   const masteredSigns = signs.filter(id => getSkill(id).reps >= MASTER_REPS);
+
+  // GATE 2.5: Staleness retention refresher — keep older mastered letters (T, D...) & proven words
+  // popping back up whenever they haven't had a win in PROGRESSION_MATRIX.retention.staleTurns!
+  const retCfg = PROGRESSION_MATRIX.retention || { staleTurns: 10, maxStaleTurns: 14 };
+  const provenOlderWords = activeWords.filter(w => getSkill(w).reps >= PROGRESSION_MATRIX.categories.simpleWord.blindAtRep);
+  const retentionPool = [...masteredSigns, ...provenOlderWords]
+    .filter(id => notSameAsLast(id) && !pendingIds.has(id))
+    .map(id => ({ id, age: turnCounter - (getSkill(id).lastSeen || 0) }))
+    .filter(item => item.age >= retCfg.staleTurns)
+    .sort((a, b) => b.age - a.age);
+  if (retentionPool.length > 0 && (retentionPool[0].age >= retCfg.maxStaleTurns || random() < 0.65)) {
+    const pick = retentionPool[0].id;
+    lastSpawnedId = pick;
+    return makeCardForId(pick);
+  }
   const newestSign = signs[signs.length - 1];
   const ug = PROGRESSION_MATRIX.unlockGate;
   const isWordSolidified = w => {

@@ -1840,6 +1840,13 @@ const PROGRESSION_MATRIX = Object.freeze({
       Object.freeze({ minSigns: 1,  families: 0 }),
     ]),
   }),
+
+  // Staleness refresher: keep mastered letters & older proven words popping back up
+  // whenever they haven't had a win in a while!
+  retention: Object.freeze({
+    staleTurns: 10,    // eligible for refresher pop-in after 10 turns without a win
+    maxStaleTurns: 14, // guaranteed refresher pop-in after 14 turns without a win
+  }),
 });
 
 function getRequiredFamiliesForUnlock(unlockedCount) {
