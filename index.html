@@ -2885,7 +2885,7 @@ function build() {
     penLockedShake = 0.24;
   }
 
-  renderer.domElement.addEventListener('pointermove', () => {
+  addEventListener('pointermove', () => {
     pointerMoved = true;
     if (!keyDrawing) drawSource = 'mouse';
     if (state === 'playing') {
@@ -8101,10 +8101,10 @@ function draw(dt) {
     const barrelCol = penReady
       ? mixCol(PALETTE.foreground, PALETTE.accent, 0.35)
       : mixCol(PALETTE.muted, PALETTE.red, 0.55);
-    penBarrelMesh.material.color.setHex(barrelCol);
+    penBarrelMesh.material.color.copy(barrelCol);
     const nibCol = penReady ? PALETTE.accent : PALETTE.red;
-    nibTipMesh.material.color.setHex(nibCol);
-    nibTipMesh.material.emissive.setHex(nibCol);
+    nibTipMesh.material.color.set(nibCol);
+    nibTipMesh.material.emissive.set(nibCol);
     nibTipMesh.material.emissiveIntensity = penReady ? (_light ? 0.25 : 0.9) : 0.85;
   }
 
@@ -8121,7 +8121,7 @@ function draw(dt) {
   penGroup.rotation.x = THREE.MathUtils.damp(penGroup.rotation.x, 0.32 + THREE.MathUtils.clamp(vz * 0.03, -0.22, 0.22), 14, dt);
 
   cursorReticle.position.set(penCurrentPos.x, PAD_TOP_Y + 0.012, penCurrentPos.z);
-  cursorReticle.material.color.setHex(penReady ? PALETTE.accent : PALETTE.red);
+  cursorReticle.material.color.set(penReady ? PALETTE.accent : PALETTE.red);
   cursorReticle.material.opacity = penReady ? 0.75 : 0.45;
   cursorReticle.scale.setScalar((pointerDown || keyDrawing) ? 0.65 : (penReady ? 1.0 : 0.85));
   cursorReticle.visible = playing && deskMode !== 'read' && activeBlock?.card.mode !== 'read';
