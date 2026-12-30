@@ -8770,9 +8770,20 @@ function openModuleLauncher() {
         activeRoomNum = roomNum;
         const pickedStep = steps.find(s => s.num === roomNum);
         if (roomSpeed > 0) {
-          activeBossSpec = { ...getBossSpec(node.num, roomNum), worldId: node.id, speedTierId: roomSpeed, roomSigns: pickedStep?.signs, displayNum: pickedStep?.displayNum };
+          // Clicking a cleared office launches a 10-card Speed Desk run at the next WPM tier (which then leads to its Boss!)
+          activeBossSpec = null;
+          activeSpeedDesk = {
+            worldId: node.id,
+            worldNum: node.num,
+            roomNum,
+            speedTierId: roomSpeed,
+            roomSigns: pickedStep?.signs,
+            displayNum: pickedStep?.displayNum,
+            targetCards: 10,
+          };
           beginPlayingFromIntro();
         } else {
+          activeSpeedDesk = null;
           if (wp.nextBoss && wp.nextBoss.stageNum === roomNum) activeBossSpec = wp.nextBoss;
           beginPlayingFromIntro();
         }
