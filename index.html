@@ -1698,6 +1698,7 @@
   <p id="intro-meta" class="dim" style="font-size:13px; margin:10px 0 16px"></p>
   <div class="title-actions">
     <button id="btn-intro-go" class="primary-btn" type="button">Begin Shift (Space)</button>
+    <button id="btn-intro-speed-desk" class="tool-btn" type="button" style="display:none">⚡ Practise Desk at Speed</button>
     <button id="btn-intro-map" class="tool-btn" type="button">Building Map (W)</button>
   </div>
 </div></div>
@@ -2432,6 +2433,8 @@ let ghostOpacityTarget = 0.64, startOpacityTarget = 0.95, showDemoOrb = true;
 let readModeOnly = false, tipOpen = false, directorPinned = false, directorHoldingCard = false;
 let activeSideQuest = null;
 let activeBossSpec = null;
+let activeSpeedDesk = null;
+let pendingSpeedDeskRetry = null;
 let activeRoomNum = null; // 1 = Signs (write), 2 = Constructs (write), 3 = Cold-Read (read), 4 = Corner Office (write)
 let deskMode = 'write';   // 'write' | 'read'
 let activeReadCard = null;
@@ -3118,6 +3121,22 @@ function build() {
   });
 
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
+  $('btn-intro-speed-desk')?.addEventListener('click', () => {
+    if (state !== 'intro' || !activeBossSpec || !(activeBossSpec.speedTierId > 0)) return;
+    const sp = activeBossSpec;
+    activeSpeedDesk = {
+      worldId: sp.worldId,
+      worldNum: sp.worldNum,
+      roomNum: sp.stageNum,
+      speedTierId: sp.speedTierId,
+      roomSigns: sp.roomSigns,
+      displayNum: sp.displayNum,
+      targetCards: 10,
+    };
+    activeRoomNum = sp.stageNum;
+    activeBossSpec = null;
+    beginPlayingFromIntro();
+  });
   $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') { renderStageGrid(); show('title'); } });
   $('profile-select').addEventListener('change', e => switchProfile(e.target.value));
   $('btn-new-profile').addEventListener('click', () => createNewProfile());
@@ -3415,7 +3434,11 @@ function updateEditionBar() {
   const signs = getUnlockedSigns();
   const words = getUnlockedWords(signs);
   const selWorldNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
-  if (!isEndlessMode && reiterateIds.size > 0) {
+  if (activeSpeedDesk) {
+    const tObj = SPEED_TIERS[activeSpeedDesk.speedTierId] || SPEED_TIERS[1];
+    $('edition-label').textContent = `⚡ OFFICE ${activeSpeedDesk.displayNum || activeSpeedDesk.roomNum} · ${tObj.short} DESK · ${capturedCount}/${activeSpeedDesk.targetCards}`;
+    $('edition-fill').style.width = `${Math.min(100, Math.round((capturedCount / Math.max(1, activeSpeedDesk.targetCards)) * 100))}%`;
+  } else if (!isEndlessMode && reiterateIds.size > 0) {
     const list = [...reiterateIds].slice(0, 3).join(' · ');
     $('edition-label').textContent = `✎ PRACTISE: ${list} (new outlines paused)`;
     $('edition-fill').style.width = `${Math.min(100, (capturedCount / Math.max(1, totalEditionCards)) * 100)}%`;
@@ -7377,6 +7400,7 @@ function resetOfficeForRetry(spec) {
 
 function shouldFinishCurrentShift() {
   if (isEndlessMode) return false;
+  if (activeSpeedDesk) return capturedCount >= activeSpeedDesk.targetCards;
   if (activeBossSpec || activeSideQuest) return capturedCount >= totalEditionCards;
   const selNode = getMapNodeById(progress.selectedNodeId);
   if (WORLD_NODES.some(w => w.id === selNode.id)) {
@@ -7398,6 +7422,27 @@ function finishShiftWin() {
   let medalBanner = '';
   const selNode = getMapNodeById(progress.selectedNodeId);
   const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
+
+  // Per-Speed-Tier Office Practice Shift completion (#72): transition smoothly into THAT office's Speed Sign-Off!
+  if (activeSpeedDesk) {
+    const sd = activeSpeedDesk;
+    activeSpeedDesk = null;
+    pendingSpeedDeskRetry = null;
+    const tObj = SPEED_TIERS[sd.speedTierId] || SPEED_TIERS[1];
+    const boss = { ...getBossSpec(sd.worldNum, sd.roomNum), worldId: sd.worldId, speedTierId: sd.speedTierId, roomSigns: sd.roomSigns, displayNum: sd.displayNum };
+    activeBossSpec = boss;
+    activeRoomNum = sd.roomNum;
+    fireCelebrationSparks(false);
+    playCelebrationFanfare(false);
+    $('btn-again').textContent = `★ Challenge ${boss.name} (${tObj.short} · Space)`;
+    endRound(true, {
+      title: `⚡ ${tObj.label} DESK COMPLETE!`,
+      detail: `Office ${sd.displayNum || sd.roomNum} warmed up at ${wpm} ${wpmUnit} (${avgAcc}% accuracy) — ready to take on ${boss.name}!`,
+      emblemHtml: renderBossEmblemSvg(sd.worldNum, sd.roomNum, { size: 58 }),
+      stamp: { text: `⚡ ${tObj.short} READY`, cls: 'pass' },
+    });
+    return;
+  }
 
   // Stage Sign-Off (1-3) or Floor Corner Office Sign-Off (4 -> Editor-in-Chief) completion (#45, #46, #49)!
   if (activeBossSpec && isWorldNode && selNode.id === activeBossSpec.worldId) {
@@ -7471,7 +7516,14 @@ function finishShiftWin() {
       };
     } else {
       pendingTransition = null;
-      resetOfficeForRetry(spec);
+      if (speedTierObj) {
+        pendingSpeedDeskRetry = {
+          worldId: spec.worldId, worldNum: spec.worldNum, roomNum: spec.stageNum,
+          speedTierId: spec.speedTierId, roomSigns: spec.roomSigns, displayNum: spec.displayNum, targetCards: 10,
+        };
+      } else {
+        resetOfficeForRetry(spec);
+      }
       sound(240, 0.18, 'triangle', 180, 0.15);
     }
     $('btn-again').textContent = passedBoss
@@ -7480,7 +7532,9 @@ function finishShiftWin() {
           : spec.isWorldBoss && !speedTierObj
             ? '★ Visit Floor 6 Desks (Space)'
             : `Enter ${nextRoomName} (Space)`)
-      : 'Practise & Retry (Space)';
+      : (speedTierObj
+          ? `⚡ Practise Office ${spec.displayNum || spec.stageNum} at ${speedTierObj.short} (Space)`
+          : 'Practise & Retry (Space)');
     endRound(passedBoss, {
       title: passedBoss
         ? (spec.isWorldBoss ? `🛗 PROMOTED BY ${spec.name.toUpperCase()}!` : `✓ SIGNED OFF BY ${spec.name.toUpperCase()}!`)
@@ -7884,12 +7938,22 @@ function finishActiveStroke() {
         const livesMax = specFail.lives || 3;
         activeBossSpec = null;
         pendingTransition = null;
-        resetOfficeForRetry(specFail);
+        if (specFail.speedTierId > 0) {
+          pendingSpeedDeskRetry = {
+            worldId: specFail.worldId, worldNum: specFail.worldNum, roomNum: specFail.stageNum,
+            speedTierId: specFail.speedTierId, roomSigns: specFail.roomSigns, displayNum: specFail.displayNum, targetCards: 10,
+          };
+        } else {
+          resetOfficeForRetry(specFail);
+        }
         updateEditionBar();
         saveProgress();
         const diagList = [...reiterateIds].slice(0, 4).join(', ');
+        const speedFailObj = specFail.speedTierId > 0 ? (SPEED_TIERS[specFail.speedTierId] || SPEED_TIERS[1]) : null;
         sound(220, 0.22, 'triangle', 165, 0.14);
-        $('btn-again').textContent = 'Practise & Retry (Space)';
+        $('btn-again').textContent = speedFailObj
+          ? `⚡ Practise Office ${specFail.displayNum || specFail.stageNum} at ${speedFailObj.short} (Space)`
+          : 'Practise & Retry (Space)';
         endRound(false, {
           title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
           detail: `Hit all ${livesMax} ✕ strikes — Learning Engine logged ${diagList || card.id} so you can sharpen up on the desk!`,
@@ -8092,6 +8156,31 @@ function reset() {
         };
       });
     }
+  } else if (activeSpeedDesk) {
+    // Per-Speed-Tier Office Practice Run (#72): 10 cards scoped strictly to this office at target WPM!
+    const sd = activeSpeedDesk;
+    const { items } = buildBossEncounterQueue(sd.worldNum, sd.roomNum, getSkill, sd.roomSigns);
+    const slice = items.slice(0, sd.targetCards);
+    if (slice.length > 0) {
+      totalEditionCards = slice.length;
+      upcomingQueue = slice.map(item => {
+        if (item.kind === 'read') {
+          return item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
+        }
+        return {
+          id: item.id,
+          repsSnapshot: 20,
+          guided: false,
+          intuition: false,
+          urgent: false,
+          briefIntro: false,
+          blindBoss: false,
+          mode: 'brief',
+          briefPrompt: item.briefPrompt || item.id,
+          phraseTag: `⚡ ${(SPEED_TIERS[sd.speedTierId] || SPEED_TIERS[1]).short} DESK`,
+        };
+      });
+    }
   } else if (activeSideQuest === 'distinguishing_pairs' || activeSideQuest === 'homograph_hunter' || (activeSideQuest && activeSideQuest.startsWith('beat_'))) {
     const sqItems = buildSideQuestQueue(activeSideQuest, getUnlockedSigns(), getSkill);
     for (const item of sqItems) {
@@ -8116,7 +8205,7 @@ function reset() {
   score = 0; combo = 0; bestCombo = 0; capturedCount = 0; capturedWordUnits = 0; missedCount = 0;
   totalAccuracy = 0; elapsedShift = 0;
   wireSpeed = isEndlessMode ? 0.80 : 0.56;
-  adaptivePace = (activeBossSpec?.speedTierId > 0 || progress.selectedSpeedTier > 0) ? 0.72 : 1.0;
+  adaptivePace = (activeBossSpec?.speedTierId > 0 || activeSpeedDesk?.speedTierId > 0 || progress.selectedSpeedTier > 0) ? 0.72 : 1.0;
   hydrateReiterateFromProgress();
   slowWireTimer = 0; bellWobble = 0;
   maxInkBlots = activeBossSpec ? (activeBossSpec.lives || 3) : (isEndlessMode ? 3 : 4);
@@ -8666,6 +8755,7 @@ function openModuleLauncher() {
   $('intro-sub').textContent = node.sub;
   const submapEl = $('intro-submap');
   activeBossSpec = null;
+  activeSpeedDesk = null;
   activeRoomNum = null;
   if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
     submapEl.style.display = 'block';
@@ -8698,6 +8788,16 @@ function openModuleLauncher() {
     }
     const activeRoomTiers = getSpeedTiersForRoom(activeBossSpec?.stageNum || activeRoomNum);
     const speedLabel = activeBossSpec?.speedTierId > 0 ? ` · ${(activeRoomTiers[activeBossSpec.speedTierId] || activeRoomTiers[1]).short}` : '';
+    const speedDeskBtn = $('btn-intro-speed-desk');
+    if (speedDeskBtn) {
+      if (activeBossSpec?.speedTierId > 0) {
+        const tObj2 = SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1];
+        speedDeskBtn.style.display = 'inline-block';
+        speedDeskBtn.textContent = `⚡ Practise Desk at ${tObj2.short} (10 Cards)`;
+      } else {
+        speedDeskBtn.style.display = 'none';
+      }
+    }
     $('btn-intro-go').textContent = activeBossSpec
       ? `★ Prove Yourself to ${activeBossSpec.name}${speedLabel} (${activeBossSpec.hp} Quotes · Space)`
       : (activeRoomNum === 3 ? 'Open Cold-Read Notebook (Space)' : 'Begin Shift (Space)');
@@ -8738,8 +8838,20 @@ function beginPlayingFromIntro() {
       kicker: spec.isWorldBoss ? `FLOOR ${spec.worldNum} · CORNER OFFICE SIGN-OFF` : `FLOOR ${spec.worldNum} · DESK SIGN-OFF`,
       title: `PROVE YOURSELF TO ${spec.name.toUpperCase()}`,
       sub: `“${spec.introQuip}”`,
-      meta: `${bossMaxHp} blind quotes · ${spec.lives || 3} ♥ slips allowed${speedTag}`,
+      meta: `${bossMaxHp} blind quotes · ${spec.lives || 3} ✕ strikes allowed${speedTag}`,
       durationMs: 1550,
+    });
+  } else if (activeSpeedDesk) {
+    const sd = activeSpeedDesk;
+    const tObj = SPEED_TIERS[sd.speedTierId] || SPEED_TIERS[1];
+    playTransitionBanner({
+      mode: 'office',
+      emblemHtml: renderBossEmblemSvg(sd.worldNum, sd.roomNum, { size: 58 }),
+      kicker: `FLOOR ${sd.worldNum} · OFFICE ${sd.displayNum || sd.roomNum} SPEED PRACTICE`,
+      title: `${tObj.label.toUpperCase()} DESK RUN`,
+      sub: `Sharpen this office at ${tObj.short} before challenging the Sign-Off!`,
+      meta: `${sd.targetCards} timed cards · no strikes · Studio clears untouched`,
+      durationMs: 1350,
     });
   } else {
     if (activeBlock) maybeShowFirstTimeTip(activeBlock.card);
@@ -8748,6 +8860,14 @@ function beginPlayingFromIntro() {
 }
 
 function startRound() {
+  if (pendingSpeedDeskRetry) {
+    activeSpeedDesk = pendingSpeedDeskRetry;
+    pendingSpeedDeskRetry = null;
+    activeRoomNum = activeSpeedDesk.roomNum;
+    activeBossSpec = null;
+    beginPlayingFromIntro();
+    return;
+  }
   if (activeBossSpec) {
     beginPlayingFromIntro();
     return;
