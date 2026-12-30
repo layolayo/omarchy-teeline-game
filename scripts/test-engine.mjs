@@ -114,12 +114,16 @@ test('R must be drawn UPWARDS (reversed downward R fails)', () => {
   assert.match(bad.coaching, /UPWARDS/i);
 });
 
-test('M (arch), W (bowl), and D (flat) never cross-pass each other', () => {
+test('M (arch), W (bowl), and D (flat) never cross-pass each other; straight strokes never pass joined words like DARE', () => {
   assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.M).passed, true);
   assert.equal(gradeAttempt(OUTLINES.W.strokes, OUTLINES.W).passed, true);
   assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.D).passed, true);
   assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.W).passed, false, 'M arch must fail when W (WE) is requested');
   assert.equal(gradeAttempt(OUTLINES.W.strokes, OUTLINES.M).passed, false, 'W bowl must fail when M (ME) is requested');
+  assert.equal(gradeAttempt(OUTLINES.DARE.strokes, OUTLINES.DARE).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.R.strokes, OUTLINES.DARE).passed, false, 'Plain straight R must fail when joined DARE (D+R) is requested');
+  assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.DARE).passed, false, 'Plain flat D must fail when joined DARE (D+R) is requested');
+  assert.equal(gradeAttempt(OUTLINES.H.strokes, OUTLINES.HAT).passed, false, 'Plain vertical H must fail when joined HAT (H+T) is requested');
   assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.W).passed, false, 'Flat D must fail when W is requested');
   assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.M).passed, false, 'Flat D must fail when M is requested');
   assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.D).passed, false, 'Arched M must fail when flat D is requested');

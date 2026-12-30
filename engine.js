@@ -180,68 +180,93 @@ export function gradeAttempt(playerStrokes, outline) {
     const closeDist = Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]);
     const span = Math.max(0.25, polylineLength(p) / Math.PI);
     if (closeDist > span * 0.85) { posPenalty += 22; coaching = coaching || `Close the loop for ${outline.label}!`; }
-  } else if (targetStrokes.length === 1 && !CURRICULUM.isWord(outline.id)) {
-    // Signed chord bulge: distinguishes upward arch (M ∩), downward bowl (W ∪), and flat bar (D/T —)!
+  } else if (targetStrokes.length === 1) {
+    // Signed chord bulge: distinguishes upward arch (M ∩), downward bowl (W ∪), flat bar (D/T —),
+    // and joined-word elbows (D+R = DARE, H+T = HAT, T+P = TOP) from single straight strokes!
     const signedBulge = pts => {
       const a = pts[0], b = pts[pts.length - 1];
       const dx = b[0] - a[0], dy = b[1] - a[1];
       const chord = Math.hypot(dx, dy);
       if (chord < 0.25) return 0;
-      // Normalised signed perpendicular height of the stroke's middle third relative to chord a -> b
       const i0 = Math.floor(pts.length * 0.35), i1 = Math.max(i0 + 1, Math.floor(pts.length * 0.65));
       let sum = 0, cnt = 0;
       for (let i = i0; i <= Math.min(pts.length - 1, i1); i++) {
-        // Cross product (b - a) x (p - a) / chord^2: positive = left/above of a->b (M arch), negative = right/below (W bowl)
         sum += (dx * (pts[i][1] - a[1]) - dy * (pts[i][0] - a[0])) / (chord * chord);
         cnt++;
       }
       return cnt ? sum / cnt : 0;
     };
-    const tBulge = signedBulge(resamplePolyline(targetStrokes[0], N));
-    const pBulge = signedBulge(resamplePolyline(playerStrokes[0], N));
+    const tRes = resamplePolyline(targetStrokes[0], N);
+    const pRes = resamplePolyline(playerStrokes[0], N);
+    const tBulge = signedBulge(tRes);
+    const pBulge = signedBulge(pRes);
     const tPts = targetStrokes[0], pPts = playerStrokes[0];
     const tDx = tPts[tPts.length - 1][0] - tPts[0][0], tDy = tPts[tPts.length - 1][1] - tPts[0][1];
     const tChord = Math.hypot(tDx, tDy);
     const pChord = Math.hypot(pPts[pPts.length - 1][0] - pPts[0][0], pPts[pPts.length - 1][1] - pPts[0][1]);
     const tRatio = tChord > 0.05 ? polylineLength(tPts) / tChord : 9.9;
     const pRatio = pChord > 0.05 ? polylineLength(pPts) / pChord : 9.9;
-    if (tRatio >= 1.35 && pRatio < 1.14) {
-      posPenalty += 46;
-      coaching = coaching || `Curve/bend clearly for ${outline.label} — ${outline.dirHint}`;
-    } else if (tRatio < 2.0 && Math.abs(tBulge) >= 0.14) {
-      if (pBulge * tBulge <= 0 || Math.abs(pBulge) < 0.08) {
-        posPenalty += 48;
-        const isHoriz = Math.abs(tDx) > Math.abs(tDy);
-        coaching = coaching || (isHoriz
-          ? (tBulge > 0
-              ? `Arch UPWARDS cleanly for ${outline.label} (∩) — not flat or dipping like W!`
-              : `Dip DOWNWARDS into a bowl for ${outline.label} (∪) — not an upward M arch or flat line!`)
-          : `Curve in the right direction for ${outline.label} — ${outline.dirHint}`);
-      }
-    } else if (Math.abs(tBulge) < 0.04 && Math.abs(pBulge) > 0.17) {
-      posPenalty += 42;
-      coaching = coaching || `Keep ${outline.label} straight and flat — not curved like M or W!`;
-    }
 
-    // Vertical start/end placement check for single-stroke base signs (e.g. starting P near baseline instead of T-line!)
-    const startErr = Math.abs(pPts[0][1] - tPts[0][1]);
-    const endErr = Math.abs(pPts[pPts.length - 1][1] - tPts[tPts.length - 1][1]);
-    if (startErr > 0.34) {
-      const sPen = Math.min(48, Math.round((startErr - 0.34) * 72));
-      posPenalty += sPen;
-      if (!coaching && sPen >= 16) {
-        coaching = pPts[0][1] < tPts[0][1]
-          ? `Start ${outline.label} HIGHER (near the T-line)!`
-          : `Start ${outline.label} LOWER (closer to the baseline)!`;
+    if (!CURRICULUM.isWord(outline.id)) {
+      if (tRatio >= 1.35 && pRatio < 1.14) {
+        posPenalty += 46;
+        coaching = coaching || `Curve/bend clearly for ${outline.label} — ${outline.dirHint}`;
+      } else if (tRatio < 2.0 && Math.abs(tBulge) >= 0.14) {
+        if (pBulge * tBulge <= 0 || Math.abs(pBulge) < 0.08) {
+          posPenalty += 48;
+          const isHoriz = Math.abs(tDx) > Math.abs(tDy);
+          coaching = coaching || (isHoriz
+            ? (tBulge > 0
+                ? `Arch UPWARDS cleanly for ${outline.label} (∩) — not flat or dipping like W!`
+                : `Dip DOWNWARDS into a bowl for ${outline.label} (∪) — not an upward M arch or flat line!`)
+            : `Curve in the right direction for ${outline.label} — ${outline.dirHint}`);
+        }
+      } else if (Math.abs(tBulge) < 0.04 && Math.abs(pBulge) > 0.17) {
+        posPenalty += 42;
+        coaching = coaching || `Keep ${outline.label} straight and flat — not curved like M or W!`;
       }
-    }
-    if (endErr > 0.38) {
-      const ePen = Math.min(38, Math.round((endErr - 0.38) * 56));
-      posPenalty += ePen;
-      if (!coaching && ePen >= 16) {
-        coaching = pPts[pPts.length - 1][1] > tPts[tPts.length - 1][1]
-          ? `Extend ${outline.label} further DOWN!`
-          : `Stop ${outline.label} higher up!`;
+
+      // Vertical start/end placement check for single-stroke base signs (e.g. starting P near baseline instead of T-line!)
+      const startErr = Math.abs(pPts[0][1] - tPts[0][1]);
+      const endErr = Math.abs(pPts[pPts.length - 1][1] - tPts[tPts.length - 1][1]);
+      if (startErr > 0.34) {
+        const sPen = Math.min(48, Math.round((startErr - 0.34) * 72));
+        posPenalty += sPen;
+        if (!coaching && sPen >= 16) {
+          coaching = pPts[0][1] < tPts[0][1]
+            ? `Start ${outline.label} HIGHER (near the T-line)!`
+            : `Start ${outline.label} LOWER (closer to the baseline)!`;
+        }
+      }
+      if (endErr > 0.38) {
+        const ePen = Math.min(38, Math.round((endErr - 0.38) * 56));
+        posPenalty += ePen;
+        if (!coaching && ePen >= 16) {
+          coaching = pPts[pPts.length - 1][1] > tPts[tPts.length - 1][1]
+            ? `Extend ${outline.label} further DOWN!`
+            : `Stop ${outline.label} higher up!`;
+        }
+      }
+    } else if (CURRICULUM.getTokenCount(outline.id) >= 2) {
+      // Multi-letter 1-stroke joined word guard: a single straight line (e.g. plain R or D)
+      // must NEVER falsely pass a bent/angled joined word (e.g. DARE = D+R, HAT = H+T, TOP = T+P)!
+      const segTurnCos = pts => {
+        const k = Math.max(2, Math.floor(pts.length * 0.35));
+        const ax = pts[k][0] - pts[0][0], ay = pts[k][1] - pts[0][1];
+        const bx = pts[pts.length - 1][0] - pts[pts.length - 1 - k][0], by = pts[pts.length - 1][1] - pts[pts.length - 1 - k][1];
+        const al = Math.hypot(ax, ay), bl = Math.hypot(bx, by);
+        return (al > 1e-4 && bl > 1e-4) ? (ax * bx + ay * by) / (al * bl) : 1;
+      };
+      const tTurn = segTurnCos(tRes);
+      const pTurn = segTurnCos(pRes);
+      const targetHasCorner = Math.abs(tBulge) >= 0.09 || tRatio >= 1.12 || tTurn < 0.80;
+      const playerIsStraight = Math.abs(pBulge) < 0.045 && pRatio < 1.05 && pTurn > 0.94;
+      if (targetHasCorner && playerIsStraight) {
+        posPenalty += 46;
+        coaching = coaching || `Draw the full join for ${outline.label} (${outline.rule}) — not a single straight stroke!`;
+      } else if (tRatio < 1.9 && Math.abs(tBulge) >= 0.13 && pBulge * tBulge < -0.008) {
+        posPenalty += 40;
+        coaching = coaching || `Check the join angle for ${outline.label} — ${outline.rule}`;
       }
     }
   }
