@@ -5,8 +5,8 @@
 ## Summary
 - **Total Outlines:** 12172 (30 base signs, 12142 words)
 - **Verified Base Signs:** 30/30
-- **Verified Words:** 11656/12142 (486 composed words queued for manual NCTJ cross-check)
-- **Homograph Outline Families:** 1573
+- **Verified Words:** 11653/12142 (489 composed words queued for manual NCTJ cross-check)
+- **Homograph Outline Families:** 1575
 - **Read-Back Passages:** 33
 
 ## Authoritative Verification Sources & Attribution
@@ -111,7 +111,7 @@
 | **TAPED** | `T + P + D` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **PEEPING** | `P + P + -ING` | Disjoined (2-stroke) | 1 | ✓ | Teeline blend/affix rule |
 
-### Step 5: `R` (on · Brief: "ARE") — Unlocks 195 words
+### Step 5: `R` (on · Brief: "ARE") — Unlocks 196 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **HER** | `H + R` | Continuous | 1 | ✓ | Butler p. 8 |
@@ -152,6 +152,7 @@
 | **ROUTE** | `R / T` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RUDE** | `R / D` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 | **HIRE** | `H + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
+| **RAPE** | `R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **ROPE** | `R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **RIP** | `R + P` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **POUR** | `P + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
@@ -347,7 +348,7 @@
 | **THEODORE** | `TH + D + R` | Continuous | 1 | ✓ | teeline.online (disemvowel rule) |
 | **THIRTIETH** | `TH + R / T + TH` | Disjoined (2-stroke) | 1 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 7: `C` (on · Brief: "CAN") — Unlocks 224 words
+### Step 7: `C` (on · Brief: "CAN") — Unlocks 227 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **CAT** | `C + T` | Continuous | 2 | ✓ | Butler Ex. 4 |
@@ -363,8 +364,10 @@
 | **CUTE** | `C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COP** | `C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TRUCK** | `TR + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **CRAP** | `CR + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RACE** | `R + C` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **TRACK** | `TR + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DICK** | `D + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CODE** | `C + D` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **CUP** | `C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PACK** | `P + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -381,6 +384,7 @@
 | **HECK** | `H + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DECK** | `D + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **THICK** | `TH + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **COCK** | `C + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CRIED** | `CR + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORE** | `C + R` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **PRICK** | `PR + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -623,11 +627,13 @@
 | **SEES** | `S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **COS** | `C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TREES** | `TR + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **SUCK** | `S + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SITE** | `S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RISE** | `R + S` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **SOUP** | `S + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SAT** | `S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STOOD** | `ST + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PISS** | `P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DIES** | `D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STOCK** | `ST + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SEC** | `S + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -799,6 +805,7 @@
 | **PROPOSE** | `PR + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CITIES** | `C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAUSING** | `C + S + -ING` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
+| **TITS** | `T + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STEPPED** | `ST + P + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOCKS** | `S + C + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **ROADS** | `R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -994,7 +1001,6 @@
 | **TEDIOUS** | `T + D + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HARASS** | `H + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STATUTE** | `ST + T + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SPAT** | `S + P + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STARTED** | `ST + R / T + D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SISTER** | `S + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SUPPOSED** | `S + P + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1196,8 +1202,6 @@
 | **PROSPER** | `PR + S + P + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROCESSES** | `PR + C + S + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESCOTT** | `PR + S + C + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **HARASSED** | `H + R + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CARCASS** | `C + R + C + S` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **PERHAPS** | `P + R + H + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SURPRISE** | `S + R + P + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESPECT** | `R + S + P + C + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
@@ -1228,6 +1232,7 @@
 | **PRODUCTS** | `PR + D + C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CONTACTS** | `CON- + T + C + T + S` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
 | **DISCUSSING** | `D + S + C + S + -ING` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
+| **PROSTITUTE** | `PR + S + T + T + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HARDEST** | `H + R / D + S + T` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SPREADING** | `S + P + R / D + -ING` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
 | **DISTRESS** | `D + S + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1315,9 +1320,8 @@
 | **PREHISTORIC** | `PR + H + S + T + R + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PROSPECTS** | `PR + S + P + C + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISTRESSED** | `D + S + T + R + S + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **SCRIPTS** | `S + C + R + P + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 9: `M` (on · Brief: "ME") — Unlocks 388 words
+### Step 9: `M` (on · Brief: "ME") — Unlocks 387 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **SAME** | `S + M` | Continuous | 2 | ✓ | Butler p. 11 |
@@ -1555,7 +1559,6 @@
 | **SESAME** | `S + S + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MARIUS** | `M + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STOMP** | `ST + M + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **STEAMED** | `ST + M + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOMETHING** | `S + M + TH + -ING` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
 | **MURDER** | `M + R / D + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MASTER** | `M + S + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1709,7 +1712,7 @@
 | **MICROSCOPE** | `M + C + R + S + C + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARAMETERS** | `P + R + M + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 10: `N` (on · Brief: "IN / AND") — Unlocks 1038 words
+### Step 10: `N` (on · Brief: "IN / AND") — Unlocks 1036 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **MAN** | `M + N` | Continuous | 2 | ✓ | Butler p. 15 |
@@ -1840,6 +1843,7 @@
 | **HAND** | `H + N + D` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **MINUTE** | `M + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAPPEN** | `H + P + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **DAMN** | `D + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEANS** | `M + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **POINT** | `P + N + T` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **STAND** | `ST + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1928,6 +1932,7 @@
 | **MINOR** | `M + N + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SESSION** | `S + S + -TION` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
 | **MORON** | `M + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **PENIS** | `P + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TEND** | `T + N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CORN** | `C + R + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **TENT** | `T + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2455,7 +2460,6 @@
 | **DICKENS** | `D + C + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **THORNS** | `TH + R + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CANDICE** | `C + N + D + C` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **RETAINER** | `R / T + N + R` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARENTS** | `P + R + N + T + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRESIDENT** | `PR + S + D + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HUNDRED** | `H + N + D + R / D` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2659,8 +2663,6 @@
 | **HORSEMAN** | `H + R + S + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CEREMONIES** | `C + R + M + N + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PRECEDENT** | `PR + C + D + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **RESTORATION** | `R + S + T + R + -TION` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
-| **CARTMAN** | `C + R / T + M + N` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **RESTAURANT** | `R + S + T + R + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HUNDREDS** | `H + N + D + R / D + S` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISAPPOINTED** | `D + S + P + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -2749,7 +2751,6 @@
 | **SPONSORS** | `S + P + N + S + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARTICIPATION** | `P + R / T + C + P + -TION` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
 | **RESTRAINT** | `R + S + T + R + N + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TORMENTED** | `T + R + M + N + T + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 11: `W` (on · Brief: "WE") — Unlocks 298 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -3206,7 +3207,7 @@
 | **HARDSHIP** | `H + R / D + SH + P` | Disjoined (2-stroke) | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DISHWASHER** | `D + SH + W + SH + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 13: `L` (on · Brief: "LETTER") — Unlocks 1389 words
+### Step 13: `L` (on · Brief: "LETTER") — Unlocks 1390 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **CLEAR** | `CL` | Continuous | 4 | ✓ | Teeline Gold Word List p. 26 |
@@ -3222,6 +3223,7 @@
 | **PLEASE** | `PL + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STILL** | `ST + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LOT** | `L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
+| **HELL** | `H + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REAL** | `R + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WHOLE** | `H + L` | Continuous | 2 | Pending | Auto-composed (Teeline rules) |
 | **LATE** | `L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3572,6 +3574,7 @@
 | **LEMON** | `L + M + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **HAPPILY** | `H + P + -LY` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CLICKING** | `CL + C + -ING` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
+| **SLUT** | `S + L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **DEADLY** | `D + D + -LY` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SLIDE** | `S + L + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MOTEL** | `M + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4538,7 +4541,6 @@
 | **RESULTING** | `R + S + L + T + -ING` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
 | **PARENTAL** | `P + R + N + T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SCALLOPS** | `S + C + L + P + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CONSULTED** | `CON- + S + L + T + D` | Disjoined (2-stroke) | 2 | ✓ | Teeline blend/affix rule |
 | **RELATIONSHIP** | `R + L + T + N + SH + P` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **PARTICULAR** | `P + R / T + C + L + R` | Disjoined (2-stroke) | 2 | Pending | Auto-composed (Teeline rules) |
 | **HELICOPTER** | `H + L + C + P + T + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -4599,7 +4601,7 @@
 | **COLLECTORS** | `C + L + C + T + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAPITALIST** | `C + P + T + L + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 14: `B` (on · Brief: "BE") — Unlocks 773 words
+### Step 14: `B` (on · Brief: "BE") — Unlocks 769 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **BAD** | `B + D` | Continuous | 3 | ✓ | Butler Ex. 3 |
@@ -5024,8 +5026,6 @@
 | **BRUSHED** | `BR + SH + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BOWEL** | `B + W + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BREWING** | `BR + W + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
-| **BOWS** | `B + W + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **SWAB** | `S + W + B` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BUILDING** | `B + L + D + -ING` | Disjoined (2-stroke) | 4 | ✓ | Teeline for Journalists Unit 10 |
 | **PROBLEM** | `PR + B + L + M` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **PROBABLY** | `PR + B + B + -LY` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
@@ -5237,6 +5237,7 @@
 | **RIBBONS** | `R + B + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HUSBAND** | `H + S + B + N + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **PROBLEMS** | `PR + B + L + M + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **BASTARD** | `B + S + T + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **NUMBERS** | `N + M + B + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MEMBERS** | `M + M + B + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CELEBRATE** | `C + L + B + R / T` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5334,8 +5335,6 @@
 | **BUILDERS** | `B + L + D + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CONTRIBUTED** | `CON- + TR + B + T + D` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **BARBARIAN** | `B + R + B + R + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **BAPTISM** | `B + P + T + S + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **RETRIBUTION** | `R / T + R + B + -TION` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **BASTARDS** | `B + S + T + R / D + S` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REMEMBERED** | `R + M + M + B + R / D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUBTITLES** | `S + B + T + T + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5374,7 +5373,6 @@
 | **SCRAMBLE** | `S + C + R + M + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BINOCULARS** | `B + N + C + L + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RESEMBLES** | `R + S + M + B + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **CAPABILITIES** | `C + P + B + L + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 15: `F` (on · Brief: "FROM") — Unlocks 742 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -5511,6 +5509,7 @@
 | **FOUND** | `F + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FRIEND** | `FR + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FAMILY** | `F + M + -LY` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FUCKING** | `F + C + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **HALF** | `H + L + F` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **FACT** | `F + C + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **FEELING** | `F + L + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
@@ -5970,7 +5969,6 @@
 | **FIELDING** | `F + L + D + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **BONFIRE** | `B + N + F + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REFERS** | `R + F + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **MIDWIFE** | `M + D + W + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **PERFECT** | `P + R + F + C + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **HIMSELF** | `H + M + S + L + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DEFINITELY** | `D + F + N + T + -LY` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6122,7 +6120,7 @@
 | **FERDINAND** | `F + R / D + N + N + D` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BLINDFOLD** | `BL + N + D + F + L + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 16: `G` (through · Brief: "GO") — Unlocks 840 words
+### Step 16: `G` (through · Brief: "GO") — Unlocks 838 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **DOG** | `D + G` | Continuous | 3 | ✓ | Butler Ex. 8 |
@@ -6220,6 +6218,7 @@
 | **GLOW** | `GL + W` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GREED** | `GR + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GLEN** | `GL + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **FAG** | `F + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DODGE** | `D + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **GREASE** | `GR + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GAIL** | `G + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6368,6 +6367,7 @@
 | **WANG** | `W + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CARRIAGE** | `C + R + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RANG** | `R + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
+| **NIGGER** | `N + G + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DING** | `D + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GROWTH** | `GR + W + TH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SUNG** | `S + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6521,8 +6521,6 @@
 | **WRECKAGE** | `R + C + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **GAGS** | `G + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **STUNG** | `ST + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **LEAGUES** | `L + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GAINS** | `G + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **THINGS** | `TH + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FORGET** | `F + R + G + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GIRLS** | `G + R + L + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6762,7 +6760,6 @@
 | **LUDWIG** | `L + D + W + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **DIGITS** | `D + G + T + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **REGAINED** | `R + G + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **SURROGATE** | `S + R + G + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MAGISTRATE** | `M + G + S + TR + T` | Continuous | 4 | ✓ | Teeline Gold Word List p. 91 |
 | **DANGEROUS** | `D + N + G + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FEELINGS** | `F + L + N + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6915,7 +6912,6 @@
 | **DIGNIFIED** | `D + G + N + F + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GALACTIC** | `G + L + C + T + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **HOLOGRAM** | `H + L + G + R + M` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **GRUMBLING** | `GR + M + B + L + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **GENTLEMEN** | `G + N + T + L + M + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GENTLEMAN** | `G + N + T + L + M + N` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **GRANDFATHER** | `GR + N + D + F + TH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7184,7 +7180,7 @@
 | **QUARTERBACK** | `Q + R / T + R + B + C` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **QUESTIONABLE** | `Q + S + T + N + B + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 19: `Z` (through) — Unlocks 69 words
+### Step 19: `Z` (through) — Unlocks 68 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **ZERO** | `Z + R` | Continuous | 3 | ✓ | Butler / Teeline Gold |
@@ -7251,13 +7247,12 @@
 | **SNEEZES** | `S + N + Z + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CRAZIEST** | `CR + Z + S + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **SEIZURES** | `S + Z + R + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **DAZZLING** | `D + Z + L + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **CITIZENS** | `C + T + Z + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MAGAZINES** | `M + G + Z + N + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MARTINEZ** | `M + R / T + N + Z` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 | **RODRIGUEZ** | `R / D + R + G + Z` | Disjoined (2-stroke) | 3 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 20: `CH` (on) — Unlocks 374 words
+### Step 20: `CH` (on) — Unlocks 375 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **CHECK** | `CH + C` | Continuous | 3 | ✓ | Butler / Teeline Gold |
@@ -7316,6 +7311,7 @@
 | **CHANGE** | `CH + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHANCE** | `CH + N + C` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHILD** | `CH + L + D` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **BITCH** | `B + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CATCH** | `C + T + CH` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **MICHAEL** | `M + CH + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHARGE** | `CH + R + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -7635,7 +7631,7 @@
 | **TECHNOLOGIES** | `T + CH + N + L + G + S` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **CHOLESTEROL** | `CH + L + S + T + R + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 21: `WH` (on) — Unlocks 47 words
+### Step 21: `WH` (on) — Unlocks 49 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **WHAT** | `WH + T` | Continuous | 3 | ✓ | Butler / Teeline Gold |
@@ -7644,6 +7640,7 @@
 | **WHICH** | `WH + CH` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHILE** | `WH + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHITE** | `WH + T` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **WHORE** | `WH + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHEEL** | `WH + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHIP** | `WH + P` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHALE** | `WH + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
@@ -7658,6 +7655,7 @@
 | **NOWHERE** | `N + WH + R` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHIRRING** | `WH + R + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **WHEELS** | `WH + L + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
+| **WHORES** | `WH + R + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHINING** | `WH + N + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
 | **WHEREAS** | `WH + R + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHOOPS** | `WH + P + S` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
@@ -7686,7 +7684,7 @@
 | **WORTHWHILE** | `W + R + TH + WH + L` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **WHISPERED** | `WH + S + P + R / D` | Disjoined (2-stroke) | 3 | Pending | Auto-composed (Teeline rules) |
 
-### Step 22: `A` (on) — Unlocks 763 words
+### Step 22: `A` (on) — Unlocks 765 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **RAY** | `R + A` | Continuous | 4 | ✓ | Butler p. 17 |
@@ -7703,6 +7701,7 @@
 | **WHOA** | `WH + A` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **MA** | `M + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HA** | `H + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASS** | `A + S` | Continuous | 4 | ✓ | teeline.online (curated outline) |
 | **AIR** | `A + R` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AGE** | `A + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SEA** | `S + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -7944,6 +7943,7 @@
 | **ANIMAL** | `A + N + M + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ASLEEP** | `A + S + L + P` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AWFUL** | `A + W + F + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **ASSHOLE** | `A + S + SH + L` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **AGREED** | `A + G + R / D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANGEL** | `A + N + G + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **AMONG** | `A + M + N + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -8728,7 +8728,7 @@
 | **EMPTINESS** | `E + M + P + T + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ENDURANCE** | `E + N + D + R + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 24: `I` (on · Brief: "I / EYE") — Unlocks 356 words
+### Step 24: `I` (on · Brief: "I / EYE") — Unlocks 357 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **I-WILL** | `I + L` | Continuous | 4 | ✓ | teeline.online (curated outline) |
@@ -8795,6 +8795,7 @@
 | **CONNIE** | `CON- + N + I` | Disjoined (2-stroke) | 4 | ✓ | Teeline blend/affix rule |
 | **ZOMBIE** | `Z + M + I` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **IDOL** | `I + D + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **NAZI** | `N + Z + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FREDDIE** | `FR + D + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **JESSIE** | `J + S + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ILLUSION** | `I + L + -TION` | Disjoined (2-stroke) | 4 | ✓ | Teeline blend/affix rule |
@@ -9088,7 +9089,7 @@
 | **INTERACTION** | `I + N + T + R + C + -TION` | Disjoined (2-stroke) | 4 | ✓ | Teeline blend/affix rule |
 | **IMPULSES** | `I + M + P + L + S + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 25: `O` (on) — Unlocks 337 words
+### Step 25: `O` (on) — Unlocks 338 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **ON** | `O + N` | Continuous | 4 | ✓ | Butler / Teeline Gold |
@@ -9374,6 +9375,7 @@
 | **OCCASIONS** | `O + C + S + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GESTAPO** | `G + S + T + P + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ORPHANS** | `O + R + F + N + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
+| **ORGASM** | `O + R + G + S + M` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SANTIAGO** | `S + N + T + G + O` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RICARDO** | `R + C + R / D + O` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **OPERATED** | `O + P + R / T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -9589,7 +9591,7 @@
 | **UNNECESSARILY** | `U + N + C + S + R + -LY` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **UPWARDS** | `U + P + W + R / D + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 27: `K` (on · Brief: "KIND") — Unlocks 525 words
+### Step 27: `K` (on · Brief: "KIND") — Unlocks 524 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **TAKE** | `T + K` | Continuous | 4 | ✓ | Butler Ex. 8 |
@@ -9670,7 +9672,6 @@
 | **BROOK** | `BR + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **KEG** | `K + G` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **RAKE** | `R + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **BLEAK** | `BL + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **WORK** | `W + R + K` | Continuous | 4 | ✓ | Butler / Teeline Gold |
 | **THINK** | `TH + N + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **THANK** | `TH + N + K` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10118,7 +10119,7 @@
 | **KINGDOMS** | `K + N + G + D + M + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MARKINGS** | `M + R + K + N + G + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 
-### Step 28: `V` (on · Brief: "VERY") — Unlocks 810 words
+### Step 28: `V` (on · Brief: "VERY") — Unlocks 809 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **EVIDENCE** | `V` | Continuous | 4 | ✓ | Teeline for Journalists App. 2 |
@@ -10517,6 +10518,7 @@
 | **ACHIEVED** | `A + CH + V + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VISIBLE** | `V + S + B + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SALVATION** | `S + L + V + -TION` | Disjoined (2-stroke) | 4 | ✓ | Teeline blend/affix rule |
+| **VAGINA** | `V + G + N + A` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SULLIVAN** | `S + L + V + N` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **PRESERVE** | `PR + S + R + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HEAVENLY** | `H + V + N + -LY` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -10929,8 +10931,6 @@
 | **ADVANCING** | `A + D + V + N + C + -ING` | Disjoined (2-stroke) | 4 | ✓ | Teeline blend/affix rule |
 | **ADVERTISE** | `A + D + V + R / T + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 | **VIBRATIONS** | `V + B + R / T + N + S` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
-| **INEVITABLY** | `I + N + V + T + B + -LY` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **PERVERTED** | `P + R + V + R / T + D` | Disjoined (2-stroke) | 4 | ✓ | teeline.online (disemvowel rule) |
 
 ### Step 29: `Y` (on) — Unlocks 1135 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
@@ -11471,6 +11471,7 @@
 | **JEFFREY** | `J + F + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LEGACY** | `L + G + C + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EQUALLY** | `E + Q + L + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **HORNY** | `H + R + N + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MELODY** | `M + L + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **HOWDY** | `H + W + D + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **JEALOUSY** | `J + L + S + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -11663,7 +11664,6 @@
 | **CROSBY** | `CR + S + B + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MAYONNAISE** | `M + Y + N + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **MYERS** | `M + Y + R + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **NOTARY** | `N + T + R + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ANYTHING** | `A + N + Y + TH + -ING` | Disjoined (2-stroke) | 4 | Pending | Auto-composed (Teeline rules) |
 | **ALWAYS** | `A + L + W + Y + S` | Continuous | 4 | Pending | Auto-composed (Teeline rules) |
 | **YOURSELF** | `Y + R + S + L + F` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12096,6 +12096,7 @@
 | **RELAX** | `R + L + X` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **ALEX** | `A + L + X` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **FIXED** | `F + X + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
+| **SEXY** | `S + X + Y` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **SEXUAL** | `S + X + L` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TAXI** | `T + X + I` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **TEXT** | `T + X + T` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12277,7 +12278,6 @@
 | **EXECUTIVES** | `E + X + C + T + V + S` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXPANDED** | `E + X + P + N + D + D` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **EXCELLENCE** | `E + X + C + L + N + C` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
-| **EXPECTATION** | `E + X + P + C + T + -TION` | Disjoined (2-stroke) | 4 | ✓ | Teeline blend/affix rule |
 
 ## Homograph Outline Families (Context-Disambiguated)
 These English words intentionally share one UK Teeline outline because middle vowels are omitted:
@@ -12292,16 +12292,16 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:L+TD` | LET, LOT, LATE, LIGHT, LEAD, LIED, LOUD, LED, LAID, LOAD, LAD, LIT, LID, LOOT |
 | `on:N+TD` | NOT, NEED, NIGHT, NOTE, KNIGHT, NATE, NET, NUT, NEAT, NED, NUDE, KNOT, NAT, NOD |
 | `on:H+TD` | HAT, HAD, HEAD, HIT, HATE, HOT, HIDE, HEAT, HID, HOOD, HEIGHT, HUT, HEED |
+| `on:S+L+TD` | SOLD, SALT, SOLID, SALAD, SLUT, SLIDE, SEALED, SLIGHT, SALUTE, SLIT, SAILED, SLOT, SLATE |
+| `on:H+L` | HELL, WHOLE, HOLE, HALL, HILL, HAIL, HEAL, HAL, HAUL, HEEL, HULL, HALE |
 | `on:L+S` | LOSE, LESS, LIES, LOOSE, LOSS, LOUIS, LOS, LOUISE, LOIS, LUIS, LEASE, LASS |
 | `on:R+/+T` | RIGHT, WRITE, WROTE, RAT, RATE, ROUTE, ROOT, ROT, RIOT, WRIGHT, RUT, RITE |
 | `on:S+L` | SELL, SOUL, SALE, SEAL, SOIL, SAIL, SOLE, SAL, SEOUL, SAUL, SOL, SLEIGH |
-| `on:S+L+TD` | SOLD, SALT, SOLID, SALAD, SLIDE, SEALED, SLIGHT, SALUTE, SLIT, SAILED, SLOT, SLATE |
 | `on:W+TD` | WOULD, WITHOUT, WAIT, WEIGHT, WET, WOOD, WIDE, WEED, WADE, WIT, WED, WEIGHED |
 | `through:P+TD` | PUT, PAID, PETE, POT, PET, PAT, PIT, POET, PAD, POD, PEED, PITT |
 | `above:T+L` | TELL, TILL, TALL, TAIL, TALE, TOOL, TIL, TOLL, TEAL, TILE, TEL |
 | `on:BR+TD` | BROUGHT, BRIGHT, BREAD, BRIDE, BRAD, BROAD, BRAT, BREED, BRETT, BRUTE, BRED |
 | `on:F+L` | FEEL, FULL, FALL, FOOL, FELL, FILE, FILL, PHIL, FAIL, FUEL, FOUL |
-| `on:H+L` | WHOLE, HOLE, HALL, HILL, HAIL, HEAL, HAL, HAUL, HEEL, HULL, HALE |
 | `on:R+/+D` | RED, READ, ROAD, RIDE, RID, RUDE, RAID, ROD, REED, RODE, REID |
 | `on:B+L+TD` | BUILD, BUILT, BULLET, BELT, BOLD, BALD, BALLET, BOLT, BOILED, BULLIED |
 | `on:B+N` | BEEN, BEN, BONE, BIN, BEAN, BON, BAN, BUN, BOONE, BIEN |
@@ -12340,6 +12340,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `through:G+TD+S` | GETS, GODS, GUTS, GOODS, GATES, GODDESS, GOATS, GUIDES |
 | `through:P+L+S` | PILLS, PULSE, PULLS, PALS, POLES, POLLS, POOLS, PILES |
 | `through:P+P` | POP, PIPE, POPE, POOP, PEEP, PEP, PIP, PUP |
+| `through:P+S` | PASS, PISS, POSE, PAUSE, PEAS, PIES, PUSS, POSSE |
 | `above:T+N` | TEN, TONE, TUNE, TON, TIN, TAN, TEEN |
 | `above:T+N+S` | TENSE, TONS, TENNIS, TENS, TUNES, TEENS, TONES |
 | `on:B+L` | BILL, BALL, BELL, BULL, BAIL, BELLE, BOIL |
@@ -12356,14 +12357,15 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:M+N+TD` | MIND, MINUTE, MEANT, MOUNT, MINT, MONTE, MEND |
 | `on:M+R+N` | MORON, MARINE, MARION, MAUREEN, MARIANNE, MOURN, MORAN |
 | `on:N+TD+S` | NEEDS, NUTS, NIGHTS, NOTES, KNIGHTS, KNOTS, NETS |
+| `on:R+P` | RAPE, ROPE, RIP, WRAP, RAP, RIPE, REP |
 | `on:S+C+R` | SCARE, SCORE, SECURE, SOCCER, SCAR, SUCKER, SAUCER |
 | `on:S+C+TD` | SUICIDE, SCOTT, SUCCEED, SCOUT, SUCKED, SECT, SCOOT |
 | `on:S+N+TD` | SEND, SENT, SOUND, SAND, SAINT, SENATE, SINNED |
 | `through:G+L` | GOAL, GAL, GIL, GAIL, GALE, GEL, GILL |
 | `through:P+C` | PICK, PIECE, PEACE, PACK, PACE, PECK, PUCK |
 | `through:P+N` | PAIN, PEN, PIN, PAN, PINE, PENN, PUN |
+| `through:P+N+S` | PENIS, PAINS, PINS, PENNIES, PENS, PONIES, PANS |
 | `through:P+N+TD` | POINT, PAINT, POUND, POND, PEANUT, PINT, PINNED |
-| `through:P+S` | PASS, POSE, PAUSE, PEAS, PIES, PUSS, POSSE |
 | `above:T+S` | IT-IS, TOES, TOSS, TIES, TESS, TEASE |
 | `above:TR+TD` | TRIED, TREAT, TRADE, TREAD, TROUT, TRIAD |
 | `on:A+TD` | AT, ADD, ATE, AD, AID, AIDE |
@@ -12377,6 +12379,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:C+TD+S` | CATS, CITIES, CUTS, CODES, CAUTIOUS, COATS |
 | `on:CH+R+S` | CHEERS, CHRIS, CHAIRS, CHORUS, CHORES, CHERRIES |
 | `on:CH+S` | CHOOSE, CHEESE, CHASE, CHOSE, CHAOS, CHESS |
+| `on:D+C` | DICK, DUCK, DECK, DOCK, DICE, DC |
 | `on:F+L+-ING` | FEELING, FALLING, FILLING, FOOLING, FAILING, FILING |
 | `on:F+N` | FINE, PHONE, FUN, FAN, FINN, FIN |
 | `on:F+R+S` | FIRES, FEARS, FURIOUS, PHRASE, FERRIS, FAIRIES |
@@ -12395,12 +12398,11 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:R+L+S` | REALISE, RULES, RELEASE, ROLLS, ROLES, RAILS |
 | `on:R+M` | ROOM, ROME, RAM, RUM, ROAM, RIM |
 | `on:R+N` | RUN, RAN, RAIN, RUIN, RON, RENE |
-| `on:R+P` | ROPE, RIP, WRAP, RAP, RIPE, REP |
 | `on:R+S` | RAISE, ROSE, RISE, ROSS, REESE, RUSS |
 | `on:R+S+TD` | REST, RAISED, WRIST, ROAST, RESET, RUST |
+| `on:S+C` | SICK, SUCK, SEC, SAUCE, SACK, SOCK |
 | `on:S+L+N` | SALON, SALOON, SLOAN, SLOANE, SLAIN, SALINE |
 | `on:S+L+S` | SOULS, SALES, SELLS, SEALS, SAILS, SILAS |
-| `on:S+P+TD` | SPOT, SPEED, SPIT, SPITE, SPADE, SPAT |
 | `on:SH+TD+S` | SHOTS, SHOUTS, SHEETS, SHOOTS, SHUTS, SHADES |
 | `on:V+L+TD` | VAULT, VIOLET, VALID, VALET, VALUED, VIOLATE |
 | `on:V+N` | VAN, VON, VAIN, VAUGHN, VEIN, VINE |
@@ -12411,7 +12413,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `through:G+S` | GUESS, GOES, GAS, GUS, GOOSE, GEESE |
 | `through:GR+N+TD` | GROUND, GRAND, GRANT, GRUNT, GRENADE, GRIND |
 | `through:GR+TD` | GREAT, GRADE, GREET, GRID, GREED, GRAD |
-| `through:P+N+S` | PAINS, PINS, PENNIES, PENS, PONIES, PANS |
 | `through:P+N+TD+S` | PANTS, POINTS, POUNDS, PANTIES, PEANUTS, PAINTS |
 | `through:P+S+TD` | POST, PAST, PASSED, PASTE, PEST, POSED |
 | `through:P+TD+S` | PUTS, PETS, POTS, PITS, POETS, PADS |
@@ -12437,8 +12438,8 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:C+R+/+D` | CARD, CARRIED, CARED, CURED, CORD |
 | `on:CH+C` | CHECK, CHOICE, CHUCK, CHICK, CHIC |
 | `on:CR+TD` | CREATE, CRIED, CRATE, CRUDE, CREED |
-| `on:D+C` | DUCK, DECK, DOCK, DICE, DC |
 | `on:D+G` | DOG, DIG, DOUG, DUG, DODGE |
+| `on:D+M+N` | DAMN, DEMON, DAMON, DOMAIN, DAMIAN |
 | `on:D+N+TD` | DENIED, DANTE, DONATE, DENT, DOUGHNUT |
 | `on:D+R` | DOOR, DEAR, DARE, DEER, DIRE |
 | `on:D+TD+S` | DATES, DUTIES, DEEDS, DADS, DOTS |
@@ -12458,13 +12459,13 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:R+N+G` | WRONG, RING, RANGE, RANG, RUNG |
 | `on:R+N+TD` | ROUND, RUINED, RENT, RAINED, RAND |
 | `on:R+P+TD` | REPEAT, RAPED, RIPPED, WRAPPED, RAPID |
-| `on:S+C` | SICK, SEC, SAUCE, SACK, SOCK |
 | `on:S+L+Y` | SILLY, SALLY, SLY, SULLY, SLAY |
 | `on:S+M` | SAME, SOME, SEEM, SAM, SUM |
 | `on:S+N+K` | SNAKE, SINK, SNEAK, SUNK, SANK |
 | `on:S+N+R` | SOONER, SENIOR, SENOR, SINNER, SONAR |
 | `on:S+P+L+TD` | SPLIT, SPOILED, SPILLED, SPELLED, SUPPLIED |
 | `on:S+P+N` | SPAIN, SPIN, SPOON, SPINE, SPAN |
+| `on:S+P+TD` | SPOT, SPEED, SPIT, SPITE, SPADE |
 | `on:S+R` | SURE, SIR, SORE, SIRE, SOUR |
 | `on:ST+R` | STAR, STORE, STARE, STIR, STEER |
 | `on:ST+TD+S` | STATES, STATUS, STUDIES, STATUES, STUDIOS |
@@ -12485,6 +12486,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `above:T+P` | TOP, TAP, TAPE, TIP |
 | `above:T+P+S` | TAPES, TIPS, TOPS, TAPS |
 | `above:T+S+TD` | TEST, TASTE, TOAST, TOSSED |
+| `above:T+TD+S` | TITS, TATTOOS, TITUS, TEDIOUS |
 | `above:TH+N` | THEN, THAN, THIN, THINE |
 | `above:TR+C+S` | TRICKS, TRACKS, TRUCKS, TRACES |
 | `above:TR+P` | TRIP, TRAP, TROOP, TROUPE |
@@ -12515,7 +12517,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:D+F+N+TD` | DEFENDANT, DEFEND, DEFINITE, DEFINED |
 | `on:D+L+R+S` | DOLLARS, DEALERS, DOLORES, DELIRIOUS |
 | `on:D+L+TD` | DEALT, DELIGHT, DELETE, DIALED |
-| `on:D+M+N` | DEMON, DAMON, DOMAIN, DAMIAN |
 | `on:D+M+N+TD` | DAMNED, DEMAND, DIAMOND, DOMINATE |
 | `on:D+N+A` | DNA, DONNA, DIANA, DANA |
 | `on:D+R+S` | DOORS, DORIS, DARES, DARIUS |
@@ -12590,7 +12591,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:W+K` | WEEK, WAKE, WEAK, WOKE |
 | `on:W+L+TD` | WILD, WALLET, WALT, WILT |
 | `on:W+N` | WON, WIN, WINE, WAN |
-| `through:G+N+S` | GUNS, GENIUS, GENES, GAINS |
 | `through:GR+V` | GRAVE, GROVE, GROOVE, GRIEVE |
 | `through:J+G` | JUDGE, JOG, JUG, JAG |
 | `through:J+N+S` | JONES, JEANS, JONAS, JOINS |
@@ -12610,7 +12610,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `above:T+R+-ING` | TEARING, TIRING, TOURING |
 | `above:T+R+N` | TURN, TORN, TERRAIN |
 | `above:T+R+S` | TEARS, TIRES, TOURS |
-| `above:T+TD+S` | TATTOOS, TITUS, TEDIOUS |
 | `above:T+TH` | TO-THE, TEETH, TOOTH |
 | `above:T+W+N` | TOWN, TWIN, TAIWAN |
 | `above:TH+M` | THEM, THEME, THUMB |
@@ -12645,10 +12644,10 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:B+N+TD+S` | BANDS, BONDS, BOUNDS |
 | `on:B+R+N+S` | BURNS, BARNES, BARONESS |
 | `on:B+R+Y` | BARRY, BURY, BERRY |
+| `on:B+TD+CH` | BITCH, BATCH, BUTCH |
 | `on:B+TD+L` | BATTLE, BOTTLE, BEETLE |
 | `on:B+TD+L+S` | BOTTLES, BATTLES, BEATLES |
 | `on:BL+C+TD` | BLOCKED, BLACKOUT, BLACKED |
-| `on:BL+K` | BLAKE, BLOKE, BLEAK |
 | `on:BR+K+S` | BREAKS, BRAKES, BROOKS |
 | `on:BR+N` | BRAIN, BRIAN, BRAUN |
 | `on:BR+N+TD` | BRAND, BRENT, BRUNETTE |
@@ -12680,6 +12679,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:CON-+TD+N+S` | CONTINUES, CONTAINS, CONTINUOUS |
 | `on:CON-+TD+N+TD` | CONTINUED, CONTENT, CONTAINED |
 | `on:CR+C+TD` | CRACKED, CRICKET, CROCKETT |
+| `on:CR+P` | CRAP, CREEP, CROP |
 | `on:CR+S` | CROSS, CRIES, CRUISE |
 | `on:CR+TD+R` | CREATURE, CREATOR, CRATER |
 | `on:D+B+TD+S` | DOUBTS, DEBTS, DIABETES |
@@ -12704,6 +12704,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:E+R` | EAR, ERE, ERR |
 | `on:E+TD+N` | EATEN, EIGHTEEN, EDEN |
 | `on:E+X+P+L+TD` | EXPLODE, EXPELLED, EXPLOIT |
+| `on:F+G` | FOG, FAG, FUDGE |
 | `on:F+L+Y` | FULLY, FOLLY, FOLEY |
 | `on:F+N+TD+-ING` | FINDING, FUNDING, FOUNDING |
 | `on:F+N+Y` | FUNNY, FANNY, PHONY |
@@ -12739,7 +12740,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:L+C+-ING` | LOCKING, LACKING, LICKING |
 | `on:L+C+S` | LUCAS, LOCKS, LACKS |
 | `on:L+C+TD` | LOCKED, LOCATE, LICKED |
-| `on:L+G+S` | LEGS, LOGS, LEAGUES |
 | `on:L+K+-ING` | LOOKING, LIKING, LEAKING |
 | `on:L+L+A` | LOLA, LILA, LEILA |
 | `on:L+M+P` | LAMP, LUMP, LIMP |
@@ -12853,6 +12853,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `through:G+G` | GIG, GAG, GAUGE |
 | `through:G+L+TD` | GOLD, GUILT, GUILD |
 | `through:G+M` | GAME, GUM, GEM |
+| `through:G+N+S` | GUNS, GENIUS, GENES |
 | `through:G+R+/+D+N` | GARDEN, GORDON, GUARDIAN |
 | `through:G+S+P` | GOSSIP, GASP, GIUSEPPE |
 | `through:G+S+TD` | GHOST, GUEST, GUESSED |
@@ -12909,7 +12910,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `above:T+N+A` | TINA, TUNA |
 | `above:T+N+TD+S` | TENDS, TENTS |
 | `above:T+N+Y` | TONY, TINY |
-| `above:T+R+M+N+TD+TD` | TERMINATED, TORMENTED |
 | `above:T+R+N+TD+O` | TORONTO, TORNADO |
 | `above:T+R+Y` | TERRY, TORY |
 | `above:T+S+-ING` | TEASING, TOSSING |
@@ -12979,6 +12979,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:A+R+M+R` | ARMOR, ARMOUR |
 | `on:A+R+M+S` | ARMS, ARMIES |
 | `on:A+R+S+TD` | ARREST, AROUSED |
+| `on:A+S` | AS, ASS |
 | `on:A+S+S` | ASSES, ASSESS |
 | `on:A+S+TD` | ASIDE, ASSET |
 | `on:A+TD+-TION` | AUDITION, ADDITION |
@@ -13030,13 +13031,13 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:B+S+TD+S` | BESIDES, BEASTS |
 | `on:B+SH` | BUSH, BASH |
 | `on:B+TD+-LY` | BADLY, BODILY |
-| `on:B+TD+CH` | BATCH, BUTCH |
 | `on:B+TD+R+Y` | BATTERY, BETRAY |
 | `on:B+W+L` | BOWL, BOWEL |
 | `on:B+Y+S` | BOYS, BUYS |
 | `on:B+Z` | BUZZ, BOOZE |
 | `on:B+Z+R` | BIZARRE, BUZZER |
 | `on:BL+C+S` | BLOCKS, BLACKS |
+| `on:BL+K` | BLAKE, BLOKE |
 | `on:BL+M` | BLAME, BLOOM |
 | `on:BL+M+-ING` | BLAMING, BLOOMING |
 | `on:BL+N+K` | BLANK, BLINK |
@@ -13088,7 +13089,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:C+P+TD+L` | CAPITAL, CAPITOL |
 | `on:C+R+/+T+N+S` | CURTAINS, CARTOONS |
 | `on:C+R+B+N` | CARBON, CARIBBEAN |
-| `on:C+R+C+S` | CIRCUS, CARCASS |
 | `on:C+R+C+TD` | CORRECT, CIRCUIT |
 | `on:C+R+G` | COURAGE, CARRIAGE |
 | `on:C+R+N` | CORN, CORINNE |
@@ -13154,7 +13154,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:CR+K` | CREEK, CROOK |
 | `on:CR+K+S` | CREAKS, CROOKS |
 | `on:CR+M` | CRIME, CREAM |
-| `on:CR+P` | CREEP, CROP |
 | `on:CR+P+S` | CREEPS, CROPS |
 | `on:CR+S+-ING` | CROSSING, CRUISING |
 | `on:CR+S+S` | CRISIS, CROSSES |
@@ -13254,11 +13253,11 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:E+X+P+R+/+T` | EXPERT, EXPORT |
 | `on:E+X+P+R+/+T+S` | EXPERTS, EXPERTISE |
 | `on:E+X+TD+N+TD` | EXTEND, EXTENT |
+| `on:F+C+-ING` | FUCKING, FACING |
 | `on:F+C+L+TD+Y` | FACILITY, FACULTY |
 | `on:F+C+S` | FOCUS, FACES |
 | `on:F+C+TD` | FACT, FACED |
 | `on:F+C+TD+R+S` | FACTORIES, FACTORS |
-| `on:F+G` | FOG, FUDGE |
 | `on:F+L+P` | PHILIP, PHILLIP |
 | `on:F+L+R` | FAILURE, FULLER |
 | `on:F+L+TD+R` | FILTER, FOLDER |
@@ -13368,6 +13367,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:L+C+L` | LOCAL, LUCILLE |
 | `on:L+C+Y` | LUCKY, LUCY |
 | `on:L+G+N` | LOGAN, LEGION |
+| `on:L+G+S` | LEGS, LOGS |
 | `on:L+G+TD` | LOGGED, LODGED |
 | `on:L+L+Y` | LILY, LILLY |
 | `on:L+N+-ING` | LINING, LEANING |
@@ -13723,6 +13723,8 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:WH+N` | WHEN, WHINE |
 | `on:WH+P` | WHIP, WHOOP |
 | `on:WH+P+-ING` | WHOOPING, WHIPPING |
+| `on:WH+R` | WHERE, WHORE |
+| `on:WH+R+S` | WHORES, WHEREAS |
 | `on:Y+H` | YEAH, YAH |
 | `on:Y+L` | YELL, YALE |
 | `on:Y+L+TD` | YELLED, YIELD |

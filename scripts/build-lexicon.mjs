@@ -273,11 +273,6 @@ const US_TO_UK = {
   gray: 'grey', mom: 'mum', mommy: 'mummy',
 };
 const US_BLOCK = /(ize|ized|izes|izing|yze|yzed|yzes|yzing|color|center|flavor|honor|labor|favor|neighbor|defense|offense|theater|fiber|modeling|traveled|traveling|canceled|canceling|gasoline|faucet|diaper|sidewalk|airplane|aluminum|donut|checkbook)$/i;
-const PROFANITY_BLOCK = new Set([
-  'fuck', 'fucking', 'fucked', 'shit', 'shitty', 'bitch', 'damn', 'crap', 'hell', 'ass', 'asshole',
-  'bastard', 'slut', 'whore', 'whores', 'whoring', 'dick', 'cock', 'piss', 'cunt', 'nigger', 'fag', 'rape', 'porn',
-  'nazi', 'sexy', 'penis', 'vagina', 'boobs', 'tits', 'horny', 'orgasm', 'prostitute', 'suck',
-]);
 
 const oxfordSet = new Set(
   fs.readFileSync(oxfordPath, 'utf8')
@@ -309,7 +304,7 @@ const candidateSet = new Set();
 const orderedCandidates = [];
 const addCandidate = (w, rank) => {
   const lower = w.toLowerCase();
-  if (US_BLOCK.test(lower) || PROFANITY_BLOCK.has(lower)) return;
+  if (US_BLOCK.test(lower)) return;
   const upper = lower.toUpperCase();
   if (validSigns.has(upper) || overrideIds.has(upper) || candidateSet.has(upper)) return;
   candidateSet.add(upper);

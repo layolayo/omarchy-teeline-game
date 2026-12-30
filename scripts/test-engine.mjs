@@ -280,8 +280,7 @@ test('Below-the-line position (#69), NCTJ specials (#64), and lexicon generator 
   assert.deepEqual(OUTLINES.AGO.tokens, ['A', 'G', 'O']);
   assert.deepEqual(OUTLINES.ENOUGH.tokens, ['E', 'N', 'F']);
   assert.deepEqual(OUTLINES.WHOLE.tokens, ['H', 'L']);
-  assert.equal(OUTLINES.WHORES, undefined, 'Profanity leak WHORES must not exist in lexicon');
-  assert.equal(OUTLINES.MOMMY, undefined, 'US spelling MOMMY must not exist in lexicon');
+  assert.equal(OUTLINES.MOMMY, undefined, 'US spelling MOMMY maps to British MUMMY');
 });
 
 test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL, GR, GL) render & grade (#17, #70)', () => {
