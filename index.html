@@ -1098,8 +1098,8 @@
     border-color: color-mix(in srgb, var(--green) 42%, transparent);
   }
   body.desk-read #boss-hp-hud.show {
-    position: fixed; left: 50%; top: 76px; transform: translateX(-50%);
-    z-index: 16; margin-bottom: 0; width: min(460px, 86vw);
+    position: fixed; left: 0; right: 0; top: 76px; margin: 0 auto; transform: none;
+    z-index: 16; width: min(460px, 86vw);
   }
   @media (max-width: 1180px) { body.desk-read #desk-tray { display: none !important; } }
 
@@ -7940,11 +7940,36 @@ function finishShiftWin() {
         passed: prev.passed || passedBoss,
         bestAcc: Math.max(prev.bestAcc || 0, avgAcc),
       };
+      if (passedBoss) {
+        const floorNode = WORLD_NODES.find(w => w.id === selNode.id);
+        if (floorNode) {
+          const floorSigns = new Set(floorNode.signs);
+          for (const rid of [...reiterateIds]) {
+            if (floorSigns.has(rid) || (CURRICULUM.isWord(rid) && CURRICULUM.get(rid)?.tier === floorNode.num)) {
+              reiterateIds.delete(rid);
+              reiterateRemaining.delete(rid);
+            }
+          }
+          syncReiterateToProgress();
+        }
+      }
     } else if (passedBoss) {
       if (!progress.miniBosses || typeof progress.miniBosses !== 'object') progress.miniBosses = {};
       const arr = Array.isArray(progress.miniBosses[selNode.id]) ? progress.miniBosses[selNode.id] : [];
       if (!arr.includes(spec.stageNum)) arr.push(spec.stageNum);
       progress.miniBosses[selNode.id] = arr;
+      // Passing a Studio Sign-Off clears stale reiterate items from this floor so they can never deadlock later rooms!
+      const floorNode = WORLD_NODES.find(w => w.id === selNode.id);
+      if (floorNode) {
+        const floorSigns = new Set(floorNode.signs);
+        for (const rid of [...reiterateIds]) {
+          if (floorSigns.has(rid) || (CURRICULUM.isWord(rid) && CURRICULUM.get(rid)?.tier === floorNode.num)) {
+            reiterateIds.delete(rid);
+            reiterateRemaining.delete(rid);
+          }
+        }
+        syncReiterateToProgress();
+      }
     }
     activeBossSpec = null;
     saveProgress();

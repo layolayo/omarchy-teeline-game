@@ -300,7 +300,8 @@ export function getWorldProgress(worldId, getSkill, progress) {
     if (!nextBoss && allSignBatchesCleared && stage3Done && miniCleared.includes(2) && !miniCleared.includes(3)) {
       nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id, displayNum: readDisp };
     }
-    if (!nextBoss && readiness.ready && allSignBatchesCleared && stage1Done && stage2Done && stage3Done && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
+    // Corner Office (4) opens as soon as all prior offices (1..readDisp) are signed off — never deadlocked by a stale reiterate!
+    if (!nextBoss && allSignBatchesCleared && stage1Done && stage2Done && stage3Done && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
       nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id, displayNum: cornerDisp };
     }
   }
@@ -872,8 +873,8 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     </g>`;
 
   const nextCapLabel = nextSub === 3 ? 'Cold-Read Desk' : 'Corner Office';
-  const defaultGateMsg = wp.readiness?.needsReview
-    ? `⚠ Practise needed before advancing: sharpen <strong>${wp.readiness.reviewItems.join(', ')}</strong> until solid!`
+  const defaultGateMsg = (wp.readiness?.needsReview && !wp.bossReady && !wp.isComplete)
+    ? `⚠ Quick review needed: practise <strong>${wp.readiness.reviewItems.join(', ')}</strong> in your active office before Sign-Off.`
     : speedId > 0
       ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/2 Capstones</strong> cleared${clearedAtSpeed.length < 2 ? ` · Next target: <strong>${nextCapLabel}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Floor Medal earned!'}`
       : wp.isComplete
