@@ -1250,7 +1250,7 @@
         <span id="stage-tag" class="badge">GRADIENT</span>
         <span id="mode-tag" class="badge green">GUIDE 100%</span>
         <span id="pos-tag" class="badge">ABOVE LINE</span>
-        <span id="fade-meter" title="Clean reps toward 20/20 pure muscle memory">0/20</span>
+        <span id="fade-meter" title="Clean reps toward mastery">0/9</span>
       </div>
       <span id="prompt-brief"></span>
     </div>
@@ -7287,7 +7287,7 @@ function enterCoachingHold(block) {
       wrongEnabled[0].disabled = true;
     }
     maybeShowFirstTimeTip(card, true);
-    setFeedback(`Take your time — compare the outline & pick the answer! (re-grooving)`, 'info', 3.4);
+    setFeedback(`Take your time — compare the outline & pick the answer! (practising)`, 'info', 3.4);
   } else {
     // Reveal full bright animated guide + open Lesson Director clipboard!
     if (card.intuition) revealIntuitionCard();
@@ -7687,7 +7687,7 @@ function update(dt) {
   const targetWpm = isEndlessMode ? 100 : (activeTierObj.targetWpm || 0);
   $('wpm-text').textContent = targetWpm > 0 ? `${wpm} / ${targetWpm} WPM` : `${wpm} WPM`;
   // Update 3D Brass Pocket Watch live WPM Speedometer dial & sweeping needle!
-  const watchLabel = activeBossSpec ? 'BOSS' : (activeTierObj.rank ? activeTierObj.rank.toUpperCase() : 'DRAFT');
+  const watchLabel = activeBossSpec ? 'SIGN-OFF' : (activeTierObj.rank ? activeTierObj.rank.toUpperCase() : 'DRAFT');
   const watchCol = activeBossSpec ? PALETTE.red : (targetWpm > 0 ? PALETTE.yellow : PALETTE.cyan);
   redrawPressClockDial(wpm, watchLabel, watchCol);
   if (clockHandMesh) {

@@ -134,7 +134,7 @@ export function diagnoseFailure(id, { getMemory, getSkill }) {
   const graph = getSkillGraph();
   const node = graph.get(id);
   if (!node || node.prerequisites.length === 0) {
-    return { failedId: id, weakestPrereq: null, reason: `Re-groove ${id} cleanly before advancing` };
+    return { failedId: id, weakestPrereq: null, reason: `Practise ${id} cleanly before advancing` };
   }
   const scored = node.prerequisites.map(pid => {
     const mem = getMemory ? getMemory(pid) : null;
@@ -152,7 +152,7 @@ export function diagnoseFailure(id, { getMemory, getSkill }) {
       reason: `Reinforce ${weakest.id} (${hint}) before retrying ${id}`,
     };
   }
-  return { failedId: id, weakestPrereq: null, reason: `Re-groove ${id} cleanly before advancing` };
+  return { failedId: id, weakestPrereq: null, reason: `Practise ${id} cleanly before advancing` };
 }
 
 // =============================================================================
@@ -359,7 +359,7 @@ export const FLOOR_BOSSES = {
 export const STAGE_MINIBOSSES = {
   1: {
     name: 'The Typesetter',
-    role: 'Stage 1 Mini-Boss · Blind Signs',
+    role: 'Office 1 Sign-Off · Blind Signs',
     hpByWorld: { 1: 12, 2: 14, 3: 16, 4: 18, 5: 18 },
     lives: 3,
     icon: '✒',
@@ -379,7 +379,7 @@ export const STAGE_MINIBOSSES = {
   },
   2: {
     name: 'The Sub-Editor',
-    role: 'Stage 2 Mini-Boss · Blind Constructs',
+    role: 'Constructs Sign-Off · Blind Words',
     hpByWorld: { 1: 16, 2: 18, 3: 20, 4: 20, 5: 22 },
     lives: 3,
     icon: '✂',
@@ -389,13 +389,13 @@ export const STAGE_MINIBOSSES = {
   },
   3: {
     name: 'The Proofreader',
-    role: 'Stage 3 Mini-Boss · Cold-Read Gauntlet',
+    role: 'Cold-Read Sign-Off · Transcription',
     hpByWorld: { 1: 12, 2: 14, 3: 14, 4: 16, 5: 16 },
     lives: 3,
     icon: '🔍',
     introQuip: 'Writing’s only half the job — read this back cold!',
     lowHpQuip: 'Sharp eyes — barely a pause between outlines!',
-    defeatQuip: 'Cold-reading cleared! The Floor Boss awaits.',
+    defeatQuip: 'Cold-reading cleared! The Corner Office awaits.',
   },
 };
 

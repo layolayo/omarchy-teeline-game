@@ -35,7 +35,7 @@ export const WORLD_NODES = [
     num: 1,
     name: 'Floor 1 · Copy Desk',
     shortName: 'Floor 1',
-    sub: 'T · D · H · P · R · TH — Basement Copy Desk · Boss: Arthur "Red-Pen" Pendelton',
+    sub: 'T · D · H · P · R · TH — Basement Copy Desk · Editor: Arthur "Red-Pen" Pendelton',
     signs: SIGN_ORDER.slice(0, 6),
     stageIdx: 0, // Cumulative Course (starts with Beat 1)
     x: 84, y: 158,
@@ -47,7 +47,7 @@ export const WORLD_NODES = [
     num: 2,
     name: 'Floor 2 · Junior Reporters',
     shortName: 'Floor 2',
-    sub: '+ C · S · M · N · W · SH · L — Curves & Arches · Boss: Evelyn Vance',
+    sub: '+ C · S · M · N · W · SH · L — Curves & Arches · Editor: Evelyn Vance',
     signs: SIGN_ORDER.slice(6, 13),
     stageIdx: 2,
     x: 222, y: 92,
@@ -59,7 +59,7 @@ export const WORLD_NODES = [
     num: 3,
     name: 'Floor 3 · Features & News',
     shortName: 'Floor 3',
-    sub: '+ B · F · G · J · Q · Z · CH · WH — Loops & Digraphs · Boss: H. Grimshaw',
+    sub: '+ B · F · G · J · Q · Z · CH · WH — Loops & Digraphs · Editor: H. Grimshaw',
     signs: SIGN_ORDER.slice(13, 21),
     stageIdx: 3,
     x: 372, y: 162,
@@ -71,7 +71,7 @@ export const WORLD_NODES = [
     num: 4,
     name: 'Floor 4 · Chief Sub’s Floor',
     shortName: 'Floor 4',
-    sub: '+ A · E · I · O · U · K · V · X · Y — Full Alphabet · Boss: Sir Nigel Sterling',
+    sub: '+ A · E · I · O · U · K · V · X · Y — Full Alphabet · Editor: Sir Nigel Sterling',
     signs: SIGN_ORDER.slice(21, 30),
     stageIdx: 0,
     x: 516, y: 94,
@@ -336,7 +336,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       displayNum: 1,
       title: 'Signs',
       roomLabel: 'OFFICE 1 · SIGNS',
-      fullTitle: `Base Signs + ${mb1.name} (${mb1.hp} HP)`,
+      fullTitle: `Base Signs + ${mb1.name} (${mb1.hp} quotes)`,
       done: wp.doneSigns,
       target: wp.neededSigns,
       sub: w.signs.slice(0, 6).join(' · ') + (w.signs.length > 6 ? ' …' : ''),
@@ -357,7 +357,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
         displayNum: 2,
         title: w.num === 5 ? 'Blends & Affixes' : 'Core Joins',
         roomLabel: w.num === 5 ? 'OFFICE 2 · BLENDS' : 'OFFICE 2 · CORE JOINS',
-        fullTitle: `${w.num === 5 ? 'Blends & Affixes' : 'Core Joins'} + ${mb21.name} (${mb21.hp} HP)`,
+        fullTitle: `${w.num === 5 ? 'Blends & Affixes' : 'Core Joins'} + ${mb21.name} (${mb21.hp} quotes)`,
         done: wp.doneCoreConstructs,
         target: wp.coreConstructs.length,
         sub: step1Done ? shortConstructs(wp.coreConstructs) : 'Locked — finish Office 1 first',
@@ -375,7 +375,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
         displayNum: 3,
         title: w.num === 5 ? 'Specials & Pairs' : 'Mixed Joins',
         roomLabel: w.num === 5 ? 'OFFICE 3 · SPECIALS' : 'OFFICE 3 · MIXED JOINS',
-        fullTitle: `${w.num === 5 ? 'Specials & Pairs' : 'Mixed Joins'} + ${mb2.name} (${mb2.hp} HP)`,
+        fullTitle: `${w.num === 5 ? 'Specials & Pairs' : 'Mixed Joins'} + ${mb2.name} (${mb2.hp} quotes)`,
         done: wp.doneMixedConstructs,
         target: wp.mixedConstructs.length,
         sub: coreDone ? shortConstructs(wp.mixedConstructs) : 'Locked — finish Office 2 first',
@@ -395,7 +395,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       displayNum: 2,
       title: 'Constructs',
       roomLabel: 'OFFICE 2 · CONSTRUCTS',
-      fullTitle: `Constructs + ${mb2.name} (${mb2.hp} HP)`,
+      fullTitle: `Constructs + ${mb2.name} (${mb2.hp} quotes)`,
       done: wp.doneConstructs,
       target: wp.neededConstructs,
       sub: step1Done ? shortConstructs(wp.constructs) : 'Locked — finish Office 1 first',
@@ -418,7 +418,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       displayNum: readDisp,
       title: fluency.short,
       roomLabel: `OFFICE ${readDisp} · ${fluency.short.toUpperCase()}`,
-      fullTitle: `${fluency.full} + ${mb3.name} (${mb3.hp} HP)`,
+      fullTitle: `${fluency.full} + ${mb3.name} (${mb3.hp} quotes)`,
       done: wp.doneFluency,
       target: wp.neededFluency,
       sub: step2Done ? fluency.sub : `Locked — finish Office ${readDisp - 1} first`,
@@ -435,7 +435,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       displayNum: bossDisp,
       title: w.num === 5 ? 'Editor’s Office' : 'Corner Office',
       roomLabel: w.num === 5 ? 'CORNER OFFICE · EDITOR' : 'CORNER OFFICE · SIGN-OFF',
-      fullTitle: `${fb.name} (${fb.hp} HP · ${fb.lives} ♥)`,
+      fullTitle: `${fb.name} (${fb.hp} quotes · ${fb.lives} ♥)`,
       done: step4Done ? 1 : 0,
       target: 1,
       sub: step4Done ? `Signed off (${wp.bossBestAcc}%)` : (wp.bossReady ? 'Door open — prove yourself!' : `Locked — finish Offices 1–${readDisp}`),
@@ -775,7 +775,7 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     </g>`;
 
   const defaultGateMsg = wp.readiness?.needsReview
-    ? `⚠ Practise needed before advancing: re-groove <strong>${wp.readiness.reviewItems.join(', ')}</strong> until solid!`
+    ? `⚠ Practise needed before advancing: sharpen <strong>${wp.readiness.reviewItems.join(', ')}</strong> until solid!`
     : speedId > 0
       ? `${tierObj.label} Challenge: <strong>${clearedAtSpeed.length}/4 rooms</strong> cleared${clearedAtSpeed.length < 4 ? ` · Next target: <strong>Room ${nextSub}</strong> (${tierObj.minAcc}%+ accuracy)` : ' · Floor Medal earned!'}`
       : wp.isComplete
@@ -949,7 +949,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
         <text class="node-num" style="font-size:11px" x="${liftX}" y="${cy + 4}" text-anchor="middle">${liftBadge}</text>
         <rect class="bldg-room" x="114" y="${y + 2}" width="346" height="36" rx="7" />
         <text class="bldg-floor-title" x="128" y="${y + 17}">${w.name}</text>
-        <text class="bldg-floor-sub" x="128" y="${y + 31}">${fb.icon} ${fb.name} (${fb.hp} HP) · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneConstructs}/${wp.neededConstructs}C</text>
+        <text class="bldg-floor-sub" x="128" y="${y + 31}">${fb.icon} ${fb.name} (${fb.hp} quotes) · ${wp.doneSigns}/${wp.neededSigns}S · ${wp.doneConstructs}/${wp.neededConstructs}C</text>
         ${pips}
         <text class="bldg-floor-pct" x="448" y="${y + 17}" text-anchor="end">${starText ? `${starText} ` : ''}${wp.pct}%</text>
       </g>
@@ -1017,7 +1017,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
         <strong class="mi-title">${selTitle}</strong>
         <span class="mi-sub">${sel.sub}</span>
       </div>
-      ${selLocked ? '<span class="badge warn">LOCKED · DEFEAT PREVIOUS FLOOR BOSS</span>' : starMeter}
+      ${selLocked ? '<span class="badge warn">LOCKED · PASS PREVIOUS FLOOR SIGN-OFF</span>' : starMeter}
     </div>
   `;
 
