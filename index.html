@@ -7423,23 +7423,33 @@ function finishShiftWin() {
   const selNode = getMapNodeById(progress.selectedNodeId);
   const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
 
-  // Per-Speed-Tier Office Practice Shift completion (#72): transition smoothly into THAT office's Speed Sign-Off!
+  // Per-Speed-Tier Office Speed Run completion (#72): award whatever WPM star tier you genuinely achieved!
   if (activeSpeedDesk) {
     const sd = activeSpeedDesk;
     activeSpeedDesk = null;
     pendingSpeedDeskRetry = null;
-    const tObj = SPEED_TIERS[sd.speedTierId] || SPEED_TIERS[1];
-    const boss = { ...getBossSpec(sd.worldNum, sd.roomNum), worldId: sd.worldId, speedTierId: sd.speedTierId, roomSigns: sd.roomSigns, displayNum: sd.displayNum };
+    const roomTiers = getSpeedTiersForRoom(sd.roomNum);
+    const res = recordSubLevelSpeedClear(progress, sd.worldId, 0, sd.roomNum, { achievedWpm: wpm, avgAcc });
+    saveProgress();
+    renderStageGrid();
+    const earnedTier = res.highestCredited > 0 ? roomTiers[res.highestCredited] : null;
+    const nextTierId = Math.min(5, Math.max(sd.speedTierId, (res.highestCredited || 0) + 1));
+    const nextTierObj = roomTiers[nextTierId] || roomTiers[1];
+    const boss = { ...getBossSpec(sd.worldNum, sd.roomNum), worldId: sd.worldId, speedTierId: nextTierId, roomSigns: sd.roomSigns, displayNum: sd.displayNum };
     activeBossSpec = boss;
     activeRoomNum = sd.roomNum;
-    fireCelebrationSparks(false);
-    playCelebrationFanfare(false);
-    $('btn-again').textContent = `★ Challenge ${boss.name} (${tObj.short} · Space)`;
+    fireCelebrationSparks(!!earnedTier);
+    playCelebrationFanfare(!!earnedTier);
+    $('btn-again').textContent = `★ Challenge ${boss.name} (${nextTierObj.short} · Space)`;
     endRound(true, {
-      title: `⚡ ${tObj.label} DESK COMPLETE!`,
-      detail: `Office ${sd.displayNum || sd.roomNum} warmed up at ${wpm} ${wpmUnit} (${avgAcc}% accuracy) — ready to take on ${boss.name}!`,
+      title: earnedTier
+        ? `⚡ ${earnedTier.label} EARNED ON OFFICE ${sd.displayNum || sd.roomNum}!`
+        : `⚡ OFFICE ${sd.displayNum || sd.roomNum} SPEED RUN: ${wpm} ${wpmUnit}`,
+      detail: earnedTier
+        ? `Scored ${wpm} ${wpmUnit} at ${avgAcc}% accuracy — auto-credited up to ${earnedTier.short}! Next target: ${nextTierObj.short}.`
+        : `Scored ${wpm} ${wpmUnit} at ${avgAcc}% accuracy — hit ${roomTiers[1].targetWpm}+ ${wpmUnit} at ${roomTiers[1].minAcc}%+ for ${roomTiers[1].short}!`,
       emblemHtml: renderBossEmblemSvg(sd.worldNum, sd.roomNum, { size: 58 }),
-      stamp: { text: `⚡ ${tObj.short} READY`, cls: 'pass' },
+      stamp: { text: earnedTier ? `★ ${earnedTier.short}` : `${wpm} ${wpmUnit}`, cls: earnedTier ? 'promote' : 'pass' },
     });
     return;
   }
