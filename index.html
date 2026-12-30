@@ -309,6 +309,89 @@
     border-style: dashed;
     border-color: rgba(251, 191, 36, 0.78);
   }
+  #word-ability-btn {
+    width: 100%; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    padding: 8px 10px; border-radius: 9px; text-align: left;
+    background: color-mix(in srgb, var(--green) 14%, var(--background));
+    border: 1.5px solid color-mix(in srgb, var(--green) 48%, transparent);
+    color: var(--foreground); transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+  }
+  #word-ability-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--green);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--green) 30%, transparent);
+  }
+  #word-ability-btn .wab-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: var(--green); }
+  #word-ability-btn .wab-sub { font-size: 11px; opacity: 0.82; display: flex; justify-content: space-between; }
+
+  /* LINKED SYMBOL <-> WORD ABILITY WORDBOOK MODAL (#71) */
+  #wordbook-modal {
+    position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center;
+    background: rgba(8, 11, 20, 0.68); backdrop-filter: blur(6px); padding: 20px; pointer-events: auto;
+  }
+  #wordbook-modal.open { display: flex; }
+  .wb-card {
+    width: min(680px, 94vw); max-height: 82vh; display: flex; flex-direction: column; gap: 12px;
+    padding: 18px 20px; border-radius: 14px;
+    background: color-mix(in srgb, var(--background) 96%, var(--foreground));
+    border: 1.5px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45); color: var(--foreground);
+  }
+  .wb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .wb-title { font-size: 16px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .wb-close {
+    cursor: pointer; border: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent);
+    background: transparent; color: var(--foreground); border-radius: 8px;
+    padding: 4px 10px; font-size: 12px; font-weight: 800;
+  }
+  .wb-close:hover { border-color: var(--accent); color: var(--accent); }
+  .wb-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wb-metric {
+    padding: 10px 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  }
+  .wb-metric .wm-k { font-size: 10px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.72; }
+  .wb-metric .wm-v { font-size: 18px; font-weight: 900; margin-top: 2px; }
+  .wb-metric.sym .wm-v { color: var(--yellow); }
+  .wb-metric.wrd .wm-v { color: var(--green); }
+  .wb-metric .wm-s { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+  .wb-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .wb-tabs { display: flex; gap: 5px; }
+  .wb-tab {
+    cursor: pointer; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 800;
+    background: color-mix(in srgb, var(--foreground) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); color: var(--foreground);
+  }
+  .wb-tab.active { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); color: var(--accent); }
+  #wb-search {
+    flex: 1; min-width: 150px; padding: 6px 10px; border-radius: 7px; font-size: 12px;
+    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); color: var(--foreground);
+  }
+  .wb-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; max-height: 46vh; }
+  .wb-row {
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 11px; border-radius: 9px; text-align: left; width: 100%;
+    background: color-mix(in srgb, var(--foreground) 5%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent); color: var(--foreground);
+    transition: border-color 0.12s, transform 0.12s;
+  }
+  .wb-row:hover { border-color: var(--accent); transform: translateX(2px); }
+  .wb-row-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .wb-word { font-size: 14px; font-weight: 900; letter-spacing: 0.04em; }
+  .wb-reps { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, var(--foreground) 10%, transparent); }
+  .wb-reps.done { color: var(--yellow); background: color-mix(in srgb, var(--yellow) 16%, transparent); }
+  .wb-acc { font-size: 11px; font-weight: 800; opacity: 0.85; }
+  .wb-acc.shaky { color: #fbbf24; }
+  .wb-syms { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+  .wb-sym-chip {
+    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+  .wb-sym-chip.ok { background: color-mix(in srgb, var(--yellow) 14%, transparent); border-color: color-mix(in srgb, var(--yellow) 40%, transparent); color: var(--yellow); }
+  .wb-empty { text-align: center; padding: 24px 12px; font-size: 12px; opacity: 0.72; }
 
   /* ON-TABLE RIGHT WING: Non-modal live animated Lesson Director clipboard (NEVER blocks drawing!) */
   #desk-note {
@@ -1356,6 +1439,44 @@
   <div id="mastered-rack" class="desk-rack" style="display:none">
     <div class="rack-head gold"><span>MASTERED ★</span><span id="mastered-count">0</span></div>
     <div id="mastered-group" class="mastered-grid"></div>
+  </div>
+  <div id="word-ability-rack" class="desk-rack" style="display:none">
+    <button id="word-ability-btn" type="button" title="Open Wordbook — compare Word Ability against Symbol Ability">
+      <span class="wab-top"><span>WORD ABILITY</span><span id="wab-mastered">★ 0</span></span>
+      <span class="wab-sub"><span id="wab-practised">0 practised</span><span id="wab-clarity">—</span></span>
+    </button>
+  </div>
+</div>
+
+<!-- LINKED SYMBOL <-> WORD ABILITY WORDBOOK MODAL (#71) -->
+<div id="wordbook-modal" role="dialog" aria-modal="true" aria-label="Wordbook — Symbol and Word Ability">
+  <div class="wb-card">
+    <div class="wb-head">
+      <span class="wb-title">📓 Fleet Street Wordbook</span>
+      <button id="btn-wb-close" class="wb-close" type="button">Close (Esc)</button>
+    </div>
+    <div class="wb-metrics">
+      <div class="wb-metric sym">
+        <div class="wm-k">Symbol Ability (Motor)</div>
+        <div class="wm-v" id="wb-sym-val">0 / 30 ★</div>
+        <div class="wm-s" id="wb-sym-sub">Avg clarity: —</div>
+      </div>
+      <div class="wb-metric wrd">
+        <div class="wm-k">Word Ability (Lexical Recall)</div>
+        <div class="wm-v" id="wb-wrd-val">0 ★</div>
+        <div class="wm-s" id="wb-wrd-sub">0 practised · Avg clarity: —</div>
+      </div>
+    </div>
+    <div class="wb-controls">
+      <div class="wb-tabs" id="wb-tabs">
+        <button class="wb-tab active" data-filter="all" type="button">All</button>
+        <button class="wb-tab" data-filter="mastered" type="button">Mastered ★</button>
+        <button class="wb-tab" data-filter="working" type="button">Working</button>
+        <button class="wb-tab" data-filter="shaky" type="button">Polishing (&lt;78%)</button>
+      </div>
+      <input id="wb-search" type="search" placeholder="Search words..." autocomplete="off">
+    </div>
+    <div id="wb-list" class="wb-list"></div>
   </div>
 </div>
 
@@ -2953,6 +3074,23 @@ function build() {
   $('btn-demo').addEventListener('click', () => { if (state === 'playing') triggerDemo(); });
   $('btn-clear').addEventListener('click', () => { if (state === 'playing') clearPlayerInk(true); });
   $('btn-tip-close').addEventListener('click', () => dismissTip());
+  $('word-ability-btn')?.addEventListener('click', () => openWordbookModal());
+  $('btn-wb-close')?.addEventListener('click', () => closeWordbookModal());
+  $('wordbook-modal')?.addEventListener('click', e => { if (e.target.id === 'wordbook-modal') closeWordbookModal(); });
+  addEventListener('keydown', e => {
+    if (e.code === 'Escape' && $('wordbook-modal')?.classList.contains('open')) {
+      e.preventDefault();
+      closeWordbookModal();
+    }
+  });
+  $('wb-tabs')?.addEventListener('click', e => {
+    const btn = e.target.closest('.wb-tab');
+    if (!btn) return;
+    wordbookFilter = btn.dataset.filter || 'all';
+    for (const b of $('wb-tabs').children) b.classList.toggle('active', b === btn);
+    renderWordbookList();
+  });
+  $('wb-search')?.addEventListener('input', () => renderWordbookList());
   $('btn-read-mode-toggle').addEventListener('click', () => {
     if (state !== 'playing' || deskMode !== 'read' || !activeReadCard) return;
     const isPassage = !!activeReadCard.passage;
@@ -4664,6 +4802,140 @@ function renderMasteryShelf() {
     tile.textContent = sid;
     tile.addEventListener('click', () => showSignInDirector(sid));
     masteredWrap.appendChild(tile);
+  }
+
+  // Update linked Word Ability compact summary pill (#71)
+  const wabRack = $('word-ability-rack');
+  if (wabRack) {
+    let masteredWords = 0, practisedWords = 0, accSum = 0, accCnt = 0;
+    for (const wid of CURRICULUM.wordIds) {
+      const sk = progress.skills?.[wid];
+      if (!sk || sk.reps <= 0) continue;
+      practisedWords++;
+      const target = computeTargetReps(wid, getSkill);
+      if (sk.reps >= target) masteredWords++;
+      const avg = progress.memory?.[wid]?.write?.avgAcc;
+      if (typeof avg === 'number') { accSum += avg; accCnt++; }
+    }
+    wabRack.style.display = practisedWords > 0 ? '' : 'none';
+    if (practisedWords > 0) {
+      $('wab-mastered').textContent = `★ ${masteredWords}`;
+      $('wab-practised').textContent = `${practisedWords} practised`;
+      $('wab-clarity').textContent = accCnt > 0 ? `${Math.round(accSum / accCnt)}% clarity` : '—';
+    }
+  }
+}
+
+let wordbookFilter = 'all';
+let wordbookWasPlaying = false;
+
+function openWordbookModal() {
+  const modal = $('wordbook-modal');
+  if (!modal) return;
+  wordbookWasPlaying = (state === 'playing');
+  if (wordbookWasPlaying) state = 'paused';
+  modal.classList.add('open');
+  renderWordbookList();
+  $('wb-search')?.focus();
+}
+
+function closeWordbookModal() {
+  const modal = $('wordbook-modal');
+  if (!modal || !modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  if (wordbookWasPlaying && state === 'paused') state = 'playing';
+  wordbookWasPlaying = false;
+}
+
+function showWordInDirector(wordId) {
+  const o = OUTLINES[wordId];
+  if (!o) return;
+  const posText = POS_LABEL[o.pos] || 'ON BASELINE';
+  const sk = getSkill(wordId);
+  const target = computeTargetReps(wordId, getSkill);
+  const avg = progress.memory?.[wordId]?.write?.avgAcc;
+  const accStr = typeof avg === 'number' ? ` · ${avg}% clarity` : '';
+  directorPinned = true;
+  directorHoldingCard = false;
+  showMechanicTip(null, {
+    badge: `WORDBOOK · ${sk.reps >= target ? '★ MASTERED' : `${sk.reps}/${target}`}${accStr}`,
+    badgeClass: sk.reps >= target ? 'gold' : '',
+    title: `"${o.label}" (${posText})`,
+    body: `Built from symbols: ${CURRICULUM.getReqs(wordId).join(' + ')}`,
+    sub: o.dirHint,
+    demo: { mode: 'strokes', strokes: o.strokes },
+    caption: o.rule,
+    force: true,
+  });
+}
+
+function renderWordbookList() {
+  // 1) Linked Symbol Ability header
+  let symMastered = 0, symAccSum = 0, symAccCnt = 0;
+  for (const sid of SIGN_ORDER) {
+    if (getSkill(sid).reps >= MASTER_REPS) symMastered++;
+    const avg = progress.memory?.[sid]?.write?.avgAcc;
+    if (typeof avg === 'number') { symAccSum += avg; symAccCnt++; }
+  }
+  $('wb-sym-val').textContent = `${symMastered} / ${SIGN_ORDER.length} ★`;
+  $('wb-sym-sub').textContent = symAccCnt > 0
+    ? `Avg clarity: ${Math.round(symAccSum / symAccCnt)}% across ${symAccCnt} letters`
+    : 'Practise letters to build motor clarity';
+
+  // 2) Linked Word Ability header + rows
+  const query = ($('wb-search')?.value || '').trim().toUpperCase();
+  const shakyCut = PROGRESSION_MATRIX.accuracyBands.shakyAvgThreshold;
+  const rows = [];
+  let wrdMastered = 0, wrdAccSum = 0, wrdAccCnt = 0;
+  for (const wid of CURRICULUM.wordIds) {
+    const sk = progress.skills?.[wid];
+    if (!sk || sk.reps <= 0) continue;
+    const target = computeTargetReps(wid, getSkill);
+    const done = sk.reps >= target;
+    const avg = progress.memory?.[wid]?.write?.avgAcc;
+    if (done) wrdMastered++;
+    if (typeof avg === 'number') { wrdAccSum += avg; wrdAccCnt++; }
+    if (wordbookFilter === 'mastered' && !done) continue;
+    if (wordbookFilter === 'working' && done) continue;
+    if (wordbookFilter === 'shaky' && !(typeof avg === 'number' && avg < shakyCut)) continue;
+    if (query && !wid.includes(query)) continue;
+    rows.push({ wid, reps: sk.reps, target, done, avg, lastSeen: sk.lastSeen || 0 });
+  }
+  const totalPractised = CURRICULUM.wordIds.filter(w => (progress.skills?.[w]?.reps || 0) > 0).length;
+  $('wb-wrd-val').textContent = `${wrdMastered} ★`;
+  $('wb-wrd-sub').textContent = `${totalPractised} practised · Avg clarity: ${wrdAccCnt > 0 ? `${Math.round(wrdAccSum / wrdAccCnt)}%` : '—'}`;
+
+  rows.sort((a, b) => (a.done === b.done ? (b.lastSeen - a.lastSeen) : (a.done ? -1 : 1)));
+  const listEl = $('wb-list');
+  if (!listEl) return;
+  if (rows.length === 0) {
+    listEl.innerHTML = '<div class="wb-empty">No matching words yet — practise more words on the desk to build your Wordbook!</div>';
+    return;
+  }
+  listEl.innerHTML = '';
+  for (const r of rows.slice(0, 120)) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wb-row';
+    const isShaky = typeof r.avg === 'number' && r.avg < shakyCut;
+    const symsHtml = CURRICULUM.getReqs(r.wid).map(sid => {
+      const sDone = getSkill(sid).reps >= MASTER_REPS;
+      const sAvg = progress.memory?.[sid]?.write?.avgAcc;
+      return `<span class="wb-sym-chip${sDone ? ' ok' : ''}">${sid}${typeof sAvg === 'number' ? ` ${sAvg}%` : (sDone ? ' ★' : '')}</span>`;
+    }).join('');
+    btn.innerHTML = `
+      <span class="wb-row-main">
+        <span class="wb-word">${r.wid}</span>
+        <span class="wb-reps${r.done ? ' done' : ''}">${r.done ? '★' : `${r.reps}/${r.target}`}</span>
+        <span class="wb-acc${isShaky ? ' shaky' : ''}">${typeof r.avg === 'number' ? `${r.avg}%` : '—'}</span>
+      </span>
+      <span class="wb-syms">${symsHtml}</span>
+    `;
+    btn.addEventListener('click', () => {
+      closeWordbookModal();
+      showWordInDirector(r.wid);
+    });
+    listEl.appendChild(btn);
   }
 }
 
