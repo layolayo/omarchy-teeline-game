@@ -2140,7 +2140,7 @@ const BASELINE_Z = PAD_CENTER_Z + 0.92;
 const RAIL_Z = -3.55;
 const RAIL_START_X = 5.35;
 const RAIL_BELL_X = -4.95;
-const RAIL_MIN_GAP = 2.08;
+const RAIL_MIN_GAP = 2.38;
 
 function shorthandToWorld(sx, sy, yOff = 0) {
   return new THREE.Vector3(sx * PAD_SCALE, PAD_TOP_Y + yOff, BASELINE_Z - sy * PAD_SCALE);
@@ -2162,7 +2162,7 @@ function clampToPad(wx, wz) {
 // =============================================================================
 let deskGroup, padGroup, penGroup, nibTipMesh, cursorReticle;
 let ghostGroup, demoOrbMesh, startBeadMesh;
-let inkGroup, prevOutlinesGroup, clockGroup, clockRimMat, clockDialCtx, clockDialTex, clockHandMesh, inkLiquidMesh;
+let inkGroup, phraseInkGroup, prevOutlinesGroup, clockGroup, clockRimMat, clockDialCtx, clockDialTex, clockHandMesh, inkLiquidMesh;
 let bellGroup, bellRingMat, conveyorGroup, conveyorBeltTex, targetBeamLine, boltMesh;
 let sparkPoints, sparkVel, sparkLife, sparkCount = 110;
 let dustPoints;
@@ -2213,7 +2213,7 @@ let recentMarginStamps = [], capturedWords = [];
 let boltAnim = { active: false, t: 0, start: new THREE.Vector3(), end: new THREE.Vector3(), color: PALETTE.yellow };
 
 // Shared block geometry & materials cache
-let blockGeo, blockSideMat;
+let blockGeo, wideBlockGeo, blockSideMat;
 
 function makeDeskTexture() {
   const c = document.createElement('canvas');
@@ -2361,8 +2361,12 @@ function getCardAccentHex(card) {
 }
 
 function makeQuoteCardTexture(card) {
+  const isWide = !!card.writePhrase;
+  const W = isWide ? 384 : 300;
+  const H = isWide ? 160 : 148;
+  const cx = W / 2;
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 128;
+  c.width = W; c.height = H;
   const ctx = c.getContext('2d');
   const o = getOutline(card.id);
   const reps = card.repsSnapshot ?? getSkill(card.id).reps;
@@ -2373,15 +2377,15 @@ function makeQuoteCardTexture(card) {
     : mixCol(PALETTE.background, accentHex, 0.16);
 
   ctx.fillStyle = `#${bg.getHexString()}`;
-  ctx.fillRect(0, 0, 256, 128);
+  ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = accentHex;
-  ctx.fillRect(0, 0, 256, 30);
+  ctx.fillRect(0, 0, W, 34);
   ctx.strokeStyle = accentHex;
   ctx.lineWidth = 6;
-  ctx.strokeRect(3, 3, 250, 122);
+  ctx.strokeRect(3, 3, W - 6, H - 6);
 
   ctx.fillStyle = PALETTE.background;
-  ctx.font = 'bold 16px ui-monospace, monospace';
+  ctx.font = 'bold 17px ui-monospace, monospace';
   ctx.textAlign = 'center';
   const pct = Math.max(0, Math.round((1 - Math.min(target, reps) / target) * 100));
   const isNew = isNewOutlineCard(card);
@@ -2393,19 +2397,18 @@ function makeQuoteCardTexture(card) {
     : card.mode === 'brief' ? 'BLIND BRIEF'
     : reps >= target ? '★ MASTERED'
     : `GUIDE ${pct}%`;
-  ctx.fillText(tag, 128, 21);
+  ctx.fillText(tag, cx, 23);
 
   if (card.writePhrase) {
-    // Draw ALL words of the phrase side-by-side as clear pills right on the 3D conveyor card!
+    // Draw ALL words of the phrase side-by-side as big crisp pills right on the wide 3D conveyor card!
     const toks = card.writePhrase.outlines;
     const idx = card.stepIdx ?? 0;
     const labels = toks.map(t => t === '/' ? '/' : (CURRICULUM.getBriefPrompt(t) || t));
-    // For 4+ word sentences, show a sliding window of up to 3 pills around idx so text stays crisp
     const winStart = labels.length > 3 ? Math.max(0, Math.min(idx - 1, labels.length - 3)) : 0;
     const visible = labels.slice(winStart, winStart + 3);
-    const padX = 10, gap = 6;
-    const pillW = Math.floor((256 - padX * 2 - gap * (visible.length - 1)) / visible.length);
-    const pillY = 42, pillH = 48;
+    const padX = 14, gap = 10;
+    const pillW = Math.floor((W - padX * 2 - gap * (visible.length - 1)) / visible.length);
+    const pillY = 48, pillH = 66;
     visible.forEach((lbl, vi) => {
       const realIdx = winStart + vi;
       const px = padX + vi * (pillW + gap);
@@ -2413,30 +2416,30 @@ function makeQuoteCardTexture(card) {
       const isCur = realIdx === idx;
       ctx.fillStyle = isDone ? 'rgba(16, 185, 129, 0.28)' : isCur ? 'rgba(251, 191, 36, 0.34)' : 'rgba(148, 163, 184, 0.14)';
       ctx.strokeStyle = isDone ? '#10b981' : isCur ? '#fbbf24' : 'rgba(148, 163, 184, 0.45)';
-      ctx.lineWidth = isCur ? 3 : 1.5;
+      ctx.lineWidth = isCur ? 3.5 : 1.5;
       ctx.beginPath();
-      ctx.roundRect(px, pillY, pillW, pillH, 7);
+      ctx.roundRect(px, pillY, pillW, pillH, 9);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = isDone ? '#6ee7b7' : isCur ? '#ffffff' : (_light ? '#475569' : '#94a3b8');
-      const disp = (isDone ? '✓' : '') + lbl;
-      const fSize = disp.length > 7 ? 14 : disp.length > 5 ? 17 : visible.length === 2 ? 24 : 19;
+      const disp = (isDone ? '✓ ' : '') + lbl;
+      const fSize = disp.length > 8 ? 18 : disp.length > 5 ? 23 : visible.length === 2 ? 32 : 25;
       ctx.font = `900 ${fSize}px ui-monospace, monospace`;
-      ctx.fillText(disp, px + pillW / 2, pillY + 31);
+      ctx.fillText(disp, px + pillW / 2, pillY + 42);
     });
     const curLbl = labels[idx] || card.id;
     ctx.fillStyle = accentHex;
-    ctx.font = 'bold 13px ui-monospace, monospace';
-    ctx.fillText(`NOW: ${curLbl} (WORD ${idx + 1} OF ${labels.length})`, 128, 112);
+    ctx.font = 'bold 15px ui-monospace, monospace';
+    ctx.fillText(`NOW: ${curLbl}  (WORD ${idx + 1} OF ${labels.length})`, cx, H - 16);
   } else {
     const mainText = card.mode === 'read' ? (card.passage ? '? DECODE ?' : '? READ ?')
       : (card.mode === 'brief' && card.briefPrompt ? card.briefPrompt : o.label);
     ctx.fillStyle = _light ? PALETTE.foreground : '#ffffff';
-    ctx.font = mainText.length > 6 ? 'bold 30px ui-monospace, monospace' : mainText.length > 4 ? 'bold 38px ui-monospace, monospace' : 'bold 48px ui-monospace, monospace';
-    ctx.fillText(mainText, 128, 86);
+    ctx.font = mainText.length > 6 ? 'bold 34px ui-monospace, monospace' : mainText.length > 4 ? 'bold 44px ui-monospace, monospace' : 'bold 56px ui-monospace, monospace';
+    ctx.fillText(mainText, cx, 98);
 
     ctx.fillStyle = accentHex;
-    ctx.font = 'bold 14px ui-monospace, monospace';
+    ctx.font = 'bold 15px ui-monospace, monospace';
     const sub = card.mode === 'read' ? (card.passage ? `${card.passage.outlines.length} OUTLINES (1–4)` : 'PICK WORD (1–4)')
       : card.intuition ? 'TRY BLIND FIRST!'
       : card.urgent ? 'FAST WIRE · +INK'
@@ -2444,7 +2447,7 @@ function makeQuoteCardTexture(card) {
       : card.mode === 'brief' ? 'TEELINE BRIEF · NO GUIDE'
       : reps >= target ? `NO GUIDE · ${target}/${target}`
       : `FADING · ${reps}/${target}`;
-    ctx.fillText(sub, 128, 112);
+    ctx.fillText(sub, cx, H - 16);
   }
 
   const tex = new THREE.CanvasTexture(c);
@@ -2699,8 +2702,9 @@ function build() {
   // Live 3D Newsroom Wire Conveyor & Deadline Bell
   buildTickerConveyor();
 
-  // Shared geometry/materials for crisp 3D Quote Tiles
-  blockGeo = new THREE.BoxGeometry(1.86, 0.34, 1.06);
+  // Shared geometry/materials for crisp, generous 3D Quote Tiles (wide variant for multi-word phrases!)
+  blockGeo = new THREE.BoxGeometry(2.12, 0.36, 1.24);
+  wideBlockGeo = new THREE.BoxGeometry(2.96, 0.36, 1.32);
   blockSideMat = new THREE.MeshStandardMaterial({ color: mixCol(PALETTE.muted, PALETTE.background, 0.25), roughness: 0.55 });
 
   // Shorthand Notebook Pad
@@ -2779,6 +2783,7 @@ function build() {
   demoOrbMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 14), demoOrbMat); demoOrbMesh.visible = false; scene.add(demoOrbMesh);
   startBeadMesh = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.03, 10, 20), startBeadMat); startBeadMesh.rotation.x = -Math.PI / 2; startBeadMesh.visible = false; scene.add(startBeadMesh);
   inkGroup = new THREE.Group(); scene.add(inkGroup);
+  phraseInkGroup = new THREE.Group(); scene.add(phraseInkGroup);
   prevOutlinesGroup = new THREE.Group(); scene.add(prevOutlinesGroup);
 
   cursorReticle = new THREE.Mesh(
@@ -4721,8 +4726,9 @@ function spawnWireBlock(card, startX = RAIL_START_X) {
   const reps = card.repsSnapshot ?? getSkill(card.id).reps;
   const accentHex = getCardAccentHex(card);
   const lipMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.4 });
-  const mesh = new THREE.Mesh(blockGeo, [blockSideMat, blockSideMat, frontMat, blockSideMat, lipMat, blockSideMat]);
-  mesh.position.set(startX, 0.62, RAIL_Z);
+  const isWide = !!card.writePhrase;
+  const mesh = new THREE.Mesh(isWide ? wideBlockGeo : blockGeo, [blockSideMat, blockSideMat, frontMat, blockSideMat, lipMat, blockSideMat]);
+  mesh.position.set(startX, 0.64, RAIL_Z);
   mesh.rotation.x = 0.42;
   mesh.castShadow = true;
   scene.add(mesh);
@@ -4732,6 +4738,7 @@ function spawnWireBlock(card, startX = RAIL_START_X) {
     card,
     mesh,
     frontMat,
+    halfW: isWide ? 1.48 : 1.06,
     throwT: isBossThrown ? 0 : 1,
     throwFromX: isBossThrown ? (random() - 0.5) * 4.4 : startX,
     throwSpin: isBossThrown ? (random() < 0.5 ? 1 : -1) * Math.PI * 2 : 0,
@@ -5566,8 +5573,21 @@ function renderBluePencilBar() {
   bar.classList.add('show');
 }
 
+function getActivePhraseOffsetX(card) {
+  if (!card || !card.writePhrase) return 0;
+  const total = card.writePhrase.outlines.length;
+  const idx = card.stepIdx ?? 0;
+  if (total === 2) return idx === 0 ? -1.32 : 1.32;
+  if (total === 3) return (idx - 1) * 1.80;
+  const slot = idx % 4;
+  return -1.95 + slot * 1.30;
+}
+
 function setActiveBlock(block) {
   activeBlock = block;
+  if (phraseInkGroup && (!block || !block.card.writePhrase || (block.card.stepIdx ?? 0) === 0)) {
+    clearGroup(phraseInkGroup);
+  }
   dismissBluePencil(false);
   const dtPill = $('double-take-pill');
   if (dtPill) dtPill.classList.remove('show');
@@ -6168,8 +6188,9 @@ function refillWireBlocks() {
   const remainingNeeded = isFixedLength ? Math.max(0, totalEditionCards - capturedCount - wireBlocks.length) : 99;
   while (wireBlocks.length < 3 && (upcomingQueue.length > 0 || remainingNeeded > 0)) {
     if (isFixedLength && (capturedCount + wireBlocks.length) >= totalEditionCards) break;
-    const rightmostX = wireBlocks.length > 0 ? Math.max(...wireBlocks.map(b => b.x)) : -99;
-    if (rightmostX > RAIL_START_X - RAIL_MIN_GAP) break;
+    const rightmostBlock = wireBlocks.length > 0 ? wireBlocks.reduce((a, b) => (b.x > a.x ? b : a)) : null;
+    const rightmostEdge = rightmostBlock ? rightmostBlock.x + (rightmostBlock.halfW || 1.06) : -99;
+    if (rightmostEdge > RAIL_START_X - 1.25) break;
     let nextCard;
     if (upcomingQueue.length > 0) {
       nextCard = upcomingQueue.shift();
@@ -6177,7 +6198,8 @@ function refillWireBlocks() {
     } else {
       nextCard = pickNextGradientCard();
     }
-    const spawnX = Math.max(RAIL_START_X, rightmostX + RAIL_MIN_GAP + 0.15);
+    const nextHalfW = nextCard.writePhrase ? 1.48 : 1.06;
+    const spawnX = Math.max(RAIL_START_X, rightmostEdge + nextHalfW + 0.32);
     spawnWireBlock(nextCard, spawnX);
   }
   if (!activeBlock && wireBlocks.length > 0) {
@@ -6211,8 +6233,9 @@ function rebuildGhostGuide() {
     return;
   }
   const o = getOutline(activeBlock.card.id);
+  const offX = getActivePhraseOffsetX(activeBlock.card);
   const startPt = o.strokes[0][0];
-  startBeadMesh.position.copy(shorthandToWorld(startPt[0], startPt[1], 0.022));
+  startBeadMesh.position.copy(shorthandToWorld(startPt[0] + offX, startPt[1], 0.022));
   const showStart = startOpacityTarget > 0.01 || flashGhostTimer > 0;
   startBeadMesh.visible = showStart;
   startBeadMat.opacity = flashGhostTimer > 0 ? 0.95 : startOpacityTarget;
@@ -6223,12 +6246,13 @@ function rebuildGhostGuide() {
   }
   ghostMat.opacity = flashGhostTimer > 0 ? (_light ? 0.56 : 0.66) : ghostOpacityTarget;
   for (const stroke of o.strokes) {
-    const tube = makeRibbonMesh(stroke, 0.046, ghostMat, 0.014);
+    const shifted = offX === 0 ? stroke : stroke.map(([sx, sy]) => [sx + offX, sy]);
+    const tube = makeRibbonMesh(shifted, 0.046, ghostMat, 0.014);
     if (tube) ghostGroup.add(tube);
     if (showDemoOrb || flashGhostTimer > 0) {
-      const idx = Math.min(stroke.length - 2, Math.floor(stroke.length * 0.55));
-      const pA = shorthandToWorld(stroke[idx][0], stroke[idx][1], 0.024);
-      const pB = shorthandToWorld(stroke[idx + 1][0], stroke[idx + 1][1], 0.024);
+      const idx = Math.min(shifted.length - 2, Math.floor(shifted.length * 0.55));
+      const pA = shorthandToWorld(shifted[idx][0], shifted[idx][1], 0.024);
+      const pB = shorthandToWorld(shifted[idx + 1][0], shifted[idx + 1][1], 0.024);
       const dir = pB.clone().sub(pA);
       if (dir.lengthSq() > 1e-6) {
         const cone = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.22, 6), startBeadMat);
@@ -6865,7 +6889,16 @@ function finishActiveStroke() {
       }
       const lastPt = finished[finished.length - 1];
       spawnSparks(shorthandToWorld(lastPt[0], lastPt[1], 0.16), PALETTE.green);
+      // Keep the completed word visibly inked on the sheet beside where the next word goes!
+      if (phraseInkGroup) {
+        const stepMat = result.gold ? goldInkMat : inkMat;
+        for (const st of playerStrokes) {
+          const m = makeRibbonMesh(st, 0.052, stepMat, 0.026);
+          if (m) phraseInkGroup.add(m);
+        }
+      }
       stampCompletedOutline(playerStrokes, result.gold ? goldInkMat : inkMat);
+      clearPlayerInk(true);
       const doneWordLabel = card.id === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(card.id) || outline.label);
       card.stepIdx++;
       card.id = card.writePhrase.outlines[card.stepIdx];
@@ -7487,7 +7520,8 @@ function update(dt) {
         }
         if (i > 0) {
           const ahead = wireBlocks[i - 1];
-          targetX = Math.max(targetX, ahead.x + RAIL_MIN_GAP);
+          const minGap = (ahead.halfW || 1.06) + (b.halfW || 1.06) + 0.28;
+          targetX = Math.max(targetX, ahead.x + minGap);
         }
         b.x = targetX;
         b.mesh.position.x = b.x;
@@ -7759,13 +7793,14 @@ function draw(dt) {
   // Animated luminous ghost nib (only on Full Trace or when peeking with H!)
   if (activeBlock && ((showGhost && showDemoOrb) || flashGhostTimer > 0)) {
     const strokes = OUTLINES[activeBlock.card.id].strokes;
+    const offX = getActivePhraseOffsetX(activeBlock.card);
     demoPhase = (demoPhase + dt * 0.78) % strokes.length;
     const sIdx = Math.floor(demoPhase);
     const pts = strokes[sIdx];
     const f = Math.min(pts.length - 1, (demoPhase - sIdx) * (pts.length - 1));
     const i0 = Math.floor(f), i1 = Math.min(pts.length - 1, i0 + 1), frac = f - i0;
     demoOrbMesh.position.copy(shorthandToWorld(
-      pts[i0][0] + (pts[i1][0] - pts[i0][0]) * frac,
+      pts[i0][0] + (pts[i1][0] - pts[i0][0]) * frac + offX,
       pts[i0][1] + (pts[i1][1] - pts[i0][1]) * frac,
       0.04,
     ));
