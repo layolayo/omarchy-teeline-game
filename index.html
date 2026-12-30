@@ -14,13 +14,34 @@
   .hud-col.right { align-items: flex-end; text-align: right; }
   .hud-stat { display: flex; align-items: baseline; gap: 8px; }
   #boss-hp-hud {
-    display: none; align-items: center; gap: 10px; width: min(410px, 84vw);
+    display: none; position: relative; align-items: center; gap: 10px; width: min(410px, 84vw);
     margin-bottom: 6px; padding: 7px 12px; border-radius: 11px;
     background: rgba(15, 23, 42, 0.92); border: 1.5px solid rgba(248, 113, 113, 0.72);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); transition: transform 0.12s ease;
   }
   #boss-hp-hud.show { display: flex; }
-  #boss-hp-hud.hit { animation: bossHitShake 0.34s ease; border-color: #fbbf24; }
+  #boss-hp-hud.hit {
+    animation: bossHitShake 0.34s ease;
+    border-color: #34d399;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(52, 211, 153, 0.48);
+  }
+  #boss-hp-star {
+    display: none; position: absolute; right: -10px; top: -12px;
+    padding: 2px 8px; border-radius: 999px;
+    background: linear-gradient(135deg, #10b981, #34d399); color: #052e16;
+    font-size: 13px; font-weight: 900; letter-spacing: 0.4px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.55);
+    pointer-events: none;
+  }
+  #boss-hp-hud.hit #boss-hp-star {
+    display: inline-block;
+    animation: bossStarPop 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+  }
+  @keyframes bossStarPop {
+    0% { opacity: 0; transform: scale(0.4) translateY(8px); }
+    35% { opacity: 1; transform: scale(1.18) translateY(-3px); }
+    100% { opacity: 0; transform: scale(0.95) translateY(-14px); }
+  }
   .boss-hp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   #boss-hp-portrait { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .boss-emblem-svg { display: block; flex-shrink: 0; }
@@ -1819,6 +1840,7 @@
 <div id="bottom-bar">
   <div id="feedback"></div>
   <div id="boss-hp-hud" aria-label="Boss Health">
+    <span id="boss-hp-star" aria-hidden="true">★ ✓</span>
     <div id="boss-hp-portrait"></div>
     <div class="boss-hp-body">
       <div class="boss-hp-head"><span id="boss-hp-name">★ FLOOR 1 SIGN-OFF</span><span id="boss-hp-pace" class="sd-pace"></span><span id="boss-hp-val">24 / 24 LEFT</span></div>
