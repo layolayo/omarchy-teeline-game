@@ -7,7 +7,7 @@
     "words": 12142,
     "verifiedWords": 11656,
     "unverifiedWords": 486,
-    "homographFamilies": 1574,
+    "homographFamilies": 1573,
     "passages": 33
   },
   "verificationSources": [
@@ -6448,16 +6448,28 @@
       "tier": 2,
       "unlockedWords": [
         {
-          "id": "STREET",
-          "word": "STREET",
-          "formula": "STR + T",
+          "id": "START",
+          "word": "START",
+          "formula": "STR / T",
           "tier": 4,
           "tokenCount": 2,
-          "disjoined": false,
-          "frequencyRank": 60,
-          "familyRoot": "STREET",
+          "disjoined": true,
+          "frequencyRank": 59,
+          "familyRoot": "START",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline Gold Word List p. 152"
+        },
+        {
+          "id": "STREET",
+          "word": "STREET",
+          "formula": "STR / T",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 60,
+          "familyRoot": "START",
+          "verified": true,
+          "source": "Teeline Gold Word List p. 152"
         },
         {
           "id": "THIS",
@@ -6517,7 +6529,7 @@
           "frequencyRank": 179,
           "familyRoot": "PRICE",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 29"
         },
         {
           "id": "HAS",
@@ -6731,7 +6743,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 672,
-          "familyRoot": "STREET",
+          "familyRoot": "STRAIGHT",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -7826,18 +7838,6 @@
           "familyRoot": "POST",
           "verified": true,
           "source": "Butler p. 12"
-        },
-        {
-          "id": "START",
-          "word": "START",
-          "formula": "ST + R / T",
-          "tier": 4,
-          "tokenCount": 3,
-          "disjoined": true,
-          "frequencyRank": 59,
-          "familyRoot": "START",
-          "verified": true,
-          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "HOSPITAL",
@@ -9371,7 +9371,7 @@
           "tokenCount": 3,
           "disjoined": true,
           "frequencyRank": 4582,
-          "familyRoot": "START",
+          "familyRoot": "STUART",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -15478,7 +15478,7 @@
           "frequencyRank": 184,
           "familyRoot": "CRIME",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 29"
         },
         {
           "id": "HOME",
@@ -20107,7 +20107,7 @@
           "frequencyRank": 181,
           "familyRoot": "TRAIN",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 17"
         },
         {
           "id": "NEED",
@@ -37825,6 +37825,18 @@
       "tier": 2,
       "unlockedWords": [
         {
+          "id": "CLEAR",
+          "word": "CLEAR",
+          "formula": "CL",
+          "tier": 4,
+          "tokenCount": 1,
+          "disjoined": false,
+          "frequencyRank": 185,
+          "familyRoot": "CLEAR",
+          "verified": true,
+          "source": "Teeline Gold Word List p. 26"
+        },
+        {
           "id": "CALL",
           "word": "CALL",
           "formula": "C + L",
@@ -37858,7 +37870,7 @@
           "frequencyRank": 82,
           "familyRoot": "PLAN",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 25"
         },
         {
           "id": "NATIONAL",
@@ -37918,7 +37930,7 @@
           "frequencyRank": 180,
           "familyRoot": "PLACE",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 25"
         },
         {
           "id": "TELL",
@@ -37931,18 +37943,6 @@
           "familyRoot": "TELL",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
-        },
-        {
-          "id": "CLEAR",
-          "word": "CLEAR",
-          "formula": "CL + R",
-          "tier": 4,
-          "tokenCount": 2,
-          "disjoined": false,
-          "frequencyRank": 185,
-          "familyRoot": "CLEAR",
-          "verified": true,
-          "source": "Teeline Gold / LLTT"
         },
         {
           "id": "PLEASE",
@@ -38600,7 +38600,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 2078,
-          "familyRoot": "CLEAR",
+          "familyRoot": "CLAIRE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -39920,7 +39920,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 8583,
-          "familyRoot": "CLEAR",
+          "familyRoot": "CLAIRE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -63799,6 +63799,18 @@
           "source": "Teeline for Journalists App. 1"
         },
         {
+          "id": "FLOOR",
+          "word": "FLOOR",
+          "formula": "FL",
+          "tier": 4,
+          "tokenCount": 1,
+          "disjoined": false,
+          "frequencyRank": 187,
+          "familyRoot": "FLOOR",
+          "verified": true,
+          "source": "Teeline Gold Word List p. 57"
+        },
+        {
           "id": "FOR",
           "word": "FOR",
           "formula": "F + R",
@@ -63813,14 +63825,14 @@
         {
           "id": "BRIEF",
           "word": "BRIEF",
-          "formula": "BR + F",
+          "formula": "B + RF",
           "tier": 4,
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 66,
           "familyRoot": "BRIEF",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 14"
         },
         {
           "id": "FROM-THE",
@@ -63843,18 +63855,6 @@
           "disjoined": false,
           "frequencyRank": 105,
           "familyRoot": "BEFORE",
-          "verified": true,
-          "source": "Teeline Gold / LLTT"
-        },
-        {
-          "id": "FLOOR",
-          "word": "FLOOR",
-          "formula": "FL + R",
-          "tier": 4,
-          "tokenCount": 2,
-          "disjoined": false,
-          "frequencyRank": 187,
-          "familyRoot": "FLOOR",
           "verified": true,
           "source": "Teeline Gold / LLTT"
         },
@@ -64922,7 +64922,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 7087,
-          "familyRoot": "FLOOR",
+          "familyRoot": "FLOUR",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -65090,7 +65090,7 @@
           "tokenCount": 2,
           "disjoined": false,
           "frequencyRank": 9204,
-          "familyRoot": "FLOOR",
+          "familyRoot": "FLOUR",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -65308,7 +65308,7 @@
           "frequencyRank": 186,
           "familyRoot": "FRONT",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 14"
         },
         {
           "id": "FATHER",
@@ -72784,6 +72784,18 @@
           "source": "Teeline blend/affix rule"
         },
         {
+          "id": "STRONG",
+          "word": "STRONG",
+          "formula": "STR / G",
+          "tier": 4,
+          "tokenCount": 2,
+          "disjoined": true,
+          "frequencyRank": 183,
+          "familyRoot": "STRONG",
+          "verified": true,
+          "source": "Teeline Gold Word List p. 152"
+        },
+        {
           "id": "GROUP",
           "word": "GROUP",
           "formula": "GR + P",
@@ -72793,7 +72805,7 @@
           "frequencyRank": 188,
           "familyRoot": "GROUP",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline Gold Word List p. 65"
         },
         {
           "id": "GLASS",
@@ -72805,7 +72817,7 @@
           "frequencyRank": 189,
           "familyRoot": "GLASS",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline Gold Word List p. 63"
         },
         {
           "id": "GOD",
@@ -74296,18 +74308,6 @@
           "source": "teeline.online (disemvowel rule)"
         },
         {
-          "id": "STRONG",
-          "word": "STRONG",
-          "formula": "STR + N + G",
-          "tier": 4,
-          "tokenCount": 3,
-          "disjoined": false,
-          "frequencyRank": 183,
-          "familyRoot": "STRONG",
-          "verified": true,
-          "source": "Teeline Gold / LLTT"
-        },
-        {
           "id": "GLOBAL",
           "word": "GLOBAL",
           "formula": "GL + B + L",
@@ -74317,7 +74317,7 @@
           "frequencyRank": 190,
           "familyRoot": "GLOBAL",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline Gold Word List p. 64"
         },
         {
           "id": "LONG",
@@ -74447,7 +74447,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 726,
-          "familyRoot": "STRONG",
+          "familyRoot": "STRANGE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -77075,7 +77075,7 @@
           "tokenCount": 3,
           "disjoined": false,
           "frequencyRank": 11034,
-          "familyRoot": "STRONG",
+          "familyRoot": "STRANGE",
           "verified": true,
           "source": "teeline.online (disemvowel rule)"
         },
@@ -120277,7 +120277,7 @@
           "frequencyRank": 182,
           "familyRoot": "DRIVE",
           "verified": true,
-          "source": "Teeline Gold / LLTT"
+          "source": "Teeline for Journalists Unit 17"
         },
         {
           "id": "LOVE",
@@ -150008,14 +150008,6 @@
       ]
     },
     {
-      "equivKey": "on:CL+R",
-      "words": [
-        "CLEAR",
-        "CLAIRE",
-        "CLARE"
-      ]
-    },
-    {
       "equivKey": "on:CL+R+K",
       "words": [
         "CLARK",
@@ -150357,14 +150349,6 @@
         "FLIP",
         "FLAP",
         "FLOP"
-      ]
-    },
-    {
-      "equivKey": "on:FL+R",
-      "words": [
-        "FLOOR",
-        "FLOUR",
-        "FLARE"
       ]
     },
     {
@@ -151304,14 +151288,6 @@
       ]
     },
     {
-      "equivKey": "on:STR+N+G",
-      "words": [
-        "STRONG",
-        "STRANGE",
-        "STRUNG"
-      ]
-    },
-    {
       "equivKey": "on:V+L",
       "words": [
         "VEIL",
@@ -151773,6 +151749,13 @@
         "PRAY",
         "PREY",
         "PRY"
+      ]
+    },
+    {
+      "equivKey": "above:STR+/+T",
+      "words": [
+        "START",
+        "STREET"
       ]
     },
     {
@@ -153456,6 +153439,13 @@
       ]
     },
     {
+      "equivKey": "on:CL+R",
+      "words": [
+        "CLAIRE",
+        "CLARE"
+      ]
+    },
+    {
       "equivKey": "on:CL+R+N+C",
       "words": [
         "CLARENCE",
@@ -154587,6 +154577,13 @@
       "words": [
         "FLEMING",
         "FLAMING"
+      ]
+    },
+    {
+      "equivKey": "on:FL+R",
+      "words": [
+        "FLOUR",
+        "FLARE"
       ]
     },
     {
@@ -157089,13 +157086,6 @@
       ]
     },
     {
-      "equivKey": "on:ST+R+/+T",
-      "words": [
-        "START",
-        "STUART"
-      ]
-    },
-    {
       "equivKey": "on:ST+TD+N+TD",
       "words": [
         "STUDENT",
@@ -157121,6 +157111,13 @@
       "words": [
         "STRIKES",
         "STROKES"
+      ]
+    },
+    {
+      "equivKey": "on:STR+N+G",
+      "words": [
+        "STRANGE",
+        "STRUNG"
       ]
     },
     {
@@ -157156,13 +157153,6 @@
       "words": [
         "STRESS",
         "STRAUSS"
-      ]
-    },
-    {
-      "equivKey": "on:STR+TD",
-      "words": [
-        "STREET",
-        "STRAIGHT"
       ]
     },
     {

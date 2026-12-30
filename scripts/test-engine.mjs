@@ -284,12 +284,17 @@ test('Below-the-line position (#69), NCTJ specials (#64), and lexicon generator 
   assert.equal(OUTLINES.MOMMY, undefined, 'US spelling MOMMY must not exist in lexicon');
 });
 
-test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL, GR, GL) render & grade (#17)', () => {
-  for (const w of ['PRICE', 'PLAN', 'TRAIN', 'DRIVE', 'STREET', 'CRIME', 'CLEAR', 'BRIEF', 'FRONT', 'FLOOR', 'GROUP', 'GLASS']) {
+test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL, GR, GL) render & grade (#17, #70)', () => {
+  for (const w of ['PRICE', 'PLAN', 'TRAIN', 'DRIVE', 'START', 'STREET', 'STRONG', 'CRIME', 'CLEAR', 'BRIEF', 'FRONT', 'FLOOR', 'GROUP', 'GLASS', 'GLOBAL']) {
     const o = OUTLINES[w];
     assert.ok(o && o.verified && o.featureTag === 'blend', `Expected verified blend for ${w}`);
     assert.equal(gradeAttempt(o.strokes, o).passed, true, `Expected clean grade for blend ${w}`);
   }
+  // #70: R-principle 2-stroke through-crossing on CRIME (M through C) & GROUP (P through G)
+  assert.equal(OUTLINES.CRIME.strokes.length, 2, 'CRIME must use 2-stroke R-principle (M through C)');
+  assert.equal(OUTLINES.GROUP.strokes.length, 2, 'GROUP must use 2-stroke R-principle (P through G)');
+  assert.equal(OUTLINES.START.pos, 'above', 'START (STR + / + T) sits above the line');
+  assert.equal(OUTLINES.STREET.strokes.length, 2, 'STREET (STR + / + T) uses disjoined T');
 });
 
 // 6) 12,000-Word Sharded Lexicon (#30, #31), Distinguishing Outlines (#32), & Newsroom Beats (#33)

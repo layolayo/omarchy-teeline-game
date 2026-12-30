@@ -817,21 +817,23 @@ const HAND_WORD_SPECS = [
 // =============================================================================
 // AUTHENTIC UK TEELINE CORE BLENDS (#17) & AFFIXES (#13)
 // =============================================================================
+// Authentic UK Teeline Core Blends (#17, #70 — visually verified against Teeline for Journalists Units 14, 17, 25, 29 & Teeline Gold Word List)
 const TEELINE_BLENDS = {
-  PR:  { reqs: ['P', 'R'], strokes: [smoothPath([[0.0, 0.92], [0.0, -0.58], [0.18, -0.45], [0.78, 0.65]], 34)] },
+  PR:  { reqs: ['P', 'R'], strokes: [polyPath([[0.0, 0.96], [0.0, -0.68], [0.82, 0.68]], 34)] },
   PL:  { reqs: ['P', 'L'], strokes: [smoothPath([[0.0, 0.98], [-0.08, 0.10], [-0.22, -0.62], [0.18, -0.82], [0.68, -0.52]], 34)] },
-  TR:  { reqs: ['T', 'R'], strokes: [smoothPath([[-0.55, 1.15], [0.15, 1.15], [0.22, 0.95], [0.85, 1.72]], 34)] },
-  DR:  { reqs: ['D', 'R'], strokes: [smoothPath([[-0.55, 0.04], [0.15, 0.04], [0.25, 0.12], [0.85, 1.25]], 34)] },
-  ST:  { reqs: ['S', 'T'], strokes: [joinPaths(circlePath(-0.35, 1.18, 0.22, 0.22, Math.PI, Math.PI * 2, 20), polyPath([[-0.15, 1.22], [0.68, 1.22]], 18))] },
-  STR: { reqs: ['S', 'T', 'R'], strokes: [joinPaths(circlePath(-0.48, 1.05, 0.20, 0.20, Math.PI, Math.PI * 2, 18), smoothPath([[-0.28, 1.10], [0.22, 1.10], [0.82, 1.76]], 24))] },
-  CR:  { reqs: ['C', 'R'], strokes: [smoothPath([[0.20, 0.72], [-0.24, 0.56], [-0.24, 0.14], [0.22, 0.10], [0.82, 1.15]], 34)] },
-  CL:  { reqs: ['C', 'L'], strokes: [smoothPath([[0.24, 1.48], [-0.20, 1.32], [-0.34, 0.72], [-0.14, 0.06], [0.46, 0.22]], 34)] },
-  BR:  { reqs: ['B', 'R'], strokes: [smoothPath([[0.18, 1.56], [-0.24, 0.85], [-0.14, 0.06], [0.36, 0.22], [0.86, 1.28]], 34)] },
-  BL:  { reqs: ['B', 'L'], strokes: [smoothPath([[0.22, 1.62], [-0.28, 0.86], [-0.26, 0.08], [0.26, 0.06], [0.58, 0.34]], 34)] },
-  FR:  { reqs: ['F', 'R'], strokes: [smoothPath([[-0.28, 0.04], [0.18, 1.38], [-0.14, 1.44], [-0.22, 0.24], [0.48, 1.28]], 36)] },
+  TR:  { reqs: ['T', 'R'], strokes: [polyPath([[-1.05, 1.25], [1.05, 1.25]], 34)] },
+  DR:  { reqs: ['D', 'R'], strokes: [polyPath([[-1.05, 0.04], [1.05, 0.04]], 34)] },
+  ST:  { reqs: ['S', 'T'], strokes: [joinPaths(circlePath(-0.45, 1.44, 0.22, 0.22, -Math.PI / 2, Math.PI * 2, 20), polyPath([[-0.45, 1.22], [0.70, 1.22]], 18))] },
+  STR: { reqs: ['S', 'T', 'R'], strokes: [joinPaths(circlePath(-0.78, 1.44, 0.22, 0.22, -Math.PI / 2, Math.PI * 2, 20), polyPath([[-0.78, 1.22], [1.05, 1.22]], 22))] },
+  CR:  { reqs: ['C', 'R'], throughBase: 'C', strokes: [smoothPath([[0.22, 0.76], [-0.24, 0.58], [-0.24, 0.14], [0.22, 0.08], [0.84, 1.18]], 34)] },
+  CL:  { reqs: ['C', 'L'], strokes: [joinPaths(smoothPath([[0.32, 1.62], [-0.14, 1.54], [-0.30, 1.26], [0.08, 1.06]], 18), smoothPath([[0.08, 1.06], [-0.34, 0.56], [-0.14, 0.04], [0.46, 0.22]], 20))] },
+  BR:  { reqs: ['B', 'R'], throughBase: 'B', strokes: [joinPaths(smoothPath([[0.24, 1.62], [-0.14, 1.04], [-0.32, 0.42], [-0.06, 0.04], [0.34, 0.22], [0.20, 0.58], [-0.14, 0.36]], 24), polyPath([[-0.14, 0.36], [0.84, 1.32]], 14))] },
+  BL:  { reqs: ['B', 'L'], strokes: [joinPaths(smoothPath([[0.22, 1.62], [-0.16, 1.02], [-0.34, 0.42], [-0.06, 0.04], [0.34, 0.22], [0.22, 0.58], [-0.18, 0.42]], 24), smoothPath([[-0.18, 0.42], [-0.28, -0.26], [0.02, -0.68], [0.54, -0.44]], 18))] },
+  FR:  { reqs: ['F', 'R'], strokes: [smoothPath([[-0.38, 0.28], [-0.56, 0.14], [-0.38, 0.02], [-0.18, 0.16], [0.76, 1.18]], 34)] },
+  RF:  { reqs: ['R', 'F'], strokes: [smoothPath([[-0.64, 0.04], [0.22, 1.04], [0.44, 1.18], [0.42, 0.92], [0.16, 0.88]], 30)] },
   FL:  { reqs: ['F', 'L'], strokes: [smoothPath([[-0.26, 0.04], [0.22, 1.46], [-0.18, 1.48], [-0.32, 0.22], [0.38, 0.18]], 36)] },
-  GR:  { reqs: ['G', 'R'], strokes: [smoothPath([[-0.28, 0.48], [0.26, 0.66], [0.18, -0.35], [0.84, 0.86]], 34)] },
-  GL:  { reqs: ['G', 'L'], strokes: [smoothPath([[-0.28, 0.52], [0.26, 0.64], [-0.18, -0.68], [0.42, -0.42]], 34)] },
+  GR:  { reqs: ['G', 'R'], throughBase: 'G', strokes: [smoothPath([[-0.28, 0.50], [0.24, 0.68], [0.22, 0.12], [-0.24, -0.64], [0.76, 0.84]], 34)] },
+  GL:  { reqs: ['G', 'L'], strokes: [smoothPath([[-0.28, 0.54], [0.24, 0.70], [0.22, 0.14], [-0.22, -0.68], [0.16, -0.18], [0.72, 0.88]], 36)] },
 };
 
 // Authoritative UK Teeline Affixes (#13, #66 — verified against Teeline for Journalists Units 10, 15, 16, 22 & Teeline Gold Word List):
@@ -871,6 +873,33 @@ function getStrokeForToken(tok, signById) {
 // following Harry Butler's continuous-join, T-position, descender & disjoined rules!)
 // =============================================================================
 function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
+  // Authentic UK Teeline R-principle (#70): for CR/BR/GR + consonant (e.g. CRIME = M through C, GROUP = P through G),
+  // write Stroke 1 = base letter (C/B/G) and Stroke 2 = following consonant cutting directly THROUGH Stroke 1!
+  if (tokens.length === 2 && TEELINE_BLENDS[tokens[0]]?.throughBase && tokens[1] !== '/' && !TEELINE_AFFIXES[tokens[1]]) {
+    const baseTok = TEELINE_BLENDS[tokens[0]].throughBase;
+    const s1 = resamplePolyline(getStrokeForToken(baseTok, signById), 30);
+    const s2Raw = resamplePolyline(getStrokeForToken(tokens[1], signById), 30);
+    const mid1 = s1.reduce((a, p) => [a[0] + p[0] / s1.length, a[1] + p[1] / s1.length], [0, 0]);
+    const mid2 = s2Raw.reduce((a, p) => [a[0] + p[0] / s2Raw.length, a[1] + p[1] / s2Raw.length], [0, 0]);
+    const s2 = s2Raw.map(([x, y]) => [x - mid2[0] + mid1[0], y - mid2[1] + mid1[1]]);
+    const rawTwo = [s1, s2];
+    const all = rawTwo.flat();
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const [x, y] of all) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+    const w = Math.max(0.2, maxX - minX), h = Math.max(0.2, maxY - minY);
+    const scale = Math.min(1.0, 2.2 / w, 2.0 / h);
+    const cxMid = (minX + maxX) / 2;
+    let yShift = pos === 'through' ? (-0.08 - ((minY + maxY) / 2) * scale) : (0.04 - minY * scale);
+    if (pos === 'through') {
+      if (minY * scale + yShift > -0.38) yShift = -0.42 - minY * scale;
+      if (maxY * scale + yShift < 0.24) yShift = 0.28 - maxY * scale;
+    }
+    return rawTwo.map(st => st.map(([x, y]) => [(x - cxMid) * scale, y * scale + yShift]));
+  }
+
   // Split into continuous stroke groups on '/', disjoined affixes, or adjacent horizontal T<->D steps (Butler p. 12)
   const groups = [[]];
   const groupModes = ['main'];

@@ -6,7 +6,7 @@
 - **Total Outlines:** 12172 (30 base signs, 12142 words)
 - **Verified Base Signs:** 30/30
 - **Verified Words:** 11656/12142 (486 composed words queued for manual NCTJ cross-check)
-- **Homograph Outline Families:** 1574
+- **Homograph Outline Families:** 1573
 - **Read-Back Passages:** 33
 
 ## Authoritative Verification Sources & Attribution
@@ -578,12 +578,13 @@
 ### Step 8: `S` (on · Brief: "IS / SO") — Unlocks 738 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
-| **STREET** | `STR + T` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **START** | `STR / T` | Disjoined (2-stroke) | 4 | ✓ | Teeline Gold Word List p. 152 |
+| **STREET** | `STR / T` | Disjoined (2-stroke) | 4 | ✓ | Teeline Gold Word List p. 152 |
 | **THIS** | `TH + S` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **IT-IS** | `T + S` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
 | **HE-IS** | `H + S` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
 | **HIS** | `H + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PRICE** | `PR + S` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **PRICE** | `PR + S` | Continuous | 4 | ✓ | Teeline for Journalists Unit 29 |
 | **HAS** | `H + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SAID** | `S + D` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **SURE** | `S + R` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -693,7 +694,6 @@
 | **PRESS** | `P + R + S` | Continuous | 2 | ✓ | Butler p. 8 & 11 |
 | **STORY** | `S + T + R` | Continuous | 2 | ✓ | Butler / Teeline Gold |
 | **POST** | `P + S + T` | Continuous | 2 | ✓ | Butler p. 12 |
-| **START** | `ST + R / T` | Disjoined (2-stroke) | 4 | ✓ | Teeline Gold / LLTT |
 | **HOSPITAL** | `H + S + P` | Continuous | 4 | ✓ | Teeline Gold Word List p. 71 |
 | **COURSE** | `C + R + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **REST** | `R + S + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -1333,7 +1333,7 @@
 | **PAYMENT** | `P + -MENT` | Disjoined (2-stroke) | 4 | ✓ | Teeline for Journalists Unit 15 |
 | **THEM** | `TH + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **SOME** | `S + M` | Continuous | 2 | ✓ | teeline.online (curated outline) |
-| **CRIME** | `CR + M` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **CRIME** | `CR + M` | Continuous | 4 | ✓ | Teeline for Journalists Unit 29 |
 | **HOME** | `H + M` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MADE** | `M + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **CAME** | `C + M` | Continuous | 2 | ✓ | teeline.online (curated outline) |
@@ -1722,7 +1722,7 @@
 | **STATION** | `ST + -TION` | Disjoined (2-stroke) | 4 | ✓ | Teeline for Journalists Unit 16 |
 | **MOTION** | `M + -TION` | Disjoined (2-stroke) | 4 | ✓ | Teeline for Journalists Unit 16 |
 | **THEN** | `TH + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **TRAIN** | `TR + N` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **TRAIN** | `TR + N` | Continuous | 4 | ✓ | Teeline for Journalists Unit 17 |
 | **NEED** | `N + D` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **MEAN** | `M + N` | Continuous | 2 | ✓ | teeline.online (curated outline) |
 | **THAN** | `TH + N` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -3209,16 +3209,16 @@
 ### Step 13: `L` (on · Brief: "LETTER") — Unlocks 1389 words
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
+| **CLEAR** | `CL` | Continuous | 4 | ✓ | Teeline Gold Word List p. 26 |
 | **CALL** | `C + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WE-WILL** | `W + L` | Continuous | 2 | ✓ | teeline.online (curated outline) |
-| **PLAN** | `PL + N` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **PLAN** | `PL + N` | Continuous | 4 | ✓ | Teeline for Journalists Unit 25 |
 | **NATIONAL** | `N + L` | Continuous | 4 | ✓ | Teeline Gold Word List p. 100 |
 | **WELL** | `W + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **WILL** | `W + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LET** | `L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **PLACE** | `PL + S` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **PLACE** | `PL + S` | Continuous | 4 | ✓ | Teeline for Journalists Unit 25 |
 | **TELL** | `T + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
-| **CLEAR** | `CL + R` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
 | **PLEASE** | `PL + S` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **STILL** | `ST + L` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
 | **LOT** | `L + T` | Continuous | 2 | ✓ | teeline.online (disemvowel rule) |
@@ -5380,11 +5380,11 @@
 | Word | Teeline Formula | Type | Tier | Verified | Source |
 |---|---|---|---|---|---|
 | **FROM** | `F` | Continuous | 4 | ✓ | Teeline for Journalists App. 1 |
+| **FLOOR** | `FL` | Continuous | 4 | ✓ | Teeline Gold Word List p. 57 |
 | **FOR** | `F + R` | Continuous | 3 | ✓ | Butler / Teeline Gold |
-| **BRIEF** | `BR + F` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **BRIEF** | `B + RF` | Continuous | 4 | ✓ | Teeline for Journalists Unit 14 |
 | **FROM-THE** | `F + TH` | Continuous | 4 | ✓ | Teeline Word Groupings pp. 60-61 |
 | **BEFORE** | `B + F` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
-| **FLOOR** | `FL + R` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
 | **LIFE** | `L + F` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FEEL** | `F + L` | Continuous | 3 | ✓ | teeline.online (curated outline) |
 | **FINE** | `F + N` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -5505,7 +5505,7 @@
 | **DIFFERENT** | `D + F + R` | Continuous | 4 | ✓ | Teeline for Journalists App. 2 |
 | **FORM** | `F + R + M` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
 | **FOR-THE** | `F + R + TH` | Continuous | 4 | ✓ | Teeline Word Groupings pp. 60-61 |
-| **FRONT** | `FR + N + T` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **FRONT** | `FR + N + T` | Continuous | 4 | ✓ | Teeline for Journalists Unit 14 |
 | **FATHER** | `F + TH + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **LEFT** | `L + F + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **FOUND** | `F + N + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6132,8 +6132,9 @@
 | **GET** | `G + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GOT** | `G + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GOING** | `G + -ING` | Disjoined (2-stroke) | 3 | ✓ | Teeline blend/affix rule |
-| **GROUP** | `GR + P` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
-| **GLASS** | `GL + S` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **STRONG** | `STR / G` | Disjoined (2-stroke) | 4 | ✓ | Teeline Gold Word List p. 152 |
+| **GROUP** | `GR + P` | Continuous | 4 | ✓ | Teeline Gold Word List p. 65 |
+| **GLASS** | `GL + S` | Continuous | 4 | ✓ | Teeline Gold Word List p. 63 |
 | **GOD** | `G + D` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GREAT** | `GR + T` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **BIG** | `B + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
@@ -6258,8 +6259,7 @@
 | **WEDGE** | `W + G` | Continuous | 3 | Pending | Auto-composed (Teeline rules) |
 | **GREER** | `GR + R` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GILL** | `G + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
-| **STRONG** | `STR + N + G` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
-| **GLOBAL** | `GL + B + L` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **GLOBAL** | `GL + B + L` | Continuous | 4 | ✓ | Teeline Gold Word List p. 64 |
 | **LONG** | `L + N + G` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **GIRL** | `G + R + L` | Continuous | 3 | ✓ | teeline.online (disemvowel rule) |
 | **COMING** | `COM- + N + G` | Continuous | 3 | ✓ | Teeline blend/affix rule |
@@ -10128,7 +10128,7 @@
 | **HAVE-YOU** | `V + U` | Continuous | 4 | ✓ | teeline.online (curated outline) |
 | **HAVE** | `H + V` | Continuous | 4 | ✓ | teeline.online (curated outline) |
 | **TO-HAVE** | `T + V` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
-| **DRIVE** | `DR + V` | Continuous | 4 | ✓ | Teeline Gold / LLTT |
+| **DRIVE** | `DR + V` | Continuous | 4 | ✓ | Teeline for Journalists Unit 17 |
 | **LOVE** | `L + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **GIVE** | `G + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
 | **LEAVE** | `L + V` | Continuous | 4 | ✓ | teeline.online (disemvowel rule) |
@@ -12674,7 +12674,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:CL+M` | CLAIM, CLIMB, CLAM |
 | `on:CL+N` | CLEAN, CLAN, CLONE |
 | `on:CL+N+TD` | CLIENT, CLEANED, CLINT |
-| `on:CL+R` | CLEAR, CLAIRE, CLARE |
 | `on:CL+R+K` | CLARK, CLERK, CLARKE |
 | `on:CL+TD` | CLOUD, CLAUDE, CLOT |
 | `on:COM-+M+N+TD+S` | COMMENTS, COMMANDS, COMMUNITIES |
@@ -12718,7 +12717,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:F+TD+L` | FATAL, FIDDLE, FUTILE |
 | `on:F+TD+R` | FUTURE, FIGHTER, FEATURE |
 | `on:FL+P` | FLIP, FLAP, FLOP |
-| `on:FL+R` | FLOOR, FLOUR, FLARE |
 | `on:FL+SH` | FLESH, FLASH, FLUSH |
 | `on:FL+TD+-ING` | FLOATING, FLOODING, FLEETING |
 | `on:FL+W` | FLOW, FLEW, FLAW |
@@ -12836,7 +12834,6 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:ST+R+/+D` | STORED, STARED, STIRRED |
 | `on:ST+TD+TD` | STUDIED, STATED, STATUTE |
 | `on:STR+K` | STRIKE, STROKE, STREAK |
-| `on:STR+N+G` | STRONG, STRANGE, STRUNG |
 | `on:V+L` | VEIL, VILE, VEAL |
 | `on:V+R+S` | VIRUS, VARIOUS, VERSE |
 | `on:V+S+TD` | VISIT, VAST, VEST |
@@ -12895,6 +12892,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `through:PR+TD` | PROUD, PRIDE, PRATT |
 | `through:PR+V+TD` | PRIVATE, PROVIDE, PROVED |
 | `through:PR+Y` | PRAY, PREY, PRY |
+| `above:STR+/+T` | START, STREET |
 | `above:T+/+D` | TO-DO, TODAY |
 | `above:T+B+S` | TUBES, TABS |
 | `above:T+C` | TICK, TUCK |
@@ -13135,6 +13133,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:CL+M+TD` | CLAIMED, CLIMATE |
 | `on:CL+N+S` | CLEANSE, CLEANS |
 | `on:CL+P` | CLIP, CLAP |
+| `on:CL+R` | CLAIRE, CLARE |
 | `on:CL+R+N+C` | CLARENCE, CLEARANCE |
 | `on:CL+S+R` | CLOSER, CLOSURE |
 | `on:CL+S+S` | CLOSES, CLASSES |
@@ -13297,6 +13296,7 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:FL+-ING` | FLING, FLEEING |
 | `on:FL+C` | FLOCK, FLICK |
 | `on:FL+M+-ING` | FLEMING, FLAMING |
+| `on:FL+R` | FLOUR, FLARE |
 | `on:FL+S` | FLIES, FLEAS |
 | `on:FL+SH+-ING` | FLASHING, FLUSHING |
 | `on:FL+W+S` | FLOWS, FLAWS |
@@ -13654,17 +13654,16 @@ These English words intentionally share one UK Teeline outline because middle vo
 | `on:ST+N+S` | STONES, STAINS |
 | `on:ST+P+-ING` | STOPPING, STEPPING |
 | `on:ST+P+S` | STOPS, STEPS |
-| `on:ST+R+/+T` | START, STUART |
 | `on:ST+TD+N+TD` | STUDENT, STATIONED |
 | `on:ST+TD+Y` | STUDY, STEADY |
 | `on:ST+V` | STEVE, STOVE |
 | `on:STR+K+S` | STRIKES, STROKES |
+| `on:STR+N+G` | STRANGE, STRUNG |
 | `on:STR+N+G+-LY` | STRONGLY, STRANGELY |
 | `on:STR+N+G+R` | STRONGER, STRANGER |
 | `on:STR+N+G+S+TD` | STRONGEST, STRANGEST |
 | `on:STR+P` | STRIP, STRAP |
 | `on:STR+S` | STRESS, STRAUSS |
-| `on:STR+TD` | STREET, STRAIGHT |
 | `on:U+N+TD` | UNIT, UNITE |
 | `on:U+N+TD+O` | UNTO, UNDO |
 | `on:U+P+S+TD` | UPSET, UPSIDE |
