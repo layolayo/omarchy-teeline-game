@@ -1143,17 +1143,40 @@
   .cloze-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
 
   /* WRITING CONVEYOR CAPSTONE: RELAY STRIP, STOP PRESS & DICTATION WIRE (#56) */
+  #wrong-flash {
+    position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: 0;
+    border: 5px solid rgba(239, 68, 68, 0.82);
+    box-shadow: inset 0 0 95px rgba(239, 68, 68, 0.48);
+    background: radial-gradient(circle at center, transparent 58%, rgba(239, 68, 68, 0.16) 100%);
+  }
+  #wrong-flash.pulse { animation: wrongPulse 0.42s ease-out forwards; }
+  @keyframes wrongPulse {
+    0% { opacity: 0; }
+    18% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
   #relay-strip {
     display: none; position: fixed; left: 50%; top: 146px; transform: translateX(-50%);
     z-index: 15; pointer-events: none; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
-    padding: 7px 14px; border-radius: 10px; max-width: min(680px, 90vw);
-    background: linear-gradient(180deg, #faf4e6, #efe4ca); border: 1.5px solid #b59e72;
+    padding: 8px 16px; border-radius: 12px; max-width: min(680px, 90vw);
+    background: linear-gradient(180deg, #faf4e6, #efe4ca); border: 2px solid #b59e72;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42); color: #1b2a4a; font-size: 13px; font-weight: 800;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
   }
   #relay-strip.show { display: inline-flex; }
-  .relay-tok { padding: 2px 8px; border-radius: 6px; background: rgba(27, 42, 74, 0.08); color: #64748b; }
-  .relay-tok.done { background: rgba(16, 185, 129, 0.18); color: #065f46; }
-  .relay-tok.cur { background: rgba(251, 191, 36, 0.34); color: #78350f; border: 1.5px solid #d97706; }
+  #relay-strip.step-ok {
+    border-color: #10b981;
+    box-shadow: 0 8px 26px rgba(16, 185, 129, 0.45), 0 0 0 3px rgba(16, 185, 129, 0.22);
+    transform: translateX(-50%) scale(1.03);
+  }
+  .relay-badge {
+    font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; background: #1b2a4a; color: #fbbf24;
+  }
+  .relay-tok { padding: 3px 9px; border-radius: 6px; background: rgba(27, 42, 74, 0.08); color: #64748b; }
+  .relay-tok.done { background: rgba(16, 185, 129, 0.24); color: #065f46; border: 1.5px solid #10b981; }
+  .relay-tok.cur { background: rgba(251, 191, 36, 0.38); color: #78350f; border: 2px solid #d97706; }
 
   #dictation-pill {
     display: none; position: fixed; left: 50%; top: 142px; transform: translateX(-50%);
@@ -1263,6 +1286,7 @@
   <span id="dt-tip" class="dt-tip"></span>
 </div>
 
+<div id="wrong-flash" aria-hidden="true"></div>
 <!-- WRITING CONVEYOR CAPSTONE PILLS (#56) -->
 <div id="relay-strip" aria-live="polite"></div>
 <div id="stop-press-pill" aria-live="polite">★ STOP PRESS! GOLDEN BRIEF · 2× POINTS</div>
@@ -3254,9 +3278,23 @@ function playTypewriterDing(isMajor = false) {
   }
 }
 
+function playWrongFeedback(worldPos = null) {
+  // Unmistakable descending two-tone buzzer + muted desk thud
+  sound(195, 0.11, 'sawtooth', 155, 0.15);
+  setTimeout(() => sound(145, 0.17, 'sawtooth', 105, 0.16), 95);
+  noise(0.09, 0.10, 420);
+  // Crisp crimson edge/vignette flash across the desk
+  const wf = $('wrong-flash');
+  if (wf) {
+    wf.classList.remove('pulse');
+    void wf.offsetWidth;
+    wf.classList.add('pulse');
+  }
+  if (worldPos) spawnSparks(worldPos, PALETTE.red);
+}
+
 function playReadMiss() {
-  sound(260, 0.055, 'triangle', 180, 0.09);
-  setTimeout(() => sound(195, 0.065, 'triangle', 140, 0.08), 72);
+  playWrongFeedback();
 }
 
 function renderReadHistoryStrip() {
@@ -5539,11 +5577,13 @@ function setActiveBlock(block) {
     // Reporter's Notebook Relay live connected sentence strip (#56)
     if (card.writePhrase && relStrip) {
       const idx = card.stepIdx ?? 0;
-      relStrip.innerHTML = `<span style="color:#92400e;margin-right:4px">✎ “${card.writePhrase.text}”</span>` +
+      const totalToks = card.writePhrase.outlines.length;
+      const kindTag = totalToks === 2 ? '2-WORD PHRASE' : card.writePhrase.kind === 'sentence' ? 'SENTENCE' : `${totalToks}-WORD PHRASE`;
+      relStrip.innerHTML = `<span class="relay-badge">✎ ${kindTag} · ${idx + 1}/${totalToks}</span>` +
         card.writePhrase.outlines.map((tok, i) => {
           const cls = i < idx ? 'done' : i === idx ? 'cur' : '';
           const wordLbl = tok === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(tok) || tok);
-          return `<span class="relay-tok ${cls}">${i < idx ? '✓ ' : ''}${wordLbl}</span>`;
+          return `<span class="relay-tok ${cls}">${i < idx ? '✓ ' : i === idx ? '▶ ' : ''}${wordLbl}</span>`;
         }).join('');
       relStrip.classList.add('show');
     }
@@ -6764,35 +6804,52 @@ function finishActiveStroke() {
   const card = activeBlock.card;
   const outline = getOutline(card.id);
   if (playerStrokes.length < outline.strokes.length) {
-    sound(540, 0.06, 'triangle', 620, 0.08);
-    setFeedback(`Stroke 1/${outline.strokes.length} landed — add stroke 2!`, 'info', 1.8);
+    const lastPt = finished[finished.length - 1];
+    spawnSparks(shorthandToWorld(lastPt[0], lastPt[1], 0.14), PALETTE.green);
+    sound(540, 0.08, 'triangle', 620, 0.11);
+    setTimeout(() => sound(680, 0.09, 'sine', 740, 0.10), 65);
+    setFeedback(`✓ Stroke ${playerStrokes.length}/${outline.strokes.length} landed — now add stroke ${playerStrokes.length + 1}!`, 'ok', 1.8);
     return;
   }
 
   const result = gradeAttempt(playerStrokes, outline);
   if (result.passed) {
-    // Multi-word writing progression (#9): advance sequentially through phrase/sentence outlines before firing block!
+    // Multi-word writing progression (#9): recognise every completed word clearly before advancing to the next!
     if (card.writePhrase && card.stepIdx + 1 < card.writePhrase.outlines.length) {
       if (!card.hadMiss && card.id !== '/') {
         applyLetterScoreDelta(card, 1);
       }
+      const lastPt = finished[finished.length - 1];
+      spawnSparks(shorthandToWorld(lastPt[0], lastPt[1], 0.16), PALETTE.green);
       stampCompletedOutline(playerStrokes, result.gold ? goldInkMat : inkMat);
+      const doneWordLabel = card.id === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(card.id) || outline.label);
       card.stepIdx++;
       card.id = card.writePhrase.outlines[card.stepIdx];
       card.repsSnapshot = card.id === '/' ? 0 : getSkill(card.id).reps;
       card.hadMiss = false;
       card.missCount = 0;
       const nextO = getOutline(card.id);
-      const stepFreq = 520 + card.stepIdx * 65;
-      sound(stepFreq, 0.08, 'triangle', stepFreq * 1.22, 0.12);
-      setFeedback(`✓ ${outline.label} (${card.stepIdx}/${card.writePhrase.outlines.length}) — next: ${nextO.label}`, 'ok', 1.8);
-      // Refresh block texture and pad guide for the next outline in the phrase
+      const nextWordLabel = card.id === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(card.id) || nextO.label);
+      // Clear 2-note ascending success chime so Word 1/N unmistakably sounds like a win!
+      const stepFreq = 587 + (card.stepIdx - 1) * 55;
+      sound(stepFreq, 0.09, 'triangle', stepFreq * 1.12, 0.13);
+      setTimeout(() => sound(stepFreq * 1.33, 0.13, 'sine', stepFreq * 1.36, 0.12), 75);
+      setFeedback(`✓ WORD ${card.stepIdx}/${card.writePhrase.outlines.length}: ${doneWordLabel} — now write ${nextWordLabel}!`, 'ok', 2.2);
+      // Refresh block texture, pad guide, and flash emerald pulse on the relay strip!
       const newTex = makeQuoteCardTexture(card);
       activeBlock.frontMat.map = newTex;
       activeBlock.frontMat.needsUpdate = true;
       activeBlock.tex.dispose();
       activeBlock.tex = newTex;
       setActiveBlock(activeBlock);
+      const relStrip = $('relay-strip');
+      if (relStrip) {
+        relStrip.classList.remove('step-ok');
+        void relStrip.offsetWidth;
+        relStrip.classList.add('step-ok');
+        clearTimeout(relStrip._okT);
+        relStrip._okT = setTimeout(() => relStrip.classList.remove('step-ok'), 420);
+      }
       return;
     }
 
@@ -6864,14 +6921,17 @@ function finishActiveStroke() {
 
     const baseFreq = 500 + Math.min(combo, 10) * 40;
     sound(baseFreq, 0.09, 'triangle', baseFreq * 1.25, 0.13);
-    if (card.intuition || unlocked || newlyMastered.length) {
+    if (card.writePhrase || card.intuition || unlocked || newlyMastered.length) {
       setTimeout(() => sound(659, 0.12, 'triangle', 659, 0.14), 80);
       setTimeout(() => sound(880, 0.22, 'triangle', 1046, 0.16), 170);
+      if (card.writePhrase) fireCelebrationSparks(false);
     } else if (result.gold || card.urgent) {
       setTimeout(() => sound(baseFreq * 1.5, 0.15, 'sine', baseFreq * 1.5, 0.12), 60);
     }
 
-    if (card.intuition) {
+    if (card.writePhrase) {
+      setFeedback(`★ PHRASE COMPLETE! “${card.writePhrase.text.toUpperCase()}” · ${result.accuracy}% · +${pts}`, 'gold', 2.6);
+    } else if (card.intuition) {
       setFeedback(`★ PURE INTUITION 2.5×! ${result.accuracy}% · +${pts} (${outline.label} → ${compSigns.map(s => `${s}+3`).join(' ')})`, 'gold', 3.0);
     } else if (unlocked) {
       const joinMsg = unlocked.newlyUnlockedWords.length ? ` — groove ${unlocked.newSign} ${WORD_READY_REPS}× to unlock words (${unlocked.newlyUnlockedWords.slice(0, 3).join(', ')})` : '';
@@ -6887,7 +6947,7 @@ function finishActiveStroke() {
       }
       fireCelebrationSparks(false);
     } else if (newlyMastered.length) {
-      setFeedback(`★ MASTERED ${newlyMastered.join(', ')} (20/20) — moved to Mastered shelf!`, 'gold', 3.0);
+      setFeedback(`★ MASTERED ${newlyMastered.join(', ')} (${MASTER_REPS}/${MASTER_REPS}★) — moved to Mastered shelf!`, 'gold', 3.0);
     } else if (contrastTriggered) {
       setFeedback(`★ CONTRAST DRILL QUEUED: ${contrastTriggered.pair[0]} ↔ ${contrastTriggered.pair[1]} (4 alternating cards)`, 'gold', 2.8);
     } else {
@@ -7002,9 +7062,9 @@ function finishActiveStroke() {
       }
     }
     rebuildPlayerInkMeshes(failInkMat);
-    shake = 0.16;
-    noise(0.12, 0.10, 800);
-    sound(240, 0.13, 'triangle', 175, 0.08);
+    shake = 0.22;
+    const errPt = finished[finished.length - 1];
+    playWrongFeedback(shorthandToWorld(errPt[0], errPt[1], 0.16));
     // Coaching moment: illuminate the bright ghost guide & animated orb on the pad
     // NEVER show blue guide lines during a Blind Senior Desk Sign-Off!
     if (!isEndlessMode && !card.blindBoss && !activeBossSpec && (card.missCount >= 2 || card.mode === 'brief')) {
@@ -7019,7 +7079,7 @@ function finishActiveStroke() {
     }
     demoPhase = 0;
     rebuildGhostGuide();
-    setFeedback(`Let's re-groove ${outline.label}: ${result.coaching}`, 'info', 2.8);
+    setFeedback(`✗ ${outline.label}: ${result.coaching}`, 'err', 2.8);
     playerStrokes = [];
   }
 }
