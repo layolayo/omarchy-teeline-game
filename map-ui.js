@@ -5,7 +5,7 @@
 // =============================================================================
 
 import { CURRICULUM, SIGN_ORDER, MINIMAL_PAIRS, PROGRESSION_MATRIX, MASTER_REPS, WORD_READY_REPS, UNLOCK_REPS } from './curriculum.js';
-import { getConstructGroupsForWorld, getBossSpec, BLIND_EXAM_MIN_ACC, WORLD_SIGN_BATCHES } from './learning-engine.js';
+import { getConstructGroupsForWorld, getFloorShapeCoverage, getBossSpec, BLIND_EXAM_MIN_ACC, WORLD_SIGN_BATCHES } from './learning-engine.js';
 
 export const SPEED_TIERS = [
   { id: 0, code: 'DRAFT',     rank: 'Draft',      label: 'Draft (Untimed)',            short: 'Draft',         targetWpm: 0,   speedMult: 1.0,  timed: false, minAcc: 0,  stars: 0 },
@@ -883,9 +883,14 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
           ? `★ <strong>${wp.nextBoss.isWorldBoss ? 'CORNER OFFICE SIGN-OFF' : `OFFICE ${wp.nextBoss.displayNum || wp.nextBoss.stageNum} SIGN-OFF`} READY:</strong> ${wp.nextBoss.icon} <strong>${wp.nextBoss.name}</strong> (${wp.nextBoss.hp} Quotes · ${wp.nextBoss.lives} ✕ strikes)`
           : `Click an unlocked office room on the floor plan to begin — earn each sign-off to unlock the next door through to the lift.`;
 
+  const cov = getFloorShapeCoverage(wp.worldNum, getSkill);
+  const covStr = `1-PART ${cov.part1.proven}/${cov.part1.total} · 2-PART ${cov.part2.proven}/${cov.part2.total} · 3+PART ${cov.part3.proven}/${cov.part3.total}`;
   containerEl.innerHTML = `
     <div class="floorplan-shell" style="padding:10px 12px">
-      <div class="submap-label">FLOOR ${wp.worldNum} ARCHITECTURAL FLOOR PLAN · ${wp.pct}% COMPLETE</div>
+      <div class="submap-label" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <span>FLOOR ${wp.worldNum} ARCHITECTURAL FLOOR PLAN · ${wp.pct}% COMPLETE</span>
+        <span style="color:#7dd3fc;letter-spacing:0.4px">SHAPES: ${covStr}</span>
+      </div>
       <svg viewBox="0 0 740 264" width="100%" style="display:block;max-height:248px" role="img" aria-label="Floor ${wp.worldNum} Office Floor Plan">
         <defs>
           <pattern id="fp-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">

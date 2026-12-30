@@ -600,6 +600,38 @@ export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
   });
 }
 
+// Per-Floor distinct outline shape coverage by stroke-part complexity (1-part signs, 2-part joins, 3+-part joins/disjoins)
+export function getFloorShapeCoverage(worldNum, getSkill) {
+  const signs = (WORLD_SIGN_BATCHES[worldNum] || []).flatMap(b => b.signs);
+  const signReq = PROGRESSION_MATRIX.signOff.reqSignReps;
+  const proven1 = signs.filter(s => getSkill(s).reps >= signReq).length;
+
+  const words = worldNum === 5
+    ? CURRICULUM.words.filter(w => w.featureTag === 'blend' || w.featureTag === 'affix' || !!w.specialHint)
+    : CURRICULUM.words.filter(w => w.tier === worldNum);
+
+  const countDistinct = list => {
+    const famDone = new Map();
+    for (const w of list) {
+      const k = w.equivKey || w.id;
+      const req = PROGRESSION_MATRIX.categories[getOutlineCategory(w.id, getSkill)]?.constructProveReps || 5;
+      const isProven = getSkill(w.id).reps >= req;
+      if (!famDone.has(k) || isProven) famDone.set(k, famDone.get(k) || isProven);
+    }
+    let proven = 0;
+    for (const ok of famDone.values()) if (ok) proven++;
+    return { proven, total: famDone.size };
+  };
+
+  const p2 = countDistinct(words.filter(w => (w.tokenCount || 2) === 2));
+  const p3 = countDistinct(words.filter(w => (w.tokenCount || 2) >= 3));
+  return {
+    part1: { proven: proven1, total: signs.length },
+    part2: p2,
+    part3: p3,
+  };
+}
+
 // Single source of truth for per-Floor 2-3 letter Sign Batches (shared by map-ui.js & buildBossEncounterQueue)
 export const WORLD_SIGN_BATCHES = {
   1: [
