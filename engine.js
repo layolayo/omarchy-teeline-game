@@ -166,6 +166,9 @@ export function gradeAttempt(playerStrokes, outline) {
   } else if (outline.pos === 'through') {
     if (minY > -0.18) { posPenalty += 42; coaching = coaching || `Cut THROUGH the baseline for ${outline.label}!`; }
     else if (maxY < 0.08) { posPenalty += 30; coaching = coaching || `Start ${outline.label} above the line, then cut through!`; }
+  } else if (outline.pos === 'below') {
+    if (maxY > 0.16) { posPenalty += 42; coaching = coaching || `Write ${outline.label} cleanly BELOW the baseline!`; }
+    else if (midY > -0.14) { posPenalty += 32; coaching = coaching || `Keep ${outline.label} tucked BELOW the baseline!`; }
   } else if (outline.pos === 'on') {
     if (outline.label === 'D' && midY > 0.62) { posPenalty += 42; coaching = coaching || 'Write D ON the baseline (above is T)!'; }
     else if (outline.label === 'H' && minY < -0.38) { posPenalty += 40; coaching = coaching || 'Stop H ON the baseline (through is P)!'; }
@@ -665,7 +668,7 @@ export function buildRedPenPuzzle(card, { outlines = OUTLINES, minimalPairs = MI
     const pos = targetOutline.pos || 'on';
     const dy = pos === 'above' ? -0.92 : 0.92;
     faultStrokes = targetOutline.strokes.map(st => st.map(([x, y]) => [x, y + dy]));
-    const posDesc = pos === 'above' ? 'ABOVE the line' : pos === 'through' ? 'THROUGH the line' : 'ON the baseline';
+    const posDesc = pos === 'above' ? 'ABOVE the line' : pos === 'through' ? 'THROUGH the line' : pos === 'below' ? 'BELOW the line' : 'ON the baseline';
     ruleNote = `Height blunder: "${targetId}" belongs ${posDesc} — shifted outlines change meaning in Teeline!`;
   }
 

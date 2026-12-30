@@ -157,15 +157,15 @@ const BASE_SIGN_SPECS = [
     strokes: [polyPath([[0, 1.65], [0, 0.0]])],
   },
   {
-    id: 'P', word: 'P', tokens: ['P'], pos: 'through', tier: 1, briefPrompt: 'PEOPLE',
-    skeletonHint: 'Tall vertical stroke CUTTING THROUGH the line', brief: 'Brief: "people / police"',
-    dirHint: 'Straight down through the baseline', verified: true, source: 'Butler / Teeline Gold',
+    id: 'P', word: 'P', tokens: ['P'], pos: 'through', tier: 1, briefPrompt: 'POLICE / PAGE',
+    skeletonHint: 'Tall vertical stroke CUTTING THROUGH the line', brief: 'Brief: "page / pence / police" (people = L through)',
+    dirHint: 'Straight down through the baseline', verified: true, source: 'NCTJ / Teeline Gold',
     strokes: [polyPath([[0, 1.0], [0, -1.0]])],
   },
   {
     id: 'R', word: 'R', tokens: ['R'], pos: 'on', tier: 1, briefPrompt: 'ARE',
-    skeletonHint: 'Long diagonal drawn UPWARDS from the line', brief: 'Always upwards! ("are / our")',
-    mustRise: true, dirHint: 'Sweep upwards left → top-right', verified: true, source: 'Butler / Teeline Gold',
+    skeletonHint: 'Long diagonal drawn UPWARDS from the line', brief: 'Always upwards! ("are / authority")',
+    mustRise: true, dirHint: 'Sweep upwards left → top-right', verified: true, source: 'NCTJ / Teeline Gold',
     strokes: [polyPath([[-0.68, 0.0], [0.68, 1.55]])],
   },
   {
@@ -194,9 +194,9 @@ const BASE_SIGN_SPECS = [
     strokes: [smoothPath([[-0.85, 0.02], [-0.42, 0.42], [0.0, 0.54], [0.42, 0.42], [0.85, 0.02]])],
   },
   {
-    id: 'N', word: 'N', tokens: ['N'], pos: 'on', tier: 2, briefPrompt: 'IN',
-    skeletonHint: 'Narrow rounded hook dropping to the line', brief: 'Special form: "in / not"',
-    dirHint: 'Narrow arch up-right then drop straight to baseline', verified: true, source: 'Butler / Teeline Gold',
+    id: 'N', word: 'N', tokens: ['N'], pos: 'on', tier: 2, briefPrompt: 'IN / AND',
+    skeletonHint: 'Narrow rounded hook dropping to the line', brief: 'Special form: "in / and / new" (N below = "begin")',
+    dirHint: 'Narrow arch up-right then drop straight to baseline', verified: true, source: 'NCTJ / Teeline Gold',
     strokes: [smoothPath([[-0.30, 0.68], [-0.02, 0.94], [0.22, 0.70], [0.24, 0.34], [0.24, 0.0]])],
   },
   {
@@ -213,8 +213,8 @@ const BASE_SIGN_SPECS = [
   },
   {
     id: 'L', word: 'L', tokens: ['L'], pos: 'on', tier: 2, briefPrompt: 'LETTER',
-    skeletonHint: 'Tall boldly curved downward stroke on the line', brief: 'Brief: "letter / local"',
-    dirHint: 'Start high right, sweep down-left & curl right', verified: true, source: 'Butler / Teeline Gold',
+    skeletonHint: 'Tall boldly curved downward stroke on the line', brief: 'Brief: "letter" (local = C below line)',
+    dirHint: 'Start high right, sweep down-left & curl right', verified: true, source: 'NCTJ / Teeline Gold',
     strokes: [smoothPath([[0.32, 1.72], [-0.12, 1.15], [-0.38, 0.46], [-0.08, 0.03], [0.46, 0.22]])],
   },
   // --- Beat 3 Loops, Descenders & H-Blends (Tier 3: B F G J Q Z CH WH) ---
@@ -225,9 +225,9 @@ const BASE_SIGN_SPECS = [
     strokes: [smoothPath([[0.34, 1.76], [-0.04, 1.15], [-0.36, 0.46], [-0.10, 0.02], [0.42, 0.22], [0.36, 0.62], [-0.28, 0.50]])],
   },
   {
-    id: 'F', word: 'F', tokens: ['F'], pos: 'on', tier: 3, briefPrompt: 'FOR',
-    skeletonHint: 'Tall loop resting on the line (also PH / GH)', brief: 'Brief: "from / for"',
-    dirHint: 'Rise right into a tall loop, drop back to baseline', verified: true, source: 'Butler / Teeline Gold',
+    id: 'F', word: 'F', tokens: ['F'], pos: 'on', tier: 3, briefPrompt: 'FROM',
+    skeletonHint: 'Tall loop resting on the line (also PH / GH)', brief: 'Brief: "from" (distinct from "for")',
+    dirHint: 'Rise right into a tall loop, drop back to baseline', verified: true, source: 'NCTJ / Teeline Gold',
     strokes: [smoothPath([[-0.36, 0.02], [0.05, 0.72], [0.42, 1.44], [0.16, 1.62], [-0.18, 1.05], [-0.32, 0.45], [-0.36, 0.02]])],
   },
   {
@@ -292,9 +292,9 @@ const BASE_SIGN_SPECS = [
     strokes: [polyPath([[0.04, 0.56], [-0.30, 0.04], [0.40, 0.48]])],
   },
   {
-    id: 'O', word: 'O', tokens: ['O'], pos: 'on', tier: 4, briefPrompt: 'OF (O)',
-    skeletonHint: 'Short, shallow bottom curve of O on the line', brief: 'Smaller than W, wider than U',
-    dirHint: 'Short gentle curve dipping down and up on the line', verified: true, source: 'Butler / Teeline Gold',
+    id: 'O', word: 'O', tokens: ['O'], pos: 'on', tier: 4, briefPrompt: null,
+    skeletonHint: 'Short, shallow bottom curve of O on the line', brief: 'Vowel O (write O ABOVE the line for "of")',
+    dirHint: 'Short gentle curve dipping down and up on the line', verified: true, source: 'NCTJ / Teeline Gold',
     strokes: [smoothPath([[-0.44, 0.30], [-0.20, 0.06], [0.0, 0.02], [0.20, 0.06], [0.44, 0.30]])],
   },
   {
@@ -304,9 +304,9 @@ const BASE_SIGN_SPECS = [
     strokes: [smoothPath([[-0.22, 0.56], [-0.20, 0.12], [0.0, 0.02], [0.20, 0.12], [0.22, 0.56]])],
   },
   {
-    id: 'K', word: 'K', tokens: ['K'], pos: 'on', tier: 4, briefPrompt: 'LIKE',
-    skeletonHint: 'Sharp right-hand angle < of capital K', brief: 'Brief: "kind / like"',
-    dirHint: 'Slash down-left to vertex, then down-right', verified: true, source: 'Butler / Teeline Gold',
+    id: 'K', word: 'K', tokens: ['K'], pos: 'on', tier: 4, briefPrompt: 'KIND',
+    skeletonHint: 'Sharp right-hand angle < of capital K', brief: 'Brief: "kind / knowledge" (K below line = "like")',
+    dirHint: 'Slash down-left to vertex, then down-right', verified: true, source: 'NCTJ / Teeline Gold',
     strokes: [polyPath([[0.34, 0.74], [-0.30, 0.36], [0.36, 0.02]])],
   },
   {
@@ -323,7 +323,7 @@ const BASE_SIGN_SPECS = [
   },
   {
     id: 'X', word: 'X', tokens: ['X'], pos: 'on', tier: 4, briefPrompt: null,
-    skeletonHint: 'Two small crossing strokes on the line', brief: 'Only pen-lift letter (2 strokes)',
+    skeletonHint: 'Two small crossing strokes on the line', brief: 'Only pen-lift letter ("accident / cross")',
     dirHint: '1) Slash down-right  2) Lift pen, slash up-right', verified: true, source: 'Butler / Teeline Gold',
     strokes: [
       polyPath([[-0.34, 0.64], [0.34, 0.04]], 24),
@@ -834,12 +834,19 @@ const TEELINE_BLENDS = {
   GL:  { reqs: ['G', 'L'], strokes: [smoothPath([[-0.28, 0.52], [0.26, 0.64], [-0.18, -0.68], [0.42, -0.42]], 34)] },
 };
 
+// Authoritative UK Teeline Affixes (#13, #66 — verified against Teeline for Journalists Units 10, 15, 16, 22 & Teeline Gold Word List):
+// -ING  = downward disjoined I-indicator (Unit 10 p. 60)
+// -TION = disjoined N in the T-position (Unit 16 p. 97)
+// -MENT = small disjoined M arch in the T-position (Unit 15 p. 92)
+// -LY   = joined L stroke (Teeline Gold Word List pp. 15–16)
+// COM-  = joined widened CM blend (Unit 22 p. 130); CON- = disjoined C prefix
 const TEELINE_AFFIXES = {
-  '-ING':  { kind: 'suffix', disjoin: true,  reqs: [],         strokes: [polyPath([[0.0, 0.0], [0.24, 0.36]], 12)] },
-  '-TION': { kind: 'suffix', disjoin: true,  reqs: ['SH'],     strokes: [smoothPath([[0.18, 0.52], [-0.10, 0.42], [0.14, 0.20], [-0.14, 0.04]], 20)] },
-  '-MENT': { kind: 'suffix', disjoin: false, reqs: ['M', 'N'], strokes: [smoothPath([[-0.42, 0.02], [-0.10, 0.38], [0.20, 0.02], [0.36, 0.42], [0.44, 0.0]], 26)] },
-  '-LY':   { kind: 'suffix', disjoin: true,  reqs: ['L'],      strokes: [smoothPath([[0.18, 0.85], [-0.14, 0.36], [0.28, 0.08]], 20)] },
-  'CON-':  { kind: 'prefix', disjoin: true,  reqs: ['C'],      strokes: [smoothPath([[0.20, 0.42], [-0.12, 0.24], [0.18, 0.04]], 18)] },
+  '-ING':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: [],         strokes: [polyPath([[0.12, 0.38], [-0.08, 0.0]], 12)] },
+  '-TION': { kind: 'suffix', disjoin: true,  tPos: true,  reqs: ['N'],      strokes: [smoothPath([[-0.22, 0.44], [0.0, 0.62], [0.16, 0.44], [0.18, 0.02]], 20)] },
+  '-MENT': { kind: 'suffix', disjoin: true,  tPos: true,  reqs: ['M'],      strokes: [smoothPath([[-0.38, 0.02], [-0.18, 0.26], [0.0, 0.32], [0.18, 0.26], [0.38, 0.02]], 22)] },
+  '-LY':   { kind: 'suffix', disjoin: false, tPos: false, reqs: ['L'],      strokes: [smoothPath([[0.18, 0.85], [-0.14, 0.36], [0.28, 0.08]], 20)] },
+  'COM-':  { kind: 'prefix', disjoin: false, tPos: false, reqs: ['C', 'M'], strokes: [smoothPath([[0.12, 0.56], [-0.28, 0.48], [-0.28, 0.14], [0.08, 0.10], [0.38, 0.34], [0.68, 0.04]], 26)] },
+  'CON-':  { kind: 'prefix', disjoin: true,  tPos: false, reqs: ['C'],      strokes: [smoothPath([[0.20, 0.42], [-0.12, 0.24], [0.18, 0.04]], 18)] },
 };
 
 function expandTokenReqs(tokens) {
@@ -915,7 +922,12 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
         cy = 0.0;
       } else if (mode === 'suffix') {
         cx = prevEnd[0] + 0.18;
-        cy = grp[0] === '-ING' ? Math.max(0.05, prevEnd[1] - 0.10) : (prevMinY + (prevMaxY - prevMinY) * 0.25);
+        if (TEELINE_AFFIXES[grp[0]]?.tPos) {
+          // Disjoined -TION (N) and -MENT (M) sit high in the T-position close to the first part of the outline
+          cy = Math.max(0.95, prevMaxY * 0.88);
+        } else {
+          cy = grp[0] === '-ING' ? Math.max(0.18, prevEnd[1] + 0.12) : (prevMinY + (prevMaxY - prevMinY) * 0.25);
+        }
       } else if (mode === 'step_down_d') {
         // Butler p. 12: high T -> lift & step closely DOWN for D (TODAY / TO-DO / WANTED)
         cx = prevEnd[0] - 0.14;
@@ -997,6 +1009,10 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     // Guarantee it cleanly crosses both above and below the baseline
     if (minY * scale + yShift > -0.38) yShift = -0.42 - minY * scale;
     if (maxY * scale + yShift < 0.24) yShift = 0.28 - maxY * scale;
+  } else if (pos === 'below') {
+    // NCTJ / Teeline Gold 'below the line' position (e.g. evidence = V below, local = C below, like = K below)
+    yShift = -0.22 - maxY * scale;
+    if (minY * scale + yShift < -1.12) yShift = -1.12 - minY * scale;
   } else {
     if (hasTrailingDescender) {
       yShift = 0.04 - fMinY * scale;

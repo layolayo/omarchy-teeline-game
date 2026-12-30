@@ -46,7 +46,7 @@ for (const entry of CURRICULUM.entries) {
     }
   }
   if (typeof entry.verified !== 'boolean') errors.push(`Non-boolean "verified" on ${entry.id}`);
-  if (!['above', 'on', 'through'].includes(entry.pos)) errors.push(`Invalid pos "${entry.pos}" on ${entry.id}`);
+  if (!['above', 'on', 'through', 'below'].includes(entry.pos)) errors.push(`Invalid pos "${entry.pos}" on ${entry.id}`);
   if (!Array.isArray(entry.strokes) || entry.strokes.length === 0) {
     errors.push(`No stroke geometry on ${entry.id}`);
   } else {

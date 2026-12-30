@@ -4696,7 +4696,7 @@ function updateActivePromptHUD() {
   } else if (card.mode === 'brief' || sk.reps >= target) {
     posEl.textContent = 'NO GUIDE · H PEEK';
   } else {
-    posEl.textContent = o.pos === 'above' ? 'ABOVE LINE' : o.pos === 'through' ? 'THROUGH LINE' : 'ON BASELINE';
+    posEl.textContent = POS_LABEL[o.pos] || 'ON BASELINE';
   }
 
   if (card.mode === 'read') {

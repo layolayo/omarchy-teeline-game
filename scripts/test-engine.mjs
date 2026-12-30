@@ -239,15 +239,49 @@ test('NCTJ Special Outlines & Word Groupings override longhand skeletons and gra
   assert.equal(gradeAttempt(OUTLINES['TO-BE'].strokes, OUTLINES['TO-BE']).passed, true);
 });
 
-test('Teeline suffixes & prefixes (-ING, -TION, -MENT, -LY, CON-) synthesise and grade cleanly (#13)', () => {
-  assert.equal(OUTLINES.WORKING.strokes.length, 2);
-  assert.equal(OUTLINES.NATION.strokes.length, 2);
-  assert.equal(OUTLINES.CONTROL.strokes.length, 2);
-  assert.equal(OUTLINES.PAYMENT.strokes.length, 1);
+test('Teeline suffixes & prefixes (-ING, -TION, -MENT, -LY, COM-, CON-) synthesise and grade cleanly (#13, #66)', () => {
+  assert.equal(OUTLINES.WORKING.strokes.length, 2, '-ING is disjoined downward I-indicator');
+  assert.equal(OUTLINES.NATION.strokes.length, 2, '-TION is disjoined N in T-position');
+  assert.equal(OUTLINES.CONTROL.strokes.length, 2, 'CON- is disjoined C prefix');
+  assert.equal(OUTLINES.PAYMENT.strokes.length, 2, '-MENT is disjoined M arch in T-position');
+  assert.equal(OUTLINES.QUICKLY.strokes.length, 1, '-LY is joined L');
+  assert.equal(OUTLINES.COMMITTEE.strokes.length, 1, 'COM- is joined widened CM blend');
   assert.equal(gradeAttempt(OUTLINES.WORKING.strokes, OUTLINES.WORKING).passed, true);
   assert.equal(gradeAttempt(OUTLINES.NATION.strokes, OUTLINES.NATION).passed, true);
   assert.equal(gradeAttempt(OUTLINES.CONTROL.strokes, OUTLINES.CONTROL).passed, true);
   assert.equal(gradeAttempt(OUTLINES.PAYMENT.strokes, OUTLINES.PAYMENT).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.QUICKLY.strokes, OUTLINES.QUICKLY).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.COMMITTEE.strokes, OUTLINES.COMMITTEE).passed, true);
+});
+
+test('Below-the-line position (#69), NCTJ specials (#64), and lexicon generator fixes (#62)', () => {
+  // #69: 'below' position grading (EVIDENCE = V below the line)
+  assert.equal(OUTLINES.EVIDENCE.pos, 'below');
+  assert.equal(gradeAttempt(OUTLINES.EVIDENCE.strokes, OUTLINES.EVIDENCE).passed, true);
+  assert.equal(gradeAttempt(OUTLINES.V.strokes, OUTLINES.EVIDENCE).passed, false, 'On-line V must fail when below-line EVIDENCE is requested');
+
+  // #64: Verified collision fixes
+  assert.deepEqual(OUTLINES['FOR-THE'].tokens, ['F', 'R', 'TH']);
+  assert.deepEqual(OUTLINES['FROM-THE'].tokens, ['F', 'TH']);
+  assert.deepEqual(OUTLINES.SCHOOL.tokens, ['S', 'C', 'L']);
+  assert.deepEqual(OUTLINES.OFFICE.tokens, ['O', 'F', 'S']);
+  assert.deepEqual(OUTLINES.BECAUSE.tokens, ['B', 'C', 'S']);
+  assert.deepEqual(OUTLINES.GOVERNMENT.tokens, ['G', 'V', '-MENT']);
+  assert.deepEqual(OUTLINES.SUBJECT.tokens, ['S', 'B', 'J']);
+  assert.deepEqual(OUTLINES.DEFENDANT.tokens, ['D', 'F', 'N', 'T']);
+  assert.deepEqual(OUTLINES.SPECIAL.tokens, ['S', 'P', '/', 'SH']);
+  assert.equal(OUTLINES.SPECIAL.pos, 'through');
+
+  // #62: Lexicon generator fixes & hygiene
+  assert.deepEqual(OUTLINES.PAPER.tokens, ['P', 'P', 'R']);
+  assert.deepEqual(OUTLINES.BABY.tokens, ['B', 'B', 'Y']);
+  assert.deepEqual(OUTLINES.SEE.tokens, ['S', 'E']);
+  assert.deepEqual(OUTLINES.IDEA.tokens, ['I', 'D', 'A']);
+  assert.deepEqual(OUTLINES.AGO.tokens, ['A', 'G', 'O']);
+  assert.deepEqual(OUTLINES.ENOUGH.tokens, ['E', 'N', 'F']);
+  assert.deepEqual(OUTLINES.WHOLE.tokens, ['H', 'L']);
+  assert.equal(OUTLINES.WHORES, undefined, 'Profanity leak WHORES must not exist in lexicon');
+  assert.equal(OUTLINES.MOMMY, undefined, 'US spelling MOMMY must not exist in lexicon');
 });
 
 test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL, GR, GL) render & grade (#17)', () => {
@@ -466,7 +500,7 @@ test('TOP / TAP / TIP / TAPE and all audited homograph families share equivKeys 
   assert.equal(isSameTeelineOutline('TO-DO', 'TODAY'), true, 'TO-DO and TODAY share above:T+/+D');
   assert.equal(isSameTeelineOutline('TO-THE', 'TEETH'), true, 'TO-THE and TEETH share above:T+TH');
   assert.equal(isSameTeelineOutline('DOG', 'DIG'), true, 'DOG and DIG share on:D+G');
-  assert.equal(isSameTeelineOutline('S', 'SEE'), true, 'Base sign S and 1-token word SEE share SIGN:S');
+  assert.equal(isSameTeelineOutline('F', 'FROM'), true, 'Base sign F and 1-token brief FROM share SIGN:F');
   assert.equal(isSameTeelineOutline('PUT', 'PAT'), true, 'PAT must exist and match PUT/PET');
   assert.equal(isSameTeelineOutline('DEEP', 'DIP'), true, 'DIP must exist and match DEEP');
   assert.equal(isSameTeelineOutline('DROP', 'DRIP'), true, 'DRIP must exist and match DROP');

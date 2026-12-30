@@ -144,14 +144,20 @@ function disemvowelWord(word) {
 
 const BLEND_SET = new Set(['STR', 'PR', 'PL', 'TR', 'DR', 'ST', 'CR', 'CL', 'BR', 'BL', 'FR', 'FL', 'GR', 'GL']);
 
+// Words where GH is sounded as /f/ (Teeline Fast p. 1 Rule 4; Teeline Gold Word List p. 33)
+const GH_F_RE = /^(ENOUGH|TOUGH|ROUGH|COUGH|TROUGH|LAUGH|DRAUGHT|SLOUGH|CHUFF)/;
+
 // Morphological UK Teeline converter (supports blends & affixes!)
 function toTeelineTokens(word) {
   let s = word.toUpperCase();
   let prefixTok = null;
   let suffixTok = null;
 
-  // Detect authentic NCTJ prefix/suffix tokens on multi-syllable words
-  if (s.length >= 6 && (s.startsWith('CON') || s.startsWith('COM'))) {
+  // Detect authentic NCTJ prefix/suffix tokens on multi-syllable words (#66)
+  if (s.length >= 6 && s.startsWith('COM')) {
+    prefixTok = 'COM-';
+    s = s.slice(3);
+  } else if (s.length >= 6 && s.startsWith('CON')) {
     prefixTok = 'CON-';
     s = s.slice(3);
   }
@@ -169,16 +175,42 @@ function toTeelineTokens(word) {
     s = s.slice(0, -2);
   }
 
+  // Silent initial letters (including silent-W in WHO/WHOLE/WHOSE/WHOM -> H* so WHOLE never collides with WHILE!)
   if (s.startsWith('KN')) s = 'N' + s.slice(2);
   else if (s.startsWith('WR')) s = 'R' + s.slice(2);
   else if (s.startsWith('GN')) s = 'N' + s.slice(2);
   else if (s.startsWith('PS')) s = 'S' + s.slice(2);
+  else if (/^WHO(LE|SE|M|EVER|LLY|LESALE)?$/.test(s)) s = 'H' + s.slice(2);
+
+  // Detect final sounded vowel BEFORE stripping silent trailing E (Teeline Fast p. 1 Rule 6: SEE, TWO, HELLO, IDEA, AGO)
+  let finalVowel = null;
+  if (!suffixTok && s.length >= 2) {
+    const last1 = s.slice(-1);
+    const last2 = s.slice(-2);
+    if (['A', 'I', 'O', 'U'].includes(last1)) {
+      finalVowel = last1;
+    } else if (last2 === 'EE') {
+      finalVowel = 'E';
+      s = s.slice(0, -2);
+    } else if (last2 === 'UE') {
+      finalVowel = 'U';
+      s = s.slice(0, -2);
+    } else if (last2 === 'IE' || last2 === 'AE') {
+      finalVowel = 'I';
+      s = s.slice(0, -2);
+    } else if (last2 === 'OE') {
+      finalVowel = 'O';
+      s = s.slice(0, -2);
+    }
+  }
   if (s.length > 3 && s.endsWith('E') && !/[AEIOU]E$/.test(s)) s = s.slice(0, -1);
 
+  const ghIsF = GH_F_RE.test(word.toUpperCase());
   const tokens = [];
   if (prefixTok) tokens.push(prefixTok);
 
   let i = 0;
+  let lastTokEndIdx = -1;
   while (i < s.length) {
     const rest = s.slice(i);
     let tok = null, step = 1;
@@ -192,24 +224,35 @@ function toTeelineTokens(word) {
     else if (rest.startsWith('PH')) { tok = 'F'; step = 2; }
     else if (rest.startsWith('QU')) { tok = 'Q'; step = 2; }
     else if (rest.startsWith('IGH')) { tok = null; step = 3; }
-    else if (rest.startsWith('GH')) { tok = (i === 0 ? 'G' : null); step = 2; }
+    else if (rest.startsWith('GH')) { tok = (i === 0 ? 'G' : (ghIsF ? 'F' : null)); step = 2; }
     else if (rest.startsWith('DG')) { tok = 'G'; step = 2; }
     else if (rest.startsWith('MB') && i + 2 === s.length) { tok = 'M'; step = 2; }
     else {
       const ch = s[i];
-      if ('AEIOU'.includes(ch)) { if (i === 0 && !prefixTok) tok = ch; }
-      else if (validSigns.has(ch)) tok = ch;
+      if ('AEIOU'.includes(ch)) {
+        // Keep initial vowel OR final sounded vowel (when we haven't already stripped a vowel pair)
+        if ((i === 0 && !prefixTok) || (finalVowel && i === s.length - 1 && ch === finalVowel)) {
+          tok = ch;
+          if (i === s.length - 1 && ch === finalVowel) finalVowel = null;
+        }
+      } else if (validSigns.has(ch)) {
+        tok = ch;
+      }
     }
     if (tok) {
       const prev = tokens[tokens.length - 1];
-      if (prev !== tok) {
+      // Only collapse ADJACENT doubled letters (e.g. TT, PP, SS) — never vowel-separated consonants (PAPER -> P+P+R, BABY -> B+B+Y)!
+      const isAdjacentDouble = prev === tok && i === lastTokEndIdx;
+      if (!isAdjacentDouble) {
         if (prev === 'R' && (tok === 'T' || tok === 'D')) tokens.push('/');
         tokens.push(tok);
       }
+      lastTokEndIdx = i + step;
     }
     i += step;
   }
 
+  if (finalVowel) tokens.push(finalVowel);
   if (suffixTok) tokens.push(suffixTok);
   return tokens;
 }
@@ -227,12 +270,12 @@ const US_TO_UK = {
   emphasize: 'emphasise', utilize: 'utilise', minimize: 'minimise',
   traveling: 'travelling', traveled: 'travelled', modeling: 'modelling',
   canceled: 'cancelled', canceling: 'cancelling',
-  gray: 'grey', mom: 'mum',
+  gray: 'grey', mom: 'mum', mommy: 'mummy',
 };
 const US_BLOCK = /(ize|ized|izes|izing|yze|yzed|yzes|yzing|color|center|flavor|honor|labor|favor|neighbor|defense|offense|theater|fiber|modeling|traveled|traveling|canceled|canceling|gasoline|faucet|diaper|sidewalk|airplane|aluminum|donut|checkbook)$/i;
 const PROFANITY_BLOCK = new Set([
   'fuck', 'fucking', 'fucked', 'shit', 'shitty', 'bitch', 'damn', 'crap', 'hell', 'ass', 'asshole',
-  'bastard', 'slut', 'whore', 'dick', 'cock', 'piss', 'cunt', 'nigger', 'fag', 'rape', 'porn',
+  'bastard', 'slut', 'whore', 'whores', 'whoring', 'dick', 'cock', 'piss', 'cunt', 'nigger', 'fag', 'rape', 'porn',
   'nazi', 'sexy', 'penis', 'vagina', 'boobs', 'tits', 'horny', 'orgasm', 'prostitute', 'suck',
 ]);
 
