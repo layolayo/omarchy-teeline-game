@@ -443,7 +443,7 @@ export const STAGE_MINIBOSSES = {
     hpByWorld: { 1: 14, 2: 14, 3: 16, 4: 16, 5: 18 },
     lives: 3,
     icon: '🖋',
-    introQuip: 'Letters, briefs, and first joins — show me every height and direction, blind!',
+    introQuip: 'Letters and Gold Briefs — show me every height and direction, blind!',
     lowHpQuip: 'Sharp strokes — these signs are locking in!',
     defeatQuip: 'First sign batch signed off! Step into the next office.',
   },
@@ -453,7 +453,7 @@ export const STAGE_MINIBOSSES = {
     hpByWorld: { 1: 16, 2: 16, 3: 16, 4: 16, 5: 18 },
     lives: 3,
     icon: '⚙',
-    introQuip: 'Next batch, briefs, contrasts, and joins — show me every curve blind!',
+    introQuip: 'New letters, Gold Briefs, and contrasts — show me every curve blind!',
     lowHpQuip: 'Crisp lead type — nearly through this batch!',
     defeatQuip: 'Second sign batch signed off! Onto the next room.',
   },
@@ -463,7 +463,7 @@ export const STAGE_MINIBOSSES = {
     hpByWorld: { 1: 18, 2: 18, 3: 18, 4: 18, 5: 24 },
     lives: 3,
     icon: '✒',
-    introQuip: 'Full floor sign-off: letters, briefs, contrasts, and first words — all blind!',
+    introQuip: 'Full floor sign-off: every letter, Gold Brief, and contrast — all blind!',
     lowHpQuip: 'Crisp lead type… you’ve grooved these signs!',
     defeatQuip: 'All floor signs locked in! Ready for Core Joins.',
   },
@@ -689,8 +689,8 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
 
   if (stageNum === 1 || stageNum === 11 || stageNum === 12) {
     // Sign Batch Sign-Off (Apprentice Setter / Linotype Operator / Typesetter):
-    // Thorough multi-aspect exam covering: (1) direct letters, (2) blind Gold Briefs,
-    // (3) prior-batch floor contrasts (e.g. H vs P, T vs TH), and (4) simple joined words!
+    // Strictly single signs + their Gold Briefs + prior-batch sign contrasts (e.g. H vs P, T vs TH).
+    // Joined words are NEVER ambushed in Sign Offices — joins belong to Core Joins (21) & Mixed Joins (2)!
     const batches = WORLD_SIGN_BATCHES[worldNum] || [];
     const batchIdx = batches.findIndex(b => b.num === stageNum);
     const batchEntry = batchIdx >= 0 ? batches[batchIdx] : null;
@@ -698,24 +698,20 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     const priorFloorSigns = batchIdx > 0
       ? batches.slice(0, batchIdx).flatMap(b => b.signs)
       : [];
-    const unlockedCap = batchEntry ? batchEntry.cap : SIGN_ORDER.length;
-    const allowedAllSigns = SIGN_ORDER.slice(0, unlockedCap);
-    const allowedSet = new Set(allowedAllSigns);
-    const batchSet = new Set(resolved);
 
     const out = [];
     const shuffledSigns = shuffleNoRepeat(resolved.map(id => ({ id }))).map(x => x.id);
 
-    // 1) Direct letter recall: 2x per sign in batch (or sampled up to ~45% on Floor 5)
-    const letterCap = Math.min(shuffledSigns.length * 2, Math.ceil(count * 0.45));
-    for (let i = 0; i < letterCap; i++) {
+    // 1) Direct letter recall: ~50% of the Sign-Off
+    const letterCap = Math.max(shuffledSigns.length * 2, Math.ceil(count * 0.50));
+    for (let i = 0; i < Math.min(letterCap, count); i++) {
       const sid = shuffledSigns[i % shuffledSigns.length];
       out.push({ id: sid, kind: 'write', aspect: 'letter', briefPrompt: sid, blindBoss: true });
     }
 
-    // 2) Blind Brief / Special-Form recall (e.g. TO -> T, HE -> H, PEOPLE -> P, THE -> TH)
+    // 2) Blind Brief / Special-Form recall (e.g. TO -> T, DO / DAY -> D, HE -> H, POLICE / PAGE -> P, ARE -> R, THE -> TH)
     const briefSigns = shuffledSigns.filter(sid => !!CURRICULUM.getBriefPrompt(sid));
-    const briefTarget = Math.min(Math.max(briefSigns.length, 3), Math.ceil(count * 0.25));
+    const briefTarget = Math.min(Math.max(briefSigns.length * 2, 3), Math.ceil(count * 0.35));
     for (let i = 0; i < briefTarget && briefSigns.length > 0; i++) {
       const sid = briefSigns[i % briefSigns.length];
       out.push({ id: sid, kind: 'write', aspect: 'brief', briefPrompt: CURRICULUM.getBriefPrompt(sid), blindBoss: true });
@@ -731,24 +727,6 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
         const useBrief = bp && i % 2 === 1;
         out.push({ id: sid, kind: 'write', aspect: 'contrast', briefPrompt: useBrief ? bp : sid, blindBoss: true });
       }
-    }
-
-    // 4) Simple joined-word transfer using strictly unlocked signs (and at least one from this batch)
-    const transferWords = CURRICULUM.sortWords(
-      CURRICULUM.words
-        .filter(w =>
-          w.verified &&
-          !w.disjoined &&
-          CURRICULUM.getTokenCount(w.id) <= 3 &&
-          w.reqs.every(r => allowedSet.has(r)) &&
-          w.reqs.some(r => batchSet.has(r))
-        )
-        .map(w => w.id)
-    );
-    const wordTarget = Math.min(transferWords.length, Math.max(2, Math.floor(count * 0.22)));
-    for (let i = 0; i < wordTarget; i++) {
-      const wid = transferWords[i];
-      out.push({ id: wid, kind: 'write', aspect: 'word', briefPrompt: wid, blindBoss: true });
     }
 
     // Top up any remaining slots with alternating letters & briefs from the current batch

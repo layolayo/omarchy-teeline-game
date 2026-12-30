@@ -691,22 +691,20 @@ test('Whole-building invariants: Floor stageIdx, scoped Sign-Offs, Floor 5 non-a
     assert.equal(w.stageIdx, 0, `${w.id} must use stageIdx 0 so Sign Office caps apply`);
   }
 
-  // 2) Scoped Multi-Aspect Sign Batch Sign-Offs (letters, briefs, contrasts & simple joins; never unseen letters!)
+  // 2) Scoped Multi-Aspect Sign Batch Sign-Offs (letters, briefs & prior-batch contrasts — NEVER joined words in Sign Offices!)
   const sk0 = makeSkillMap();
   const q11 = buildBossEncounterQueue(1, 11, sk0);
   const f1b1Set = new Set(['T', 'D', 'H']);
   assert.ok(q11.items.length >= 14, `Floor 1 Office 11 Sign-Off should have >= 14 items (got ${q11.items.length})`);
-  assert.ok(q11.items.every(i => CURRICULUM.getReqs(i.id).every(r => f1b1Set.has(r))), 'Floor 1 Office 11 Sign-Off must only use T, D, H');
+  assert.ok(q11.items.every(i => f1b1Set.has(i.id)), 'Floor 1 Office 11 Sign-Off must only test single signs T, D, H (no joined words)');
   assert.ok(q11.items.some(i => i.aspect === 'brief'), 'Floor 1 Office 11 Sign-Off must test Gold Briefs');
-  assert.ok(q11.items.some(i => i.aspect === 'word'), 'Floor 1 Office 11 Sign-Off must test simple joined words');
 
   const q1 = buildBossEncounterQueue(1, 1, sk0);
   const f1AllSet = new Set(['T', 'D', 'H', 'P', 'R', 'TH']);
   assert.ok(q1.items.length >= 18, `Floor 1 Office 1 Typesetter Sign-Off should have >= 18 items (got ${q1.items.length})`);
-  assert.ok(q1.items.every(i => CURRICULUM.getReqs(i.id).every(r => f1AllSet.has(r))), 'Floor 1 Office 1 Typesetter must only use Floor 1 signs (T..TH)');
+  assert.ok(q1.items.every(i => f1AllSet.has(i.id)), 'Floor 1 Office 1 Typesetter must only test Floor 1 single signs (T..TH)');
   assert.ok(q1.items.some(i => i.aspect === 'brief'), 'Floor 1 Typesetter must test Gold Briefs');
   assert.ok(q1.items.some(i => i.aspect === 'contrast'), 'Floor 1 Typesetter must include prior-batch contrast checks (T, D, H)');
-  assert.ok(q1.items.some(i => i.aspect === 'word'), 'Floor 1 Typesetter must include simple joined-word transfer');
 
   // 3) Core Joins (21), Mixed Joins (2), Cold-Read (3), and Corner Office (4) are all multi-aspect
   const q21 = buildBossEncounterQueue(1, 21, sk0);
