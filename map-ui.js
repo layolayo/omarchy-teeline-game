@@ -83,7 +83,7 @@ export const WORLD_NODES = [
     num: 5,
     name: 'Floor 5 · Editor’s Office',
     shortName: 'Top Floor',
-    sub: 'Blends, Affixes & Specials — Penthouse Corner Office · Boss: The Editor-in-Chief',
+    sub: 'Blends, Affixes & Specials — Top Floor Editorial Suite · The Editor-in-Chief',
     signs: SIGN_ORDER,
     stageIdx: 0,
     x: 642, y: 156,
@@ -536,7 +536,7 @@ const FLOOR_COLOURS = {
   2: { rim: '#fbbf24', fill: '#1e293b', accent: '#38bdf8' }, // Bullpen: Brass & Wire Cyan
   3: { rim: '#c084fc', fill: '#1e1b2e', accent: '#f43f5e' }, // Courts: Legal Crimson & Violet
   4: { rim: '#60a5fa', fill: '#172554', accent: '#fbbf24' }, // Westminster: Royal Blue & Gold
-  5: { rim: '#facc15', fill: '#1c1917', accent: '#fef08a' }, // Penthouse: Pure Gold & Ink
+  5: { rim: '#facc15', fill: '#1c1917', accent: '#fef08a' }, // Top Floor: Pure Gold & Ink
 };
 
 export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false, size = 34 } = {}) {

@@ -344,7 +344,7 @@ export const FLOOR_BOSSES = {
     defeatQuip: 'The Editor-in-Chief will see you now. Top floor.',
   },
   5: {
-    floor: 'Floor 5 · Penthouse Corner Office',
+    floor: 'Floor 5 · Editor-in-Chief’s Suite',
     name: 'The Editor-in-Chief',
     role: 'Editor of The Daily Press',
     hp: 40,
