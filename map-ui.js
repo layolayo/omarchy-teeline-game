@@ -735,8 +735,9 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
       const x = startX + i * (wRoom + gap);
       const step = steps[startIdx + i];
       const desk = step?.num === 4 ? 'corner' : step?.num === 3 ? 'read' : (step?.num === 2 || step?.num === 21) ? 'constructs' : 'signs';
-      // Anchor compact 13px door swing near the right edge so it never collides with portraits or boss text
-      out.push({ x, y, w: wRoom, h: 96, doorX: Math.round(x + wRoom - 22), doorY, swingDir, desk });
+      // Top row: anchor door near right edge (clear of portrait/boss text); bottom row: centre in top middle (clear of top-right status/SIGN-OFF text)
+      const doorX = swingDir === -1 ? Math.round(x + wRoom / 2 - 7) : Math.round(x + wRoom - 22);
+      out.push({ x, y, w: wRoom, h: 96, doorX, doorY, swingDir, desk });
     }
     return out;
   };
