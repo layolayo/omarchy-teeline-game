@@ -7571,19 +7571,11 @@ function finishShiftWin() {
         passed: prev.passed || passedBoss,
         bestAcc: Math.max(prev.bestAcc || 0, avgAcc),
       };
-      if (passedBoss && wpm >= roomTiers[1].targetWpm && avgAcc >= roomTiers[1].minAcc) {
-        const bonusRes = recordSubLevelSpeedClear(progress, selNode.id, 0, spec.stageNum, { achievedWpm: wpm, avgAcc });
-        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(roomTiers[bonusRes.highestCredited] || roomTiers[1]).label} earned!`;
-      }
     } else if (passedBoss) {
       if (!progress.miniBosses || typeof progress.miniBosses !== 'object') progress.miniBosses = {};
       const arr = Array.isArray(progress.miniBosses[selNode.id]) ? progress.miniBosses[selNode.id] : [];
       if (!arr.includes(spec.stageNum)) arr.push(spec.stageNum);
       progress.miniBosses[selNode.id] = arr;
-      if (wpm >= roomTiers[1].targetWpm && avgAcc >= roomTiers[1].minAcc) {
-        const bonusRes = recordSubLevelSpeedClear(progress, selNode.id, 0, spec.stageNum, { achievedWpm: wpm, avgAcc });
-        if (bonusRes.highestCredited > 0) starMsg = ` · Bonus ${(roomTiers[bonusRes.highestCredited] || roomTiers[1]).label} earned!`;
-      }
     }
     activeBossSpec = null;
     saveProgress();
