@@ -2387,7 +2387,7 @@ function redrawPaperTexture() {
   ctx.font = 'bold 16px ui-monospace, monospace';
   ctx.fillStyle = `#${tLineCol.getHexString()}`; ctx.fillText('T-LINE', 112, yT - 8);
   ctx.fillStyle = `#${baseLineCol.getHexString()}`; ctx.fillText('BASELINE', 112, yBase - 10);
-  ctx.fillStyle = `#${labelCol.getHexString()}`; ctx.fillText('BELOW', 112, yLow + 20);
+  ctx.fillStyle = `#${labelCol.getHexString()}`; ctx.fillText('BELOW (P·G·J)', 112, yLow + 20);
 
   const holeCol = mixCol(PALETTE.background, '#000000', _light ? 0.3 : 0.6);
   ctx.fillStyle = `#${holeCol.getHexString()}`;
