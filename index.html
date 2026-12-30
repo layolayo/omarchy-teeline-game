@@ -3703,16 +3703,49 @@ function updateEditionBar() {
     }
   }
 
-  // Main-Board Room Progress Bar (driven directly by activeStep — exact scope for every 5/6/7-office Floor!)
+  // Main-Board Room Progress Bar (driven directly by activeStep — combines Consistency + Rolling Clarity %!)
   const whp = $('world-hud-progress');
   if (whp) {
     if (state === 'playing' && !activeBossSpec && !activeSpeedDesk) {
       whp.classList.add('show');
       if (isWorld && wpNow && activeStep) {
         const wp = wpNow;
-        const roomPct = Math.min(100, Math.round((activeStep.done / Math.max(1, activeStep.target)) * 100));
+        const avgAccForIds = ids => {
+          let sum = 0, cnt = 0;
+          for (const id of ids) {
+            const a = progress.memory?.[id]?.write?.avgAcc;
+            if (typeof a === 'number') { sum += a; cnt++; }
+          }
+          return cnt > 0 ? Math.round(sum / cnt) : null;
+        };
+        let roomPct = Math.min(100, Math.round((activeStep.done / Math.max(1, activeStep.target)) * 100));
+        let officeClarity = null;
+        if (activeStep.num === 11 || activeStep.num === 12 || activeStep.num === 1) {
+          const batch = wp.signBatches.find(b => b.num === activeStep.num);
+          if (batch && wp.worldNum !== 5) {
+            const repSum = batch.states.reduce((s, st) => s + Math.min(st.reps, wp.reqSignReps), 0);
+            roomPct = Math.min(100, Math.round((repSum / Math.max(1, batch.states.length * wp.reqSignReps)) * 100));
+            officeClarity = avgAccForIds(batch.states.map(s => s.id));
+          }
+        } else if (activeStep.num === 21 || activeStep.num === 2) {
+          const list = activeStep.num === 21 ? wp.coreConstructs : (wp.hasCoreOffice ? wp.mixedConstructs : wp.constructs);
+          const partSum = list.reduce((s, c) => s + (c.done ? c.target : (c.partialUnits ?? c.proven)), 0);
+          const targSum = list.reduce((s, c) => s + Math.max(1, c.target), 0);
+          roomPct = Math.min(100, Math.round((partSum / Math.max(1, targSum)) * 100));
+          const allEx = list.flatMap(c => c.examples || []);
+          officeClarity = avgAccForIds(allEx);
+        }
+        // Weight the live Office progress bar by BOTH Consistency (reps/words) AND Rolling Form Clarity %:
+        // crisp 85%+ strokes push the bar smoothly to 100%, whilst sloppy <78% strokes hold/shrink it until sharpened!
+        if (officeClarity !== null) {
+          const clarityWeight = Math.min(1.0, Math.max(0.65, officeClarity / 85));
+          roomPct = Math.min(100, Math.round(roomPct * clarityWeight));
+        }
+        const clarityStr = officeClarity !== null
+          ? ` · ${officeClarity}% CLARITY${officeClarity < PROGRESSION_MATRIX.accuracyBands.shakyAvgThreshold ? ' ⚠' : ''}`
+          : '';
         $('whp-label').textContent = `${activeStep.roomLabel} (${activeStep.done}/${activeStep.target})`;
-        $('whp-pct').textContent = `${roomPct}%`;
+        $('whp-pct').textContent = `${roomPct}%${clarityStr}`;
         $('whp-fill').style.width = `${roomPct}%`;
         if (activeStep.done >= activeStep.target && wp.readiness?.needsReview) {
           $('whp-signs').innerHTML = `<span class="whp-s">⚠ Sharpen ${wp.readiness.reviewItems.slice(0, 3).join(', ')} to unlock Sign-Off</span>`;
@@ -3721,17 +3754,19 @@ function updateEditionBar() {
           if (wp.worldNum === 5) {
             $('whp-signs').innerHTML = `<span class="whp-s${activeStep.done >= activeStep.target ? ' done' : ''}">Blind Briefs &amp; Signs: ${activeStep.done}/${activeStep.target}</span>`;
           } else if (batch) {
-            $('whp-signs').innerHTML = batch.states.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ` ${Math.min(s.reps, wp.reqSignReps)}/${wp.reqSignReps}`}</span>`).join('');
+            $('whp-signs').innerHTML = batch.states.map(s => {
+              const acc = progress.memory?.[s.id]?.write?.avgAcc;
+              const accTag = typeof acc === 'number' ? ` · ${acc}%` : '';
+              return `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ` ${Math.min(s.reps, wp.reqSignReps)}/${wp.reqSignReps}`}${accTag}</span>`;
+            }).join('');
           }
-        } else if (activeStep.num === 21) {
-          $('whp-signs').innerHTML = wp.coreConstructs.map(c =>
-            `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}</span>`
-          ).join('');
-        } else if (activeStep.num === 2) {
-          const list = wp.hasCoreOffice ? wp.mixedConstructs : wp.constructs;
-          $('whp-signs').innerHTML = list.map(c =>
-            `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}</span>`
-          ).join('');
+        } else if (activeStep.num === 21 || activeStep.num === 2) {
+          const list = activeStep.num === 21 ? wp.coreConstructs : (wp.hasCoreOffice ? wp.mixedConstructs : wp.constructs);
+          $('whp-signs').innerHTML = list.map(c => {
+            const cAcc = avgAccForIds(c.examples || []);
+            const accTag = cAcc !== null ? ` · ${cAcc}%` : '';
+            return `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}${accTag}</span>`;
+          }).join('');
         } else if (activeStep.num === 3) {
           $('whp-signs').innerHTML = `<span class="whp-s">Cold-Read target: ${activeStep.done}/${activeStep.target}</span>`;
         } else {
