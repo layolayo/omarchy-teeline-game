@@ -198,7 +198,7 @@ export function computeTargetReps(id, getSkill) {
   if (fam.some(w => w.id !== id && getSkill(w.id).reps >= PROGRESSION_MATRIX.word.constructProveReps)) {
     return PROGRESSION_MATRIX.word.familyTwinReps;
   }
-  const allGrooved = entry.reqs.every(r => getSkill(r).reps >= PROGRESSION_MATRIX.sign.blindAtRep);
+  const allGrooved = entry.reqs.every(r => getSkill(r).reps >= PROGRESSION_MATRIX.sign.unlockNextAtRep);
   return allGrooved ? PROGRESSION_MATRIX.word.groovedTargetReps : PROGRESSION_MATRIX.word.baseTargetReps;
 }
 

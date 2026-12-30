@@ -2976,7 +2976,7 @@ function renderStageGrid() {
   $('stat-phrases').textContent = `${totalPhrasesDone}/${WRITE_PHRASES.length}`;
   $('mastery-summary').textContent = trainedAny
     ? `${words.length} unlocked · ${masteredSigns} mastered (${MASTER_REPS}/${MASTER_REPS}★)`
-    : `Starts with T & D · ${MASTER_REPS}-rep mastery (blind at ${BLIND_REPS})`;
+    : `Starts with T & D · ${BLIND_REPS} guided reps then blind (${MASTER_REPS}★ mastery)`;
 
   const intInfo = {
     off: { val: 'Trace First', desc: 'Shows a faint guide outline on every new sign & word.' },
@@ -4431,7 +4431,7 @@ function updateActivePromptHUD() {
   const sk = getSkill(card.id);
   const target = getTargetReps(card.id);
   const st = STAGES[progress.selectedStage];
-  const guideEnd = CURRICULUM.isWord(card.id) ? target : BLIND_REPS;
+  const guideEnd = Math.min(target, BLIND_REPS);
   const repsClamped = Math.min(guideEnd, sk.reps);
   const guidePct = Math.max(0, Math.round((1 - repsClamped / Math.max(1, guideEnd)) * 100));
 
@@ -4698,7 +4698,7 @@ function syncActiveBlockGuideFromReps() {
   const card = activeBlock.card;
   const reps = getSkill(card.id).reps;
   const target = getTargetReps(card.id);
-  const guideEnd = CURRICULUM.isWord(card.id) ? target : BLIND_REPS;
+  const guideEnd = Math.min(target, BLIND_REPS);
   const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= guideEnd;
   if (forceBlind) {
     showGhost = false;
@@ -5603,7 +5603,7 @@ function setActiveBlock(block) {
 
   // Strictly NO guide lines on Senior Editor Sign-Offs, Gold Brief, Blind Intuition, Urgent, or once reps >= guideEnd (BLIND_REPS for signs)!
   const target = getTargetReps(card.id);
-  const guideEnd = CURRICULUM.isWord(card.id) ? target : BLIND_REPS;
+  const guideEnd = Math.min(target, BLIND_REPS);
   const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent || reps >= guideEnd;
   if (forceBlind) {
     showGhost = false;

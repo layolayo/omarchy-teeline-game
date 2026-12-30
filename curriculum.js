@@ -1708,15 +1708,16 @@ function getUnlockedPassages(signs) {
 // UNIFIED PROGRESSION MATRIX — Single Source of Truth for All Floors & Signs
 // =============================================================================
 // Every base sign follows the exact same 0 -> 10 mastery curve across all 5 floors:
-//   Reps 0..2  : Guided Trace   (guide fades smoothly + demo nib on reps 0-1)
-//   Reps 3..4  : Words Ready    (words using this sign begin appearing)
-//   Reps 5..6  : Interleave     (next sign unlocks at 5/10; safe-hold ends at 5/10)
-//   Reps 7..9  : Blind Recall   (0% guide! Zero blue lines; Gold Briefs active; 3 blind reps)
+//   Reps 0..1  : Guided Trace   (blue guide + demo nib for 2 attempts only!)
+//   Rep  2+    : Blind Recall   (0% blue guide line! Pure memory from attempt 3 onwards)
+//   Rep  3+    : Words Ready    (words using this sign begin appearing; words also go blind after 2 attempts)
+//   Rep  5+    : Interleave     (next sign unlocks at 5/10; safe-hold ends; Gold Briefs activate)
 //   Rep  10/10 : Mastered ★     (Sign complete! All floor signs 10/10 ★ unlocks Room 1 Sign-Off)
 const PROGRESSION_MATRIX = Object.freeze({
   sign: Object.freeze({
     masteryReps: 10,
-    blindAtRep: 7,
+    blindAtRep: 2,
+    briefAtRep: 5,
     unlockNextAtRep: 5,
     safeHoldUntilRep: 5,
     wordsReadyAtRep: 3,
@@ -1746,13 +1747,13 @@ const BLIND_REPS = PROGRESSION_MATRIX.sign.blindAtRep;
 const WORD_READY_REPS = PROGRESSION_MATRIX.sign.wordsReadyAtRep;
 const SAFE_ACQUISITION_REPS = PROGRESSION_MATRIX.sign.safeHoldUntilRep;
 const SKELETON_FADE_REPS = PROGRESSION_MATRIX.word.skeletonFadeReps;
-const BRIEF_MIN_REPS = PROGRESSION_MATRIX.sign.blindAtRep;
+const BRIEF_MIN_REPS = PROGRESSION_MATRIX.sign.briefAtRep;
 const URGENT_MIN_REPS = PROGRESSION_MATRIX.sign.urgentAtRep;
 const UNLOCK_REPS = PROGRESSION_MATRIX.sign.unlockNextAtRep;
 const MAX_WORKING = PROGRESSION_MATRIX.sign.maxWorkingSigns;
 
 const STAGES = [
-  { id: 0, code: 'GRADIENT', name: 'Cumulative Course', sub: 'Write + Read-Back · 10-rep mastery (blind at 7)', poolCap: null, shiftGoal: 24, readOnly: false, endless: false },
+  { id: 0, code: 'GRADIENT', name: 'Cumulative Course', sub: 'Write + Read-Back · 2 guided reps then blind', poolCap: null, shiftGoal: 24, readOnly: false, endless: false },
   { id: 1, code: 'BEAT 1', name: 'Core 6 + 30 Words', sub: 'T·D·H·P·R·TH · 1-stroke joins → disjoined', poolCap: 6, shiftGoal: 24, readOnly: false, endless: false },
   { id: 2, code: 'BEAT 2', name: 'Core + Curves (13)', sub: '+ C·S·M·N·W·SH·L (115+ words)', poolCap: 13, shiftGoal: 26, readOnly: false, endless: false },
   { id: 3, code: 'BEAT 3', name: 'Rare & Blends (21)', sub: '+ B·F·G·J·Q·Z·CH·WH (185+ words)', poolCap: 21, shiftGoal: 28, readOnly: false, endless: false },
