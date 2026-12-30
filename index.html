@@ -3131,7 +3131,7 @@ function build() {
       speedTierId: sp.speedTierId,
       roomSigns: sp.roomSigns,
       displayNum: sp.displayNum,
-      targetCards: 10,
+      targetCards: 25,
     };
     activeRoomNum = sp.stageNum;
     activeBossSpec = null;
@@ -7529,7 +7529,7 @@ function finishShiftWin() {
       if (speedTierObj) {
         pendingSpeedDeskRetry = {
           worldId: spec.worldId, worldNum: spec.worldNum, roomNum: spec.stageNum,
-          speedTierId: spec.speedTierId, roomSigns: spec.roomSigns, displayNum: spec.displayNum, targetCards: 10,
+          speedTierId: spec.speedTierId, roomSigns: spec.roomSigns, displayNum: spec.displayNum, targetCards: 25,
         };
       } else {
         resetOfficeForRetry(spec);
@@ -7951,7 +7951,7 @@ function finishActiveStroke() {
         if (specFail.speedTierId > 0) {
           pendingSpeedDeskRetry = {
             worldId: specFail.worldId, worldNum: specFail.worldNum, roomNum: specFail.stageNum,
-            speedTierId: specFail.speedTierId, roomSigns: specFail.roomSigns, displayNum: specFail.displayNum, targetCards: 10,
+            speedTierId: specFail.speedTierId, roomSigns: specFail.roomSigns, displayNum: specFail.displayNum, targetCards: 25,
           };
         } else {
           resetOfficeForRetry(specFail);
@@ -8167,10 +8167,15 @@ function reset() {
       });
     }
   } else if (activeSpeedDesk) {
-    // Per-Speed-Tier Office Practice Run (#72): 10 cards scoped strictly to this office at target WPM!
+    // Per-Speed-Tier Office Speed Run (#72): 25 prompts scoped strictly to this office at target WPM!
     const sd = activeSpeedDesk;
-    const { items } = buildBossEncounterQueue(sd.worldNum, sd.roomNum, getSkill, sd.roomSigns);
-    const slice = items.slice(0, sd.targetCards);
+    const rawItems = [];
+    while (rawItems.length < sd.targetCards) {
+      const { items } = buildBossEncounterQueue(sd.worldNum, sd.roomNum, getSkill, sd.roomSigns);
+      if (!items.length) break;
+      rawItems.push(...items);
+    }
+    const slice = rawItems.slice(0, sd.targetCards);
     if (slice.length > 0) {
       totalEditionCards = slice.length;
       upcomingQueue = slice.map(item => {
@@ -8789,7 +8794,7 @@ function openModuleLauncher() {
             speedTierId: roomSpeed,
             roomSigns: pickedStep?.signs,
             displayNum: pickedStep?.displayNum,
-            targetCards: 10,
+            targetCards: 25,
           };
           beginPlayingFromIntro();
         } else {
@@ -8814,7 +8819,7 @@ function openModuleLauncher() {
       if (activeBossSpec?.speedTierId > 0) {
         const tObj2 = SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1];
         speedDeskBtn.style.display = 'inline-block';
-        speedDeskBtn.textContent = `⚡ Practise Desk at ${tObj2.short} (10 Cards)`;
+        speedDeskBtn.textContent = `⚡ Speed Run Desk at ${tObj2.short} (25 Prompts)`;
       } else {
         speedDeskBtn.style.display = 'none';
       }
@@ -8871,7 +8876,7 @@ function beginPlayingFromIntro() {
       kicker: `FLOOR ${sd.worldNum} · OFFICE ${sd.displayNum || sd.roomNum} SPEED PRACTICE`,
       title: `${tObj.label.toUpperCase()} DESK RUN`,
       sub: `Sharpen this office at ${tObj.short} before challenging the Sign-Off!`,
-      meta: `${sd.targetCards} timed cards · no strikes · Studio clears untouched`,
+      meta: `${sd.targetCards} timed prompts · no strikes · Studio clears untouched`,
       durationMs: 1350,
     });
   } else {
