@@ -306,8 +306,9 @@ export function getWorldProgress(worldId, getSkill, progress) {
       nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id, displayNum: cornerDisp };
     }
   }
+  const priorOfficesCleared = allSignBatchesCleared && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3);
   const bossReady = !!(nextBoss && nextBoss.isWorldBoss);
-  const complete = stage1Done && stage2Done && stage3Done && readiness.ready && bossDefeated;
+  const complete = stage1Done && (stage2Done || priorOfficesCleared) && stage3Done && readiness.ready && bossDefeated;
   const p1 = Math.min(1, doneSigns / Math.max(1, neededSigns));
   const p2 = Math.min(1, doneConstructs / Math.max(1, neededConstructs));
   const p3 = Math.min(1, fluency.done / Math.max(1, fluency.target));
