@@ -32,29 +32,38 @@
   }
   #read-win-star svg {
     width: 92px; height: 92px; display: block;
-    filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.95)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.48));
+    will-change: transform;
   }
   #read-win-star::before {
     content: ''; position: absolute; inset: -22px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(251, 191, 36, 0.72) 38%, rgba(52, 211, 153, 0.42) 62%, transparent 78%);
-    pointer-events: none;
-    animation: readStarFlashRing 0.55s ease-out forwards;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(251, 191, 36, 0.72) 40%, rgba(52, 211, 153, 0.35) 65%, transparent 78%);
+    pointer-events: none; will-change: transform, opacity;
   }
   #read-win-star.pop {
     display: flex;
-    animation: readStarSpinShrink 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: readStarScaleFade 1.5s ease-out forwards;
+  }
+  #read-win-star.pop::before {
+    animation: readStarFlashRing 0.45s ease-out forwards;
+  }
+  #read-win-star.pop svg {
+    animation: readStarSpin 1.5s linear forwards;
   }
   @keyframes readStarFlashRing {
-    0%   { opacity: 0; transform: scale(0.3); }
-    25%  { opacity: 1; transform: scale(1.25); }
-    100% { opacity: 0; transform: scale(1.65); }
+    0%   { opacity: 0; transform: scale(0.35); }
+    25%  { opacity: 1; transform: scale(1.22); }
+    100% { opacity: 0; transform: scale(1.6); }
   }
-  @keyframes readStarSpinShrink {
-    0%   { opacity: 0; transform: scale(0.3) rotate(0deg);   filter: brightness(2.4); }
-    12%  { opacity: 1; transform: scale(1.38) rotate(90deg);  filter: brightness(1.85); }
-    35%  { opacity: 1; transform: scale(1.15) rotate(240deg); filter: brightness(1.2); }
-    70%  { opacity: 1; transform: scale(0.82) rotate(420deg); filter: brightness(1.05); }
-    100% { opacity: 0; transform: scale(0.12) rotate(540deg); filter: brightness(1); }
+  @keyframes readStarSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(540deg); }
+  }
+  @keyframes readStarScaleFade {
+    0%   { opacity: 0; transform: scale(0.35); }
+    12%  { opacity: 1; transform: scale(1.32); }
+    28%  { opacity: 1; transform: scale(1.12); }
+    72%  { opacity: 1; transform: scale(0.85); }
+    100% { opacity: 0; transform: scale(0.14); }
   }
   .boss-hp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   #boss-hp-portrait { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
