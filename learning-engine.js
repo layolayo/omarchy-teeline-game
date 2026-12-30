@@ -397,21 +397,21 @@ export const FLOOR_BOSSES = {
 
 export const STAGE_MINIBOSSES = {
   11: {
-    name: 'The Typesetter',
+    name: 'The Apprentice Setter',
     role: 'Sign Batch 1 · Blind Sign-Off',
     hpByWorld: { 1: 8, 2: 8, 3: 9, 4: 9, 5: 12 },
     lives: 3,
-    icon: '✒',
+    icon: '🖋',
     introQuip: 'Just these first signs — clean height and direction, blind!',
     lowHpQuip: 'Sharp strokes — these signs are locking in!',
     defeatQuip: 'First sign batch signed off! Step into the next office.',
   },
   12: {
-    name: 'The Typesetter',
+    name: 'The Linotype Operator',
     role: 'Sign Batch 2 · Blind Sign-Off',
     hpByWorld: { 1: 8, 2: 9, 3: 9, 4: 9, 5: 12 },
     lives: 3,
-    icon: '✒',
+    icon: '⚙',
     introQuip: 'Next batch of signs — show me every curve blind!',
     lowHpQuip: 'Crisp lead type — nearly through this batch!',
     defeatQuip: 'Second sign batch signed off! Onto the next room.',

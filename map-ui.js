@@ -609,7 +609,22 @@ export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false,
   `;
 
   // Distinct Fleet Street character headgear & props per role & floor!
-  if (stageNum === 1 || stageNum === 11 || stageNum === 12) {
+  if (stageNum === 11) {
+    // Sign Batch 1: The Apprentice Setter — classic Fleet Street flat press cap + ink smudge
+    portrait += `
+      <path d="M9.5 15.2c1.2-4.8 15.8-4.8 17 0-4.2-1.4-12.8-1.4-17 0z" fill="#334155" stroke="#94a3b8" stroke-width="0.9"/>
+      <path d="M10.5 14.8c4-1.2 11-1.2 16 0.6l-1 1.4c-4.5-1.2-10.5-1.2-14.5-0.4z" fill="#1e293b"/>
+      <circle cx="22.8" cy="21.2" r="1.2" fill="#38bdf8" opacity="0.75"/>
+    `;
+  } else if (stageNum === 12) {
+    // Sign Batch 2: The Linotype Operator — brass jeweller's loupe over one eye + strap
+    portrait += `
+      <path d="M10.8 15c0.8-5.2 13.6-5.2 14.4 0-3-1.4-11.4-1.4-14.4 0z" fill="${hair}"/>
+      <line x1="10.2" y1="18.2" x2="25.8" y2="18.2" stroke="#94a3b8" stroke-width="1.2"/>
+      <circle cx="20.8" cy="18.2" r="3.1" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+      <circle cx="20.8" cy="18.2" r="1.5" fill="#38bdf8" opacity="0.55"/>
+    `;
+  } else if (stageNum === 1) {
     // Stage 1: The Typesetter — green celluloid press eyeshade visor + round spectacles
     portrait += `
       <path d="M10.8 14.8c1-4.8 13.4-4.8 14.4 0" fill="${hair}"/>
