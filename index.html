@@ -420,8 +420,8 @@
 
   .screen { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--background) 52%, transparent); z-index: 20; }
   .screen.show { display: grid; }
-  .screen > div { padding: 24px 32px; border-radius: 16px; max-width: 780px; width: min(94vw, 780px); box-sizing: border-box; background: color-mix(in srgb, var(--background) 93%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); backdrop-filter: blur(12px); }
-  .screen button, .screen a, .screen [data-click], .screen [data-node] { pointer-events: auto; }
+  .screen > div { pointer-events: auto; padding: 24px 32px; border-radius: 16px; max-width: 780px; width: min(94vw, 780px); box-sizing: border-box; background: color-mix(in srgb, var(--background) 93%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); backdrop-filter: blur(12px); }
+  .screen button, .screen a, .screen select, .screen [data-click], .screen [data-node], .screen [data-room], .screen .fp-svg-room { pointer-events: auto; }
   .screen h1 { margin: 0 0 6px; font-size: 44px; letter-spacing: 3px; color: var(--accent); }
   .screen h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1.5px; color: var(--accent); }
   .screen p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
@@ -1417,6 +1417,7 @@
       <div id="edition-bar"><div id="edition-fill"></div></div>
       <span id="headline-ticker">WIRE READY</span>
     </div>
+    <button id="btn-map-nav" class="tool-btn" type="button" title="Return to Building Map">Map</button>
     <button id="btn-director" class="tool-btn" type="button">Director (<span class="key">I</span>)</button>
     <button id="btn-demo" class="tool-btn" type="button">Peek Guide (<span class="key">H</span>)</button>
     <button id="btn-clear" class="tool-btn" type="button">Clear (<span class="key">R</span>)</button>
@@ -2854,7 +2855,7 @@ function build() {
   });
 
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });
-  $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') show('title'); });
+  $('btn-intro-map').addEventListener('click', () => { if (state === 'intro') { renderStageGrid(); show('title'); } });
   $('profile-select').addEventListener('change', e => switchProfile(e.target.value));
   $('btn-new-profile').addEventListener('click', () => createNewProfile());
   let resetConfirmTimer = null;
@@ -2877,6 +2878,7 @@ function build() {
   $('btn-pause-map').addEventListener('click', () => { if (state === 'paused') { renderStageGrid(); show('title'); } });
   $('btn-again').addEventListener('click', () => { if (state === 'over' || state === 'won') startRound(); });
   $('btn-menu').addEventListener('click', () => { if (state === 'over' || state === 'won') { renderStageGrid(); show('title'); } });
+  $('btn-map-nav').addEventListener('click', () => { if (state === 'playing') { renderStageGrid(); show('title'); } });
   $('btn-director').addEventListener('click', () => {
     if (state !== 'playing') return;
     if (tipOpen) dismissTip();
@@ -8141,8 +8143,11 @@ function frame() {
     const kept = typeof screenInput === 'function' && [..._pressed].some(key => screenInput(key));
     if (!kept && (wasPressed('action') || wasClicked(0))) openModuleLauncher();
   } else if (state === 'over' || state === 'won') {
-    const kept = typeof screenInput === 'function' && [..._pressed].some(key => screenInput(key));
-    if (!kept && (wasPressed('action') || wasClicked(0))) startRound();
+    if (_pressed.has('w') || _pressed.has('W')) { renderStageGrid(); show('title'); }
+    else {
+      const kept = typeof screenInput === 'function' && [..._pressed].some(key => screenInput(key));
+      if (!kept && (wasPressed('action') || wasClicked(0))) startRound();
+    }
   } else if (state === 'paused') {
     if (wasPressed('pause')) show('playing');
     else if (_pressed.has('w') || _pressed.has('W')) { renderStageGrid(); show('title'); }
