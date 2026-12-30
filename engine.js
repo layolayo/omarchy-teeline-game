@@ -219,6 +219,28 @@ export function gradeAttempt(playerStrokes, outline) {
       posPenalty += 42;
       coaching = coaching || `Keep ${outline.label} straight and flat — not curved like M or W!`;
     }
+
+    // Vertical start/end placement check for single-stroke base signs (e.g. starting P near baseline instead of T-line!)
+    const startErr = Math.abs(pPts[0][1] - tPts[0][1]);
+    const endErr = Math.abs(pPts[pPts.length - 1][1] - tPts[tPts.length - 1][1]);
+    if (startErr > 0.34) {
+      const sPen = Math.min(48, Math.round((startErr - 0.34) * 72));
+      posPenalty += sPen;
+      if (!coaching && sPen >= 16) {
+        coaching = pPts[0][1] < tPts[0][1]
+          ? `Start ${outline.label} HIGHER (near the T-line)!`
+          : `Start ${outline.label} LOWER (closer to the baseline)!`;
+      }
+    }
+    if (endErr > 0.38) {
+      const ePen = Math.min(38, Math.round((endErr - 0.38) * 56));
+      posPenalty += ePen;
+      if (!coaching && ePen >= 16) {
+        coaching = pPts[pPts.length - 1][1] > tPts[tPts.length - 1][1]
+          ? `Extend ${outline.label} further DOWN!`
+          : `Stop ${outline.label} higher up!`;
+      }
+    }
   }
 
   if (!coaching && reversedBetter) { posPenalty += 26; coaching = `Direction: ${outline.dirHint}`; }

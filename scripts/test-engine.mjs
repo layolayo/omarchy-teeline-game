@@ -94,11 +94,14 @@ test('D drawn on baseline passes; D drawn high on T-line fails', () => {
   assert.match(high.coaching, /baseline/i);
 });
 
-test('H stops on baseline vs P cuts through baseline', () => {
+test('H stops on baseline vs P cuts through baseline (and P must start high, not at baseline)', () => {
   assert.equal(gradeAttempt(OUTLINES.H.strokes, OUTLINES.H).passed, true);
   assert.equal(gradeAttempt(OUTLINES.P.strokes, OUTLINES.P).passed, true);
   assert.equal(gradeAttempt(OUTLINES.P.strokes, OUTLINES.H).passed, false);
   assert.equal(gradeAttempt(OUTLINES.H.strokes, OUTLINES.P).passed, false);
+  // Starting P near the baseline (y=0.15 -> -0.50) must be penalised heavily, never 99%!
+  const lowStartP = gradeAttempt([[[0, 0.15], [0, -0.50]]], OUTLINES.P);
+  assert.ok(lowStartP.accuracy < 65 && !lowStartP.passed, `Low-start P must fail (got ${lowStartP.accuracy}%)`);
 });
 
 test('R must be drawn UPWARDS (reversed downward R fails)', () => {
