@@ -14,6 +14,8 @@ import {
   getUnlockedWritePhrases,
   PROGRESSION_MATRIX,
   getOutlineCategory,
+  getWordOutlineKey,
+  getSignPositionInWord,
   MASTER_REPS,
   BLIND_REPS,
   WORD_READY_REPS,
@@ -273,6 +275,34 @@ export function computeActiveWordPool(signs, { selectedStage = 0, getSkill, reit
   const groovingDisjoined = stillGrooving.some(w => CURRICULUM.isDisjoined(w));
   const nextNew = [];
   let addedDisjoined = false;
+
+  // Reserve slot 1 for an unseen distinct-family word exercising the newest unlocked letter
+  // (preferring an unproven join position: initial vs medial/final) so solidification never starves!
+  const newestSign = signs[signs.length - 1];
+  if (newestSign && getSkill(newestSign).reps >= WORD_READY_REPS) {
+    const provenFams = new Set();
+    const provenPos = new Set();
+    for (const kw of known) {
+      if (!CURRICULUM.getReqs(kw).includes(newestSign)) continue;
+      const blindAt = PROGRESSION_MATRIX.categories[getOutlineCategory(kw, getSkill)]?.blindAtRep || 4;
+      if (getSkill(kw).reps >= blindAt + PROGRESSION_MATRIX.unlockGate.blindRecallsPerWord) {
+        provenFams.add(getWordOutlineKey(kw));
+        provenPos.add(getSignPositionInWord(kw, newestSign));
+      }
+    }
+    const newestCands = ready.filter(w =>
+      getSkill(w).reps === 0 &&
+      CURRICULUM.getTokenCount(w) <= maxLen &&
+      CURRICULUM.getReqs(w).includes(newestSign) &&
+      !provenFams.has(getWordOutlineKey(w)) &&
+      (!CURRICULUM.isDisjoined(w) || !groovingDisjoined)
+    );
+    if (newestCands.length > 0) {
+      const pick = newestCands.find(w => !provenPos.has(getSignPositionInWord(w, newestSign))) || newestCands[0];
+      nextNew.push(pick);
+      if (CURRICULUM.isDisjoined(pick)) addedDisjoined = true;
+    }
+  }
 
   // Round-robin homograph twin introduction: favour families with the fewest known siblings
   // so TOP/TAP/TIP, HER/HERE/HEAR, and PUT/PAT/PET all rotate instead of HAT starving them!

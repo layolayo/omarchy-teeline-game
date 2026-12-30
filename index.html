@@ -1541,6 +1541,9 @@ import {
   PROGRESSION_MATRIX,
   getOutlineCategory,
   getGuideState,
+  getRequiredFamiliesForUnlock,
+  getWordOutlineKey,
+  getSignPositionInWord,
   MASTER_REPS,
   BLIND_REPS,
   WORD_READY_REPS,
@@ -6087,13 +6090,44 @@ function pickNextGradientCard() {
 
   const workingSigns = signs.filter(id => getSkill(id).reps < MASTER_REPS);
   const masteredSigns = signs.filter(id => getSkill(id).reps >= MASTER_REPS);
+  const newestSign = signs[signs.length - 1];
+  const ug = PROGRESSION_MATRIX.unlockGate;
+  const isWordSolidified = w => {
+    const cat = PROGRESSION_MATRIX.categories[getOutlineCategory(w, getSkill)] || PROGRESSION_MATRIX.categories.simpleWord;
+    return getSkill(w).reps >= cat.blindAtRep + ug.blindRecallsPerWord;
+  };
+  const provenNewestFams = new Set();
+  const provenNewestPos = new Set();
+  for (const w of activeWords) {
+    if (CURRICULUM.getReqs(w).includes(newestSign) && isWordSolidified(w)) {
+      provenNewestFams.add(getWordOutlineKey(w));
+      provenNewestPos.add(getSignPositionInWord(w, newestSign));
+    }
+  }
+  const newestWordsNeedingSolidify = activeWords.filter(w =>
+    CURRICULUM.getReqs(w).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(w))
+  );
 
-  // GATE 3: Incorporate into Active Word Frontier (ONLY words built from grooved letters, 1-2 new words at a time!)
-  if (activeWords.length > 0 && random() < (signs.length >= 10 ? 0.44 : workingSigns.length >= MAX_WORKING ? 0.42 : 0.34)) {
+  // GATE 3: Incorporate into Active Word Frontier — Phase 2 (~50%) & Phase 3 Solidification (~75%)!
+  const wordChance = newestWordsNeedingSolidify.length > 0 && workingSigns.length === 0
+    ? 0.75
+    : (newestWordsNeedingSolidify.length > 0 && getSkill(newestSign).reps >= WORD_READY_REPS)
+      ? 0.50
+      : (signs.length >= 10 ? 0.44 : workingSigns.length >= MAX_WORKING ? 0.42 : 0.34);
+  if (activeWords.length > 0 && random() < wordChance) {
     const pool = activeWords.filter(id => notSameAsLast(id) && (!lastSpawnedId || !isSameTeelineOutline(id, lastSpawnedId)));
     const effectivePool = pool.length > 0 ? pool : activeWords.filter(notSameAsLast);
     const workingSet = new Set(workingSigns);
     const wordCands = effectivePool.sort((a, b) => {
+      // Strongly prioritise unproven distinct-family words exercising the newest letter (and missing join positions)!
+      const aNew = CURRICULUM.getReqs(a).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(a)) ? 0 : 1;
+      const bNew = CURRICULUM.getReqs(b).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(b)) ? 0 : 1;
+      if (aNew !== bNew) return aNew - bNew;
+      if (aNew === 0) {
+        const aNewPos = !provenNewestPos.has(getSignPositionInWord(a, newestSign)) ? 0 : 1;
+        const bNewPos = !provenNewestPos.has(getSignPositionInWord(b, newestSign)) ? 0 : 1;
+        if (aNewPos !== bNewPos) return aNewPos - bNewPos;
+      }
       const aHelps = CURRICULUM.getReqs(a).some(r => workingSet.has(r)) ? 0 : 1;
       const bHelps = CURRICULUM.getReqs(b).some(r => workingSet.has(r)) ? 0 : 1;
       const sa = getSkill(a), sb = getSkill(b);
@@ -6159,26 +6193,63 @@ function pickNextGradientCard() {
 function checkGradientUnlock() {
   if (progress.selectedStage !== 0 || progress.unlockedCount >= SIGN_ORDER.length) return null;
   if (reiterateIds.size > 0) return null; // Pause unlocking new letters while reiterating a miss!
+  const ug = PROGRESSION_MATRIX.unlockGate;
+
+  // 0) Floor boundary ceiling: never leak into Floor N+1 letters until Floor N is genuinely completed!
+  if (ug.respectFloorBoundary) {
+    const floorCeilings = [6, 13, 21, 30, 30];
+    let maxSignsAllowed = floorCeilings[0];
+    for (let fi = 1; fi < WORLD_NODES.length; fi++) {
+      if (WORLD_NODES[fi].isUnlocked(getSkill, progress)) {
+        maxSignsAllowed = Math.max(maxSignsAllowed, floorCeilings[fi]);
+      }
+    }
+    if (progress.unlockedCount >= maxSignsAllowed) return null;
+  }
+
   const currentSigns = SIGN_ORDER.slice(0, progress.unlockedCount);
   const workingSigns = currentSigns.filter(id => getSkill(id).reps < MASTER_REPS);
-  // Unlock the next Teeline letter ONLY when:
-  // 1) Fewer than MAX_WORKING (6) unmastered letters are on the desk, AND
-  // 2) Every active Working sign has been grooved to at least UNLOCK_REPS (6/20)!
-  if (workingSigns.length < MAX_WORKING && workingSigns.every(id => getSkill(id).reps >= UNLOCK_REPS)) {
-    const prevWords = new Set(getUnlockedWords(currentSigns));
-    progress.unlockedCount++;
-    const newSign = SIGN_ORDER[progress.unlockedCount - 1];
-    const newSigns = SIGN_ORDER.slice(0, progress.unlockedCount);
-    const newlyUnlockedWords = sortWordsByGradient(
-      getUnlockedWords(newSigns).filter(w => !prevWords.has(w) && CURRICULUM.isDisjoinedEligible(w, newSigns, getSkill))
-    );
-    saveProgress();
 
-    // Introduce ONLY the new sign itself first — words using it stay gated until it hits WORD_READY_REPS (3/20)!
-    upcomingQueue.unshift(makeCardForId(newSign));
-    return { newSign, newlyUnlockedWords };
+  // 1) Solidification gate: every currently unlocked letter must be MASTERED (9/9 ★) first!
+  if (ug.requireAllSignsMastered && workingSigns.length > 0) return null;
+  if (workingSigns.length >= MAX_WORKING || !workingSigns.every(id => getSkill(id).reps >= UNLOCK_REPS)) return null;
+
+  // 2) Combinatorial distinct-family & positional word gate:
+  //    Prove the newest letter BLIND inside N distinct outline families (not homograph duplicates)
+  //    spanning >= 2 join positions (initial vs medial/final) wherever available!
+  const newestSign = currentSigns[currentSigns.length - 1];
+  const wordsUsingNewest = getUnlockedWords(currentSigns).filter(w =>
+    CURRICULUM.getReqs(w).includes(newestSign) && CURRICULUM.isDisjoinedEligible(w, currentSigns, getSkill)
+  );
+  const availFams = new Set(), provenFams = new Set();
+  const availPos = new Set(), provenPos = new Set();
+  for (const w of wordsUsingNewest) {
+    const key = ug.distinctOutlineFamilies ? getWordOutlineKey(w) : w;
+    const pos = getSignPositionInWord(w, newestSign);
+    availFams.add(key);
+    availPos.add(pos);
+    const cat = PROGRESSION_MATRIX.categories[getOutlineCategory(w, getSkill)] || PROGRESSION_MATRIX.categories.simpleWord;
+    if (getSkill(w).reps >= cat.blindAtRep + ug.blindRecallsPerWord) {
+      provenFams.add(key);
+      provenPos.add(pos);
+    }
   }
-  return null;
+  const neededFams = Math.min(getRequiredFamiliesForUnlock(currentSigns.length), availFams.size);
+  const neededPos = Math.min(ug.minJoinPositions, availPos.size);
+  if (provenFams.size < neededFams || provenPos.size < neededPos) return null;
+
+  const prevWords = new Set(getUnlockedWords(currentSigns));
+  progress.unlockedCount++;
+  const newSign = SIGN_ORDER[progress.unlockedCount - 1];
+  const newSigns = SIGN_ORDER.slice(0, progress.unlockedCount);
+  const newlyUnlockedWords = sortWordsByGradient(
+    getUnlockedWords(newSigns).filter(w => !prevWords.has(w) && CURRICULUM.isDisjoinedEligible(w, newSigns, getSkill))
+  );
+  saveProgress();
+
+  // Introduce ONLY the new sign itself first — words using it stay gated until it hits WORD_READY_REPS!
+  upcomingQueue.unshift(makeCardForId(newSign));
+  return { newSign, newlyUnlockedWords };
 }
 
 function refillWireBlocks() {

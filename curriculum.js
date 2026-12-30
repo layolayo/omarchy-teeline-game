@@ -1804,7 +1804,47 @@ const PROGRESSION_MATRIX = Object.freeze({
     minAccuracy: 85,          // NCTJ-aligned blind sign-off pass threshold (%)
     minFsrsStability: 6.0,    // aligned with 4 clean blind recalls in FSRS-4.5
   }),
+
+  // One-letter-at-a-time combinatorial solidification gate:
+  // Master the newest letter (9★), then prove it BLIND across distinct outline families
+  // and join positions (initial + medial/final) before the next letter unlocks.
+  // Scales naturally as the alphabet grows — early letters move briskly; later letters
+  // open rich vocabulary and take longer to consolidate.
+  unlockGate: Object.freeze({
+    requireAllSignsMastered: true,     // all unlocked letters must reach masteryReps (9★)
+    distinctOutlineFamilies: true,     // homographs (HAT/HAD/HIT) count as 1 outline family
+    blindRecallsPerWord: 1,            // reps >= cat.blindAtRep + 1 (5 simple, 7 complex)
+    minJoinPositions: 2,               // require >= 2 positions (init / med / final), auto-capped by available
+    respectFloorBoundary: true,        // never unlock Floor N+1 letters until Floor N is complete
+    // Combinatorial scaling by unlocked alphabet size (always capped by available eligible families):
+    familiesByUnlockedCount: Object.freeze([
+      Object.freeze({ minSigns: 14, families: 6 }),
+      Object.freeze({ minSigns: 7,  families: 5 }),
+      Object.freeze({ minSigns: 5,  families: 4 }),
+      Object.freeze({ minSigns: 3,  families: 3 }),
+      Object.freeze({ minSigns: 1,  families: 0 }),
+    ]),
+  }),
 });
+
+function getRequiredFamiliesForUnlock(unlockedCount) {
+  const band = PROGRESSION_MATRIX.unlockGate.familiesByUnlockedCount
+    .find(b => unlockedCount >= b.minSigns);
+  return band ? band.families : 0;
+}
+
+function getWordOutlineKey(id) {
+  const toks = (CURRICULUM.get(id)?.tokens || [id]).filter(t => t !== '/');
+  return toks.join('+');
+}
+
+function getSignPositionInWord(wordId, signId) {
+  const toks = (CURRICULUM.get(wordId)?.tokens || []).filter(t => t !== '/');
+  if (!toks.length) return 'med';
+  if (toks[0] === signId) return 'init';
+  if (toks[toks.length - 1] === signId) return 'final';
+  return 'med';
+}
 
 function getOutlineCategory(id, getSkill = null) {
   if (!CURRICULUM.isWord(id)) return 'sign';
@@ -1960,6 +2000,9 @@ export {
   PROGRESSION_MATRIX,
   getOutlineCategory,
   getGuideState,
+  getRequiredFamiliesForUnlock,
+  getWordOutlineKey,
+  getSignPositionInWord,
   MASTER_REPS,
   BLIND_REPS,
   WORD_READY_REPS,
