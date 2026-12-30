@@ -73,11 +73,41 @@
   .sd-pace {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
-    font-size: 11px; font-weight: 900; letter-spacing: 0.3px;
-    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    font-size: 13px; font-weight: 900; letter-spacing: 0.4px;
+    padding: 3px 10px; border-radius: 999px; white-space: nowrap;
     background: rgba(15, 23, 42, 0.78); color: #cbd5e1;
     border: 1px solid rgba(148, 163, 184, 0.35);
   }
+  #signoff-desk.speed-boss .sd-quip,
+  #signoff-desk.speed-boss .sd-pace { display: none; }
+  .sd-speed-board {
+    display: none; align-items: baseline; justify-content: space-between; gap: 14px;
+    padding: 4px 10px; border-radius: 10px;
+    background: rgba(10, 14, 24, 0.78); border: 1.5px solid rgba(251, 191, 36, 0.38);
+  }
+  #signoff-desk.speed-boss .sd-speed-board { display: flex; }
+  .sd-sb-col { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+  .sd-sb-col.mid { align-items: center; }
+  .sd-sb-col.right { align-items: flex-end; }
+  .sd-sb-lbl { font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #94a3b8; text-transform: uppercase; }
+  .sd-sb-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
+    font-size: 28px; font-weight: 900; color: #fef08a; letter-spacing: 0.03em;
+    text-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+  }
+  .sd-sb-clock.urgent { color: #f87171; animation: srPulse 0.65s infinite alternate; }
+  .sd-sb-wpm {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
+    font-size: 24px; font-weight: 900; color: #34d399;
+  }
+  .sd-sb-wpm.behind { color: #fbbf24; }
+  .sd-sb-wpm.over-par { color: #f87171; }
+  .sd-sb-wpm small, .sd-sb-acc small { font-size: 13px; font-weight: 800; color: #94a3b8; margin-left: 2px; }
+  .sd-sb-acc {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
+    font-size: 22px; font-weight: 900; color: #34d399;
+  }
+  .sd-sb-acc.low { color: #f87171; }
   .sd-pace.on-pace { color: #34d399; border-color: rgba(52, 211, 153, 0.6); background: rgba(16, 185, 129, 0.16); }
   .sd-pace.behind { color: #fbbf24; border-color: rgba(251, 191, 36, 0.6); background: rgba(251, 191, 36, 0.14); }
   .sd-pace.over-par { color: #f87171; border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.18); }
@@ -214,7 +244,7 @@
 
   /* Thrown Blind Copy Card resting on the table below the Senior Editor */
   #sd-prompt-card {
-    display: none; position: fixed; left: 50%; top: 194px; transform: translateX(-50%);
+    display: none; position: fixed; left: 50%; top: 214px; transform: translateX(-50%);
     z-index: 15; pointer-events: none;
     min-width: 156px; padding: 11px 22px; border-radius: 11px; text-align: center;
     background: linear-gradient(180deg, #faf4e6, #ebe0c6);
@@ -1589,7 +1619,21 @@
       <span id="sd-name" class="sd-name">THE TYPESETTER</span>
       <span id="sd-pace" class="sd-pace">⏱ 0:00 · 0 WPM</span>
     </div>
-    <div id="sd-quip" class="sd-quip">“Show me clean strokes — no training wheels.”</div>
+    <div class="sd-quip" id="sd-quip">“Show me clean strokes — no training wheels.”</div>
+    <div id="sd-speed-board" class="sd-speed-board" aria-live="polite">
+      <div class="sd-sb-col">
+        <span class="sd-sb-lbl">TIME LEFT</span>
+        <span id="sd-sb-clock" class="sd-sb-clock">1:00</span>
+      </div>
+      <div class="sd-sb-col mid">
+        <span class="sd-sb-lbl">SPEED / TARGET</span>
+        <span id="sd-sb-wpm" class="sd-sb-wpm">0<small>/40 WPM</small></span>
+      </div>
+      <div class="sd-sb-col right">
+        <span class="sd-sb-lbl">ACCURACY</span>
+        <span id="sd-sb-acc" class="sd-sb-acc">100%<small>/82%</small></span>
+      </div>
+    </div>
     <div class="sd-bar-row">
       <div class="sd-track"><div id="sd-fill" class="sd-fill"></div></div>
       <span id="sd-left" class="sd-left">12 / 12 LEFT</span>
@@ -3573,9 +3617,11 @@ function triggerBossLifeLoss(livesLeft, livesMax) {
 }
 
 function updateBossPaceHud() {
+  const sd = $('signoff-desk');
   const sdPace = $('sd-pace');
   const hpPace = $('boss-hp-pace');
   if (!activeBossSpec || state !== 'playing') {
+    if (sd) sd.classList.remove('speed-boss');
     if (sdPace) sdPace.textContent = '';
     if (hpPace) hpPace.textContent = '';
     return;
@@ -3585,8 +3631,10 @@ function updateBossPaceHud() {
   const liveAcc = capturedCount > 0 ? Math.round(totalAccuracy / capturedCount) : 100;
   let txt = '';
   let cls = 'sd-pace';
-  if (activeBossSpec.speedTierId > 0) {
-    // 1-Minute Blind Speed Sign-Off: 60s countdown + live word/WPM + live/minAcc% target!
+  const isSpeedBoss = activeBossSpec.speedTierId > 0;
+  if (sd) sd.classList.toggle('speed-boss', isSpeedBoss);
+  if (isSpeedBoss) {
+    // 1-Minute Blind Speed Sign-Off: BIG prominent 60s countdown + WPM + rising accuracy %!
     const dur = 60;
     const remSec = Math.max(0, Math.ceil(dur - elapsedShift));
     const mm = Math.floor(remSec / 60), ss = String(remSec % 60).padStart(2, '0');
@@ -3595,14 +3643,31 @@ function updateBossPaceHud() {
     const targetWpm = tObj.targetWpm || 20;
     const minAcc = tObj.minAcc || 80;
     const expectedByNow = (targetWpm * elapsedShift) / 60;
-    const accStr = capturedCount > 0 ? `${liveAcc}/${minAcc}%` : `${minAcc}%+`;
-    txt = `⏱ ${mm}:${ss} · ${wordsDone}/${targetWpm} ${unit} · ${accStr}`;
     const accOk = capturedCount === 0 || liveAcc >= minAcc;
+    const onPace = wordsDone >= targetWpm || elapsedShift < 3 || wordsDone >= expectedByNow * 0.92;
+
+    const sbClock = $('sd-sb-clock');
+    const sbWpm = $('sd-sb-wpm');
+    const sbAcc = $('sd-sb-acc');
+    if (sbClock) {
+      sbClock.textContent = `${mm}:${ss}`;
+      sbClock.classList.toggle('urgent', remSec <= 10);
+    }
+    if (sbWpm) {
+      sbWpm.innerHTML = `${wordsDone}<small>/${targetWpm} ${unit}</small>`;
+      sbWpm.className = `sd-sb-wpm${wordsDone >= targetWpm ? '' : (remSec <= 10 ? ' over-par' : (onPace ? '' : ' behind'))}`;
+    }
+    if (sbAcc) {
+      sbAcc.innerHTML = `${capturedCount > 0 ? `${liveAcc}%` : '—'}<small>/${minAcc}%</small>`;
+      sbAcc.className = `sd-sb-acc${accOk ? '' : ' low'}`;
+    }
+
+    txt = `⏱ ${mm}:${ss} · ${wordsDone}/${targetWpm} ${unit} · ${capturedCount > 0 ? `${liveAcc}%` : `${minAcc}%+`}`;
     if (wordsDone >= targetWpm && accOk) cls = 'sd-pace on-pace';
     else if (!accOk || (remSec <= 10 && wordsDone < targetWpm)) cls = 'sd-pace over-par';
-    else if (elapsedShift < 3 || wordsDone >= expectedByNow * 0.92) cls = 'sd-pace on-pace';
+    else if (onPace) cls = 'sd-pace on-pace';
     else cls = 'sd-pace behind';
-    // Filling target progress bar (replaces shrinking Boss HP!)
+
     const pctTarget = Math.min(100, Math.round((wordsDone / Math.max(1, targetWpm)) * 100));
     const sdFill = $('sd-fill'), sdLeft = $('sd-left');
     if (sdFill) sdFill.style.width = `${pctTarget}%`;
