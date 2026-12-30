@@ -267,7 +267,7 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const doneCoreConstructs = coreConstructs.filter(c => c.done).length;
   const doneMixedConstructs = mixedConstructs.filter(c => c.done).length;
 
-  const allSignBatchesCleared = signBatches.every(b => b.ready && miniCleared.includes(b.num));
+  const allSignBatchesCleared = signBatches.every(b => miniCleared.includes(b.num));
   const stage1Done = doneSigns >= neededSigns;
   const coreDone = !hasCoreOffice || doneCoreConstructs >= coreConstructs.length;
   const stage2Done = doneConstructs >= neededConstructs;
@@ -357,7 +357,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   let prevDone = true;
   for (const b of wp.signBatches) {
     const mbSign = { ...getBossSpec(w.num, b.num), roomSigns: b.signs };
-    const bDone = prevDone && b.ready && wp.miniCleared.includes(b.num);
+    const bDone = prevDone && wp.miniCleared.includes(b.num);
     const titleTxt = w.num === 5 ? 'Sign Review' : b.signs.join(' · ');
     steps.push({
       num: b.num,
@@ -383,9 +383,9 @@ export function getWorldSubMap(worldId, getSkill, progress) {
   }
 
   const step1Done = prevDone;
-  const coreDone = !wp.hasCoreOffice || (step1Done && wp.doneCoreConstructs >= wp.coreConstructs.length && wp.miniCleared.includes(21));
-  const step2Done = coreDone && wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2);
-  const step3Done = step2Done && wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
+  const coreDone = !wp.hasCoreOffice || (step1Done && wp.miniCleared.includes(21));
+  const step2Done = coreDone && wp.miniCleared.includes(2);
+  const step3Done = step2Done && wp.miniCleared.includes(3);
   const step4Done = wp.bossDefeated;
 
   const sumProven = list => list.reduce((s, c) => s + Math.min(c.target, c.proven), 0);
