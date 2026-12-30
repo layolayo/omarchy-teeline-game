@@ -71,8 +71,67 @@
   .sd-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
   .sd-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .sd-name { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: #fde68a; text-transform: uppercase; }
-  .sd-hearts { font-size: 15px; font-weight: 900; color: #f87171; letter-spacing: 2px; transition: transform 0.18s; }
-  .sd-hearts.hurt { animation: bossHitShake 0.34s ease; color: #ef4444; }
+  .sd-hearts {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(248, 113, 113, 0.42);
+    transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .sd-hearts .sd-lives-lbl {
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.12em;
+    color: #fca5a5; text-transform: uppercase; margin-right: 2px;
+  }
+  .sd-heart {
+    display: inline-block; font-size: 21px; line-height: 1;
+    transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
+  }
+  .sd-heart.full {
+    color: #ef4444;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.78), 0 1px 2px rgba(0, 0, 0, 0.8);
+  }
+  .sd-heart.lost {
+    color: rgba(148, 163, 184, 0.34);
+    text-shadow: none;
+    transform: scale(0.84);
+  }
+  .sd-heart.shatter {
+    animation: heartShatter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sd-hearts.danger {
+    border-color: #ef4444;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.55);
+    animation: heartDangerPulse 0.85s ease-in-out infinite;
+  }
+  .sd-hearts.hurt {
+    animation: bossHitShake 0.42s ease;
+    border-color: #ef4444;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.82);
+  }
+  @keyframes heartShatter {
+    0% { transform: scale(1.75) rotate(-14deg); color: #ff2e4c; opacity: 1; }
+    45% { transform: scale(1.35) rotate(16deg); color: #f87171; opacity: 0.9; }
+    100% { transform: scale(0.84) rotate(0deg); color: rgba(148, 163, 184, 0.34); opacity: 1; }
+  }
+  @keyframes heartDangerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  #sd-life-loss {
+    position: fixed; left: 50%; top: 156px; transform: translateX(-50%) scale(0.7);
+    z-index: 88; pointer-events: none; opacity: 0;
+    padding: 7px 16px; border-radius: 999px;
+    background: rgba(127, 29, 29, 0.95); border: 2px solid #f87171;
+    color: #fef2f2; font-size: 14px; font-weight: 900; letter-spacing: 0.08em;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.52);
+  }
+  #sd-life-loss.pop { animation: lifeLossPop 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  @keyframes lifeLossPop {
+    0% { opacity: 0; transform: translate(-50%, 8px) scale(0.72); }
+    16% { opacity: 1; transform: translate(-50%, -4px) scale(1.12); }
+    72% { opacity: 1; transform: translate(-50%, -14px) scale(1.0); }
+    100% { opacity: 0; transform: translate(-50%, -28px) scale(0.94); }
+  }
   .sd-quip { font-size: 12px; font-style: italic; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sd-bar-row { display: flex; align-items: center; gap: 10px; }
   .sd-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
@@ -1406,6 +1465,7 @@
 <div id="unlock-banner" aria-live="polite"></div>
 
 <!-- SENIOR EDITOR'S SIGN-OFF DESK (replaces Conveyor during Writing Sign-Off exams!) -->
+<div id="sd-life-loss" aria-live="assertive">💔 −1 LIFE</div>
 <section id="signoff-desk" aria-label="Senior Editor Sign-Off Desk">
   <div id="sd-portrait" class="sd-portrait"></div>
   <div class="sd-info">
@@ -3313,6 +3373,22 @@ function renderInkBlots() {
   }
 }
 
+let lastRenderedBossLives = -1;
+function triggerBossLifeLoss(livesLeft, livesMax) {
+  // Unmistakable heart-break thud + floating "💔 -1 LIFE" callout
+  sound(240, 0.12, 'sawtooth', 95, 0.20);
+  setTimeout(() => sound(132, 0.22, 'triangle', 64, 0.22), 85);
+  const pop = $('sd-life-loss');
+  if (pop) {
+    pop.textContent = livesLeft > 0
+      ? `💔 −1 LIFE · ${livesLeft}/${livesMax} LEFT`
+      : '💔 OUT OF LIVES!';
+    pop.classList.remove('pop');
+    void pop.offsetWidth;
+    pop.classList.add('pop');
+  }
+}
+
 function updateEditionBar() {
   const signs = getUnlockedSigns();
   const words = getUnlockedWords(signs);
@@ -3328,15 +3404,15 @@ function updateEditionBar() {
     const allowedIds = activeStep?.constructIds ? new Set(activeStep.constructIds) : null;
     const allGroups = getConstructGroupsForWorld(selWorldNode.num, getSkill);
     const roomGroups = allowedIds ? allGroups.filter(g => allowedIds.has(g.id)) : allGroups;
-    const doneGroups = roomGroups.filter(g => g.done).length;
+    const totalProven = roomGroups.reduce((s, g) => s + Math.min(g.target, g.proven), 0);
     const totalTargets = roomGroups.reduce((s, g) => s + Math.max(1, g.target), 0);
     const partialUnits = roomGroups.reduce((s, g) => s + (g.done ? g.target : (g.partialUnits ?? g.proven)), 0);
     const pct = Math.min(100, Math.round((partialUnits / Math.max(1, totalTargets)) * 100));
     const nextGroup = roomGroups.find(g => !g.done);
     const roomTag = activeRoomNum === 21 ? 'CORE JOINS' : 'MIXED JOINS';
     $('edition-label').textContent = nextGroup
-      ? `${roomTag}: ${doneGroups}/${roomGroups.length} · ${nextGroup.name} (${nextGroup.proven}/${nextGroup.target})`
-      : `${roomTag}: ${doneGroups}/${roomGroups.length} READY FOR SIGN-OFF!`;
+      ? `${roomTag}: ${totalProven}/${totalTargets} words proven · ${nextGroup.name} (${nextGroup.proven}/${nextGroup.target})`
+      : `${roomTag}: ${totalTargets}/${totalTargets} READY FOR SIGN-OFF!`;
     $('edition-fill').style.width = `${pct}%`;
   } else if (selWorldNode && !isEndlessMode && !activeBossSpec && !activeSideQuest && activeRoomNum === 3) {
     // Live Cold-Read Office (3) progress bar
@@ -3380,10 +3456,19 @@ function updateEditionBar() {
       const tookHit = nextHp < bossHp;
       bossHp = nextHp;
       const livesMax = activeBossSpec.lives || 3;
-      const hearts = `${'♥'.repeat(Math.max(0, inkBlots))}${'♡'.repeat(Math.max(0, livesMax - inkBlots))}`;
+      const curLives = Math.max(0, inkBlots);
+      const lostLife = lastRenderedBossLives >= 0 && curLives < lastRenderedBossLives;
+      const lostIdx = lostLife ? curLives : -1;
+      lastRenderedBossLives = curLives;
+      const heartsText = `${'♥'.repeat(curLives)}${'♡'.repeat(Math.max(0, livesMax - curLives))}`;
+      const heartsHtml = `<span class="sd-lives-lbl">LIVES</span>` + Array.from({ length: livesMax }, (_, idx) => {
+        const isFull = idx < curLives;
+        const cls = isFull ? 'sd-heart full' : (idx === lostIdx ? 'sd-heart lost shatter' : 'sd-heart lost');
+        return `<span class="${cls}">${isFull ? '♥' : '♡'}</span>`;
+      }).join('');
       const speedBadge = activeBossSpec.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
       bossHud.classList.add('show');
-      $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge} · ${hearts}`;
+      $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge} · LIVES ${heartsText}`;
       $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
       $('boss-hp-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
       const hpRatio = bossHp / Math.max(1, bossMaxHp);
@@ -3395,13 +3480,21 @@ function updateEditionBar() {
         void bossHud.offsetWidth;
         bossHud.classList.add('hit');
       }
+      if (lostLife) triggerBossLifeLoss(curLives, livesMax);
       // Update Senior Editor's Sign-Off Desk (dedicated no-conveyor exam screen for Writing Sign-Offs!)
       const sd = $('signoff-desk');
       if (sd && deskMode === 'write') {
         sd.classList.add('show');
         $('sd-portrait').innerHTML = renderBossEmblemSvg(activeBossSpec.worldNum, activeBossSpec.stageNum, { lowHp, size: 62 });
         $('sd-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge}`;
-        $('sd-hearts').textContent = hearts;
+        const heartsEl = $('sd-hearts');
+        heartsEl.innerHTML = heartsHtml;
+        heartsEl.classList.toggle('danger', curLives === 1);
+        if (lostLife) {
+          heartsEl.classList.remove('hurt');
+          void heartsEl.offsetWidth;
+          heartsEl.classList.add('hurt');
+        }
         $('sd-quip').textContent = lowHp ? `“${activeBossSpec.lowHpQuip}”` : `“${activeBossSpec.introQuip}”`;
         $('sd-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
         $('sd-left').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
@@ -3414,6 +3507,7 @@ function updateEditionBar() {
         sd.classList.remove('show', 'hit');
       }
     } else {
+      lastRenderedBossLives = -1;
       bossHud.classList.remove('show', 'hit');
       const sd = $('signoff-desk');
       if (sd) sd.classList.remove('show', 'hit');
