@@ -114,20 +114,28 @@ export function gradeAttempt(playerStrokes, outline) {
 
   if (outline.mustRise || outline.mustRiseFirst) {
     const s0 = playerStrokes[0];
-    const checkEnd = outline.mustRiseFirst && targetStrokes.length === 1
-      ? s0[Math.floor(s0.length * 0.5)] : s0[s0.length - 1];
-    if (checkEnd[1] < s0[0][1] + 0.16) {
+    const t0 = targetStrokes[0];
+    const tokN = Math.max(2, outline.tokens ? outline.tokens.filter(t => t !== '/').length : 2);
+    const frac = outline.mustRiseFirst && targetStrokes.length === 1 ? Math.min(0.5, 1 / tokN) : 1.0;
+    const pIdx = Math.min(s0.length - 1, Math.max(1, Math.floor((s0.length - 1) * frac)));
+    const tIdx = Math.min(t0.length - 1, Math.max(1, Math.floor((t0.length - 1) * frac)));
+    // Only enforce upward rise when the reference outline's own initial segment rises!
+    if (t0[tIdx][1] >= t0[0][1] + 0.14 && s0[pIdx][1] < s0[0][1] + 0.12) {
       posPenalty += 48;
       coaching = 'Always draw R UPWARDS from the baseline!';
     }
   }
 
-  if ((outline.disjoinHighT || outline.label === 'RIGHT' || outline.label === 'PART' || outline.label === 'COURT') && playerStrokes.length === 2) {
+  if ((outline.disjoinHighT || outline.label === 'RIGHT' || outline.label === 'PART' || outline.label === 'COURT') && playerStrokes.length === 2 && targetStrokes.length === 2) {
     const s2MidY = playerStrokes[1].reduce((a, p) => a + p[1], 0) / playerStrokes[1].length;
-    if (s2MidY < 0.72) { posPenalty += 38; coaching = coaching || 'Put the disjoined T HIGH after R!'; }
-  } else if ((outline.disjoinLowD || outline.label === 'RED') && playerStrokes.length === 2) {
+    const t2MidY = targetStrokes[1].reduce((a, p) => a + p[1], 0) / targetStrokes[1].length;
+    const minY = Math.min(0.72, t2MidY - 0.32);
+    if (s2MidY < minY) { posPenalty += 38; coaching = coaching || 'Put the disjoined T HIGH after R!'; }
+  } else if ((outline.disjoinLowD || outline.label === 'RED') && playerStrokes.length === 2 && targetStrokes.length === 2) {
     const s2MidY = playerStrokes[1].reduce((a, p) => a + p[1], 0) / playerStrokes[1].length;
-    if (s2MidY > 0.85) { posPenalty += 38; coaching = coaching || 'Put the disjoined D LOWER after R!'; }
+    const t2MidY = targetStrokes[1].reduce((a, p) => a + p[1], 0) / targetStrokes[1].length;
+    const maxY = Math.max(0.85, t2MidY + 0.32);
+    if (s2MidY > maxY) { posPenalty += 38; coaching = coaching || 'Put the disjoined D LOWER after R!'; }
   } else if (outline.tdPair && playerStrokes.length === 2) {
     const s1 = playerStrokes[0], s2 = playerStrokes[1];
     const s1MidY = s1.reduce((a, p) => a + p[1], 0) / s1.length;

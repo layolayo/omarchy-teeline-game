@@ -300,8 +300,9 @@ export function getWorldProgress(worldId, getSkill, progress) {
     if (!nextBoss && allSignBatchesCleared && stage3Done && miniCleared.includes(2) && !miniCleared.includes(3)) {
       nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id, displayNum: readDisp };
     }
-    // Corner Office (4) opens as soon as all prior offices (1..readDisp) are signed off — never deadlocked by a stale reiterate!
-    if (!nextBoss && allSignBatchesCleared && stage1Done && stage2Done && stage3Done && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
+    // Corner Office (4) opens as soon as all prior offices (1..readDisp) are signed off —
+    // anchored on miniCleared so existing saves are never locked out when construct targets evolve!
+    if (!nextBoss && allSignBatchesCleared && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
       nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id, displayNum: cornerDisp };
     }
   }
