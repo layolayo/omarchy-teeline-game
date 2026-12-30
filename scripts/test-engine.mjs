@@ -119,6 +119,19 @@ test('M (arch), W (bowl), and D (flat) never cross-pass each other', () => {
   assert.equal(gradeAttempt(OUTLINES.D.strokes, OUTLINES.M).passed, false, 'Flat D must fail when M is requested');
   assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.D).passed, false, 'Arched M must fail when flat D is requested');
   assert.equal(gradeAttempt(OUTLINES.W.strokes, OUTLINES.D).passed, false, 'Bowled W must fail when flat D is requested');
+  // Plain straight lines must never falsely pass curved/looped/bent signs (G, CH, WH, TH, C, L, B, F, Q, N, Z)
+  const straightProbes = [
+    [[[0, -0.6], [0, 0.9]]],
+    [[[0, 1.0], [0, -0.6]]],
+    [[[-0.4, -0.5], [0.4, 0.7]]],
+    [[[-0.4, 0.9], [0.4, -0.5]]],
+    [[[-0.7, 0.2], [0.7, 0.2]]],
+  ];
+  for (const id of ['G', 'CH', 'WH', 'TH', 'C', 'L', 'B', 'F', 'Q', 'N', 'Z']) {
+    for (const probe of straightProbes) {
+      assert.equal(gradeAttempt(probe, OUTLINES[id]).passed, false, `Straight line must never pass as ${id}`);
+    }
+  }
 });
 
 test('Butler p. 12 TO-DO (TD), TODAY (stepped T/D), and full-stop slash (/) grade cleanly', () => {

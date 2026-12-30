@@ -194,12 +194,24 @@ export function gradeAttempt(playerStrokes, outline) {
     };
     const tBulge = signedBulge(resamplePolyline(targetStrokes[0], N));
     const pBulge = signedBulge(resamplePolyline(playerStrokes[0], N));
-    if (Math.abs(tBulge) >= 0.14) {
+    const tPts = targetStrokes[0], pPts = playerStrokes[0];
+    const tDx = tPts[tPts.length - 1][0] - tPts[0][0], tDy = tPts[tPts.length - 1][1] - tPts[0][1];
+    const tChord = Math.hypot(tDx, tDy);
+    const pChord = Math.hypot(pPts[pPts.length - 1][0] - pPts[0][0], pPts[pPts.length - 1][1] - pPts[0][1]);
+    const tRatio = tChord > 0.05 ? polylineLength(tPts) / tChord : 9.9;
+    const pRatio = pChord > 0.05 ? polylineLength(pPts) / pChord : 9.9;
+    if (tRatio >= 1.35 && pRatio < 1.14) {
+      posPenalty += 46;
+      coaching = coaching || `Curve/bend clearly for ${outline.label} — ${outline.dirHint}`;
+    } else if (Math.abs(tBulge) >= 0.14) {
       if (pBulge * tBulge <= 0 || Math.abs(pBulge) < 0.08) {
         posPenalty += 48;
-        coaching = coaching || (tBulge > 0
-          ? `Arch UPWARDS cleanly for ${outline.label} (∩) — not flat or dipping like W!`
-          : `Dip DOWNWARDS into a bowl for ${outline.label} (∪) — not an upward M arch or flat line!`);
+        const isHoriz = Math.abs(tDx) > Math.abs(tDy);
+        coaching = coaching || (isHoriz
+          ? (tBulge > 0
+              ? `Arch UPWARDS cleanly for ${outline.label} (∩) — not flat or dipping like W!`
+              : `Dip DOWNWARDS into a bowl for ${outline.label} (∪) — not an upward M arch or flat line!`)
+          : `Curve in the right direction for ${outline.label} — ${outline.dirHint}`);
       }
     } else if (Math.abs(tBulge) < 0.04 && Math.abs(pBulge) > 0.17) {
       posPenalty += 42;
