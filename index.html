@@ -3580,24 +3580,44 @@ function updateBossPaceHud() {
     if (hpPace) hpPace.textContent = '';
     return;
   }
-  const elSec = Math.max(0, Math.floor(elapsedShift));
-  const mm = Math.floor(elSec / 60), ss = String(elSec % 60).padStart(2, '0');
   const unit = deskMode === 'read' ? 'DWPM' : 'WPM';
-  const liveWpm = capturedCount > 0
-    ? computeReadWpm(Math.max(capturedCount, capturedWordUnits), Math.max(1.5, elapsedShift))
-    : 0;
-  let txt = `⏱ ${mm}:${ss} · ${liveWpm} ${unit}`;
+  const wordsDone = Math.max(capturedCount, capturedWordUnits);
+  const liveAcc = capturedCount > 0 ? Math.round(totalAccuracy / capturedCount) : 100;
+  let txt = '';
   let cls = 'sd-pace';
   if (activeBossSpec.speedTierId > 0) {
+    // 1-Minute Blind Speed Sign-Off: 60s countdown + live word/WPM + live/minAcc% target!
+    const dur = 60;
+    const remSec = Math.max(0, Math.ceil(dur - elapsedShift));
+    const mm = Math.floor(remSec / 60), ss = String(remSec % 60).padStart(2, '0');
     const roomTiers = getSpeedTiersForRoom(activeBossSpec.stageNum);
     const tObj = roomTiers[activeBossSpec.speedTierId] || roomTiers[1];
     const targetWpm = tObj.targetWpm || 20;
-    const parSec = Math.max(5, Math.round((Math.max(1, totalEditionCards) / targetWpm) * 60));
-    const pmm = Math.floor(parSec / 60), pss = String(parSec % 60).padStart(2, '0');
-    txt = `⏱ ${mm}:${ss}/${pmm}:${pss} · ${liveWpm}/${targetWpm} ${unit}`;
-    if (elapsedShift > parSec) cls = 'sd-pace over-par';
-    else if (capturedCount === 0 || liveWpm >= targetWpm) cls = 'sd-pace on-pace';
+    const minAcc = tObj.minAcc || 80;
+    const expectedByNow = (targetWpm * elapsedShift) / 60;
+    const accStr = capturedCount > 0 ? `${liveAcc}/${minAcc}%` : `${minAcc}%+`;
+    txt = `⏱ ${mm}:${ss} · ${wordsDone}/${targetWpm} ${unit} · ${accStr}`;
+    const accOk = capturedCount === 0 || liveAcc >= minAcc;
+    if (wordsDone >= targetWpm && accOk) cls = 'sd-pace on-pace';
+    else if (!accOk || (remSec <= 10 && wordsDone < targetWpm)) cls = 'sd-pace over-par';
+    else if (elapsedShift < 3 || wordsDone >= expectedByNow * 0.92) cls = 'sd-pace on-pace';
     else cls = 'sd-pace behind';
+    // Filling target progress bar (replaces shrinking Boss HP!)
+    const pctTarget = Math.min(100, Math.round((wordsDone / Math.max(1, targetWpm)) * 100));
+    const sdFill = $('sd-fill'), sdLeft = $('sd-left');
+    if (sdFill) sdFill.style.width = `${pctTarget}%`;
+    if (sdLeft) sdLeft.textContent = `${wordsDone} / ${targetWpm} ${unit}`;
+    const hpFill = $('boss-hp-fill'), hpVal = $('boss-hp-val');
+    if (hpFill) hpFill.style.width = `${pctTarget}%`;
+    if (hpVal) hpVal.textContent = `${wordsDone} / ${targetWpm} ${unit}`;
+  } else {
+    const elSec = Math.max(0, Math.floor(elapsedShift));
+    const mm = Math.floor(elSec / 60), ss = String(elSec % 60).padStart(2, '0');
+    const liveWpm = capturedCount > 0
+      ? computeReadWpm(wordsDone, Math.max(1.5, elapsedShift))
+      : 0;
+    const accStr = capturedCount > 0 ? ` · ${liveAcc}%` : '';
+    txt = `⏱ ${mm}:${ss} · ${liveWpm} ${unit}${accStr}`;
   }
   if (sdPace) { sdPace.textContent = txt; sdPace.className = cls; }
   if (hpPace) { hpPace.textContent = txt; hpPace.className = cls; }
@@ -3707,8 +3727,15 @@ function updateEditionBar() {
       const speedBadge = activeBossSpec.speedTierId > 0 ? ` · ${(SPEED_TIERS[activeBossSpec.speedTierId] || SPEED_TIERS[1]).short}` : '';
       bossHud.classList.add('show');
       $('boss-hp-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge}`;
-      $('boss-hp-val').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
-      $('boss-hp-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
+      if (activeBossSpec.speedTierId > 0) {
+        const tObj = getSpeedTiersForRoom(activeBossSpec.stageNum)[activeBossSpec.speedTierId] || SPEED_TIERS[1];
+        const wDone = Math.max(capturedCount, capturedWordUnits);
+        $('boss-hp-val').textContent = `${wDone} / ${tObj.targetWpm} ${deskMode === 'read' ? 'DWPM' : 'WPM'}`;
+        $('boss-hp-fill').style.width = `${Math.min(100, Math.round((wDone / Math.max(1, tObj.targetWpm)) * 100))}%`;
+      } else {
+        $('boss-hp-val').textContent = `${capturedCount} / ${bossMaxHp} QUOTES`;
+        $('boss-hp-fill').style.width = `${Math.min(100, Math.round((capturedCount / Math.max(1, bossMaxHp)) * 100))}%`;
+      }
       const hpRatio = bossHp / Math.max(1, bossMaxHp);
       const lowHp = hpRatio <= 0.35;
       $('boss-hp-portrait').innerHTML = renderBossEmblemSvg(activeBossSpec.worldNum, activeBossSpec.stageNum, { lowHp, size: 38 });
@@ -3749,8 +3776,15 @@ function updateEditionBar() {
         $('sd-portrait').innerHTML = renderBossEmblemSvg(activeBossSpec.worldNum, activeBossSpec.stageNum, { lowHp, size: 62 });
         $('sd-name').textContent = `${activeBossSpec.icon} ${activeBossSpec.name}${speedBadge}`;
         $('sd-quip').textContent = lowHp ? `“${activeBossSpec.lowHpQuip}”` : `“${activeBossSpec.introQuip}”`;
-        $('sd-fill').style.width = `${Math.round((bossHp / Math.max(1, bossMaxHp)) * 100)}%`;
-        $('sd-left').textContent = `${bossHp} / ${bossMaxHp} LEFT`;
+        if (activeBossSpec.speedTierId > 0) {
+          const tObj = getSpeedTiersForRoom(activeBossSpec.stageNum)[activeBossSpec.speedTierId] || SPEED_TIERS[1];
+          const wDone = Math.max(capturedCount, capturedWordUnits);
+          $('sd-fill').style.width = `${Math.min(100, Math.round((wDone / Math.max(1, tObj.targetWpm)) * 100))}%`;
+          $('sd-left').textContent = `${wDone} / ${tObj.targetWpm} WPM`;
+        } else {
+          $('sd-fill').style.width = `${Math.min(100, Math.round((capturedCount / Math.max(1, bossMaxHp)) * 100))}%`;
+          $('sd-left').textContent = `${capturedCount} / ${bossMaxHp} QUOTES`;
+        }
         if (tookHit) {
           sd.classList.remove('hit');
           void sd.offsetWidth;
@@ -7168,9 +7202,10 @@ function checkGradientUnlock() {
 
 function refillWireBlocks() {
   // Pre-buffer up to 5 blocks smoothly off the right chute so rapid 60-100 WPM streaks NEVER empty the belt!
-  const isFixedLength = !isEndlessMode && !!(activeBossSpec || activeSideQuest);
+  const isSpeedBoss = !!(activeBossSpec && activeBossSpec.speedTierId > 0);
+  const isFixedLength = !isEndlessMode && !!((activeBossSpec && !isSpeedBoss) || activeSideQuest);
   const remainingNeeded = isFixedLength ? Math.max(0, totalEditionCards - capturedCount - wireBlocks.length) : 99;
-  const maxBuffered = (activeSpeedDesk || progress.selectedSpeedTier > 0 || isEndlessMode) && !activeBossSpec ? 5 : 3;
+  const maxBuffered = (activeSpeedDesk || isSpeedBoss || progress.selectedSpeedTier > 0 || isEndlessMode) ? 5 : 3;
   while (wireBlocks.length < maxBuffered && (upcomingQueue.length > 0 || remainingNeeded > 0)) {
     if (isFixedLength && (capturedCount + wireBlocks.length) >= totalEditionCards) break;
     const rightmostBlock = wireBlocks.length > 0 ? wireBlocks.reduce((a, b) => (b.x > a.x ? b : a)) : null;
@@ -7653,6 +7688,7 @@ function resetOfficeForRetry(spec) {
 function shouldFinishCurrentShift() {
   if (isEndlessMode) return false;
   if (activeSpeedDesk) return elapsedShift >= (activeSpeedDesk.durationSec || 60);
+  if (activeBossSpec && activeBossSpec.speedTierId > 0) return elapsedShift >= 60;
   if (activeBossSpec || activeSideQuest) return capturedCount >= totalEditionCards;
   const selNode = getMapNodeById(progress.selectedNodeId);
   if (WORLD_NODES.some(w => w.id === selNode.id)) {
@@ -8451,7 +8487,23 @@ function reset() {
   // If a Stage Sign-Off (1-3) or Floor Corner Office Sign-Off (4) is active (#45, #46), build its scaled queue!
   if (activeBossSpec) {
     const bossWorld = WORLD_NODES.find(w => w.id === activeBossSpec.worldId);
-    const { spec, items } = buildBossEncounterQueue(activeBossSpec.worldNum, activeBossSpec.stageNum, getSkill, activeBossSpec.roomSigns || bossWorld?.signs);
+    const isSpeedBoss = activeBossSpec.speedTierId > 0;
+    const rawItems = [];
+    let spec = activeBossSpec;
+    if (isSpeedBoss) {
+      // 1-Minute Blind Speed Sign-Off: rolling 140-prompt blind queue so players never run out at 60-100+ WPM!
+      while (rawItems.length < 140) {
+        const built = buildBossEncounterQueue(activeBossSpec.worldNum, activeBossSpec.stageNum, getSkill, activeBossSpec.roomSigns || bossWorld?.signs);
+        spec = built.spec;
+        if (!built.items.length) break;
+        rawItems.push(...built.items);
+      }
+    } else {
+      const built = buildBossEncounterQueue(activeBossSpec.worldNum, activeBossSpec.stageNum, getSkill, activeBossSpec.roomSigns || bossWorld?.signs);
+      spec = built.spec;
+      rawItems.push(...built.items);
+    }
+    const items = isSpeedBoss ? rawItems.slice(0, 140) : rawItems;
     if (items.length > 0) {
       bossMaxHp = items.length;
       bossHp = items.length;
@@ -8612,6 +8664,11 @@ function update(dt) {
         finishShiftWin();
         return;
       }
+      if (activeBossSpec && activeBossSpec.speedTierId > 0 && elapsedShift >= 60) {
+        sound(880, 0.22, 'triangle', 660, 0.16);
+        finishShiftWin();
+        return;
+      }
       if (readCardTimeLimit > 0 && activeReadCard) {
         readCardElapsed += dt;
         const remainRatio = Math.max(0, 1 - readCardElapsed / readCardTimeLimit);
@@ -8705,6 +8762,11 @@ function update(dt) {
       else if (activeBossSpec) updateBossPaceHud();
     }
     if (activeSpeedDesk && elapsedShift >= (activeSpeedDesk.durationSec || 60)) {
+      sound(880, 0.22, 'triangle', 660, 0.16);
+      finishShiftWin();
+      return;
+    }
+    if (activeBossSpec && activeBossSpec.speedTierId > 0 && elapsedShift >= 60) {
       sound(880, 0.22, 'triangle', 660, 0.16);
       finishShiftWin();
       return;
