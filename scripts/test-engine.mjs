@@ -324,7 +324,8 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
 
   const sub = getWorldSubMap('w1', constructed, postBossProg);
   assert.equal(sub.steps.length, 4, 'Floor Plan should expose 4 office rooms');
-  assert.equal(sub.steps[3].title, 'Boss Office');
+  assert.equal(sub.steps[3].title, 'Corner Office');
+  assert.equal(getWorldSubMap('w2', constructed, postBossProg).steps.length, 5, 'Floor 2+ should have 5 offices (splitting Core Joins & Mixed Joins)');
   assert.equal(sub.steps.every(s => s.status === 'done'), true);
 });
 

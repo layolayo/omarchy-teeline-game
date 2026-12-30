@@ -6109,14 +6109,17 @@ function pickNextGradientCard() {
     CURRICULUM.getReqs(w).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(w))
   );
 
-  // Office 2 (Constructs) focus: keep the conveyor laser-focused on the CURRENT Floor's unfinished
-  // Construct Groups before introducing homograph twins (like HIT/HOT) or older-floor variations!
+  // Office 2 (Core Joins) / Office 3 (Mixed Joins) focus: keep the conveyor laser-focused on
+  // the CURRENT Office's unfinished Construct Groups before introducing homograph twins or older-floor variations!
   const curFloorNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
   const office2ConstructWords = new Set();
-  if (activeRoomNum === 2 && curFloorNode && !activeBossSpec && !activeSideQuest) {
+  if ((activeRoomNum === 2 || activeRoomNum === 21) && curFloorNode && !activeBossSpec && !activeSideQuest) {
+    const { steps: floorSteps } = getWorldSubMap(curFloorNode.id, getSkill, progress);
+    const activeStep = floorSteps.find(s => s.num === activeRoomNum);
+    const allowedIds = activeStep?.constructIds ? new Set(activeStep.constructIds) : null;
     const groups = getConstructGroupsForWorld(curFloorNode.num, getSkill);
     for (const g of groups) {
-      if (!g.done) {
+      if (!g.done && (!allowedIds || allowedIds.has(g.id))) {
         for (const ex of g.examples) office2ConstructWords.add(ex);
       }
     }
@@ -7973,12 +7976,10 @@ function openModuleLauncher() {
   activeRoomNum = null;
   if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
     submapEl.style.display = 'block';
-    const wp = getWorldProgress(node.id, getSkill, progress);
-    // Default activeRoomNum to the current unfinished office on this floor (1 -> 2 -> 3 Cold-Read -> 4)
-    const step1Done = wp.doneSigns >= wp.neededSigns && wp.miniCleared.includes(1);
-    const step2Done = step1Done && wp.doneConstructs >= wp.neededConstructs && wp.miniCleared.includes(2);
-    const step3Done = step2Done && wp.doneFluency >= wp.neededFluency && wp.miniCleared.includes(3);
-    activeRoomNum = !step1Done ? 1 : !step2Done ? 2 : !step3Done ? 3 : 4;
+    const { wp, steps } = getWorldSubMap(node.id, getSkill, progress);
+    // Default activeRoomNum to the current unfinished office on this floor (1 -> [21 on Fl 2-5] -> 2 -> 3 Cold-Read -> 4)
+    const firstOpen = steps.find(s => s.status !== 'done');
+    activeRoomNum = firstOpen ? firstOpen.num : 4;
     renderWorldSubMap(submapEl, node.id, {
       getSkill,
       progress,

@@ -365,7 +365,17 @@ export const STAGE_MINIBOSSES = {
     icon: '✒',
     introQuip: 'Every height and stroke direction — blind!',
     lowHpQuip: 'Crisp lead type… you’ve grooved these signs!',
-    defeatQuip: 'Letters locked in! Ready for word constructs.',
+    defeatQuip: 'Letters locked in! Ready for core word joins.',
+  },
+  21: {
+    name: 'The Copy Sub',
+    role: 'Core Word Joins · Blind Sign-Off',
+    hpByWorld: { 1: 12, 2: 14, 3: 16, 4: 16, 5: 18 },
+    lives: 3,
+    icon: '✎',
+    introQuip: 'Let’s test your core joins before we mix the full floor!',
+    lowHpQuip: 'Clean strokes — these core joins are sticking!',
+    defeatQuip: 'Core joins signed off! Step through to Mixed Joins.',
   },
   2: {
     name: 'The Sub-Editor',
@@ -390,7 +400,7 @@ export const STAGE_MINIBOSSES = {
 };
 
 export function getBossSpec(worldNum, stageNum = 4) {
-  if (stageNum >= 4) {
+  if (stageNum === 4) {
     const fb = FLOOR_BOSSES[worldNum] || FLOOR_BOSSES[1];
     return { ...fb, worldNum, stageNum: 4, isWorldBoss: true };
   }
@@ -554,8 +564,8 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     return { spec, items: shuffleNoRepeat(out) };
   }
 
-  if (stageNum === 2) {
-    // Stage 2 Mini-Boss (The Sub-Editor): blind words spanning all Construct Groups, shuffled!
+  if (stageNum === 2 || stageNum === 21) {
+    // Core Joins (21) or Mixed Constructs (2): blind words spanning the Floor's Construct Groups, shuffled!
     const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
     return { spec, items: shuffleNoRepeat(items) };
   }
