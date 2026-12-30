@@ -3330,15 +3330,7 @@ function updateEditionBar() {
     const roomGroups = allowedIds ? allGroups.filter(g => allowedIds.has(g.id)) : allGroups;
     const doneGroups = roomGroups.filter(g => g.done).length;
     const totalTargets = roomGroups.reduce((s, g) => s + Math.max(1, g.target), 0);
-    let partialUnits = 0;
-    for (const g of roomGroups) {
-      if (g.done) { partialUnits += g.target; continue; }
-      const exReps = g.examples.slice(0, g.target).map(id => {
-        const req = PROGRESSION_MATRIX.categories[getOutlineCategory(id, getSkill)]?.constructProveReps || 5;
-        return Math.min(1, getSkill(id).reps / Math.max(1, req));
-      });
-      partialUnits += Math.max(g.proven, exReps.reduce((a, b) => a + b, 0));
-    }
+    const partialUnits = roomGroups.reduce((s, g) => s + (g.done ? g.target : (g.partialUnits ?? g.proven)), 0);
     const pct = Math.min(100, Math.round((partialUnits / Math.max(1, totalTargets)) * 100));
     const nextGroup = roomGroups.find(g => !g.done);
     const roomTag = activeRoomNum === 21 ? 'CORE JOINS' : 'MIXED JOINS';
@@ -6527,12 +6519,46 @@ function pickNextGradientCard() {
     return id;
   };
 
+  // Compute current Office's unfinished Construct words BEFORE GATE 2/2.5 so older-office
+  // overdue/retention items NEVER hijack the conveyor and starve Core Joins (21) or Mixed Joins (2)!
+  const curFloorNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
+  const office2ConstructWords = new Set();
+  if ((activeRoomNum === 2 || activeRoomNum === 21) && curFloorNode && !activeBossSpec && !activeSideQuest) {
+    const { steps: floorSteps } = getWorldSubMap(curFloorNode.id, getSkill, progress);
+    const activeStep = floorSteps.find(s => s.num === activeRoomNum);
+    const allowedIds = activeStep?.constructIds ? new Set(activeStep.constructIds) : null;
+    const groups = getConstructGroupsForWorld(curFloorNode.num, getSkill);
+    const signSetNow = new Set(signs);
+    for (const g of groups) {
+      if (!g.done && (!allowedIds || allowedIds.has(g.id))) {
+        for (const ex of g.examples) {
+          if (CURRICULUM.getReqs(ex).every(r => signSetNow.has(r))) {
+            office2ConstructWords.add(ex);
+            if (!activeWords.includes(ex)) activeWords.push(ex);
+          }
+        }
+      }
+    }
+  }
+  const onRetentionSlot = (turnCounter % officePolicy.retentionCooldown === 0);
+
   // GATE 2: Overdue spaced-repetition retries (strictly from active known/ready pool!)
+  // While an Office has unfinished construct words, prioritise overdue construct words immediately
+  // and rate-limit older-office overdue items to retentionCooldown turns so they never starve the Office!
   const overdue = activePool
     .filter(id => notSameAsLast(id) && getSkill(id).dueAt > 0 && getSkill(id).dueAt <= turnCounter && !pendingIds.has(id))
-    .sort((a, b) => getSkill(a).dueAt - getSkill(b).dueAt || getSkill(a).reps - getSkill(b).reps);
+    .filter(id => office2ConstructWords.size === 0 || office2ConstructWords.has(id) || onRetentionSlot)
+    .sort((a, b) => {
+      if (office2ConstructWords.size > 0) {
+        const aC = office2ConstructWords.has(a) ? 0 : 1;
+        const bC = office2ConstructWords.has(b) ? 0 : 1;
+        if (aC !== bC) return aC - bC;
+      }
+      return getSkill(a).dueAt - getSkill(b).dueAt || getSkill(a).reps - getSkill(b).reps;
+    });
   if (overdue.length > 0) {
-    const pick = rotateFamilyMember(overdue[0]);
+    const allowRot = office2ConstructWords.size === 0 || !office2ConstructWords.has(overdue[0]);
+    const pick = allowRot ? rotateFamilyMember(overdue[0]) : overdue[0];
     lastSpawnedId = pick;
     return makeCardForId(pick);
   }
@@ -6542,6 +6568,7 @@ function pickNextGradientCard() {
 
   // GATE 2.5: Real FSRS-4.5 retrievability refresher — letters actively used inside words reset lastTurn & grow stability,
   // naturally spacing out and only resurfacing when R(t, S) drops below softDueR (0.85) or urgentDueR (0.72)!
+  // Rate-limited to retentionCooldown turns while the current Office has unfinished constructs.
   const retCfg = PROGRESSION_MATRIX.retention;
   const provenOlderWords = activeWords.filter(w => getSkill(w).reps >= PROGRESSION_MATRIX.categories.simpleWord.blindAtRep);
   const retentionPool = [...masteredSigns, ...provenOlderWords]
@@ -6554,7 +6581,10 @@ function pickNextGradientCard() {
     })
     .filter(item => item.ret < retCfg.softDueR || item.age >= retCfg.maxStaleTurns)
     .sort((a, b) => a.ret - b.ret || b.age - a.age);
-  if (retentionPool.length > 0 && (retentionPool[0].ret < retCfg.urgentDueR || (turnCounter % officePolicy.retentionCooldown === 0))) {
+  const allowRetentionNow = office2ConstructWords.size > 0
+    ? onRetentionSlot
+    : (retentionPool.length > 0 && (retentionPool[0].ret < retCfg.urgentDueR || onRetentionSlot));
+  if (retentionPool.length > 0 && allowRetentionNow) {
     const pick = retentionPool[0].id;
     lastSpawnedId = pick;
     return makeCardForId(pick);
@@ -6576,28 +6606,6 @@ function pickNextGradientCard() {
   const newestWordsNeedingSolidify = activeWords.filter(w =>
     CURRICULUM.getReqs(w).includes(newestSign) && !provenNewestFams.has(getWordOutlineKey(w))
   );
-
-  // Office 3 / Core Joins (21) & Mixed Joins (2) focus: keep the conveyor laser-focused on
-  // the CURRENT Office's unfinished Construct Groups and inject them directly into activeWords so they can NEVER starve!
-  const curFloorNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
-  const office2ConstructWords = new Set();
-  if ((activeRoomNum === 2 || activeRoomNum === 21) && curFloorNode && !activeBossSpec && !activeSideQuest) {
-    const { steps: floorSteps } = getWorldSubMap(curFloorNode.id, getSkill, progress);
-    const activeStep = floorSteps.find(s => s.num === activeRoomNum);
-    const allowedIds = activeStep?.constructIds ? new Set(activeStep.constructIds) : null;
-    const groups = getConstructGroupsForWorld(curFloorNode.num, getSkill);
-    const signSetNow = new Set(signs);
-    for (const g of groups) {
-      if (!g.done && (!allowedIds || allowedIds.has(g.id))) {
-        for (const ex of g.examples) {
-          if (CURRICULUM.getReqs(ex).every(r => signSetNow.has(r))) {
-            office2ConstructWords.add(ex);
-            if (!activeWords.includes(ex)) activeWords.push(ex);
-          }
-        }
-      }
-    }
-  }
 
   // GATE 3: Incorporate into Active Word Frontier — Core/Mixed Joins (~90%), Phase 3 Solidification (~75%), or Phase 2 (~50%)!
   const wordChance = office2ConstructWords.size > 0

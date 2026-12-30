@@ -570,15 +570,18 @@ export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
   return specs.map(spec => {
     const matched = CURRICULUM.words.filter(spec.match);
     const target = Math.min(spec.target, matched.length);
-    const proven = matched.filter(w => {
+    const progressScores = matched.map(w => {
       const req = minReps != null ? minReps : (PROGRESSION_MATRIX.categories[getOutlineCategory(w.id, getSkill)]?.constructProveReps || 5);
-      return getSkill(w.id).reps >= req;
-    }).length;
+      return Math.min(1, getSkill(w.id).reps / Math.max(1, req));
+    }).sort((a, b) => b - a);
+    const proven = progressScores.filter(s => s >= 1).length;
+    const partialUnits = progressScores.slice(0, target).reduce((a, b) => a + b, 0);
     const examples = CURRICULUM.sortWords(matched.map(w => w.id)).slice(0, 4);
     return {
       id: spec.id,
       name: spec.name,
       proven: Math.min(proven, target),
+      partialUnits: Math.min(target, partialUnits),
       target,
       totalInGroup: matched.length,
       done: target > 0 && proven >= target,
