@@ -20,6 +20,8 @@ import {
   createMemoryNode,
   recordChannelReview,
   computeRetrievability,
+  computeRetentionUrgency,
+  accuracyToRating,
   diagnoseFailure,
   canServeBlind,
   canServeRead,
@@ -665,6 +667,40 @@ test('Whole-building invariants: Floor stageIdx, scoped Sign-Offs, Floor 5 non-a
   recordChannelReview(mem.write, { rating: 4, nowTurn: 42, implicit: true });
   assert.equal(mem.write.lastTurn, 42);
   assert.ok(mem.write.stability <= 60, 'Implicit FSRS stability must stay capped at 60');
+});
+
+test('Accuracy % binding drives FSRS rating, stability scaling, near-miss retention, and shaky-form urgency', () => {
+  // 1) Continuous accuracy bands -> FSRS 1..4 ratings
+  assert.equal(accuracyToRating({ passed: false, accuracy: 58 }), 1);
+  assert.equal(accuracyToRating({ passed: true, accuracy: 64 }), 1);
+  assert.equal(accuracyToRating({ passed: true, accuracy: 68 }), 2);
+  assert.equal(accuracyToRating({ passed: true, accuracy: 82 }), 3);
+  assert.equal(accuracyToRating({ passed: true, accuracy: 96 }), 4);
+
+  // 2) Spot On (96%) grows stability & spacing far more than borderline Hard (69%)
+  const crisp = createMemoryNode().write;
+  const shaky = createMemoryNode().write;
+  for (let t = 1; t <= 3; t++) {
+    recordChannelReview(crisp, { rating: accuracyToRating({ passed: true, accuracy: 96 }), accuracy: 96, nowTurn: t * 3 });
+    recordChannelReview(shaky, { rating: accuracyToRating({ passed: true, accuracy: 69 }), accuracy: 69, nowTurn: t * 3 });
+  }
+  assert.ok(crisp.stability > shaky.stability * 2, `96% stability (${crisp.stability}) must greatly exceed 69% (${shaky.stability})`);
+  assert.ok(crisp.dueTurn > shaky.dueTurn, '96% outline must space further ahead than 69% outline');
+  assert.equal(crisp.avgAcc, 96);
+  assert.equal(shaky.avgAcc, 69);
+
+  // 3) Near-miss (58%) retains more stability than a total blank (15%)
+  const nearMiss = createMemoryNode().write;
+  const totalBlank = createMemoryNode().write;
+  nearMiss.stability = 10; totalBlank.stability = 10;
+  recordChannelReview(nearMiss, { rating: 1, accuracy: 58, nowTurn: 20 });
+  recordChannelReview(totalBlank, { rating: 1, accuracy: 15, nowTurn: 20 });
+  assert.ok(nearMiss.stability > totalBlank.stability, 'Near-miss (58%) must retain more stability than total blank (15%)');
+
+  // 4) Shaky-form urgency bubbles low-avgAcc items ahead of crisp items at equal stability/age
+  const a = { ...crisp, stability: 10, lastTurn: 10, reps: 4, avgAcc: 95 };
+  const b = { ...crisp, stability: 10, lastTurn: 10, reps: 4, avgAcc: 69 };
+  assert.ok(computeRetentionUrgency(b, 20) < computeRetentionUrgency(a, 20), 'Shaky-form outline (69% avg) must have higher retention urgency (lower effective R) than crisp 95% outline');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

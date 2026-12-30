@@ -1854,6 +1854,19 @@ const PROGRESSION_MATRIX = Object.freeze({
     joinOfficeCooldownTurns: 4, // max 1 prior-floor retention card every 4 turns in Join Offices
   }),
 
+  // Accuracy-to-Learning Engine Binding:
+  // Continuous stroke/read % drives FSRS rating, stability growth, spacing intervals,
+  // shaky-form resurfacing, and final ★ mastery sign-off quality.
+  accuracyBands: Object.freeze({
+    passMin: 65,               // < 65% = Miss (FSRS 1: Again, -1 rep, re-groove)
+    cleanMin: 76,              // 65–75% = Borderline pass (FSRS 2: Hard, short interval, cannot lock final ★)
+    crispMin: 88,              // 76–87% = Clean pass (FSRS 3: Good); 88%+ = Crisp (FSRS 4: Easy)
+    spotOnMin: 94,             // 94%+ = Spot On (extra FSRS stability boost & wider spacing)
+    shakyAvgThreshold: 78,     // rolling avgAcc < 78% flags shaky form -> resurfaces sooner in retention
+    emaAlpha: 0.32,            // exponential moving average weight for per-outline avgAcc
+    spotOnStabilityMult: 1.15, // extra stability multiplier for 94%+ spotless execution
+  }),
+
   // Whole-Building Sub-Game & Modality Escalation Matrix (Floors 1–5 × Offices)
   subGames: Object.freeze({
     officeGroupOf(officeNum) {

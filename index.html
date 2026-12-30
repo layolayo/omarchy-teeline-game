@@ -304,6 +304,11 @@
     box-shadow: 0 0 12px color-mix(in srgb, var(--yellow) 62%, transparent);
     transform: translateY(-1px);
   }
+  .mastered-tile.shaky {
+    color: #fbbf24;
+    border-style: dashed;
+    border-color: rgba(251, 191, 36, 0.78);
+  }
 
   /* ON-TABLE RIGHT WING: Non-modal live animated Lesson Director clipboard (NEVER blocks drawing!) */
   #desk-note {
@@ -1638,6 +1643,7 @@ import {
   ensureMemoryNode,
   recordChannelReview,
   computeRetrievability,
+  computeRetentionUrgency,
   accuracyToRating,
   diagnoseFailure,
   canServeBlind,
@@ -3653,7 +3659,7 @@ function handleCutPasteSubmit() {
     score += pts;
 
     if (!card.hadMiss) {
-      applyLetterScoreDelta(card, 1);
+      applyLetterScoreDelta(card, 1, evalRes.accuracyScore);
       if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
       if (card.passage.kind === 'pair') progress.readStats.pairs++;
       else if (card.passage.kind === 'statement') progress.readStats.statements++;
@@ -3685,7 +3691,7 @@ function handleCutPasteSubmit() {
     showReadBreakdown(card);
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -3832,7 +3838,7 @@ function handleRedPenPick(pickedIdx) {
     score += pts;
 
     if (!card.hadMiss) {
-      applyLetterScoreDelta(card, 1);
+      applyLetterScoreDelta(card, 1, evalRes.accuracyScore);
       if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
       if (card.passage.kind === 'pair') progress.readStats.pairs++;
       else if (card.passage.kind === 'statement') progress.readStats.statements++;
@@ -3865,7 +3871,7 @@ function handleRedPenPick(pickedIdx) {
     btn.disabled = true;
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -4336,7 +4342,7 @@ function handleTypedSubmit() {
     score += pts;
 
     if (!card.hadMiss) {
-      applyLetterScoreDelta(card, 1);
+      applyLetterScoreDelta(card, 1, evalRes.accuracyScore);
       if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
       if (!isPassage) progress.readStats.singles++;
       else if (card.passage.kind === 'pair') progress.readStats.pairs++;
@@ -4382,7 +4388,7 @@ function handleTypedSubmit() {
     }
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -4444,19 +4450,25 @@ function getComponentSigns(id, passage = null) {
   return [...out];
 }
 
-function applyLetterScoreDelta(card, delta) {
-  if (card.id === '/') return { compSigns: [], newlyMastered: [] };
+function applyLetterScoreDelta(card, delta, accuracy = null) {
+  if (card.id === '/') return { compSigns: [], newlyMastered: [], heldForClarity: false, rating: 3 };
   const isPassage = !!card.passage;
   const compSigns = getComponentSigns(card.id, card.passage || null);
   const touched = new Set(compSigns);
   const newlyMastered = [];
   const now = performance.now();
 
-  // Update dual-channel FSRS memory (write vs read) in learning-engine.js (#41)
+  // Bind real stroke / transcription % accuracy directly into dual-channel FSRS memory (#41)
   // Decoupled channels: reading updates memory[id].read ONLY and never mutates writing sk.reps!
   const channel = card.mode === 'read' ? 'read' : 'write';
-  const rating = accuracyToRating({ passed: delta > 0, accuracy: delta > 0 ? 84 : 45, usedHint: !!(card.coachingHold || card.usedHint) });
+  const effAcc = typeof accuracy === 'number' && Number.isFinite(accuracy)
+    ? Math.max(0, Math.min(100, Math.round(accuracy)))
+    : (delta > 0 ? 84 : 45);
+  const rating = accuracyToRating({ passed: delta > 0, accuracy: effAcc, usedHint: !!(card.coachingHold || card.usedHint) });
   const wasGuided = channel === 'write' && !!card.guided;
+  const bands = PROGRESSION_MATRIX.accuracyBands;
+  const isSloppyBlindPass = channel === 'write' && delta > 0 && !wasGuided && !card.intuition && effAcc < bands.cleanMin;
+  let heldForClarity = false;
 
   const isWordOrPassage = isPassage || CURRICULUM.isWord(card.id);
   for (const sid of compSigns) {
@@ -4465,13 +4477,18 @@ function applyLetterScoreDelta(card, delta) {
       const prev = sk.reps;
       // Only increment sign reps directly (or while unmastered); implicit word appearances refresh lastSeen & FSRS stability!
       if (!isWordOrPassage || prev < MASTER_REPS) {
-        sk.reps = THREE.MathUtils.clamp(sk.reps + delta, 0, MASTER_REPS);
+        if (!isWordOrPassage && isSloppyBlindPass && prev === MASTER_REPS - 1) {
+          // Require Clean ink (76%+) to crown permanent ★ mastery on a blind sign
+          heldForClarity = true;
+        } else {
+          sk.reps = THREE.MathUtils.clamp(sk.reps + delta, 0, MASTER_REPS);
+        }
       }
       sk.lastSeen = turnCounter;
       if (delta > 0) sk.streak++; else sk.streak = 0;
       if (prev < MASTER_REPS && sk.reps >= MASTER_REPS) newlyMastered.push(sid);
     }
-    recordChannelReview(getMemory(sid)[channel], { rating, nowTurn: turnCounter, wasGuided, implicit: isWordOrPassage });
+    recordChannelReview(getMemory(sid)[channel], { rating, accuracy: effAcc, nowTurn: turnCounter, wasGuided, implicit: isWordOrPassage });
     shelfFlashes.set(sid, { kind: delta > 0 ? 'hit' : 'drop', until: now + 900 });
   }
 
@@ -4483,11 +4500,15 @@ function applyLetterScoreDelta(card, delta) {
 
   // Also update the word/passage itself if card.id is a multi-letter word or passage
   if (isWordOrPassage) {
-    const ch = recordChannelReview(getMemory(card.id)[channel], { rating, nowTurn: turnCounter, wasGuided });
+    const ch = recordChannelReview(getMemory(card.id)[channel], { rating, accuracy: effAcc, nowTurn: turnCounter, wasGuided });
     if (channel === 'write') {
       const wsk = getSkill(card.id);
       const wordCap = Math.max(MASTER_REPS, computeTargetReps(card.id, getSkill));
-      wsk.reps = THREE.MathUtils.clamp(wsk.reps + delta, 0, wordCap);
+      if (isSloppyBlindPass && wsk.reps === wordCap - 1) {
+        heldForClarity = true;
+      } else {
+        wsk.reps = THREE.MathUtils.clamp(wsk.reps + delta, 0, wordCap);
+      }
       wsk.lastSeen = turnCounter;
       if (delta > 0) wsk.streak++; else wsk.streak = 0;
       wsk.dueAt = ch.dueTurn;
@@ -4501,7 +4522,7 @@ function applyLetterScoreDelta(card, delta) {
   saveProgress();
   refreshQueuedBlocksFor([...touched]);
   renderMasteryShelf();
-  return { compSigns, newlyMastered };
+  return { compSigns, newlyMastered, heldForClarity, rating };
 }
 
 function showSignInDirector(signId) {
@@ -4556,8 +4577,10 @@ function renderMasteryShelf() {
       tile.type = 'button';
       const flash = shelfFlashes.get(item.id);
       const flashCls = (flash && flash.until > now) ? (' ' + flash.kind) : '';
+      const avgAcc = getMemory(item.id)?.write?.avgAcc;
+      const accTip = typeof avgAcc === 'number' ? ` · Avg clarity: ${avgAcc}%` : '';
       tile.className = 'desk-tile' + (activeSigns.has(item.id) ? ' active' : '') + flashCls;
-      tile.title = `Inspect ${item.id} stroke in Lesson Director`;
+      tile.title = `Inspect ${item.id} stroke in Lesson Director${accTip}`;
       const pct = Math.round((item.reps / MASTER_REPS) * 100);
       tile.innerHTML = `<i class="dt-fill" style="height:${pct}%"></i><span class="dt-letter">${item.id}</span><span class="dt-num">${item.reps}/${MASTER_REPS}</span>`;
       tile.addEventListener('click', () => showSignInDirector(item.id));
@@ -4571,8 +4594,11 @@ function renderMasteryShelf() {
   for (const sid of mastered) {
     const tile = document.createElement('button');
     tile.type = 'button';
-    tile.className = 'mastered-tile' + (activeSigns.has(sid) ? ' active' : '');
-    tile.title = `Review mastered ${sid} in Lesson Director`;
+    const avgAcc = getMemory(sid)?.write?.avgAcc;
+    const isShaky = typeof avgAcc === 'number' && avgAcc < PROGRESSION_MATRIX.accuracyBands.shakyAvgThreshold;
+    const accTip = typeof avgAcc === 'number' ? ` · Avg clarity: ${avgAcc}%${isShaky ? ' (polishing form)' : ''}` : '';
+    tile.className = 'mastered-tile' + (activeSigns.has(sid) ? ' active' : '') + (isShaky ? ' shaky' : '');
+    tile.title = `Review mastered ${sid} in Lesson Director${accTip}`;
     tile.textContent = sid;
     tile.addEventListener('click', () => showSignInDirector(sid));
     masteredWrap.appendChild(tile);
@@ -6188,7 +6214,7 @@ function pickNextGradientCard() {
     .filter(id => notSameAsLast(id) && !pendingIds.has(id))
     .map(id => {
       const ch = getMemory(id)?.write;
-      const ret = ch && ch.reps > 0 ? computeRetrievability(ch, turnCounter) : 1.0;
+      const ret = ch && ch.reps > 0 ? computeRetentionUrgency(ch, turnCounter) : 1.0;
       const age = turnCounter - (getSkill(id).lastSeen || 0);
       return { id, ret, age };
     })
@@ -6722,7 +6748,7 @@ function handleReadChoice(choiceIdx) {
     score += pts;
 
     if (!card.hadMiss) {
-      applyLetterScoreDelta(card, 1);
+      applyLetterScoreDelta(card, 1, evalRes.accuracyScore);
       if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
       if (!isPassage) progress.readStats.singles++;
       else if (card.passage.kind === 'pair') progress.readStats.pairs++;
@@ -6771,7 +6797,7 @@ function handleReadChoice(choiceIdx) {
     showReadBreakdown(card);
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
       if (activeBossSpec) {
         inkBlots = Math.max(0, inkBlots - 1);
@@ -7093,7 +7119,7 @@ function finishActiveStroke() {
     // Multi-word writing progression (#9): recognise every completed word clearly before advancing to the next!
     if (card.writePhrase && card.stepIdx + 1 < card.writePhrase.outlines.length) {
       if (!card.hadMiss && card.id !== '/') {
-        applyLetterScoreDelta(card, 1);
+        applyLetterScoreDelta(card, 1, result.accuracy);
       }
       const lastPt = finished[finished.length - 1];
       spawnSparks(shorthandToWorld(lastPt[0], lastPt[1], 0.16), PALETTE.green);
@@ -7182,16 +7208,17 @@ function finishActiveStroke() {
       renderInkBlots();
     }
 
-    // Update per-sign Smooth 20-Rep Muscle-Memory Meters (full words credit every letter they used, e.g. HAT -> H & T!)
-    let compSigns = [], newlyMastered = [];
+    // Update per-sign Muscle-Memory Meters + FSRS accuracy-weighted stability
+    let compSigns = [], newlyMastered = [], heldForClarity = false;
     if (!card.hadMiss) {
       if (card.briefIntro) {
         if (!progress.seenBriefs) progress.seenBriefs = [];
         if (!progress.seenBriefs.includes(card.id)) progress.seenBriefs.push(card.id);
       }
-      const res = applyLetterScoreDelta(card, card.intuition ? 3 : 1);
+      const res = applyLetterScoreDelta(card, card.intuition ? 3 : 1, result.accuracy);
       compSigns = res.compSigns;
       newlyMastered = res.newlyMastered;
+      heldForClarity = !!res.heldForClarity;
     }
     clearReiterateIfClean(card);
     const sk = getSkill(card.id);
@@ -7235,12 +7262,15 @@ function finishActiveStroke() {
       setFeedback(`★ MASTERED ${newlyMastered.join(', ')} (${MASTER_REPS}/${MASTER_REPS}★) — moved to Mastered shelf!`, 'gold', 3.0);
     } else if (contrastTriggered) {
       setFeedback(`★ CONTRAST DRILL QUEUED: ${contrastTriggered.pair[0]} ↔ ${contrastTriggered.pair[1]} (4 alternating cards)`, 'gold', 2.8);
+    } else if (heldForClarity) {
+      setFeedback(`✓ ${result.accuracy}% PASS · +${pts} (${outline.label} — hit ${PROGRESSION_MATRIX.accuracyBands.cleanMin}%+ clean ink to lock ★!)`, 'ok', 2.6);
     } else {
       const tag = card.urgent ? '⚡ URGENT SCOOP' : fastWire ? '⚡ FAST WIRE' : result.gold ? '★ GOLD' : '✓ PRINTED';
       const creditNote = !card.hadMiss && CURRICULUM.isWord(card.id)
         ? ` → ${compSigns.map(s => `${s}+1`).join(' ')}`
         : (sk.reps < MASTER_REPS ? ` · ${sk.reps}/${MASTER_REPS}` : ' · ★');
-      setFeedback(`${tag} ${result.accuracy}% · +${pts} (${outline.label}${creditNote})`, result.gold || card.urgent ? 'gold' : 'ok', 1.9);
+      const formNote = (!card.hadMiss && !card.guided && result.accuracy < PROGRESSION_MATRIX.accuracyBands.cleanMin) ? ' · returning soon' : '';
+      setFeedback(`${tag} ${result.accuracy}% · +${pts} (${outline.label}${creditNote}${formNote})`, result.gold || card.urgent ? 'gold' : 'ok', 1.9);
     }
 
     // Remove captured block & advance queue
@@ -7297,7 +7327,7 @@ function finishActiveStroke() {
     card.missCount = (card.missCount || 0) + 1;
     if (!card.hadMiss) {
       card.hadMiss = true;
-      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty); // Getting it wrong drops double (-2)!
+      applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, result.accuracy);
       markForReiterate(card);
       syncActiveBlockGuideFromReps();
       if (activeBossSpec) {
@@ -7385,7 +7415,7 @@ function enterCoachingHold(block) {
 
   if (!card.hadMiss) {
     card.hadMiss = true;
-    applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty);
+    applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, 0);
     markForReiterate(card);
     queueRetrySoon(card.id, card.mode === 'read', card.passage || null);
   }
@@ -7455,8 +7485,8 @@ function handleDeadlineHit(block) {
     return;
   }
 
-  // Deadline Bell hit drops double (-2) on component letter(s) & re-queues immediately!
-  if (!missedCard.hadMiss) applyLetterScoreDelta(missedCard, -PROGRESSION_MATRIX.remediation.missRepPenalty);
+  // Deadline Bell hit drops rep on component letter(s) & re-queues immediately!
+  if (!missedCard.hadMiss) applyLetterScoreDelta(missedCard, -PROGRESSION_MATRIX.remediation.missRepPenalty, 0);
   upcomingQueue.unshift(missedCard.passage ? makePassageReadCard(missedCard.passage) : (missedCard.mode === 'read' ? makeReadCard(missedCard.id) : makeCardForId(missedCard.id)));
   updateEditionBar();
 

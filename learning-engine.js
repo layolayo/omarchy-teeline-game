@@ -21,6 +21,8 @@ export function createChannelState() {
     lastTurn: -99,
     dueTurn: 0,
     seenGuided: 0,
+    avgAcc: null,
+    lastAcc: null,
   };
 }
 
@@ -46,18 +48,53 @@ export function computeRetrievability(channel, nowTurn) {
   return Math.pow(1 + elapsed / (FSRS_DECAY_FACTOR * stability), -1);
 }
 
-// Map gameplay outcome to FSRS rating: 1 (Again), 2 (Hard), 3 (Good), 4 (Easy)
+// Effective retention urgency combining FSRS retrievability with rolling form clarity (avgAcc).
+// Items scraped through with shaky accuracy (< 78%) resurface sooner than spotless (94%+) outlines!
+export function computeRetentionUrgency(channel, nowTurn) {
+  const baseR = computeRetrievability(channel, nowTurn);
+  if (baseR <= 0) return 0;
+  const bands = PROGRESSION_MATRIX.accuracyBands;
+  const avg = channel?.avgAcc;
+  if (typeof avg === 'number' && avg < bands.shakyAvgThreshold) {
+    const clarityPenalty = Math.min(0.18, (bands.shakyAvgThreshold - avg) * 0.008);
+    return Math.max(0.05, +(baseR - clarityPenalty).toFixed(4));
+  }
+  return baseR;
+}
+
+// Map gameplay outcome + real accuracy % to FSRS rating: 1 (Again), 2 (Hard), 3 (Good), 4 (Easy)
 export function accuracyToRating({ passed, accuracy = 80, usedHint = false }) {
-  if (!passed) return 1;
-  if (usedHint || accuracy < 75) return 2;
-  if (accuracy >= 88) return 4;
+  const bands = PROGRESSION_MATRIX.accuracyBands;
+  if (!passed || accuracy < bands.passMin) return 1;
+  if (usedHint || accuracy < bands.cleanMin) return 2;
+  if (accuracy >= bands.crispMin) return 4;
   return 3;
 }
 
-// Update a single FSRS channel (write or read) after a review at nowTurn
-export function recordChannelReview(channel, { rating, nowTurn, wasGuided = false, implicit = false }) {
+// Update a single FSRS channel (write or read) after a review at nowTurn,
+// scaling stability, difficulty, and rolling form clarity directly by accuracy %.
+export function recordChannelReview(channel, { rating, accuracy = null, nowTurn, wasGuided = false, implicit = false }) {
+  const bands = PROGRESSION_MATRIX.accuracyBands;
   const r = Math.max(1, Math.min(4, Math.round(rating)));
   if (wasGuided && !implicit) channel.seenGuided = (channel.seenGuided || 0) + 1;
+
+  // Update exponential moving average of stroke/read accuracy %
+  const hasAcc = typeof accuracy === 'number' && Number.isFinite(accuracy);
+  const clampedAcc = hasAcc ? Math.max(0, Math.min(100, Math.round(accuracy))) : null;
+  if (clampedAcc !== null) {
+    const alpha = implicit ? bands.emaAlpha * 0.35 : bands.emaAlpha;
+    channel.lastAcc = clampedAcc;
+    channel.avgAcc = typeof channel.avgAcc === 'number'
+      ? Math.round(channel.avgAcc * (1 - alpha) + clampedAcc * alpha)
+      : clampedAcc;
+  }
+
+  // Continuous accuracy-to-stability multiplier (65% -> ~0.85x, 80% -> 1.00x, 94%+ -> 1.15x)
+  const accScale = clampedAcc === null
+    ? 1.0
+    : clampedAcc >= bands.spotOnMin
+      ? bands.spotOnStabilityMult
+      : Math.max(0.82, Math.min(bands.spotOnStabilityMult, 0.85 + ((clampedAcc - bands.passMin) / (bands.spotOnMin - bands.passMin)) * 0.30));
 
   const prevS = Math.max(0.8, channel.stability || 1.0);
   const prevD = Math.max(1.0, Math.min(10.0, channel.difficulty || DEFAULT_DIFFICULTY));
@@ -70,12 +107,13 @@ export function recordChannelReview(channel, { rating, nowTurn, wasGuided = fals
     const retCfg = PROGRESSION_MATRIX.retention;
     channel.lastTurn = nowTurn;
     if (r === 1) {
-      channel.stability = Math.max(1.0, +(prevS * 0.72).toFixed(2));
+      const missRetain = clampedAcc !== null && clampedAcc >= 50 ? 0.80 : 0.72;
+      channel.stability = Math.max(1.0, +(prevS * missRetain).toFixed(2));
       channel.dueTurn = nowTurn + 3;
     } else {
       const easeFactor = (11 - prevD) / 6.0;
       const ratingMult = r === 2 ? 1.18 : r === 3 ? 1.55 : 1.95;
-      const gain = (ratingMult - 1) * easeFactor * retCfg.implicitGainScale;
+      const gain = (ratingMult - 1) * easeFactor * retCfg.implicitGainScale * accScale;
       channel.stability = +Math.min(retCfg.maxImplicitS, Math.max(prevS, prevS * (1 + gain))).toFixed(2);
       const interval = Math.max(2, Math.min(36, Math.round(channel.stability * 1.15)));
       channel.dueTurn = nowTurn + interval;
@@ -84,23 +122,26 @@ export function recordChannelReview(channel, { rating, nowTurn, wasGuided = fals
   }
 
   if (r === 1) {
-    // Lapse: increase difficulty, pull stability back for rapid re-grooving
+    // Lapse: near-misses (50–64%) pull stability back more gently than total blanks (< 40%)
+    const lapseRetain = clampedAcc === null ? 0.38 : (clampedAcc >= 50 ? 0.52 : clampedAcc >= 35 ? 0.42 : 0.34);
+    const lapseDiffAdd = clampedAcc === null ? 1.15 : (clampedAcc >= 50 ? 0.75 : 1.25);
     channel.lapses = (channel.lapses || 0) + 1;
-    channel.difficulty = Math.min(10.0, +(prevD + 1.15).toFixed(2));
-    channel.stability = Math.max(1.0, +(prevS * 0.38).toFixed(2));
+    channel.difficulty = Math.min(10.0, +(prevD + lapseDiffAdd).toFixed(2));
+    channel.stability = Math.max(1.0, +(prevS * lapseRetain).toFixed(2));
     channel.lastTurn = nowTurn;
     channel.dueTurn = nowTurn + 2;
   } else {
     channel.reps = (channel.reps || 0) + 1;
-    const dDelta = r === 2 ? 0.35 : r === 3 ? -0.15 : -0.45;
+    const isSpotOn = clampedAcc !== null && clampedAcc >= bands.spotOnMin;
+    const dDelta = r === 2 ? 0.35 : r === 3 ? -0.15 : (isSpotOn ? -0.60 : -0.45);
     channel.difficulty = Math.max(1.0, Math.min(10.0, +(prevD + dDelta).toFixed(2)));
     const easeFactor = (11 - channel.difficulty) / 6.0; // ~0.17 .. 1.67
     const ratingMult = r === 2 ? 1.18 : r === 3 ? 1.55 : 1.95;
     // Spacing bonus: recalling when retrievability is lower yields higher stability gain
     const spacingBonus = 1 + (1 - ret) * 0.6;
     const nextS = channel.reps === 1
-      ? (r === 4 ? 3.2 : r === 3 ? 2.2 : 1.4)
-      : Math.min(120, prevS * (1 + (ratingMult - 1) * easeFactor * spacingBonus));
+      ? ((r === 4 ? 3.2 : r === 3 ? 2.2 : 1.4) * accScale)
+      : Math.min(120, prevS * (1 + (ratingMult - 1) * easeFactor * spacingBonus * accScale));
     channel.stability = +Math.max(1.0, nextS).toFixed(2);
     channel.lastTurn = nowTurn;
     const interval = Math.max(2, Math.min(36, Math.round(channel.stability * 1.15)));
