@@ -205,7 +205,7 @@ export function gradeAttempt(playerStrokes, outline) {
     if (tRatio >= 1.35 && pRatio < 1.14) {
       posPenalty += 46;
       coaching = coaching || `Curve/bend clearly for ${outline.label} — ${outline.dirHint}`;
-    } else if (Math.abs(tBulge) >= 0.14) {
+    } else if (tRatio < 2.0 && Math.abs(tBulge) >= 0.14) {
       if (pBulge * tBulge <= 0 || Math.abs(pBulge) < 0.08) {
         posPenalty += 48;
         const isHoriz = Math.abs(tDx) > Math.abs(tDy);
