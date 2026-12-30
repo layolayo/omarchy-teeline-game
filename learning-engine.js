@@ -616,12 +616,15 @@ export const WORLD_SIGN_BATCHES = {
   ],
 };
 
-// Build an All-Blind Mastery Queue prioritising novel/unseen verified words from scoped Construct Groups!
+// Build an All-Blind Mastery Queue from scoped Construct Groups!
+// opts.preferPractised (used by Office 21/2 Mini-Bosses): ~70% practised words (reps >= 1) + ~30% gentle transfer
+// so Mini-Bosses test what you actually learned without ambushing with untaught 4-token monsters!
 export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LENGTH, opts = {}) {
   const allSpecs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
   const specs = Array.isArray(opts.specs) && opts.specs.length > 0 ? opts.specs : allSpecs;
   const maxTokens = opts.maxTokens || 99;
   const excludeDisjoined = !!opts.excludeDisjoined;
+  const preferPractised = !!opts.preferPractised;
   const chosen = [];
   const seen = new Set();
 
@@ -632,7 +635,7 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
     return true;
   };
 
-  // Pull words from each scoped construct group, preferring NOVEL/low-rep verified words first!
+  // Pull words from each scoped construct group
   const perGroup = Math.max(3, Math.ceil(count / Math.max(1, specs.length)));
   for (const spec of specs) {
     const pool = CURRICULUM.words
@@ -641,14 +644,35 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
         if (!!a.verified !== !!b.verified) return a.verified ? -1 : 1;
         const ra = getSkill(a.id).reps;
         const rb = getSkill(b.id).reps;
+        if (preferPractised) {
+          // Mini-bosses: favour words the player has practised (reps >= 1) first, then shortest/most frequent!
+          const pa = ra >= 1 ? 0 : 1;
+          const pb = rb >= 1 ? 0 : 1;
+          if (pa !== pb) return pa - pb;
+          const ta = CURRICULUM.getTokenCount(a.id), tb = CURRICULUM.getTokenCount(b.id);
+          if (ta !== tb) return ta - tb;
+          return a.frequencyRank - b.frequencyRank;
+        }
         const na = ra === 0 ? 0 : ra <= 2 ? 1 : 2;
         const nb = rb === 0 ? 0 : rb <= 2 ? 1 : 2;
         return na - nb || a.frequencyRank - b.frequencyRank;
       });
-    for (const w of pool.slice(0, perGroup)) {
-      if (chosen.length >= count) break;
-      seen.add(w.id);
-      chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
+    if (preferPractised) {
+      const practised = pool.filter(w => getSkill(w.id).reps >= 1);
+      const transfer = pool.filter(w => getSkill(w.id).reps === 0);
+      const pTarget = Math.min(practised.length, Math.max(1, Math.ceil(perGroup * 0.72)));
+      const picks = [...practised.slice(0, pTarget), ...transfer.slice(0, Math.max(0, perGroup - pTarget))];
+      for (const w of picks) {
+        if (chosen.length >= count) break;
+        seen.add(w.id);
+        chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
+      }
+    } else {
+      for (const w of pool.slice(0, perGroup)) {
+        if (chosen.length >= count) break;
+        seen.add(w.id);
+        chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
+      }
     }
     if (chosen.length >= count) break;
   }
@@ -769,8 +793,8 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     const splitIdx = Math.ceil(allSpecs.length / 2);
     const coreSpecs = allSpecs.slice(0, splitIdx);
     const opts = worldNum === 5
-      ? { specs: coreSpecs }
-      : { specs: coreSpecs, maxTokens: 2, excludeDisjoined: true };
+      ? { specs: coreSpecs, preferPractised: true }
+      : { specs: coreSpecs, maxTokens: 2, excludeDisjoined: true, preferPractised: true };
     const briefs = pickBriefItems(Math.max(2, Math.round(count * 0.20)));
     const contrasts = pickContrastItems(Math.max(2, Math.round(count * 0.15)));
     const wordNeed = Math.max(4, count - briefs.length - contrasts.length);
@@ -780,18 +804,23 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
   }
 
   if (stageNum === 2) {
-    // Mixed Joins (2): Mixed Constructs (~65%) + Core Join Retention (~20%) + Blind Gold Briefs (~15%)!
+    // Mixed Joins (2): Mixed Constructs (~65%, capped at <= 3 tokens on Floor 1 & favouring practised words!) + Core Retention (~20%) + Briefs (~15%)
     const allSpecs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
     const splitIdx = Math.ceil(allSpecs.length / 2);
     const coreSpecs = allSpecs.slice(0, splitIdx);
     const mixedSpecs = allSpecs.slice(splitIdx);
     const briefs = pickBriefItems(Math.max(2, Math.round(count * 0.15)));
     const coreCount = Math.max(3, Math.round(count * 0.20));
-    const coreOpts = worldNum === 5 ? { specs: coreSpecs } : { specs: coreSpecs, maxTokens: 2, excludeDisjoined: true };
+    const coreOpts = worldNum === 5
+      ? { specs: coreSpecs, preferPractised: true }
+      : { specs: coreSpecs, maxTokens: 2, excludeDisjoined: true, preferPractised: true };
     const coreWords = buildBlindMasteryQueue(worldNum, getSkill, coreCount, coreOpts)
       .map(x => ({ ...x, kind: 'write', aspect: 'contrast', briefPrompt: x.id, blindBoss: true }));
     const mixedNeed = Math.max(6, count - briefs.length - coreWords.length);
-    const mixedWords = buildBlindMasteryQueue(worldNum, getSkill, mixedNeed, { specs: mixedSpecs })
+    const mixedOpts = worldNum === 1
+      ? { specs: mixedSpecs, maxTokens: 3, preferPractised: true }
+      : { specs: mixedSpecs, maxTokens: worldNum === 2 ? 4 : 99, preferPractised: true };
+    const mixedWords = buildBlindMasteryQueue(worldNum, getSkill, mixedNeed, mixedOpts)
       .map(x => ({ ...x, kind: 'write', aspect: 'word', briefPrompt: x.id, blindBoss: true }));
     return { spec, items: shuffleNoRepeat([...mixedWords, ...coreWords, ...briefs].slice(0, count)) };
   }
