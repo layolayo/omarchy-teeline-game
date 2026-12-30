@@ -2215,7 +2215,9 @@ function clampToPad(wx, wz) {
 // =============================================================================
 // 3D SCENE OBJECTS & LIVE WIRE CONVEYOR STATE
 // =============================================================================
-let deskGroup, padGroup, penGroup, nibTipMesh, cursorReticle;
+let deskGroup, padGroup, penGroup, penBarrelMesh, nibTipMesh, cursorReticle;
+let pointerOnSheet = true;
+let penLockedShake = 0;
 let ghostGroup, demoOrbMesh, startBeadMesh;
 let inkGroup, phraseInkGroup, prevOutlinesGroup, clockGroup, clockRimMat, clockDialCtx, clockDialTex, clockHandMesh, inkLiquidMesh;
 let bellGroup, bellRingMat, conveyorGroup, conveyorBeltTex, targetBeamLine, boltMesh;
@@ -2592,12 +2594,12 @@ function buildFountainPen() {
     new THREE.Vector2(0.015, 0.0), new THREE.Vector2(0.055, 0.25), new THREE.Vector2(0.095, 0.65),
     new THREE.Vector2(0.115, 1.55), new THREE.Vector2(0.105, 2.55), new THREE.Vector2(0.075, 2.95), new THREE.Vector2(0.0, 3.05),
   ];
-  const barrel = new THREE.Mesh(
+  penBarrelMesh = new THREE.Mesh(
     new THREE.LatheGeometry(barrelPts, 20),
     new THREE.MeshStandardMaterial({ color: mixCol(PALETTE.foreground, PALETTE.accent, 0.35), roughness: 0.28, metalness: 0.35 }),
   );
-  barrel.castShadow = true;
-  g.add(barrel);
+  penBarrelMesh.castShadow = true;
+  g.add(penBarrelMesh);
 
   const brassMat = new THREE.MeshStandardMaterial({ color: PALETTE.yellow, roughness: 0.24, metalness: 0.82 });
   const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.122, 0.12, 20), brassMat);
@@ -2868,22 +2870,47 @@ function build() {
   dustPoints = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: PALETTE.foreground, size: 0.06, transparent: true, opacity: _light ? 0.2 : 0.32 }));
   scene.add(dustPoints);
 
+  function isPointOnSheet(hit) {
+    return !!hit && Math.abs(hit.x) <= PAD_W * 0.48 && hit.z >= PAD_CENTER_Z - PAD_D * 0.48 && hit.z <= PAD_CENTER_Z + PAD_D * 0.48;
+  }
+  function isPenAvailable(hit = null) {
+    if (state !== 'playing') return false;
+    if (deskMode === 'read' || activeBlock?.card.mode === 'read' || !!bluePencilState || !activeBlock) return false;
+    if (hit && !isPointOnSheet(hit)) return false;
+    return true;
+  }
+  function playPenLockedSound() {
+    sound(195, 0.06, 'triangle', 150, 0.14);
+    setTimeout(() => sound(140, 0.08, 'sawtooth', 112, 0.11), 65);
+    penLockedShake = 0.24;
+  }
+
   renderer.domElement.addEventListener('pointermove', () => {
     pointerMoved = true;
     if (!keyDrawing) drawSource = 'mouse';
+    if (state === 'playing') {
+      const hit = pickPlane(PAD_TOP_Y);
+      pointerOnSheet = isPointOnSheet(hit);
+    }
   });
   renderer.domElement.addEventListener('pointerdown', e => {
     if (e.button !== 0 || state !== 'playing') return;
-    if (deskMode === 'read' || activeBlock?.card.mode === 'read' || bluePencilState) return;
     pointerMoved = true;
     const hit = pickPlane(PAD_TOP_Y);
-    if (!hit) return;
-    if (Math.abs(hit.x) <= PAD_W * 0.48 && hit.z >= PAD_CENTER_Z - PAD_D * 0.48 && hit.z <= PAD_CENTER_Z + PAD_D * 0.48) {
-      pointerDown = true; drawSource = 'mouse';
-      const [cx, cz] = clampToPad(hit.x, hit.z);
-      penTargetPos.set(cx, PAD_TOP_Y, cz);
-      beginStrokeAt(cx, cz);
+    pointerOnSheet = isPointOnSheet(hit);
+    if (!isPenAvailable(hit)) {
+      playPenLockedSound();
+      if (bluePencilState) {
+        setFeedback('✎ Drop the vowels in the Blue Pencil bar first — pen is locked!', 'info', 1.8);
+      } else if (deskMode === 'read' || activeBlock?.card.mode === 'read') {
+        setFeedback('📖 Cold-Read mode — pick or type your answer above (pen is locked)!', 'info', 1.8);
+      }
+      return;
     }
+    pointerDown = true; drawSource = 'mouse';
+    const [cx, cz] = clampToPad(hit.x, hit.z);
+    penTargetPos.set(cx, PAD_TOP_Y, cz);
+    beginStrokeAt(cx, cz);
   });
   addEventListener('pointerup', e => {
     if (e.button !== 0) return;
@@ -8059,21 +8086,45 @@ function draw(dt) {
     penTargetPos.copy(shorthandToWorld(pts[pIdx][0], pts[pIdx][1], 0.25 + Math.sin(t * Math.PI) * -0.15));
   }
 
-  // Smooth fountain pen tracking & velocity tilt
+  // Smooth fountain pen tracking, velocity tilt & locked-pen visual state (colour + hover lift)
+  const penReady = !playing || (
+    deskMode !== 'read' &&
+    activeBlock?.card.mode !== 'read' &&
+    !bluePencilState &&
+    !!activeBlock &&
+    (drawSource !== 'mouse' || pointerOnSheet || pointerDown)
+  );
+  if (penLockedShake > 0) penLockedShake = Math.max(0, penLockedShake - dt);
+  const lockWobble = penLockedShake > 0 ? Math.sin(penLockedShake * 55) * 0.14 : 0;
+
+  if (penBarrelMesh && nibTipMesh) {
+    const barrelCol = penReady
+      ? mixCol(PALETTE.foreground, PALETTE.accent, 0.35)
+      : mixCol(PALETTE.muted, PALETTE.red, 0.55);
+    penBarrelMesh.material.color.setHex(barrelCol);
+    const nibCol = penReady ? PALETTE.accent : PALETTE.red;
+    nibTipMesh.material.color.setHex(nibCol);
+    nibTipMesh.material.emissive.setHex(nibCol);
+    nibTipMesh.material.emissiveIntensity = penReady ? (_light ? 0.25 : 0.9) : 0.85;
+  }
+
   const prevX = penCurrentPos.x, prevZ = penCurrentPos.z;
+  const effTargetY = penReady ? penTargetPos.y : Math.max(penTargetPos.y, PAD_TOP_Y + 0.52);
   penCurrentPos.x = THREE.MathUtils.damp(penCurrentPos.x, penTargetPos.x, 22, dt);
-  penCurrentPos.y = THREE.MathUtils.damp(penCurrentPos.y, penTargetPos.y, 24, dt);
+  penCurrentPos.y = THREE.MathUtils.damp(penCurrentPos.y, effTargetY, 24, dt);
   penCurrentPos.z = THREE.MathUtils.damp(penCurrentPos.z, penTargetPos.z, 22, dt);
   penGroup.position.copy(penCurrentPos);
 
   const vx = (penCurrentPos.x - prevX) / Math.max(dt, 0.004);
   const vz = (penCurrentPos.z - prevZ) / Math.max(dt, 0.004);
-  penGroup.rotation.z = THREE.MathUtils.damp(penGroup.rotation.z, -0.34 - THREE.MathUtils.clamp(vx * 0.03, -0.25, 0.25), 14, dt);
+  penGroup.rotation.z = THREE.MathUtils.damp(penGroup.rotation.z, -0.34 - THREE.MathUtils.clamp(vx * 0.03, -0.25, 0.25) + lockWobble, 14, dt);
   penGroup.rotation.x = THREE.MathUtils.damp(penGroup.rotation.x, 0.32 + THREE.MathUtils.clamp(vz * 0.03, -0.22, 0.22), 14, dt);
 
   cursorReticle.position.set(penCurrentPos.x, PAD_TOP_Y + 0.012, penCurrentPos.z);
-  cursorReticle.scale.setScalar((pointerDown || keyDrawing) ? 0.65 : 1.0);
-  cursorReticle.visible = playing && activeBlock?.card.mode !== 'read';
+  cursorReticle.material.color.setHex(penReady ? PALETTE.accent : PALETTE.red);
+  cursorReticle.material.opacity = penReady ? 0.75 : 0.45;
+  cursorReticle.scale.setScalar((pointerDown || keyDrawing) ? 0.65 : (penReady ? 1.0 : 0.85));
+  cursorReticle.visible = playing && deskMode !== 'read' && activeBlock?.card.mode !== 'read';
 
   // Animated luminous ghost nib (only on Full Trace or when peeking with H!)
   if (activeBlock && ((showGhost && showDemoOrb) || flashGhostTimer > 0)) {
