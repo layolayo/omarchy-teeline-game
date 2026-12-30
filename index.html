@@ -2387,7 +2387,7 @@ function redrawPaperTexture() {
   ctx.font = 'bold 16px ui-monospace, monospace';
   ctx.fillStyle = `#${tLineCol.getHexString()}`; ctx.fillText('T-LINE', 112, yT - 8);
   ctx.fillStyle = `#${baseLineCol.getHexString()}`; ctx.fillText('BASELINE', 112, yBase - 10);
-  ctx.fillStyle = `#${labelCol.getHexString()}`; ctx.fillText('BELOW (P·G·J)', 112, yLow + 20);
+  ctx.fillStyle = `#${labelCol.getHexString()}`; ctx.fillText('P·J·G LINE', 112, yLow + 20);
 
   const holeCol = mixCol(PALETTE.background, '#000000', _light ? 0.3 : 0.6);
   ctx.fillStyle = `#${holeCol.getHexString()}`;
@@ -5035,7 +5035,7 @@ function drawDirectorDemo(dt = 0) {
   ctx.fillStyle = _light ? 'rgba(32,58,96,0.85)' : 'rgba(169,177,214,0.85)';
   ctx.fillText('BASELINE', 56, baseY);
   ctx.fillStyle = _light ? 'rgba(120,100,80,0.58)' : 'rgba(169,177,214,0.45)';
-  ctx.fillText('BELOW', 56, throughY);
+  ctx.fillText('P·J·G LINE', 56, throughY);
 
   const areaLeft = 78, areaRight = W - 24;
   const areaCenterX = (areaLeft + areaRight) / 2;
