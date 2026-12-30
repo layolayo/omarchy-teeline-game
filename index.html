@@ -1807,6 +1807,7 @@
   <div id="over-misses" aria-label="Correct outlines for missed items"></div>
   <div class="title-actions">
     <button id="btn-again" class="primary-btn" type="button">Next Shift (Space)</button>
+    <button id="btn-over-alt" class="tool-btn" type="button" style="display:none"></button>
     <button id="btn-menu" class="tool-btn" type="button">Building Map</button>
   </div>
 </div></div>
@@ -2265,6 +2266,7 @@ let progress = {
   seenBriefs: [],
   seenTips: [],
   reiterate: {},
+  officeSpeedQualified: {},
   readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
   writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
 };
@@ -2440,6 +2442,7 @@ function loadProgress() {
     progress.seenBriefs = Array.isArray(st.seenBriefs) ? st.seenBriefs : [];
     progress.seenTips = Array.isArray(st.seenTips) ? st.seenTips : [];
     progress.reiterate = (st.reiterate && typeof st.reiterate === 'object') ? st.reiterate : {};
+    progress.officeSpeedQualified = (st.officeSpeedQualified && typeof st.officeSpeedQualified === 'object') ? st.officeSpeedQualified : {};
     progress.readStats = {
       singles: Number(st.readStats?.singles) || 0,
       pairs: Number(st.readStats?.pairs) || 0,
@@ -3245,7 +3248,21 @@ function build() {
   renderProfileSelector();
   $('btn-resume').addEventListener('click', () => { if (state === 'paused') show('playing'); });
   $('btn-pause-map').addEventListener('click', () => { if (state === 'paused') { renderStageGrid(); show('title'); } });
+let overAltAction = null;
+function setOverAltButton(label, handler) {
+  const btn = $('btn-over-alt');
+  if (!btn) return;
+  overAltAction = handler || null;
+  if (label && handler) {
+    btn.textContent = label;
+    btn.style.display = 'inline-flex';
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
   $('btn-again').addEventListener('click', () => { if (state === 'over' || state === 'won') startRound(); });
+  $('btn-over-alt').addEventListener('click', () => { if (overAltAction && (state === 'over' || state === 'won')) overAltAction(); });
   $('btn-menu').addEventListener('click', () => { if (state === 'over' || state === 'won') { renderStageGrid(); show('title'); } });
   $('btn-map-nav').addEventListener('click', () => { if (state === 'playing') { renderStageGrid(); show('title'); } });
   $('btn-director').addEventListener('click', () => {
@@ -7607,17 +7624,32 @@ function finishShiftWin() {
     const qualifiedTier = qualifiedTierId > 0 ? roomTiers[qualifiedTierId] : null;
     const baseBoss = getBossSpec(sd.worldNum, sd.roomNum);
     if (qualifiedTier) {
+      if (!progress.officeSpeedQualified || typeof progress.officeSpeedQualified !== 'object') progress.officeSpeedQualified = {};
+      if (!progress.officeSpeedQualified[sd.worldId]) progress.officeSpeedQualified[sd.worldId] = {};
+      const prevQual = progress.officeSpeedQualified[sd.worldId][sd.roomNum] || { tierId: 0, bestWpm: 0 };
+      progress.officeSpeedQualified[sd.worldId][sd.roomNum] = {
+        tierId: Math.max(prevQual.tierId || 0, qualifiedTierId),
+        bestWpm: Math.max(prevQual.bestWpm || 0, realWpm),
+      };
+      saveProgress();
+      renderStageGrid();
       const boss = { ...baseBoss, worldId: sd.worldId, speedTierId: qualifiedTierId, roomSigns: sd.roomSigns, displayNum: sd.displayNum };
       activeBossSpec = boss;
       activeRoomNum = sd.roomNum;
       fireCelebrationSparks(true);
       playCelebrationFanfare(true);
       $('btn-again').textContent = `★ Challenge ${boss.name} (${qualifiedTier.short} · Space)`;
+      setOverAltButton('⏱ Run 1-Min Speed Run Again', () => {
+        activeBossSpec = null;
+        activeSpeedDesk = { ...sd, durationSec: 60 };
+        activeRoomNum = sd.roomNum;
+        startRound();
+      });
       endRound(true, {
-        title: `⏱ ${realWpm} ${wpmUnit} · QUALIFIED FOR ${qualifiedTier.label}!`,
-        detail: `${wordsDone} words in 1:00 at ${avgAcc}% accuracy — beat ${boss.name} at ${qualifiedTier.targetWpm}+ ${wpmUnit} (${qualifiedTier.minAcc}%+ accuracy) to certify your ${qualifiedTier.short} star!`,
+        title: `⏱ ${realWpm} ${wpmUnit} · OFFICE COMPLETE AT ${qualifiedTier.label}!`,
+        detail: `${wordsDone} words in 1:00 at ${avgAcc}% accuracy — office speed locked in! Now beat ${boss.name} at ${qualifiedTier.targetWpm}+ ${wpmUnit} (${qualifiedTier.minAcc}%+ accuracy) to solidify your ${qualifiedTier.short} star.`,
         emblemHtml: renderBossEmblemSvg(sd.worldNum, sd.roomNum, { size: 58 }),
-        stamp: { text: `★ ${qualifiedTier.short} QUALIFIED`, cls: 'promote' },
+        stamp: { text: `✓ ${qualifiedTier.short} OFFICE`, cls: 'promote' },
       });
     } else {
       pendingSpeedDeskRetry = {
@@ -7702,10 +7734,8 @@ function finishShiftWin() {
     } else {
       pendingTransition = null;
       if (speedTierObj) {
-        pendingSpeedDeskRetry = {
-          worldId: spec.worldId, worldNum: spec.worldNum, roomNum: spec.stageNum,
-          speedTierId: spec.speedTierId, roomSigns: spec.roomSigns, displayNum: spec.displayNum, durationSec: 60,
-        };
+        // Office speed qualification stays fixed — keep the matching-tier mini-boss queued for direct retry!
+        activeBossSpec = spec;
       } else {
         resetOfficeForRetry(spec);
       }
@@ -7718,15 +7748,28 @@ function finishShiftWin() {
             ? '★ Visit Floor 6 Desks (Space)'
             : `Enter ${nextRoomName} (Space)`)
       : (speedTierObj
-          ? `⚡ Practise Office ${spec.displayNum || spec.stageNum} at ${speedTierObj.short} (Space)`
+          ? `★ Retry ${spec.name} (${speedTierObj.short} · Space)`
           : 'Practise & Retry (Space)');
+    if (speedTierObj) {
+      setOverAltButton(`⏱ 1-Min Office ${spec.displayNum || spec.stageNum} Speed Run`, () => {
+        activeBossSpec = null;
+        activeSpeedDesk = {
+          worldId: spec.worldId, worldNum: spec.worldNum, roomNum: spec.stageNum,
+          speedTierId: spec.speedTierId, roomSigns: spec.roomSigns, displayNum: spec.displayNum, durationSec: 60,
+        };
+        activeRoomNum = spec.stageNum;
+        startRound();
+      });
+    } else {
+      setOverAltButton(null, null);
+    }
     const failReasonTitle = (speedTierObj && wpm < minWpmNeeded && avgAcc >= minAccNeeded)
       ? `⏱ ${spec.name.toUpperCase()} NEEDS ${minWpmNeeded}+ ${wpmUnit} (HIT ${wpm})`
       : `✎ ${spec.name.toUpperCase()} WANTS CLEANER COPY (${avgAcc}%)`;
     const failReasonDetail = (speedTierObj && wpm < minWpmNeeded && avgAcc >= minAccNeeded)
-      ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need at least ${minWpmNeeded} ${wpmUnit} for ${speedTierObj.short}! Back to the 1-min desk.`
+      ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need at least ${minWpmNeeded} ${wpmUnit} to solidify your ${speedTierObj.short} star! Your office speed stays saved.`
       : (speedTierObj && wpm < minWpmNeeded)
-        ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need ${minWpmNeeded}+ ${wpmUnit} and ${minAccNeeded}%+ accuracy for ${speedTierObj.short}!`
+        ? `Hit ${wpm} ${wpmUnit} at ${avgAcc}% — need ${minWpmNeeded}+ ${wpmUnit} and ${minAccNeeded}%+ accuracy to solidify ${speedTierObj.short}!`
         : `Need ${minAccNeeded}%+ accuracy for ${spec.name}’s sign-off${reviewNote}`;
     endRound(passedBoss, {
       title: passedBoss
@@ -8137,10 +8180,8 @@ function finishActiveStroke() {
         activeBossSpec = null;
         pendingTransition = null;
         if (specFail.speedTierId > 0) {
-          pendingSpeedDeskRetry = {
-            worldId: specFail.worldId, worldNum: specFail.worldNum, roomNum: specFail.stageNum,
-            speedTierId: specFail.speedTierId, roomSigns: specFail.roomSigns, displayNum: specFail.displayNum, durationSec: 60,
-          };
+          // Office speed qualification stays fixed — retry the matching-tier mini-boss directly!
+          activeBossSpec = specFail;
         } else {
           resetOfficeForRetry(specFail);
         }
@@ -8150,8 +8191,21 @@ function finishActiveStroke() {
         const speedFailObj = specFail.speedTierId > 0 ? (SPEED_TIERS[specFail.speedTierId] || SPEED_TIERS[1]) : null;
         sound(220, 0.22, 'triangle', 165, 0.14);
         $('btn-again').textContent = speedFailObj
-          ? `⚡ Practise Office ${specFail.displayNum || specFail.stageNum} at ${speedFailObj.short} (Space)`
+          ? `★ Retry ${bossName} (${speedFailObj.short} · Space)`
           : 'Practise & Retry (Space)';
+        if (speedFailObj) {
+          setOverAltButton(`⏱ 1-Min Office ${specFail.displayNum || specFail.stageNum} Speed Run`, () => {
+            activeBossSpec = null;
+            activeSpeedDesk = {
+              worldId: specFail.worldId, worldNum: specFail.worldNum, roomNum: specFail.stageNum,
+              speedTierId: specFail.speedTierId, roomSigns: specFail.roomSigns, displayNum: specFail.displayNum, durationSec: 60,
+            };
+            activeRoomNum = specFail.stageNum;
+            startRound();
+          });
+        } else {
+          setOverAltButton(null, null);
+        }
         endRound(false, {
           title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
           detail: `Hit all ${livesMax} ✕ strikes — Learning Engine logged ${diagList || card.id} so you can sharpen up on the desk!`,
@@ -9005,11 +9059,22 @@ function openModuleLauncher() {
     renderWorldSubMap(submapEl, node.id, {
       getSkill,
       progress,
-      onSelectRoom: (roomNum, roomSpeed) => {
+      onSelectRoom: (roomNum, roomSpeed, roomBossSpeed = 0, forceBoss = false) => {
         activeRoomNum = roomNum;
         const pickedStep = steps.find(s => s.num === roomNum);
-        if (roomSpeed > 0) {
-          // Clicking a cleared office launches a 10-card Speed Desk run at the next WPM tier (which then leads to its Boss!)
+        if (forceBoss || roomBossSpeed > 0) {
+          // Launch the Mini-Boss directly at the chosen/qualified tier!
+          activeSpeedDesk = null;
+          activeBossSpec = {
+            ...getBossSpec(node.num, roomNum),
+            worldId: node.id,
+            speedTierId: roomBossSpeed,
+            roomSigns: pickedStep?.signs,
+            displayNum: pickedStep?.displayNum,
+          };
+          beginPlayingFromIntro();
+        } else if (roomSpeed > 0) {
+          // Launch the 1-Minute Office Speed Run!
           activeBossSpec = null;
           activeSpeedDesk = {
             worldId: node.id,
@@ -9110,6 +9175,7 @@ function beginPlayingFromIntro() {
 }
 
 function startRound() {
+  setOverAltButton(null, null);
   if (pendingSpeedDeskRetry) {
     activeSpeedDesk = pendingSpeedDeskRetry;
     pendingSpeedDeskRetry = null;

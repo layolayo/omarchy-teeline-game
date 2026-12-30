@@ -758,28 +758,37 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     const nextRoomSpeed = getNextRoomSpeedTier(worldId, s.num, isDone, progress);
     const roomTiers = getSpeedTiersForRoom(s.num);
     const nextRoomTier = roomTiers[nextRoomSpeed] || roomTiers[0];
+    const qualEntry = progress?.officeSpeedQualified?.[worldId]?.[s.num] || null;
+    const qualTier = (isDone && qualEntry?.tierId > subStars) ? Math.min(5, qualEntry.tierId) : 0;
+    const qualTierObj = qualTier > 0 ? (roomTiers[qualTier] || roomTiers[1]) : null;
     const replayHint = isDone
-      ? (subStars >= 5 ? `5-Star Gold! Click to replay at ${roomTiers[5].label}.` : `Click to prove yourself to ${s.boss.name} at ${nextRoomTier.label} (${nextRoomTier.minAcc}%+ accuracy)`)
+      ? (qualTierObj
+          ? `Office completed at ${qualEntry.bestWpm} WPM! Click to face ${s.boss.name} at ${qualTierObj.label} (${qualTierObj.minAcc}%+ accuracy) to solidify your ${qualTierObj.short} star.`
+          : (subStars >= 5 ? `5-Star Gold! Click for a 1-min Speed Run at ${roomTiers[5].label}.` : `Click for a 1-min Speed Run to qualify for ${s.boss.name} at ${nextRoomTier.label} (${nextRoomTier.minAcc}%+ accuracy)`))
       : s.passReq;
-    return { s, idx, r: roomRects[idx], isLocked, isDone, subStars, nextRoomSpeed, nextRoomTier, replayHint };
+    return { s, idx, r: roomRects[idx], isLocked, isDone, subStars, nextRoomSpeed, nextRoomTier, qualTier, qualTierObj, replayHint };
   });
 
-  const roomSvgs = roomMeta.map(({ s, r, isLocked, isDone, subStars, nextRoomSpeed, nextRoomTier }) => {
+  const roomSvgs = roomMeta.map(({ s, r, isLocked, isDone, subStars, nextRoomSpeed, nextRoomTier, qualTier, qualTierObj }) => {
     const pct = isLocked ? 0 : Math.min(100, Math.round((s.done / Math.max(1, s.target)) * 100));
     const fill = isLocked
       ? 'url(#fp-hatch)'
-      : isDone
-        ? 'rgba(16, 185, 129, 0.14)'
-        : s.bossReady
-          ? 'rgba(251, 191, 36, 0.16)'
-          : 'rgba(56, 189, 248, 0.12)';
+      : qualTierObj
+        ? 'rgba(251, 191, 36, 0.16)'
+        : isDone
+          ? 'rgba(16, 185, 129, 0.14)'
+          : s.bossReady
+            ? 'rgba(251, 191, 36, 0.16)'
+            : 'rgba(56, 189, 248, 0.12)';
     const stroke = isLocked
       ? 'rgba(148, 163, 184, 0.35)'
-      : isDone
-        ? '#34d399'
-        : s.bossReady
-          ? '#fbbf24'
-          : (s.num === 4 ? '#facc15' : '#38bdf8');
+      : qualTierObj
+        ? '#fbbf24'
+        : isDone
+          ? '#34d399'
+          : s.bossReady
+            ? '#fbbf24'
+            : (s.num === 4 ? '#facc15' : '#38bdf8');
     const bossShort = s.num === 4 ? s.boss.name.split(' ').slice(-1)[0] : s.boss.name.replace(/^The\s+/i, '');
     const statusText = isLocked
       ? 'LOCKED'
@@ -808,9 +817,11 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     const barW = showDesk ? Math.max(70, r.w - 78) : Math.max(60, r.w - 16);
     const titleSize = r.w < 140 ? 9.8 : r.w < 190 ? 11.2 : 13.2;
     const bossLineSize = r.w < 140 ? 7.6 : 8.4;
-    const subLine = isDone && subStars < 5 ? `→ ${nextRoomTier.short}` : (isDone ? '★★★★★ GOLD' : '');
+    const subLine = qualTierObj
+      ? `★ ${qualTierObj.short} BOSS`
+      : (isDone && subStars < 5 ? `→ ${nextRoomTier.short}` : (isDone ? '★★★★★ GOLD' : ''));
     return `
-      <g class="fp-svg-room fp-room ${s.status}${!isLocked ? ' clickable' : ''}" data-room="${s.num}" data-room-speed="${nextRoomSpeed}" tabindex="${isLocked ? '-1' : '0'}" style="cursor:${isLocked ? 'default' : 'pointer'}">
+      <g class="fp-svg-room fp-room ${s.status}${!isLocked ? ' clickable' : ''}" data-room="${s.num}" data-room-speed="${nextRoomSpeed}" data-room-boss-speed="${qualTier}" tabindex="${isLocked ? '-1' : '0'}" style="cursor:${isLocked ? 'default' : 'pointer'}">
         <defs><clipPath id="fp-clip-${s.num}"><rect x="${r.x + 2}" y="${r.y + 2}" width="${r.w - 4}" height="${r.h - 4}" rx="2"/></clipPath></defs>
         <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${isLocked ? 1.4 : 2.2}" stroke-dasharray="${isLocked ? '5 3' : ''}"/>
         <g clip-path="url(#fp-clip-${s.num})">
@@ -897,27 +908,63 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
   `;
 
   const insp = containerEl.querySelector('#fp-inspector');
+  let pinnedRoomNum = null;
+
+  const showRoomChoiceBar = (meta) => {
+    if (!insp || !meta) return;
+    pinnedRoomNum = meta.s.num;
+    const roomTiers = getSpeedTiersForRoom(meta.s.num);
+    const qualEntry = progress?.officeSpeedQualified?.[worldId]?.[meta.s.num] || null;
+    const bestWpmNote = qualEntry?.bestWpm ? ` · Best: ${qualEntry.bestWpm} WPM` : '';
+    const bossTierId = meta.qualTier > 0 ? meta.qualTier : (meta.subStars > 0 ? meta.subStars : 0);
+    const bossTierLabel = bossTierId > 0 ? (roomTiers[bossTierId]?.short || '20 WPM') : 'Studio';
+    const nextRunLabel = meta.subStars < 5 ? `Target ${meta.nextRoomTier.short}` : '5★ Gold';
+    insp.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+        <span><strong>${meta.s.roomLabel}</strong> (${meta.subStars > 0 ? '★'.repeat(meta.subStars) : 'Signed Off'}${bestWpmNote})</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="tool-btn fp-pick-desk" style="padding:5px 10px;font-size:11px;font-weight:800">⏱ 1-Min Speed Run (${nextRunLabel})</button>
+          <button type="button" class="primary-btn fp-pick-boss" style="padding:5px 11px;font-size:11px;font-weight:900">★ ${meta.s.boss.name} (${bossTierLabel})</button>
+        </span>
+      </div>`;
+    insp.querySelector('.fp-pick-desk')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (onSelectRoom) onSelectRoom(meta.s.num, meta.nextRoomSpeed || 1, 0, false);
+    });
+    insp.querySelector('.fp-pick-boss')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (onSelectRoom) onSelectRoom(meta.s.num, 0, bossTierId, true);
+    });
+  };
+
   containerEl.querySelectorAll('.fp-svg-room').forEach(el => {
     const rNum = Number(el.getAttribute('data-room'));
     const meta = roomMeta.find(m => m.s.num === rNum);
     if (meta && insp) {
       el.addEventListener('mouseenter', () => {
+        if (pinnedRoomNum !== null) return;
         insp.innerHTML = `<strong>${meta.s.roomLabel} · ${meta.s.boss.name}:</strong> ${meta.s.learns} · <em>${meta.replayHint}</em>`;
       });
       el.addEventListener('mouseleave', () => {
+        if (pinnedRoomNum !== null) return;
         insp.innerHTML = defaultGateMsg;
       });
     }
     if (onSelectRoom && el.classList.contains('clickable')) {
-      el.addEventListener('click', () => {
+      const activateRoom = () => {
+        if (meta && meta.isDone) {
+          showRoomChoiceBar(meta);
+          return;
+        }
         const rSpeed = Number(el.getAttribute('data-room-speed')) || 0;
-        onSelectRoom(rNum, rSpeed);
-      });
+        const rBossSpeed = Number(el.getAttribute('data-room-boss-speed')) || 0;
+        onSelectRoom(rNum, rSpeed, rBossSpeed, false);
+      };
+      el.addEventListener('click', activateRoom);
       el.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          const rSpeed = Number(el.getAttribute('data-room-speed')) || 0;
-          onSelectRoom(rNum, rSpeed);
+          activateRoom();
         }
       });
     }
