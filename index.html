@@ -1968,10 +1968,16 @@ function getMemory(id) {
 
 const QA_MODE = new URLSearchParams(location.search).get('qa') || '';
 
+function getFloorSignCeiling(nodeId = progress.selectedNodeId) {
+  const floorCeilings = { w1: 6, w2: 13, w3: 21, w4: 30, w5: 30 };
+  return floorCeilings[nodeId] || SIGN_ORDER.length;
+}
+
 function getUnlockedSigns(stageIdx = progress.selectedStage) {
   if (QA_MODE) return SIGN_ORDER.slice();
   const st = STAGES[stageIdx];
-  const count = st.poolCap !== null ? st.poolCap : Math.max(1, Math.min(SIGN_ORDER.length, progress.unlockedCount));
+  const floorCap = st.poolCap !== null ? st.poolCap : getFloorSignCeiling(progress.selectedNodeId);
+  const count = st.poolCap !== null ? st.poolCap : Math.max(1, Math.min(floorCap, progress.unlockedCount));
   return SIGN_ORDER.slice(0, count);
 }
 

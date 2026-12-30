@@ -296,7 +296,7 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
     for (const ex of g.examples.slice(0, g.target)) passedMap[ex] = 7;
   }
   const constructed = makeSkillMap(passedMap);
-  const preBossProg = { unlockedCount: 6, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: {} };
+  const preBossProg = { unlockedCount: 6, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 21, 2, 3] }, blindExams: {} };
   const wpPre = getWorldProgress('w1', constructed, preBossProg);
   assert.equal(wpPre.doneConstructs, 5, 'All 5 World 1 Construct Groups should be proven via representative words');
   assert.equal(wpPre.bossReady, true, 'Floor 1 Boss should unlock once Stages 1-3 and their Mini-Bosses are defeated');
@@ -323,9 +323,9 @@ test('World 2 stays locked until World 1 constructs + fluency + All-Blind Boss p
   assert.equal(getWorldProgress('w1', constructed, withReview).isComplete, false, 'Floor 1 must stay held for review while R has active lapse');
 
   const sub = getWorldSubMap('w1', constructed, postBossProg);
-  assert.equal(sub.steps.length, 4, 'Floor Plan should expose 4 office rooms');
-  assert.equal(sub.steps[3].title, 'Corner Office');
-  assert.equal(getWorldSubMap('w2', constructed, postBossProg).steps.length, 5, 'Floor 2+ should have 5 offices (splitting Core Joins & Mixed Joins)');
+  assert.equal(sub.steps.length, 5, 'Every floor should have 5 uniform offices (Signs -> Core Joins -> Mixed Joins -> Cold-Read -> Corner Office)');
+  assert.equal(sub.steps[4].title, 'Corner Office');
+  assert.equal(getWorldSubMap('w2', constructed, postBossProg).steps.length, 5, 'Floor 2+ should also have 5 offices');
   assert.equal(sub.steps.every(s => s.status === 'done'), true);
 });
 
@@ -368,7 +368,7 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
 });
 
 test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto skip-ahead credit (#43, #49, #52)', () => {
-  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
+  const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [1, 21, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
   assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete Floor 1 must stay in Studio only');
 

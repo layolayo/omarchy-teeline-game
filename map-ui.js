@@ -247,8 +247,8 @@ export function getWorldProgress(worldId, getSkill, progress) {
   // Stage Mini-Bosses (1 -> [21 on Floors 2-5] -> 2 -> 3) & Floor Boss (4 -> up to The Editor-in-Chief!) (#45, #46)
   const readiness = checkStageReadiness(w.id, getSkill, progress);
   const miniCleared = Array.isArray(progress?.miniBosses?.[w.id]) ? progress.miniBosses[w.id] : [];
-  const hasCoreOffice = w.num >= 2 && constructs.length >= 4;
-  const splitIdx = w.num === 2 ? 3 : Math.floor(constructs.length / 2);
+  const hasCoreOffice = constructs.length >= 4;
+  const splitIdx = Math.ceil(constructs.length / 2);
   const coreConstructs = hasCoreOffice ? constructs.slice(0, splitIdx) : constructs;
   const mixedConstructs = hasCoreOffice ? constructs.slice(splitIdx) : [];
   const doneCoreConstructs = coreConstructs.filter(c => c.done).length;
