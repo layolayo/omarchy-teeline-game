@@ -1277,7 +1277,9 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     const skeletonHint = hasDisjoin && disjoinChar
       ? `${tokens.slice(0, disjoinIdx).join(' + ')} + disjoined ${disjoinChar} (${disjoinChar === 'T' ? 'HIGH' : 'LOW'})`
       : `${cleanTokens.join(' + ')} (${pos === 'above' ? 'starts above line' : pos === 'through' ? 'cuts through line' : 'on baseline'})`;
-    const tier = Math.max(...reqs.map(r => signTierById[r] || 1));
+    const hasBlend = cleanTokens.some(t => !!TEELINE_BLENDS[t]);
+    const hasAffix = cleanTokens.some(t => !!TEELINE_AFFIXES[t]);
+    const tier = (hasBlend || hasAffix) ? 5 : Math.max(...reqs.map(r => signTierById[r] || 1));
     const frequencyRank = freqRankMap[word] ?? (curatedFrequencyOrder.length + (empRank ?? nextFallbackRank++));
     const source = verifyCode === 1
       ? 'teeline.online (curated outline)'
@@ -1298,6 +1300,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
       skeletonHint,
       verified: verifyCode === 1 || verifyCode === 2 || verifyCode === 3,
       source,
+      featureTag: hasAffix ? 'affix' : (hasBlend ? 'blend' : null),
       domain,
       specialHint,
       briefPrompt: null,
@@ -1484,7 +1487,12 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     },
     getUnlockedWords(unlockedSigns) {
       const set = new Set(unlockedSigns);
-      return wordIds.filter(id => byId[id].reqs.every(req => set.has(req)));
+      const allowAdvanced = set.size >= signOrder.length;
+      return wordIds.filter(id => {
+        const e = byId[id];
+        if (!allowAdvanced && e.tier >= 5) return false;
+        return e.reqs.every(req => set.has(req));
+      });
     },
     getProvenContinuousCount(skillFn) {
       const provenFamilies = new Set();

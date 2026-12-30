@@ -303,6 +303,13 @@ test('Core NCTJ Teeline blends (PR, PL, TR, DR, ST, STR, CR, CL, BR, BL, FR, FL,
     assert.equal(o.strokes.length, 2, `${hw} (${o.tokens.join('+')}) must be a 2-stroke stepped outline`);
     assert.equal(gradeAttempt(o.strokes, o).passed, true, `Clean trace of stepped ${hw} must pass`);
   }
+
+  // Advanced Floor 5 blends & affixes (TRUTH, DROP, DOING, THING) must be tier 5 and NEVER leak into Floor 1!
+  const f1Unlocked = new Set(CURRICULUM.getUnlockedWords(['T', 'D', 'H', 'P', 'R', 'TH']));
+  for (const adv of ['TRUTH', 'DROP', 'DOING', 'THING']) {
+    assert.equal(OUTLINES[adv].tier, 5, `${adv} uses an advanced blend/affix and must be tier 5`);
+    assert.equal(f1Unlocked.has(adv), false, `${adv} must never ambush Floor 1 learners`);
+  }
 });
 
 // 6) 12,000-Word Sharded Lexicon (#30, #31), Distinguishing Outlines (#32), & Newsroom Beats (#33)
