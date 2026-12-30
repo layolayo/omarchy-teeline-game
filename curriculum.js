@@ -1451,10 +1451,15 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
       if (!entry || !entry.disjoined) return true;
       // Preserve any disjoined outline already started in a player's saved career
       if (skillFn(id).reps >= 1) return true;
-      // Gate ALL disjoined 2-stroke outlines behind the continuous-joining milestone
-      if (!this.isContinuousJoiningEstablished(skillFn)) return false;
-
       const signSet = new Set(unlockedSigns);
+      // Gate disjoined 2-stroke outlines behind continuous joins, capped by how many continuous families
+      // actually exist in the current sign set (e.g. T,D,H only has 2 continuous families -> unlock T/D words after 2!)
+      const availContFams = new Set(
+        words.filter(w => !w.disjoined && w.reqs.every(r => signSet.has(r))).map(w => w.familyRoot)
+      ).size;
+      const neededCont = Math.min(DISJOIN_MILESTONE_CONTINUOUS_COUNT, Math.max(1, availContFams));
+      if (this.getProvenContinuousCount(skillFn) < neededCont) return false;
+
       if (entry.disjoinOrder !== null) {
         // Introduce Beat 1 disjoined patterns strictly one at a time in milestone order
         for (const prev of disjoinMilestones) {
@@ -1593,10 +1598,20 @@ const FULL_STOP_OUTLINE = {
 // =============================================================================
 const WRITE_PHRASES = [
   // Level 1: 2-Word Phrases & Authentic Groupings
+  { id: 'W2_HE_HAD', kind: 'pair', outlines: ['H', 'HAD'], text: 'He had' },
+  { id: 'W2_HE_DID', kind: 'pair', outlines: ['H', 'DID'], text: 'He did' },
+  { id: 'W2_TO_DO', kind: 'pair', outlines: ['T', 'D'], text: 'To do' },
+  { id: 'W2_TO_HEAD', kind: 'pair', outlines: ['T', 'HEAD'], text: 'To head' },
+  { id: 'W2_TO_HIT', kind: 'pair', outlines: ['T', 'HIT'], text: 'To hit' },
+  { id: 'W2_TO_HIDE', kind: 'pair', outlines: ['T', 'HIDE'], text: 'To hide' },
+  { id: 'W2_TO_HEAT', kind: 'pair', outlines: ['T', 'HEAT'], text: 'To heat' },
+  { id: 'W2_TO_DATE', kind: 'pair', outlines: ['T', 'DATE'], text: 'To date' },
+  { id: 'W2_DO_TODAY', kind: 'pair', outlines: ['D', 'TODAY'], text: 'Do today' },
+  { id: 'W2_HOT_DAY', kind: 'pair', outlines: ['HOT', 'D'], text: 'Hot day' },
+  { id: 'W2_TIGHT_HAT', kind: 'pair', outlines: ['TIGHT', 'HAT'], text: 'Tight hat' },
   { id: 'W2_RED_HAT', kind: 'pair', outlines: ['RED', 'HAT'], text: 'Red hat' },
   { id: 'W2_HER_HAT', kind: 'pair', outlines: ['HER', 'HAT'], text: 'Her hat' },
   { id: 'W2_TO_TOP', kind: 'pair', outlines: ['TO-THE', 'TOP'], text: 'To the top' },
-  { id: 'W2_HE_HAD', kind: 'pair', outlines: ['H', 'HAD'], text: 'He had' },
   { id: 'W2_READ_TH', kind: 'pair', outlines: ['READ', 'TH'], text: 'Read the' },
   { id: 'W2_LOCAL_NEWS', kind: 'pair', outlines: ['LOCAL', 'NEWS'], text: 'Local news' },
   { id: 'W2_WE_MEET', kind: 'pair', outlines: ['W', 'MEET'], text: 'We meet' },
