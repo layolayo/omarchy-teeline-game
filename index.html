@@ -243,29 +243,42 @@
   .sd-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); border-radius: 999px; transition: width 0.25s ease; }
   .sd-left { font-size: 11px; font-weight: 900; color: #fca5a5; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  /* Thrown Blind Copy Card resting on the table below the Senior Editor */
+  /* Rolling Blind Copy Strip below the Senior Editor (Active card + 2 upcoming cards rolling in!) */
   #sd-prompt-card {
     display: none; position: fixed; left: 50%; top: 202px; transform: translateX(-50%);
     z-index: 15; pointer-events: none;
-    min-width: 156px; padding: 11px 22px; border-radius: 11px; text-align: center;
+    align-items: center; gap: 10px;
+  }
+  body.signoff-write #sd-prompt-card.show { display: flex; }
+  .sd-card-active {
+    min-width: 156px; padding: 10px 22px; border-radius: 11px; text-align: center;
     background: linear-gradient(180deg, #faf4e6, #ebe0c6);
     border: 2px solid #b59e72; color: #1b2a4a;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.50);
   }
-  body.signoff-write #sd-prompt-card.show { display: block; }
-  #sd-prompt-card.deal { animation: cardDealDown 0.34s cubic-bezier(0.22, 1.25, 0.36, 1) both; }
-  #sd-prompt-card.bounce-up {
+  .sd-card-upcoming {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sd-up-chip {
+    min-width: 68px; padding: 7px 13px; border-radius: 9px; text-align: center;
+    background: rgba(250, 244, 230, 0.82); border: 1.5px solid rgba(181, 158, 114, 0.72);
+    color: rgba(27, 42, 74, 0.86); font-size: 16px; font-weight: 900; letter-spacing: 0.03em;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+  .sd-up-chip.far { opacity: 0.52; transform: scale(0.88); font-size: 14px; }
+  .sd-up-chip:empty { display: none; }
+  #sd-prompt-card.deal .sd-card-active { animation: cardRollIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  #sd-prompt-card.bounce-up .sd-card-active {
     border-color: #10b981; background: linear-gradient(180deg, #ecfdf5, #d1fae5);
-    animation: cardBounceBack 0.30s cubic-bezier(0.32, 0, 0.67, 0) forwards;
   }
-  #sd-prompt-card.drop-down {
+  #sd-prompt-card.drop-down .sd-card-active {
     border-color: #ef4444; background: linear-gradient(180deg, #fef2f2, #fecaca);
-    animation: cardDropMiss 0.36s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    animation: cardDropMiss 0.28s cubic-bezier(0.55, 0, 1, 0.45) forwards;
   }
-  @keyframes cardDealDown {
-    0% { opacity: 0; transform: translate(-50%, -84px) rotate(-14deg) scale(0.70); }
-    70% { opacity: 1; transform: translate(-50%, 5px) rotate(1.5deg) scale(1.03); }
-    100% { opacity: 1; transform: translate(-50%, 0) rotate(0deg) scale(1); }
+  @keyframes cardRollIn {
+    0% { opacity: 0.45; transform: translateX(34px) scale(0.92); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
   }
   @keyframes cardBounceBack {
     0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
@@ -1642,8 +1655,14 @@
   </div>
 </section>
 <div id="sd-prompt-card" aria-live="polite">
-  <div class="sd-prompt-kicker">BLIND COPY</div>
-  <div id="sd-prompt-word" class="sd-prompt-word">T</div>
+  <div class="sd-card-active">
+    <div class="sd-prompt-kicker">BLIND COPY</div>
+    <div id="sd-prompt-word" class="sd-prompt-word">T</div>
+  </div>
+  <div class="sd-card-upcoming" aria-label="Upcoming prompts">
+    <div id="sd-up-1" class="sd-up-chip"></div>
+    <div id="sd-up-2" class="sd-up-chip far"></div>
+  </div>
 </div>
 <div id="dictation-pill" aria-live="polite">
   <span class="dw-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -6579,6 +6598,10 @@ function setActiveBlock(block) {
       const pCard = $('sd-prompt-card');
       const pWord = $('sd-prompt-word');
       if (pWord) pWord.textContent = card.briefPrompt || card.id;
+      const up1 = $('sd-up-1'), up2 = $('sd-up-2');
+      const peekCards = [...wireBlocks.slice(1).map(b => b.card), ...upcomingQueue];
+      if (up1) up1.textContent = peekCards[0] ? (peekCards[0].briefPrompt || peekCards[0].id) : '';
+      if (up2) up2.textContent = peekCards[1] ? (peekCards[1].briefPrompt || peekCards[1].id) : '';
       if (pCard) {
         pCard.classList.remove('deal', 'bounce-up', 'drop-down');
         pCard.classList.add('show');
@@ -8296,23 +8319,15 @@ function finishActiveStroke() {
     }
 
     if (activeBossSpec && deskMode === 'write') {
-      // Card bounces straight back UP into the Editor's desk to take a point off, then deals next card!
-      const pCard = $('sd-prompt-card');
+      // Instant roll-in (0ms dead-time delay!) so 40-100 WPM Speed Sign-Offs never lose seconds between cards!
       const sd = $('signoff-desk');
-      if (pCard) {
-        pCard.classList.remove('deal', 'drop-down');
-        void pCard.offsetWidth;
-        pCard.classList.add('bounce-up');
-      }
       if (sd) {
         sd.classList.remove('hurt');
         sd.classList.add('hit');
-        setTimeout(() => sd.classList.remove('hit'), 320);
+        setTimeout(() => sd.classList.remove('hit'), 180);
       }
       refillWireBlocks();
-      setTimeout(() => {
-        if (state === 'playing' && activeBossSpec) setActiveBlock(wireBlocks[0] ?? null);
-      }, 280);
+      setActiveBlock(wireBlocks[0] ?? null);
     } else {
       setActiveBlock(wireBlocks[0] ?? null);
       refillWireBlocks();
