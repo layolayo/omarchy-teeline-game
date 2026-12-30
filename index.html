@@ -2408,7 +2408,8 @@ function makeQuoteCardTexture(card) {
     : card.writePhrase ? card.writePhrase.text.toUpperCase().slice(0, 22)
     : card.intuition ? 'TRY BLIND FIRST!'
     : card.urgent ? 'FAST WIRE · +INK'
-    : card.mode === 'brief' ? 'NO GUIDE · BRIEF'
+    : card.briefIntro ? `TEELINE BRIEF · WRITE ${o.label}`
+    : card.mode === 'brief' ? 'TEELINE BRIEF · NO GUIDE'
     : reps >= target ? `NO GUIDE · ${target}/${target}`
     : `FADING · ${reps}/${target}`;
   ctx.fillText(sub, 128, 112);
@@ -4611,23 +4612,31 @@ function updateActivePromptHUD() {
   }
   renderReadChoices(card);
   renderWordSkeletonPill(card, sk.reps);
-  // Update quiet Right-Side Desk Note while learning (reps < 4 or re-grooving; hides when Director is open)
+  // Update quiet Right-Side Desk Note while learning (reps < BLIND_REPS, first-time Brief, or re-grooving; hides when Director is open)
   const dn = $('desk-note');
   if (dn) {
     const isReit = reiterateIds.has(card.id) || !!card.coachingHold;
     const isNew = isNewOutlineCard(card);
-    const showNote = !activeBossSpec && !tipOpen && !card.passage && card.mode !== 'read' && (sk.reps < 4 || isReit);
+    const briefTxt = CURRICULUM.getBriefPrompt(card.id);
+    const isBriefExplain = !activeBossSpec && !!briefTxt && (card.briefIntro || (card.writePhrase && sk.reps < MASTER_REPS));
+    const showNote = !activeBossSpec && !tipOpen && !card.passage && card.mode !== 'read' && (sk.reps < BLIND_REPS || isReit || isBriefExplain);
     if (showNote && o) {
-      dn.className = 'show' + (isNew ? ' is-new' : isReit ? ' is-reit' : '');
+      dn.className = 'show' + (isNew || isBriefExplain ? ' is-new' : isReit ? ' is-reit' : '');
       const posTxt = POS_LABEL[o.pos] || 'ON BASELINE';
-      $('dn-kicker').textContent = isReit ? '✎ PRACTISE AGAIN' : isNew ? (CURRICULUM.isWord(card.id) ? '★ NEW WORD' : '★ NEW LETTER') : `LEARNING · ${sk.reps}/4`;
-      const skel = CURRICULUM.isWord(card.id) ? CURRICULUM.getSkeletonBreakdown(card.id) : null;
-      $('dn-title').textContent = skel ? `${o.label} → ${skel.formula}` : `${o.label} · ${posTxt}`;
-      const sibs = CURRICULUM.isWord(card.id) ? getHomographWords(card.id).filter(w => w !== card.id) : [];
-      const briefTxt = CURRICULUM.getBriefPrompt(card.id);
-      const extra = sibs.length > 0 ? ` · also ${sibs.slice(0, 3).join(' · ')}` : (briefTxt ? ` · stands for "${briefTxt.toLowerCase()}"` : '');
-      $('dn-rule').textContent = `${o.rule || o.brief || ''}${extra}`;
-      $('dn-dir').textContent = o.dirHint || '';
+      if (isBriefExplain) {
+        $('dn-kicker').textContent = '★ TEELINE BRIEF (SHORT FORM)';
+        $('dn-title').textContent = `"${briefTxt}" = ${o.label}`;
+        $('dn-rule').textContent = `In UK Teeline, the single letter ${o.label} stands for the whole word "${briefTxt.toLowerCase()}"!`;
+        $('dn-dir').textContent = o.dirHint || posTxt;
+      } else {
+        $('dn-kicker').textContent = isReit ? '✎ PRACTISE AGAIN' : isNew ? (CURRICULUM.isWord(card.id) ? '★ NEW WORD' : '★ NEW LETTER') : `LEARNING · ${sk.reps}/${BLIND_REPS}`;
+        const skel = CURRICULUM.isWord(card.id) ? CURRICULUM.getSkeletonBreakdown(card.id) : null;
+        $('dn-title').textContent = skel ? `${o.label} → ${skel.formula}` : `${o.label} · ${posTxt}`;
+        const sibs = CURRICULUM.isWord(card.id) ? getHomographWords(card.id).filter(w => w !== card.id) : [];
+        const extra = sibs.length > 0 ? ` · also ${sibs.slice(0, 3).join(' · ')}` : (briefTxt ? ` · Teeline Brief: ${o.label} = "${briefTxt.toLowerCase()}"` : '');
+        $('dn-rule').textContent = `${o.rule || o.brief || ''}${extra}`;
+        $('dn-dir').textContent = o.dirHint || '';
+      }
     } else {
       dn.className = '';
     }
@@ -5582,7 +5591,9 @@ function setActiveBlock(block) {
       relStrip.innerHTML = `<span class="relay-badge">✎ ${kindTag} · ${idx + 1}/${totalToks}</span>` +
         card.writePhrase.outlines.map((tok, i) => {
           const cls = i < idx ? 'done' : i === idx ? 'cur' : '';
-          const wordLbl = tok === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(tok) || tok);
+          const briefLbl = tok === '/' ? null : CURRICULUM.getBriefPrompt(tok);
+          const showBriefHint = i === idx && briefLbl && getSkill(tok).reps < MASTER_REPS;
+          const wordLbl = tok === '/' ? '/ STOP' : (briefLbl ? (showBriefHint ? `${briefLbl} (brief: ${tok})` : briefLbl) : tok);
           return `<span class="relay-tok ${cls}">${i < idx ? '✓ ' : i === idx ? '▶ ' : ''}${wordLbl}</span>`;
         }).join('');
       relStrip.classList.add('show');
