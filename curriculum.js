@@ -1841,13 +1841,131 @@ const PROGRESSION_MATRIX = Object.freeze({
     ]),
   }),
 
-  // Staleness refresher: keep mastered letters & older proven words popping back up
-  // whenever they haven't had a win in a while!
+  // FSRS-4.5 cross-floor retention: letters used inside words reset lastTurn & gain fractional stability,
+  // naturally becoming more distant over time and resurfacing only when retrievability R(t, S) drops!
   retention: Object.freeze({
-    staleTurns: 10,    // eligible for refresher pop-in after 10 turns without a win
-    maxStaleTurns: 14, // guaranteed refresher pop-in after 14 turns without a win
+    staleTurns: 10,             // legacy fallback floor
+    maxStaleTurns: 14,          // legacy fallback ceiling
+    softDueR: 0.85,             // R < 0.85 enters soft retention queue
+    urgentDueR: 0.72,           // R < 0.72 guarantees next-turn refresher
+    maxImplicitS: 60,           // max FSRS stability achievable from implicit word appearances alone
+    implicitGainScale: 0.25,    // fractional stability step when a sign appears inside a completed word
+    signOfficeCooldownTurns: 6, // max 1 prior-floor retention card every 6 turns in Sign Offices
+    joinOfficeCooldownTurns: 4, // max 1 prior-floor retention card every 4 turns in Join Offices
+  }),
+
+  // Whole-Building Sub-Game & Modality Escalation Matrix (Floors 1–5 × Offices)
+  subGames: Object.freeze({
+    officeGroupOf(officeNum) {
+      const n = Number(officeNum);
+      if (n === 11 || n === 12 || n === 1) return 'signOffice';
+      if (n === 21) return 'coreJoins';
+      if (n === 2) return 'mixedJoins';
+      if (n === 3) return 'coldRead';
+      if (n === 4) return 'cornerOffice';
+      return 'mixedJoins';
+    },
+    timedRunSubGame: Object.freeze({ write: 'blind_write', read: 'remington' }),
+    bossSubGame: Object.freeze({
+      signOffice: 'blind_write',
+      coreJoins: 'blind_write',
+      mixedJoins: 'blind_write',
+      coldReadByFloor: Object.freeze({ 1: 'read_cards', 2: 'remington', 3: 'remington', 4: 'remington', 5: 'remington' }),
+      cornerOffice: 'blind_write',
+    }),
+    guards: Object.freeze({
+      bluePencilMaxReps: 1,
+      bluePencilMaxTokens: 3,
+      relayMinOutlineReps: 2,
+      stopPressMinReps: 7,
+      dictationMinStability: 6.0,
+      trayRequireCanServeRead: true,
+      clozeRequireCanServeRead: true,
+      reiterateReadMode: 'read_cards',
+    }),
+    byFloor: Object.freeze({
+      1: Object.freeze({
+        signOffice:   Object.freeze(['guided_stroke', 'blind_write']),
+        coreJoins:    Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil']),
+        mixedJoins:   Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil', 'notebook_relay']),
+        relayKinds:   Object.freeze(['pair']),
+        coldRead:     Object.freeze(['read_cards', 'typesetter_tray']),
+        cornerOffice: Object.freeze(['blind_write']),
+      }),
+      2: Object.freeze({
+        signOffice:   Object.freeze(['guided_stroke', 'blind_write']),
+        coreJoins:    Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil', 'double_take']),
+        mixedJoins:   Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil', 'double_take', 'notebook_relay', 'stop_press']),
+        relayKinds:   Object.freeze(['pair', 'clause']),
+        coldRead:     Object.freeze(['read_cards', 'typesetter_tray', 'headline_cloze', 'remington']),
+        cornerOffice: Object.freeze(['blind_write']),
+      }),
+      3: Object.freeze({
+        signOffice:   Object.freeze(['guided_stroke', 'blind_write']),
+        coreJoins:    Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil', 'double_take']),
+        mixedJoins:   Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil', 'double_take', 'notebook_relay', 'stop_press', 'dictation_wire']),
+        relayKinds:   Object.freeze(['clause', 'sentence']),
+        coldRead:     Object.freeze(['read_cards', 'cut_and_paste', 'headline_cloze', 'red_pen', 'remington']),
+        cornerOffice: Object.freeze(['blind_write']),
+      }),
+      4: Object.freeze({
+        signOffice:   Object.freeze(['guided_stroke', 'blind_write']),
+        coreJoins:    Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil', 'double_take']),
+        mixedJoins:   Object.freeze(['guided_stroke', 'blind_write', 'blue_pencil', 'double_take', 'notebook_relay', 'stop_press', 'dictation_wire']),
+        relayKinds:   Object.freeze(['clause', 'sentence']),
+        coldRead:     Object.freeze(['read_cards', 'cut_and_paste', 'headline_cloze', 'red_pen', 'remington']),
+        cornerOffice: Object.freeze(['blind_write']),
+      }),
+      5: Object.freeze({
+        signOffice:   Object.freeze(['guided_stroke', 'blind_write']),
+        coreJoins:    Object.freeze(['guided_stroke', 'blind_write', 'double_take']),
+        mixedJoins:   Object.freeze(['guided_stroke', 'blind_write', 'double_take', 'notebook_relay', 'stop_press', 'dictation_wire']),
+        relayKinds:   Object.freeze(['sentence']),
+        coldRead:     Object.freeze(['read_cards', 'cut_and_paste', 'headline_cloze', 'red_pen', 'remington']),
+        cornerOffice: Object.freeze(['blind_write']),
+      }),
+    }),
   }),
 });
+
+function getOfficePolicy(worldNum, roomNum) {
+  const w = Math.max(1, Math.min(5, Number(worldNum) || 1));
+  const group = PROGRESSION_MATRIX.subGames.officeGroupOf(roomNum);
+  const floorSubs = PROGRESSION_MATRIX.subGames.byFloor[w] || PROGRESSION_MATRIX.subGames.byFloor[1];
+  if (group === 'signOffice') {
+    return {
+      group, wordLengthCap: 0, allowWords: false, allowDisjoined: false, allowPhrases: false,
+      retentionCooldown: PROGRESSION_MATRIX.retention.signOfficeCooldownTurns,
+      allowedSubGames: floorSubs.signOffice, relayKinds: [],
+    };
+  }
+  if (group === 'coreJoins') {
+    const isF5 = w === 5;
+    return {
+      group, wordLengthCap: isF5 ? 6 : 2, allowWords: true, allowDisjoined: isF5, allowPhrases: false,
+      retentionCooldown: PROGRESSION_MATRIX.retention.joinOfficeCooldownTurns,
+      allowedSubGames: floorSubs.coreJoins, relayKinds: [],
+    };
+  }
+  if (group === 'mixedJoins') {
+    return {
+      group, wordLengthCap: 6, allowWords: true, allowDisjoined: true, allowPhrases: true,
+      retentionCooldown: PROGRESSION_MATRIX.retention.joinOfficeCooldownTurns,
+      allowedSubGames: floorSubs.mixedJoins, relayKinds: floorSubs.relayKinds,
+    };
+  }
+  if (group === 'coldRead') {
+    return {
+      group, wordLengthCap: 6, allowWords: true, allowDisjoined: true, allowPhrases: true,
+      retentionCooldown: PROGRESSION_MATRIX.retention.joinOfficeCooldownTurns,
+      allowedSubGames: floorSubs.coldRead, relayKinds: [],
+    };
+  }
+  return {
+    group: 'cornerOffice', wordLengthCap: 6, allowWords: true, allowDisjoined: true, allowPhrases: false,
+    retentionCooldown: 99, allowedSubGames: floorSubs.cornerOffice, relayKinds: [],
+  };
+}
 
 function getRequiredFamiliesForUnlock(unlockedCount) {
   const band = PROGRESSION_MATRIX.unlockGate.familiesByUnlockedCount
@@ -2020,6 +2138,7 @@ export {
   WRITE_PHRASES,
   getUnlockedWritePhrases,
   PROGRESSION_MATRIX,
+  getOfficePolicy,
   getOutlineCategory,
   getGuideState,
   getRequiredFamiliesForUnlock,

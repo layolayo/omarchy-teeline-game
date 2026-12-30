@@ -1540,6 +1540,7 @@ import {
   WRITE_PHRASES,
   getUnlockedWritePhrases,
   PROGRESSION_MATRIX,
+  getOfficePolicy,
   getOutlineCategory,
   getGuideState,
   getRequiredFamiliesForUnlock,
@@ -1611,6 +1612,7 @@ import {
 import {
   ensureMemoryNode,
   recordChannelReview,
+  computeRetrievability,
   accuracyToRating,
   diagnoseFailure,
   canServeBlind,
@@ -1933,6 +1935,7 @@ let progress = {
   miniBosses: {},
   blindExams: {},
   completedBeats: [],
+  f5BriefReviewIds: [],
   unlockedCount: 1,
   completedStages: [],
   skills: {},
@@ -2046,6 +2049,7 @@ function makeEmptyProgress() {
     miniBosses: {},
     blindExams: {},
     completedBeats: [],
+    f5BriefReviewIds: [],
     unlockedCount: 1,
     completedStages: [],
     skills: {},
@@ -2102,6 +2106,7 @@ function loadProgress() {
     progress.miniBosses = (st.miniBosses && typeof st.miniBosses === 'object') ? st.miniBosses : {};
     progress.blindExams = (st.blindExams && typeof st.blindExams === 'object') ? st.blindExams : {};
     progress.completedBeats = Array.isArray(st.completedBeats) ? st.completedBeats : [];
+    progress.f5BriefReviewIds = Array.isArray(st.f5BriefReviewIds) ? st.f5BriefReviewIds : [];
     progress.unlockedCount = Math.max(1, Math.min(SIGN_ORDER.length, Number(st.unlockedCount) || 1));
     progress.completedStages = Array.isArray(st.completedStages) ? st.completedStages : [];
     progress.skills = (st.skills && typeof st.skills === 'object') ? st.skills : {};
@@ -3192,26 +3197,29 @@ function updateEditionBar() {
     }
   }
 
-  // Permanent Top-Centre Fleet Street Location Plaque (#floor-header): ALWAYS shows Floor, Office & Grade!
+  // Permanent Top-Centre Fleet Street Location Plaque (#floor-header) & Main-Board Desk Slip (#world-hud-progress)
   const fh = $('floor-header');
   const selMapNode = getMapNodeById(progress.selectedNodeId);
   const isWorld = WORLD_NODES.some(w => w.id === selMapNode.id);
-  const wpNow = isWorld ? getWorldProgress(selMapNode.id, getSkill, progress) : null;
+  const subNow = isWorld ? getWorldSubMap(selMapNode.id, getSkill, progress) : null;
+  const wpNow = subNow ? subNow.wp : null;
+  const stepsNow = subNow ? subNow.steps : [];
+  const activeStep = isWorld
+    ? (stepsNow.find(s => s.num === (activeBossSpec?.stageNum ?? activeRoomNum)) || stepsNow.find(s => s.status !== 'done') || stepsNow[stepsNow.length - 1])
+    : null;
   if (fh) {
     if (state === 'playing') {
       fh.classList.add('show');
       const roomForTiers = activeBossSpec?.stageNum || activeRoomNum || (deskMode === 'read' ? 3 : 1);
       const roomTiers = getSpeedTiersForRoom(roomForTiers);
       const activeTier = roomTiers[activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0] || roomTiers[0];
-      if (isWorld && wpNow) {
+      if (isWorld && wpNow && activeStep) {
         $('fh-floor').textContent = selMapNode.name.toUpperCase();
         const officeTxt = activeBossSpec
-          ? (activeBossSpec.isWorldBoss ? `CORNER OFFICE · ${activeBossSpec.name.toUpperCase()}` : `OFFICE ${activeBossSpec.stageNum} · ${activeBossSpec.name.toUpperCase()}`)
-          : deskMode === 'read' ? 'OFFICE 3 · COLD-READ DESK'
-          : wpNow.doneSigns < wpNow.neededSigns ? 'OFFICE 1 · SIGNS'
-          : wpNow.doneConstructs < wpNow.neededConstructs ? 'OFFICE 2 · CONSTRUCTS'
-          : wpNow.doneFluency < wpNow.neededFluency ? 'OFFICE 3 · COLD-READ DESK'
-          : 'CORNER OFFICE · SIGN-OFF READY';
+          ? (activeBossSpec.isWorldBoss
+              ? `CORNER OFFICE · ${activeBossSpec.name.toUpperCase()}`
+              : `OFFICE ${activeStep.displayNum} · ${activeBossSpec.name.toUpperCase()}`)
+          : activeStep.roomLabel;
         $('fh-office').textContent = officeTxt;
         const unit = deskMode === 'read' ? 'DWPM' : 'WPM';
         $('fh-role').textContent = activeTier.stars > 0
@@ -3227,40 +3235,39 @@ function updateEditionBar() {
     }
   }
 
-  // Main-Board Room Progress Bar (below notepad, separate from header!)
+  // Main-Board Room Progress Bar (driven directly by activeStep — exact scope for every 5/6/7-office Floor!)
   const whp = $('world-hud-progress');
   if (whp) {
     if (state === 'playing' && !activeBossSpec) {
       whp.classList.add('show');
-      if (isWorld && wpNow) {
+      if (isWorld && wpNow && activeStep) {
         const wp = wpNow;
-        if (wp.doneSigns < wp.neededSigns) {
-          const roomPct = Math.round((wp.doneSigns / Math.max(1, wp.neededSigns)) * 100);
-          $('whp-label').textContent = `OFFICE 1 · SIGNS (${wp.doneSigns}/${wp.neededSigns})`;
-          $('whp-pct').textContent = `${roomPct}%`;
-          $('whp-fill').style.width = `${roomPct}%`;
-          $('whp-signs').innerHTML = wp.signStates.length <= 12
-            ? wp.signStates.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ` ${Math.min(s.reps, wp.reqSignReps)}/${wp.reqSignReps}`}</span>`).join('')
-            : `<span class="whp-s done">${wp.doneSigns}/${wp.totalSigns} signs</span>`;
-        } else if (wp.doneConstructs < wp.neededConstructs) {
-          const roomPct = Math.round((wp.doneConstructs / Math.max(1, wp.neededConstructs)) * 100);
-          $('whp-label').textContent = `OFFICE 2 · CONSTRUCTS (${wp.doneConstructs}/${wp.neededConstructs})`;
-          $('whp-pct').textContent = `${roomPct}%`;
-          $('whp-fill').style.width = `${roomPct}%`;
-          $('whp-signs').innerHTML = wp.constructs.map(c =>
+        const roomPct = Math.min(100, Math.round((activeStep.done / Math.max(1, activeStep.target)) * 100));
+        $('whp-label').textContent = `${activeStep.roomLabel} (${activeStep.done}/${activeStep.target})`;
+        $('whp-pct').textContent = `${roomPct}%`;
+        $('whp-fill').style.width = `${roomPct}%`;
+        if (activeStep.done >= activeStep.target && wp.readiness?.needsReview) {
+          $('whp-signs').innerHTML = `<span class="whp-s">⚠ Sharpen ${wp.readiness.reviewItems.slice(0, 3).join(', ')} to unlock Sign-Off</span>`;
+        } else if (activeStep.num === 11 || activeStep.num === 12 || activeStep.num === 1) {
+          const batch = wp.signBatches.find(b => b.num === activeStep.num);
+          if (wp.worldNum === 5) {
+            $('whp-signs').innerHTML = `<span class="whp-s${activeStep.done >= activeStep.target ? ' done' : ''}">Blind Briefs &amp; Signs: ${activeStep.done}/${activeStep.target}</span>`;
+          } else if (batch) {
+            $('whp-signs').innerHTML = batch.states.map(s => `<span class="whp-s${s.done ? ' done' : ''}">${s.id}${s.done ? '✓' : ` ${Math.min(s.reps, wp.reqSignReps)}/${wp.reqSignReps}`}</span>`).join('');
+          }
+        } else if (activeStep.num === 21) {
+          $('whp-signs').innerHTML = wp.coreConstructs.map(c =>
             `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}</span>`
           ).join('');
-        } else if (wp.doneFluency < wp.neededFluency) {
-          const roomPct = Math.round((wp.doneFluency / Math.max(1, wp.neededFluency)) * 100);
-          $('whp-label').textContent = `OFFICE 3 · FLUENCY (${wp.doneFluency}/${wp.neededFluency})`;
-          $('whp-pct').textContent = `${roomPct}%`;
-          $('whp-fill').style.width = `${roomPct}%`;
-          $('whp-signs').innerHTML = `<span class="whp-s">Multi-word target: ${wp.doneFluency}/${wp.neededFluency}</span>`;
+        } else if (activeStep.num === 2) {
+          const list = wp.hasCoreOffice ? wp.mixedConstructs : wp.constructs;
+          $('whp-signs').innerHTML = list.map(c =>
+            `<span class="whp-s${c.done ? ' done' : ''}">${c.name.split(' ')[0]}${c.done ? '✓' : ` ${c.proven}/${c.target}`}</span>`
+          ).join('');
+        } else if (activeStep.num === 3) {
+          $('whp-signs').innerHTML = `<span class="whp-s">Cold-Read target: ${activeStep.done}/${activeStep.target}</span>`;
         } else {
-          $('whp-label').textContent = wp.isComplete ? `FLOOR ${wp.worldNum} CLEARED ★` : `★ SIGN-OFF READY!`;
-          $('whp-pct').textContent = `${wp.pct}%`;
-          $('whp-fill').style.width = `${wp.pct}%`;
-          $('whp-signs').innerHTML = `<span class="whp-s done">${wp.nextBoss ? wp.nextBoss.name : 'All offices clear'}</span>`;
+          $('whp-signs').innerHTML = `<span class="whp-s done">${activeStep.boss.name}</span>`;
         }
       } else {
         const pct = isEndlessMode ? 100 : Math.min(100, Math.round((capturedCount / Math.max(1, totalEditionCards)) * 100));
@@ -4082,6 +4089,7 @@ function renderReadChoices(card) {
       officeNum: 3,
       worldNum,
       speedTierId,
+      isBoss: !!activeBossSpec,
       mem: getMemory(card.id),
       reps: getSkill(card.id).reps,
       isPassage,
@@ -4145,9 +4153,9 @@ function renderReadChoices(card) {
   $('reading-desk').classList.toggle('show', !selfContainedVisual);
   if (tray) tray.classList.toggle('tray-centred', selfContainedVisual);
 
-  if (readSubMode === 'tray' && !isPassage && tmWrap) {
+  if (readSubMode === 'tray' && !isPassage && !activeBossSpec && tmWrap) {
     const signs = getUnlockedSigns();
-    const trayPool = [...signs, ...getReadyWords(signs)];
+    const trayPool = [...signs, ...getReadyWords(signs)].filter(id => canServeRead(id, { writeReps: getSkill(id).reps }));
     const trayPuz = buildTypesetterTray(trayPool, { rng: random });
     if (trayPuz) {
       wrap.classList.remove('show'); wrap.innerHTML = '';
@@ -4161,7 +4169,7 @@ function renderReadChoices(card) {
     }
   }
 
-  if (readSubMode === 'cloze' && !isPassage && clWrap) {
+  if (readSubMode === 'cloze' && !isPassage && !activeBossSpec && clWrap) {
     const clPuz = buildHeadlineCloze({ unlockedSigns: getUnlockedSigns(), excludeHeadlines: recentClozeHeadlines, rng: random });
     if (clPuz) {
       recentClozeHeadlines.push(clPuz.headline);
@@ -4413,25 +4421,36 @@ function applyLetterScoreDelta(card, delta) {
   const rating = accuracyToRating({ passed: delta > 0, accuracy: delta > 0 ? 84 : 45, usedHint: !!(card.coachingHold || card.usedHint) });
   const wasGuided = channel === 'write' && !!card.guided;
 
+  const isWordOrPassage = isPassage || CURRICULUM.isWord(card.id);
   for (const sid of compSigns) {
     if (channel === 'write') {
       const sk = getSkill(sid);
       const prev = sk.reps;
-      sk.reps = THREE.MathUtils.clamp(sk.reps + delta, 0, MASTER_REPS);
+      // Only increment sign reps directly (or while unmastered); implicit word appearances refresh lastSeen & FSRS stability!
+      if (!isWordOrPassage || prev < MASTER_REPS) {
+        sk.reps = THREE.MathUtils.clamp(sk.reps + delta, 0, MASTER_REPS);
+      }
       sk.lastSeen = turnCounter;
       if (delta > 0) sk.streak++; else sk.streak = 0;
       if (prev < MASTER_REPS && sk.reps >= MASTER_REPS) newlyMastered.push(sid);
     }
-    recordChannelReview(getMemory(sid)[channel], { rating, nowTurn: turnCounter, wasGuided });
+    recordChannelReview(getMemory(sid)[channel], { rating, nowTurn: turnCounter, wasGuided, implicit: isWordOrPassage });
     shelfFlashes.set(sid, { kind: delta > 0 ? 'hit' : 'drop', until: now + 900 });
   }
 
+  // Track Floor 5 Office 1 (Sign & Brief Speed Review) distinct blind recalls so it never auto-completes!
+  if (channel === 'write' && delta > 0 && !isWordOrPassage && progress.selectedNodeId === 'w5' && activeRoomNum === 1 && !activeBossSpec) {
+    if (!Array.isArray(progress.f5BriefReviewIds)) progress.f5BriefReviewIds = [];
+    if (!progress.f5BriefReviewIds.includes(card.id)) progress.f5BriefReviewIds.push(card.id);
+  }
+
   // Also update the word/passage itself if card.id is a multi-letter word or passage
-  if (isPassage || CURRICULUM.isWord(card.id)) {
+  if (isWordOrPassage) {
     const ch = recordChannelReview(getMemory(card.id)[channel], { rating, nowTurn: turnCounter, wasGuided });
     if (channel === 'write') {
       const wsk = getSkill(card.id);
-      wsk.reps = THREE.MathUtils.clamp(wsk.reps + delta, 0, MASTER_REPS);
+      const wordCap = Math.max(MASTER_REPS, computeTargetReps(card.id, getSkill));
+      wsk.reps = THREE.MathUtils.clamp(wsk.reps + delta, 0, wordCap);
       wsk.lastSeen = turnCounter;
       if (delta > 0) wsk.streak++; else wsk.streak = 0;
       wsk.dueAt = ch.dueTurn;
@@ -5640,7 +5659,8 @@ function setActiveBlock(block) {
 
   if (card.mode !== 'read') {
     const speedTierId = activeBossSpec?.speedTierId || progress.selectedSpeedTier || 0;
-    if (card.forceBluePencil || (!bluePencilSeen.has(card.id) && shouldTriggerBluePencil({ card, speedTierId, reps }))) {
+    const bpFloorNum = WORLD_NODES.find(w => w.id === progress.selectedNodeId)?.num || 1;
+    if (card.forceBluePencil || (!bluePencilSeen.has(card.id) && shouldTriggerBluePencil({ card, speedTierId, reps, officeNum: activeRoomNum || 2, worldNum: bpFloorNum }))) {
       const bp = buildBluePencilPuzzle(card.id);
       if (bp) {
         bluePencilSeen.add(card.id);
@@ -6022,12 +6042,15 @@ function pickNextGradientCard() {
   }
 
   const signs = getUnlockedSigns();
-  const isSignOffice = !activeBossSpec && !activeSideQuest && (activeRoomNum === 11 || activeRoomNum === 12 || activeRoomNum === 1);
-  const isCoreJoinsOffice = !activeBossSpec && !activeSideQuest && activeRoomNum === 21;
-  // True pedagogical gradient:
+  const curFloorNode0 = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
+  const curFloorNum = curFloorNode0 ? curFloorNode0.num : 1;
+  const officePolicy = getOfficePolicy(curFloorNum, activeRoomNum || 2);
+  const isSignOffice = !activeBossSpec && !activeSideQuest && officePolicy.group === 'signOffice';
+  const isCoreJoinsOffice = !activeBossSpec && !activeSideQuest && officePolicy.group === 'coreJoins' && curFloorNum !== 5;
+  // True pedagogical gradient (exempts Floor 5 Blends & Affixes from 2-token cap to prevent deadlock!):
   //   1) Sign Offices (11/12/1): Single symbols ONLY (no words or multi-word phrases yet!)
-  //   2) Core Joins (21): 2-symbol joined words (no multi-word phrases yet!)
-  //   3) Mixed Joins (2): 3+ symbol words, disjoins & multi-word phrases!
+  //   2) Core Joins (21, Floors 1-4): 2-symbol joined words (no multi-word phrases yet!)
+  //   3) Mixed Joins (2) & Floor 5 Core (21): 3+ symbol words, disjoins, blends/affixes & multi-word phrases!
   const rawActiveWords = isSignOffice ? [] : getActiveWordPool(signs);
   const activeWords = isCoreJoinsOffice
     ? (() => {
@@ -6120,21 +6143,21 @@ function pickNextGradientCard() {
   const workingSigns = signs.filter(id => getSkill(id).reps < MASTER_REPS);
   const masteredSigns = signs.filter(id => getSkill(id).reps >= MASTER_REPS);
 
-  // GATE 2.5: FSRS-scaled staleness retention refresher — older mastered letters & proven words
-  // become naturally more distant as they are used inside other words (both lastSeen resets & stability grows)!
-  const retCfg = PROGRESSION_MATRIX.retention || { staleTurns: 10, maxStaleTurns: 14 };
+  // GATE 2.5: Real FSRS-4.5 retrievability refresher — letters actively used inside words reset lastTurn & grow stability,
+  // naturally spacing out and only resurfacing when R(t, S) drops below softDueR (0.85) or urgentDueR (0.72)!
+  const retCfg = PROGRESSION_MATRIX.retention;
   const provenOlderWords = activeWords.filter(w => getSkill(w).reps >= PROGRESSION_MATRIX.categories.simpleWord.blindAtRep);
   const retentionPool = [...masteredSigns, ...provenOlderWords]
     .filter(id => notSameAsLast(id) && !pendingIds.has(id))
     .map(id => {
-      const stab = getMemory(id)?.write?.stability || 0;
-      const limit = Math.min(36, Math.round(retCfg.staleTurns + stab * 2.2));
+      const ch = getMemory(id)?.write;
+      const ret = ch && ch.reps > 0 ? computeRetrievability(ch, turnCounter) : 1.0;
       const age = turnCounter - (getSkill(id).lastSeen || 0);
-      return { id, age, limit };
+      return { id, ret, age };
     })
-    .filter(item => item.age >= item.limit)
-    .sort((a, b) => (b.age - b.limit) - (a.age - a.limit));
-  if (retentionPool.length > 0 && (retentionPool[0].age >= retentionPool[0].limit + 4 || random() < 0.65)) {
+    .filter(item => item.ret < retCfg.softDueR || item.age >= retCfg.maxStaleTurns)
+    .sort((a, b) => a.ret - b.ret || b.age - a.age);
+  if (retentionPool.length > 0 && (retentionPool[0].ret < retCfg.urgentDueR || (turnCounter % officePolicy.retentionCooldown === 0))) {
     const pick = retentionPool[0].id;
     lastSpawnedId = pick;
     return makeCardForId(pick);
@@ -6805,8 +6828,8 @@ function finishShiftWin() {
       const res = recordSubLevelSpeedClear(progress, selNode.id, speedTierObj.id, spec.stageNum, { achievedWpm: wpm, avgAcc });
       const creditedObj = roomTiers[res.highestCredited] || speedTierObj;
       starMsg = res.allCleared
-        ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (4/4 Rooms)!`
-        : ` · ${creditedObj.label} earned on Room ${spec.stageNum} (${res.clearedCount}/4 Rooms)!`;
+        ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (2/2 Capstones)!`
+        : ` · ${creditedObj.label} earned (${res.clearedCount}/2 Capstones)!`;
     } else if (spec.isWorldBoss) {
       if (!progress.blindExams || typeof progress.blindExams !== 'object') progress.blindExams = {};
       const prev = progress.blindExams[selNode.id] || { passed: false, bestAcc: 0 };
@@ -6834,11 +6857,12 @@ function finishShiftWin() {
     const readiness = checkStageReadiness(selNode.id, getSkill, progress);
     const reviewNote = !passedBoss && readiness.needsReview ? ` · Review: ${readiness.reviewItems.join(', ')}` : '';
     const nextFloor = WORLD_NODES.find(w => w.num === spec.worldNum + 1);
-    const nextRoomName = spec.stageNum === 1
-      ? 'Office 2 · Constructs'
-      : spec.stageNum === 2
-        ? 'Office 3 · Cold-Read Fluency'
-        : `Floor ${spec.worldNum} Corner Office`;
+    const { steps: postSteps } = getWorldSubMap(selNode.id, getSkill, progress);
+    const curStepIdx = postSteps.findIndex(s => s.num === spec.stageNum);
+    const nextStepObj = curStepIdx >= 0 && curStepIdx + 1 < postSteps.length ? postSteps[curStepIdx + 1] : null;
+    const nextRoomName = nextStepObj
+      ? (nextStepObj.num === 4 ? `Floor ${spec.worldNum} Corner Office` : `Office ${nextStepObj.displayNum} · ${nextStepObj.title}`)
+      : `Floor ${spec.worldNum} Corner Office`;
     const doorUnlockMsg = speedTierObj
       ? starMsg.replace(/^\s*·\s*/, '')
       : spec.isWorldBoss
@@ -6906,8 +6930,8 @@ function finishShiftWin() {
       const res = recordSubLevelSpeedClear(progress, selNode.id, tierObj.id, targetSub, { achievedWpm: wpm, avgAcc });
       const creditedObj = SPEED_TIERS[res.highestCredited] || tierObj;
       medalBanner = res.allCleared
-        ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (4/4 Stages)!`
-        : ` · Stage ${targetSub} cleared at ${creditedObj.label} (${res.clearedCount}/4 Stages)`;
+        ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (2/2 Capstones)!`
+        : ` · ${targetSub === 3 ? 'Cold-Read Desk' : 'Corner Office'} cleared at ${creditedObj.label} (${res.clearedCount}/2 Capstones)`;
     } else {
       medalBanner = ` · Need ${tierObj.minAcc}%+ accuracy for ${tierObj.label}`;
     }
@@ -6929,7 +6953,7 @@ function finishShiftWin() {
     pendingTransition = null;
     $('btn-again').textContent = `★ Step Into ${readyBoss.name}’s Office (${readyBoss.hp} Quotes · Space)`;
     endRound(true, {
-      title: `✓ OFFICE ${readyBoss.stageNum} COMPLETE · READY FOR ${readyBoss.name.toUpperCase()}!`,
+      title: `✓ ${readyBoss.isWorldBoss ? 'FLOOR WORK' : `OFFICE ${readyBoss.displayNum || readyBoss.stageNum}`} COMPLETE · READY FOR ${readyBoss.name.toUpperCase()}!`,
       detail: `Great desk work! Prove you’re ready to move on — ${readyBoss.name} will test you on ${readyBoss.hp} blind quotes (${readyBoss.lives} ♥ slips allowed) · ${avgAcc}% · ${wpm} WPM`,
       emblemHtml: renderBossEmblemSvg(readyBoss.worldNum, readyBoss.stageNum, { size: 58 }),
       stamp: { text: '✓ DESK WORK COMPLETE', cls: 'pass' },
@@ -8035,8 +8059,9 @@ function openModuleLauncher() {
       progress,
       onSelectRoom: (roomNum, roomSpeed) => {
         activeRoomNum = roomNum;
+        const pickedStep = steps.find(s => s.num === roomNum);
         if (roomSpeed > 0) {
-          activeBossSpec = { ...getBossSpec(node.num, roomNum), worldId: node.id, speedTierId: roomSpeed };
+          activeBossSpec = { ...getBossSpec(node.num, roomNum), worldId: node.id, speedTierId: roomSpeed, roomSigns: pickedStep?.signs, displayNum: pickedStep?.displayNum };
           beginPlayingFromIntro();
         } else {
           if (wp.nextBoss && wp.nextBoss.stageNum === roomNum) activeBossSpec = wp.nextBoss;

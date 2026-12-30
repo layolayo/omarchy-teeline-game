@@ -622,4 +622,46 @@ test('Procedural Fleet Street sentence generator scales cleanly from Floor 1 to 
   }
 });
 
+test('Whole-building invariants: Floor stageIdx, scoped Sign-Offs, Floor 5 non-auto-complete, FSRS implicit review, & sub-game guards', () => {
+  // 1) All 5 Floors use stageIdx 0 (no Floor 2/3 sign dumps!)
+  for (const w of WORLD_NODES) {
+    assert.equal(w.stageIdx, 0, `${w.id} must use stageIdx 0 so Sign Office caps apply`);
+  }
+
+  // 2) Scoped Sign Batch Sign-Offs (without needing explicit worldSigns)
+  const sk0 = makeSkillMap();
+  const q11 = buildBossEncounterQueue(1, 11, sk0);
+  assert.ok(q11.items.every(i => ['T', 'D', 'H'].includes(i.id)), 'Floor 1 Office 11 Sign-Off must test only T, D, H');
+  const q1 = buildBossEncounterQueue(1, 1, sk0);
+  assert.ok(q1.items.every(i => ['P', 'R', 'TH'].includes(i.id)), 'Floor 1 Office 1 Sign-Off must test only P, R, TH');
+
+  // 3) Core Joins (21) Sign-Off on Floors 1-4 tests strictly <=2 token non-disjoined words
+  const q21 = buildBossEncounterQueue(1, 21, sk0);
+  assert.ok(q21.items.every(i => !CURRICULUM.isDisjoined(i.id) && CURRICULUM.getTokenCount(i.id) <= 2), 'Floor 1 Core Joins (21) Sign-Off must only serve 2-symbol continuous joins');
+
+  // 4) Floor 1 Cold-Read (3) Sign-Off serves only pair passages
+  const q3 = buildBossEncounterQueue(1, 3, sk0);
+  assert.ok(q3.items.filter(i => i.passage).every(i => i.passage.kind === 'pair'), 'Floor 1 Cold-Read Sign-Off must serve pair passages only');
+
+  // 5) Floor 5 Office 1 never auto-completes on arrival; completes at 15 reviewed briefs
+  const allMastered = makeSkillMap(Object.fromEntries(SIGN_ORDER.map(s => [s, 9])));
+  const f5Empty = getWorldProgress('w5', allMastered, { f5BriefReviewIds: [] });
+  assert.equal(f5Empty.signBatches[0].ready, false, 'Floor 5 Office 1 must not auto-complete with 0 reviewed briefs');
+  const f5Ready = getWorldProgress('w5', allMastered, { f5BriefReviewIds: SIGN_ORDER.slice(0, 15) });
+  assert.equal(f5Ready.signBatches[0].ready, true, 'Floor 5 Office 1 completes once 15 briefs/signs are reviewed');
+
+  // 6) Sub-game guards: Proofreader Sign-Off is never hijacked; Blue Pencil never fires in Sign Offices or Floor 5
+  assert.equal(selectSubGameForItem('HAT', { officeNum: 3, worldNum: 1, isBoss: true, isPassage: false }).subGame, 'read_cards');
+  assert.equal(selectSubGameForItem('HAT', { officeNum: 3, worldNum: 3, isBoss: true, isPassage: false, hasHomographFamily: true, shiftIndex: 8, shiftTotal: 18 }).subGame, 'remington');
+  assert.equal(shouldTriggerBluePencil({ card: { id: 'REPORT', mode: 'learn' }, officeNum: 11, worldNum: 1, reps: 0 }), false, 'Blue Pencil must never fire in Sign Offices');
+  assert.equal(shouldTriggerBluePencil({ card: { id: 'REPORT', mode: 'learn' }, officeNum: 21, worldNum: 5, reps: 0 }), false, 'Blue Pencil must never fire in Floor 5 Blends & Affixes');
+
+  // 7) FSRS implicit component review refreshes lastTurn and caps stability at 60
+  const mem = createMemoryNode();
+  mem.write.stability = 59.5;
+  recordChannelReview(mem.write, { rating: 4, nowTurn: 42, implicit: true });
+  assert.equal(mem.write.lastTurn, 42);
+  assert.ok(mem.write.stability <= 60, 'Implicit FSRS stability must stay capped at 60');
+});
+
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

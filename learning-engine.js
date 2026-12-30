@@ -55,13 +55,33 @@ export function accuracyToRating({ passed, accuracy = 80, usedHint = false }) {
 }
 
 // Update a single FSRS channel (write or read) after a review at nowTurn
-export function recordChannelReview(channel, { rating, nowTurn, wasGuided = false }) {
+export function recordChannelReview(channel, { rating, nowTurn, wasGuided = false, implicit = false }) {
   const r = Math.max(1, Math.min(4, Math.round(rating)));
-  if (wasGuided) channel.seenGuided = (channel.seenGuided || 0) + 1;
+  if (wasGuided && !implicit) channel.seenGuided = (channel.seenGuided || 0) + 1;
 
   const prevS = Math.max(0.8, channel.stability || 1.0);
   const prevD = Math.max(1.0, Math.min(10.0, channel.difficulty || DEFAULT_DIFFICULTY));
   const ret = channel.reps > 0 ? computeRetrievability(channel, nowTurn) : 0.85;
+
+  if (implicit) {
+    // Implicit component-sign credit when a sign is used inside a word/phrase:
+    // Refreshes lastTurn and grows stability fractionally (capped at maxImplicitS = 60)
+    // so common letters naturally space out without inflating mastery reps!
+    const retCfg = PROGRESSION_MATRIX.retention;
+    channel.lastTurn = nowTurn;
+    if (r === 1) {
+      channel.stability = Math.max(1.0, +(prevS * 0.72).toFixed(2));
+      channel.dueTurn = nowTurn + 3;
+    } else {
+      const easeFactor = (11 - prevD) / 6.0;
+      const ratingMult = r === 2 ? 1.18 : r === 3 ? 1.55 : 1.95;
+      const gain = (ratingMult - 1) * easeFactor * retCfg.implicitGainScale;
+      channel.stability = +Math.min(retCfg.maxImplicitS, Math.max(prevS, prevS * (1 + gain))).toFixed(2);
+      const interval = Math.max(2, Math.min(36, Math.round(channel.stability * 1.15)));
+      channel.dueTurn = nowTurn + interval;
+    }
+    return channel;
+  }
 
   if (r === 1) {
     // Lapse: increase difficulty, pull stability back for rapid re-grooving
@@ -196,6 +216,7 @@ export function selectSubGameForItem(id, {
   officeNum = 1,
   worldNum = 1,
   speedTierId = 0,
+  isBoss = false,
   mem = null,
   reps = 0,
   isPassage = false,
@@ -204,49 +225,67 @@ export function selectSubGameForItem(id, {
   shiftIndex = 0,
   shiftTotal = 18,
 } = {}) {
+  const sg = PROGRESSION_MATRIX.subGames;
   const modality = getOfficeModality(officeNum);
+  const group = sg.officeGroupOf(officeNum);
+  const floorSubs = sg.byFloor[Math.max(1, Math.min(5, worldNum))] || sg.byFloor[1];
+  const allowed = floorSubs[group] || [];
   const act = shiftIndex < Math.ceil(shiftTotal / 3) ? 1 : shiftIndex < Math.ceil((shiftTotal * 2) / 3) ? 2 : 3;
 
-  // Timed Star Runs (★–★★★★★) stay clock-honest!
+  // Timed Star Runs (★★–★★★★★) stay strictly clock-honest!
   if (speedTierId >= 2) {
-    return { modality, act, subGame: modality === 'read' ? 'remington' : 'blind_write' };
+    return { modality, act, subGame: modality === 'read' ? sg.timedRunSubGame.read : sg.timedRunSubGame.write };
+  }
+
+  // Sign-Off Bosses stay strictly clock-honest (never hijacked by Tray / Cloze / Red Pen / Blue Pencil)!
+  if (isBoss) {
+    const bossSg = group === 'coldRead'
+      ? (sg.bossSubGame.coldReadByFloor[worldNum] || 'remington')
+      : 'blind_write';
+    return { modality, act, subGame: bossSg };
   }
 
   if (modality === 'read') {
     const readStab = mem?.read?.stability || 0;
     const readReps = mem?.read?.reps || 0;
-    if (reiterate || readReps < 1) {
-      return { modality, act, subGame: (!isPassage && act === 1 && worldNum <= 2) ? 'typesetter_tray' : 'read_cards' };
+    // Never hijack a missed Cold-Read card with Typesetter's Tray or Cloze!
+    if (reiterate) {
+      return { modality, act, subGame: sg.guards.reiterateReadMode };
     }
-    if (worldNum >= 3 && hasHomographFamily && !isPassage && act === 2) {
+    if (readReps < 1) {
+      return { modality, act, subGame: (!isPassage && act === 1 && allowed.includes('typesetter_tray')) ? 'typesetter_tray' : 'read_cards' };
+    }
+    if (allowed.includes('headline_cloze') && hasHomographFamily && !isPassage && act === 2) {
       return { modality, act, subGame: 'headline_cloze' };
     }
-    if (worldNum >= 3 && isPassage && act === 2) {
+    if (allowed.includes('red_pen') && isPassage && act === 2) {
       return { modality, act, subGame: 'red_pen' };
     }
-    if (worldNum >= 2 && isPassage && (readStab < 5.0 || act === 1)) {
+    if (allowed.includes('cut_and_paste') && isPassage && (readStab < 5.0 || act === 1)) {
       return { modality, act, subGame: 'cut_and_paste' };
     }
-    if (worldNum >= 2 && (readStab >= 5.0 || act === 3)) {
+    if (allowed.includes('remington') && (readStab >= 5.0 || act === 3)) {
       return { modality, act, subGame: 'remington' };
     }
-    return { modality, act, subGame: (!isPassage && act === 2) ? 'typesetter_tray' : 'read_cards' };
+    return { modality, act, subGame: (!isPassage && act === 2 && allowed.includes('typesetter_tray')) ? 'typesetter_tray' : 'read_cards' };
   }
 
-  // Write modality (Offices 1, 2, 4)
+  // Write modality (Sign Offices, Core Joins, Mixed Joins, Corner Office)
+  if (group === 'cornerOffice') return { modality, act, subGame: 'blind_write' };
   const writeStab = mem?.write?.stability || 0;
   if (reiterate || reps < 1) {
-    return { modality, act, subGame: (officeNum === 2 && worldNum >= 2) ? 'blue_pencil' : 'guided_stroke' };
+    return { modality, act, subGame: (!reiterate && allowed.includes('blue_pencil')) ? 'blue_pencil' : 'guided_stroke' };
   }
-  if (officeNum === 4 || (act === 3 && writeStab >= MIN_BLIND_STABILITY)) {
-    if (worldNum >= 4 && act === 3) return { modality, act, subGame: 'notebook_relay' };
-    if (worldNum >= 3 && act === 3) return { modality, act, subGame: 'dictation_wire' };
+  if (act === 3 && writeStab >= MIN_BLIND_STABILITY) {
+    if (allowed.includes('dictation_wire')) return { modality, act, subGame: 'dictation_wire' };
+    if (allowed.includes('notebook_relay')) return { modality, act, subGame: 'notebook_relay' };
     return { modality, act, subGame: 'blind_write' };
   }
   if (act === 2 && writeStab >= 4.0) {
-    return { modality, act, subGame: worldNum >= 5 ? 'stop_press' : 'double_take' };
+    if (allowed.includes('stop_press') && reps >= sg.guards.stopPressMinReps) return { modality, act, subGame: 'stop_press' };
+    if (allowed.includes('double_take')) return { modality, act, subGame: 'double_take' };
   }
-  return { modality, act, subGame: 'guided_stroke' };
+  return { modality, act, subGame: reps >= PROGRESSION_MATRIX.categories.sign.blindAtRep ? 'blind_write' : 'guided_stroke' };
 }
 
 // =============================================================================
@@ -480,7 +519,7 @@ export const WORLD_CONSTRUCT_SPECS = {
   5: [
     { id: 'w5_blends',     name: 'Core NCTJ Blends',     target: 5, match: w => w.featureTag === 'blend' },
     { id: 'w5_affixes',    name: 'Prefixes & Suffixes',  target: 5, match: w => w.featureTag === 'affix' },
-    { id: 'w5_specials',   name: 'NCTJ Special Outlines',target: 10, match: w => !!w.specialHint },
+    { id: 'w5_specials',   name: 'NCTJ Special Outlines',target: 10, match: w => w.featureTag === 'special' || !!w.specialHint },
     { id: 'w5_dist',       name: 'Distinguishing Pairs', target: 6, match: w => DISTINGUISHING_IDS.has(w.id) },
   ],
 };
@@ -507,25 +546,62 @@ export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
   });
 }
 
-// Build a 12-card All-Blind World Mastery Exam prioritising novel/unseen words from the World's constructs!
-export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LENGTH) {
-  const specs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
+// Single source of truth for per-Floor 2-3 letter Sign Batches (shared by map-ui.js & buildBossEncounterQueue)
+export const WORLD_SIGN_BATCHES = {
+  1: [
+    { num: 11, signs: ['T', 'D', 'H'],      cap: 3 },
+    { num: 1,  signs: ['P', 'R', 'TH'],     cap: 6 },
+  ],
+  2: [
+    { num: 11, signs: ['C', 'S'],           cap: 8 },
+    { num: 12, signs: ['M', 'N', 'W'],      cap: 11 },
+    { num: 1,  signs: ['SH', 'L'],          cap: 13 },
+  ],
+  3: [
+    { num: 11, signs: ['B', 'F', 'G'],      cap: 16 },
+    { num: 12, signs: ['J', 'Q', 'Z'],      cap: 19 },
+    { num: 1,  signs: ['CH', 'WH'],         cap: 21 },
+  ],
+  4: [
+    { num: 11, signs: ['A', 'E', 'I'],      cap: 24 },
+    { num: 12, signs: ['O', 'U', 'K'],      cap: 27 },
+    { num: 1,  signs: ['V', 'X', 'Y'],      cap: 30 },
+  ],
+  5: [
+    { num: 1,  signs: SIGN_ORDER,           cap: 30 },
+  ],
+};
+
+// Build an All-Blind Mastery Queue prioritising novel/unseen verified words from scoped Construct Groups!
+export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LENGTH, opts = {}) {
+  const allSpecs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
+  const specs = Array.isArray(opts.specs) && opts.specs.length > 0 ? opts.specs : allSpecs;
+  const maxTokens = opts.maxTokens || 99;
+  const excludeDisjoined = !!opts.excludeDisjoined;
   const chosen = [];
   const seen = new Set();
 
-  // Pull 2-3 words from each construct group, preferring NOVEL/low-rep verified words for genuine transfer testing!
+  const matchesScope = w => {
+    if (seen.has(w.id)) return false;
+    if (excludeDisjoined && w.disjoined) return false;
+    if (maxTokens < 99 && CURRICULUM.getTokenCount(w.id) > maxTokens) return false;
+    return true;
+  };
+
+  // Pull words from each scoped construct group, preferring NOVEL/low-rep verified words first!
+  const perGroup = Math.max(3, Math.ceil(count / Math.max(1, specs.length)));
   for (const spec of specs) {
     const pool = CURRICULUM.words
-      .filter(w => spec.match(w) && w.verified && !seen.has(w.id))
+      .filter(w => spec.match(w) && matchesScope(w))
       .sort((a, b) => {
+        if (!!a.verified !== !!b.verified) return a.verified ? -1 : 1;
         const ra = getSkill(a.id).reps;
         const rb = getSkill(b.id).reps;
-        // Prefer novel words (reps === 0) first, then low-rep words, then frequency rank
         const na = ra === 0 ? 0 : ra <= 2 ? 1 : 2;
         const nb = rb === 0 ? 0 : rb <= 2 ? 1 : 2;
         return na - nb || a.frequencyRank - b.frequencyRank;
       });
-    for (const w of pool.slice(0, 3)) {
+    for (const w of pool.slice(0, perGroup)) {
       if (chosen.length >= count) break;
       seen.add(w.id);
       chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
@@ -533,21 +609,21 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
     if (chosen.length >= count) break;
   }
 
-  // Top up from the World's verified words if fewer than count
+  // Top up from the World's verified words within the same scope if fewer than count
   if (chosen.length < count) {
     const fallback = CURRICULUM.words
-      .filter(w => (worldNum === 5 ? (!!w.specialHint || !!w.featureTag) : w.tier === worldNum) && w.verified && !seen.has(w.id))
+      .filter(w => (worldNum === 5 ? (!!w.specialHint || !!w.featureTag) : w.tier === worldNum) && w.verified && matchesScope(w))
       .sort((a, b) => getSkill(a.id).reps - getSkill(b.id).reps || a.frequencyRank - b.frequencyRank);
     for (const w of fallback) {
       if (chosen.length >= count) break;
       seen.add(w.id);
-      chosen.push({ id: w.id, constructId: `w${worldNum}_core`, constructName: `World ${worldNum} Transfer` });
+      chosen.push({ id: w.id, constructId: `w${worldNum}_core`, constructName: `Floor ${worldNum} Transfer` });
     }
   }
   return chosen;
 }
 
-// Build an encounter queue for any Stage Mini-Boss (1-3) or Floor Boss (4) (#46)
+// Build an encounter queue for any Office Sign-Off (11/12/1, 21, 2, 3) or Corner Office (4) (#46)
 export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns = null) {
   const spec = getBossSpec(worldNum, stageNum);
   const count = spec.hp;
@@ -558,7 +634,6 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
       const j = Math.floor(Math.random() * (i + 1));
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
-    // Avoid immediate back-to-back duplicates when possible
     for (let i = 1; i < copy.length; i++) {
       if (copy[i].id === copy[i - 1].id) {
         const swapIdx = copy.findIndex((x, idx) => idx > i && x.id !== copy[i - 1].id);
@@ -569,34 +644,50 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
   };
 
   if (stageNum === 1 || stageNum === 11 || stageNum === 12) {
-    // Sign Batch Sign-Off (The Typesetter): blind base signs for this room/floor, shuffled!
-    const baseSigns = worldSigns && worldSigns.length > 0
-      ? worldSigns
-      : (worldNum === 1 ? SIGN_ORDER.slice(0, 6)
-        : worldNum === 2 ? SIGN_ORDER.slice(6, 13)
-          : worldNum === 3 ? SIGN_ORDER.slice(13, 21)
-            : worldNum === 4 ? SIGN_ORDER.slice(21, 30)
-              : SIGN_ORDER);
+    // Sign Batch Sign-Off (The Typesetter): resolve exact batch signs from WORLD_SIGN_BATCHES when worldSigns omitted!
+    const batchEntry = (WORLD_SIGN_BATCHES[worldNum] || []).find(b => b.num === stageNum);
+    const resolved = (worldSigns && worldSigns.length > 0) ? worldSigns : (batchEntry ? batchEntry.signs : SIGN_ORDER);
+    // Shuffle BEFORE slicing so Floor 5 (30 signs, 16 quotes) samples all 30 signs instead of only T..G!
+    const shuffledSigns = shuffleNoRepeat(resolved.map(id => ({ id }))).map(x => x.id);
     const out = [];
     for (let i = 0; i < count; i++) {
-      out.push({ id: baseSigns[i % baseSigns.length], kind: 'write', blindBoss: true });
+      out.push({ id: shuffledSigns[i % shuffledSigns.length], kind: 'write', blindBoss: true });
     }
     return { spec, items: shuffleNoRepeat(out) };
   }
 
-  if (stageNum === 2 || stageNum === 21) {
-    // Core Joins (21) or Mixed Constructs (2): blind words spanning the Floor's Construct Groups, shuffled!
-    const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
+  if (stageNum === 21) {
+    // Core Joins (21): strictly Core Construct Groups (and <= 2 tokens, !disjoined on Floors 1-4; Blends & Affixes on Floor 5)!
+    const allSpecs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
+    const splitIdx = Math.ceil(allSpecs.length / 2);
+    const coreSpecs = allSpecs.slice(0, splitIdx);
+    const opts = worldNum === 5
+      ? { specs: coreSpecs }
+      : { specs: coreSpecs, maxTokens: 2, excludeDisjoined: true };
+    const items = buildBlindMasteryQueue(worldNum, getSkill, count, opts).map(x => ({ ...x, kind: 'write', blindBoss: true }));
+    return { spec, items: shuffleNoRepeat(items) };
+  }
+
+  if (stageNum === 2) {
+    // Mixed Joins (2): strictly Mixed Construct Groups (disjoins, 3+ sym, specials & pairs)!
+    const allSpecs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
+    const splitIdx = Math.ceil(allSpecs.length / 2);
+    const mixedSpecs = allSpecs.slice(splitIdx);
+    const items = buildBlindMasteryQueue(worldNum, getSkill, count, { specs: mixedSpecs }).map(x => ({ ...x, kind: 'write', blindBoss: true }));
     return { spec, items: shuffleNoRepeat(items) };
   }
 
   if (stageNum === 3) {
-    // Stage 3 Sign-Off (The Proofreader): pure cold-read passages (curated + procedural!) + words with accurate word counts!
+    // Cold-Read Sign-Off (The Proofreader): filter passages to match the Floor's fluency tier!
     const unlockedCount = worldNum === 1 ? 6 : worldNum === 2 ? 13 : worldNum === 3 ? 21 : 30;
     const floorSigns = SIGN_ORDER.slice(0, unlockedCount);
     const signSet = new Set(floorSigns);
-    const curatedPassages = READ_PASSAGES.filter(p => p.reqs.every(r => signSet.has(r)));
-    const dynPassages = generateDynamicPassages(floorSigns, { maxPerKind: 16, seed: Date.now() & 0xffff }).readPassages;
+    const allowedKinds = worldNum === 1 ? new Set(['pair'])
+      : worldNum <= 3 ? new Set(['pair', 'statement'])
+      : new Set(['sentence']);
+    const curatedPassages = READ_PASSAGES.filter(p => p.reqs.every(r => signSet.has(r)) && allowedKinds.has(p.kind));
+    const dynPassages = generateDynamicPassages(floorSigns, { maxPerKind: 16, seed: Date.now() & 0xffff }).readPassages
+      .filter(p => allowedKinds.has(p.kind));
     const passages = shuffleNoRepeat([...curatedPassages, ...dynPassages]);
     const items = [];
     for (let i = 0; i < Math.min(passages.length, count); i++) {
@@ -612,7 +703,7 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     return { spec, items: shuffleNoRepeat(items.slice(0, count)) };
   }
 
-  // Stage 4 Floor Boss (up to The Editor-in-Chief): full 24-40 HP All-Blind Mastery Exam, shuffled!
+  // Corner Office Sign-Off (4): full 24-40 quote All-Blind Mastery Exam across all Floor constructs!
   const items = buildBlindMasteryQueue(worldNum, getSkill, count).map(x => ({ ...x, kind: 'write', blindBoss: true }));
   return { spec, items: shuffleNoRepeat(items) };
 }

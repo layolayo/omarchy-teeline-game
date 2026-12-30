@@ -717,9 +717,15 @@ export function buildBluePencilPuzzle(id, { getSkeletonBreakdownFn = (w) => CURR
   return { id, formula: sk.formula || id, tiles, totalDrops };
 }
 
-export function shouldTriggerBluePencil({ card, speedTierId = 0, reps = 0 } = {}) {
+export function shouldTriggerBluePencil({ card, speedTierId = 0, reps = 0, officeNum = 2, worldNum = 1 } = {}) {
   if (!card || speedTierId > 0 || card.blindBoss || card.mode === 'read' || card.writePhrase || card.contrastPair) return false;
   if (reps >= 2 || !CURRICULUM.isWord(card.id)) return false;
+  const entry = CURRICULUM.get(card.id);
+  if (entry && (entry.featureTag === 'blend' || entry.featureTag === 'affix' || entry.featureTag === 'special' || entry.specialHint)) return false;
+  const sg = PROGRESSION_MATRIX.subGames;
+  const group = sg.officeGroupOf(officeNum);
+  const allowed = sg.byFloor[Math.max(1, Math.min(5, worldNum))]?.[group] || [];
+  if (!allowed.includes('blue_pencil')) return false;
   return !!buildBluePencilPuzzle(card.id);
 }
 
