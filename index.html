@@ -1852,6 +1852,7 @@ import {
   getBossSpec,
   buildBossEncounterQueue,
   getConstructGroupsForWorld,
+  WORLD_CONSTRUCT_SPECS,
   BLIND_EXAM_MIN_ACC,
 } from './learning-engine.js';
 
@@ -7332,6 +7333,48 @@ function handleReadChoice(choiceIdx) {
 }
 
 // Goal-driven shift completion (#53): normal Floor rooms finish when the Room goal triggers a Mini-Boss/Boss!
+function resetOfficeForRetry(spec) {
+  if (!spec || !spec.worldId) return false;
+  // Replaying an ALREADY-CLEARED office or timed speed run never resets saved progress!
+  if (spec.speedTierId > 0) return false;
+  const miniCleared = Array.isArray(progress.miniBosses?.[spec.worldId]) ? progress.miniBosses[spec.worldId] : [];
+  if (spec.isWorldBoss ? !!progress.blindExams?.[spec.worldId]?.passed : miniCleared.includes(spec.stageNum)) return false;
+
+  const { steps } = getWorldSubMap(spec.worldId, getSkill, progress);
+  const step = steps.find(s => s.num === spec.stageNum);
+  if (spec.stageNum === 11 || spec.stageNum === 12 || spec.stageNum === 1) {
+    if (spec.worldNum === 5) {
+      progress.f5BriefReviewIds = (progress.f5BriefReviewIds || []).slice(0, 10);
+    } else if (step?.signs?.length) {
+      const resetRep = PROGRESSION_MATRIX.categories.sign.blindAtRep;
+      for (const sid of step.signs) {
+        const sk = getSkill(sid);
+        if (sk.reps > resetRep) sk.reps = resetRep;
+      }
+    }
+  } else if (spec.stageNum === 21 || spec.stageNum === 2) {
+    const allowedIds = step?.constructIds ? new Set(step.constructIds) : null;
+    const specs = WORLD_CONSTRUCT_SPECS[spec.worldNum] || [];
+    for (const cs of specs) {
+      if (allowedIds && !allowedIds.has(cs.id)) continue;
+      for (const w of CURRICULUM.words) {
+        if (!cs.match(w)) continue;
+        const sk = progress.skills?.[w.id];
+        if (!sk || sk.reps <= 0) continue;
+        const proveReq = PROGRESSION_MATRIX.categories[getOutlineCategory(w.id, getSkill)]?.constructProveReps || 5;
+        if (sk.reps >= proveReq) sk.reps = Math.max(2, proveReq - 2);
+      }
+    }
+  } else if (spec.stageNum === 3) {
+    if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
+    if (spec.worldNum === 1) progress.readStats.pairs = Math.max(0, (progress.readStats.pairs || 0) - 3);
+    else if (spec.worldNum <= 3) progress.readStats.statements = Math.max(0, (progress.readStats.statements || 0) - 3);
+    else progress.readStats.sentences = Math.max(0, (progress.readStats.sentences || 0) - 3);
+  }
+  saveProgress();
+  return true;
+}
+
 function shouldFinishCurrentShift() {
   if (isEndlessMode) return false;
   if (activeBossSpec || activeSideQuest) return capturedCount >= totalEditionCards;
@@ -7428,6 +7471,7 @@ function finishShiftWin() {
       };
     } else {
       pendingTransition = null;
+      resetOfficeForRetry(spec);
       sound(240, 0.18, 'triangle', 180, 0.15);
     }
     $('btn-again').textContent = passedBoss
@@ -7840,6 +7884,7 @@ function finishActiveStroke() {
         const livesMax = specFail.lives || 3;
         activeBossSpec = null;
         pendingTransition = null;
+        resetOfficeForRetry(specFail);
         updateEditionBar();
         saveProgress();
         const diagList = [...reiterateIds].slice(0, 4).join(', ');
