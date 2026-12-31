@@ -843,13 +843,14 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
   }).join('');
 
   // Left Entrance Door (Door you came in!)
-  const entryLabel = wp.worldNum === 1 ? 'STREET' : `FLR ${wp.worldNum - 1}`;
+  const entryTop = wp.worldNum === 1 ? 'ENTRY' : 'LIFT IN';
+  const entryLabel = wp.worldNum === 1 ? 'STREET' : `FROM FLR ${wp.worldNum - 1}`;
   const entrySvg = `
     <g class="fp-entry">
       <rect x="20" y="92" width="66" height="80" rx="4" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
       <text x="53" y="114" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="900">IN →</text>
-      <text x="53" y="132" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="900" letter-spacing="0.6">ENTRY</text>
-      <text x="53" y="145" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-weight="800">${entryLabel}</text>
+      <text x="53" y="132" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="900" letter-spacing="0.6">${entryTop}</text>
+      <text x="53" y="145" text-anchor="middle" fill="#94a3b8" font-size="6.8" font-weight="800">${entryLabel}</text>
       <!-- Swinging entry door opening into the Main Corridor -->
       <line x1="86" y1="120" x2="86" y2="144" stroke="#0b1220" stroke-width="4"/>
       <path d="M86 120 L104 120 A18 18 0 0 1 86 138" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
