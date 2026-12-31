@@ -565,28 +565,64 @@ export const WORLD_CONSTRUCT_SPECS = {
   ],
 };
 
-export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
+const _constructBucketCache = new Map();
+function getCachedConstructBuckets(worldNum) {
+  const wordsLen = CURRICULUM.words.length;
+  const cacheKey = `${worldNum}:${wordsLen}`;
+  if (_constructBucketCache.has(cacheKey)) return _constructBucketCache.get(cacheKey);
   const specs = WORLD_CONSTRUCT_SPECS[worldNum] || WORLD_CONSTRUCT_SPECS[1];
-  return specs.map(spec => {
+  const buckets = specs.map(spec => {
     const matched = CURRICULUM.words.filter(spec.match);
-    // Group by distinct Teeline outline shape (equivKey) so homograph twins like HAT/HAD cannot double-count as 2 join configurations!
-    const famBestScore = new Map();
-    const famRepWord = new Map();
+    // Group matched words by distinct Teeline outline shape (equivKey) ONCE per lexicon size
+    const famMap = new Map();
     for (const w of matched) {
       const famKey = w.equivKey || w.id;
-      const req = minReps != null ? minReps : (PROGRESSION_MATRIX.categories[getOutlineCategory(w.id, getSkill)]?.constructProveReps || 5);
-      const sc = Math.min(1, getSkill(w.id).reps / Math.max(1, req));
-      if (!famBestScore.has(famKey) || sc > famBestScore.get(famKey)) {
-        famBestScore.set(famKey, sc);
-        famRepWord.set(famKey, w.id);
-      }
+      if (!famMap.has(famKey)) famMap.set(famKey, []);
+      famMap.get(famKey).push(w.id);
     }
-    const distinctCount = famBestScore.size;
+    const families = [];
+    for (const [famKey, ids] of famMap.entries()) {
+      families.push({ famKey, ids });
+    }
+    const repIds = families.map(f => f.ids[0]);
+    const distinctCount = families.length;
     const target = Math.min(spec.target, distinctCount);
-    const progressScores = [...famBestScore.values()].sort((a, b) => b - a);
-    const proven = progressScores.filter(s => s >= 1).length;
-    const partialUnits = progressScores.slice(0, target).reduce((a, b) => a + b, 0);
-    const examples = CURRICULUM.sortWords([...famRepWord.values()]).slice(0, Math.max(6, target + 2));
+    const examples = CURRICULUM.sortWords(repIds).slice(0, Math.max(6, target + 2));
+    return { spec, families, distinctCount, target, examples };
+  });
+  _constructBucketCache.set(cacheKey, buckets);
+  return buckets;
+}
+
+export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
+  const buckets = getCachedConstructBuckets(worldNum);
+  const defaultReq = PROGRESSION_MATRIX.categories.simpleWord?.constructProveReps || 5;
+  return buckets.map(({ spec, families, distinctCount, target, examples }) => {
+    const progressScores = [];
+    for (let i = 0; i < families.length; i++) {
+      const ids = families[i].ids;
+      let bestSc = 0;
+      for (let j = 0; j < ids.length; j++) {
+        const id = ids[j];
+        const reps = getSkill(id).reps;
+        if (reps <= 0) continue;
+        const req = minReps != null ? minReps : (PROGRESSION_MATRIX.categories[getOutlineCategory(id, getSkill)]?.constructProveReps || defaultReq);
+        const sc = reps >= req ? 1 : (reps / Math.max(1, req));
+        if (sc > bestSc) {
+          bestSc = sc;
+          if (bestSc >= 1) break;
+        }
+      }
+      progressScores.push(bestSc);
+    }
+    progressScores.sort((a, b) => b - a);
+    let proven = 0;
+    for (let i = 0; i < progressScores.length; i++) {
+      if (progressScores[i] >= 1) proven++;
+      else break;
+    }
+    let partialUnits = 0;
+    for (let i = 0; i < Math.min(target, progressScores.length); i++) partialUnits += progressScores[i];
     return {
       id: spec.id,
       name: spec.name,
@@ -600,35 +636,57 @@ export function getConstructGroupsForWorld(worldNum, getSkill, minReps = null) {
   });
 }
 
-// Per-Floor distinct outline shape coverage by stroke-part complexity (1-part signs, 2-part joins, 3+-part joins/disjoins)
-export function getFloorShapeCoverage(worldNum, getSkill) {
+const _shapeCovCache = new Map();
+function getCachedShapeBuckets(worldNum) {
+  const wordsLen = CURRICULUM.words.length;
+  const cacheKey = `${worldNum}:${wordsLen}`;
+  if (_shapeCovCache.has(cacheKey)) return _shapeCovCache.get(cacheKey);
   const signs = (WORLD_SIGN_BATCHES[worldNum] || []).flatMap(b => b.signs);
-  const signReq = PROGRESSION_MATRIX.signOff.reqSignReps;
-  const proven1 = signs.filter(s => getSkill(s).reps >= signReq).length;
-
   const words = worldNum === 5
     ? CURRICULUM.words.filter(w => w.featureTag === 'blend' || w.featureTag === 'affix' || !!w.specialHint)
     : CURRICULUM.words.filter(w => w.tier === worldNum);
-
-  const countDistinct = list => {
-    const famDone = new Map();
+  const buildFams = list => {
+    const m = new Map();
     for (const w of list) {
       const k = w.equivKey || w.id;
-      const req = PROGRESSION_MATRIX.categories[getOutlineCategory(w.id, getSkill)]?.constructProveReps || 5;
-      const isProven = getSkill(w.id).reps >= req;
-      if (!famDone.has(k) || isProven) famDone.set(k, famDone.get(k) || isProven);
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(w.id);
     }
-    let proven = 0;
-    for (const ok of famDone.values()) if (ok) proven++;
-    return { proven, total: famDone.size };
+    return [...m.values()];
   };
+  const entry = {
+    signs,
+    fams2: buildFams(words.filter(w => (w.tokenCount || 2) === 2)),
+    fams3: buildFams(words.filter(w => (w.tokenCount || 2) >= 3)),
+  };
+  _shapeCovCache.set(cacheKey, entry);
+  return entry;
+}
 
-  const p2 = countDistinct(words.filter(w => (w.tokenCount || 2) === 2));
-  const p3 = countDistinct(words.filter(w => (w.tokenCount || 2) >= 3));
+// Per-Floor distinct outline shape coverage by stroke-part complexity (1-part signs, 2-part joins, 3+-part joins/disjoins)
+export function getFloorShapeCoverage(worldNum, getSkill) {
+  const { signs, fams2, fams3 } = getCachedShapeBuckets(worldNum);
+  const signReq = PROGRESSION_MATRIX.signOff.reqSignReps;
+  const proven1 = signs.filter(s => getSkill(s).reps >= signReq).length;
+  const defaultReq = PROGRESSION_MATRIX.categories.simpleWord?.constructProveReps || 5;
+  const countProven = fams => {
+    let proven = 0;
+    for (let i = 0; i < fams.length; i++) {
+      const ids = fams[i];
+      for (let j = 0; j < ids.length; j++) {
+        const id = ids[j];
+        const reps = getSkill(id).reps;
+        if (reps <= 0) continue;
+        const req = PROGRESSION_MATRIX.categories[getOutlineCategory(id, getSkill)]?.constructProveReps || defaultReq;
+        if (reps >= req) { proven++; break; }
+      }
+    }
+    return { proven, total: fams.length };
+  };
   return {
     part1: { proven: proven1, total: signs.length },
-    part2: p2,
-    part3: p3,
+    part2: countProven(fams2),
+    part3: countProven(fams3),
   };
 }
 
