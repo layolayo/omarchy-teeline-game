@@ -6557,6 +6557,14 @@ function dismissBluePencil(celebrate = false) {
   if (bar) bar.classList.remove('show');
   if (celebrate) {
     sound(660, 0.08, 'triangle', 880, 0.11);
+    // Guarantee the blue guide stroke + demo orb are clearly visible right after stripping vowels!
+    if (activeBlock && !activeBlock.card.blindBoss && !activeBossSpec && activeBlock.card.mode !== 'read') {
+      showGhost = true;
+      showDemoOrb = true;
+      ghostOpacityTarget = _light ? 0.54 : 0.64;
+      startOpacityTarget = 0.95;
+      rebuildGhostGuide();
+    }
   }
 }
 
@@ -6763,13 +6771,14 @@ function setActiveBlock(block) {
   }
 
   // Strictly driven by PROGRESSION_MATRIX via getGuideState(): Full Trace -> Faded Ghost -> Start-Dot Only -> Blind Recall!
-  const forceBlind = !!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent;
-  const gs = getGuideState(card.id, reps, { getSkill, isLight: _light, forceBlind });
-  showGhost = gs.showGhost;
-  showDemoOrb = gs.showDemoOrb;
-  ghostOpacityTarget = gs.ghostOpacity;
-  startOpacityTarget = gs.startOpacity;
-  if (gs.isBlind) flashGhostTimer = 0;
+  // Whenever Blue Pencil ("drop the vowel") is teaching a new word, ALWAYS show the full blue guide stroke (never force blind!).
+  const forceBlind = !bluePencilState && (!!card.blindBoss || !!activeBossSpec || !!card.intuition || (card.mode === 'brief' && !card.briefIntro) || !!card.urgent);
+  const gs = getGuideState(card.id, bluePencilState ? 0 : reps, { getSkill, isLight: _light, forceBlind });
+  showGhost = bluePencilState ? true : gs.showGhost;
+  showDemoOrb = bluePencilState ? true : gs.showDemoOrb;
+  ghostOpacityTarget = bluePencilState ? (_light ? 0.54 : 0.64) : gs.ghostOpacity;
+  startOpacityTarget = bluePencilState ? 0.95 : gs.startOpacity;
+  if (gs.isBlind && !bluePencilState) flashGhostTimer = 0;
 
   directorHoldingCard = false;
   rebuildGhostGuide();
