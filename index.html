@@ -8006,7 +8006,9 @@ function finishShiftWin() {
       starMsg = res.allCleared
         ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (2/2 Capstones)!`
         : ` · ${creditedObj.label} certified!`;
-    } else if (spec.isWorldBoss) {
+    }
+    // Always record office/floor Sign-Off completion (even on Floors 2-5 where initial Sign-Offs are 1-min timed!)
+    if (spec.isWorldBoss) {
       if (!progress.blindExams || typeof progress.blindExams !== 'object') progress.blindExams = {};
       const prev = progress.blindExams[selNode.id] || { passed: false, bestAcc: 0 };
       progress.blindExams[selNode.id] = {
@@ -8031,7 +8033,7 @@ function finishShiftWin() {
       const arr = Array.isArray(progress.miniBosses[selNode.id]) ? progress.miniBosses[selNode.id] : [];
       if (!arr.includes(spec.stageNum)) arr.push(spec.stageNum);
       progress.miniBosses[selNode.id] = arr;
-      // Passing a Studio Sign-Off clears stale reiterate items from this floor so they can never deadlock later rooms!
+      // Passing a Sign-Off clears stale reiterate items from this floor so they can never deadlock later rooms!
       const floorNode = WORLD_NODES.find(w => w.id === selNode.id);
       if (floorNode) {
         const floorSigns = new Set(floorNode.signs);
@@ -8056,13 +8058,14 @@ function finishShiftWin() {
     const nextRoomName = nextStepObj
       ? (nextStepObj.num === 4 ? `Floor ${spec.worldNum} Corner Office` : `Office ${nextStepObj.displayNum} · ${nextStepObj.title}`)
       : `Floor ${spec.worldNum} Corner Office`;
-    const doorUnlockMsg = speedTierObj
+    const isFloorAdvancement = !!spec.isInitialSignOff || !speedTierObj;
+    const doorUnlockMsg = !isFloorAdvancement
       ? starMsg.replace(/^\s*·\s*/, '')
       : spec.isWorldBoss
         ? (nextFloor
-            ? `Well done! You’ve earned the lift key up to ${nextFloor.name}!`
-            : `You’re now a Fleet Street professional — take the lift to Floor 6 to specialise!`)
-        : `Door opened to ${nextRoomName}!`;
+            ? `Well done! You’ve earned the lift key up to ${nextFloor.name}!${starMsg}`
+            : `You’re now a Fleet Street professional — take the lift to Floor 6 to specialise!${starMsg}`)
+        : `Door opened to ${nextRoomName}!${starMsg}`;
     if (passedBoss) {
       fireCelebrationSparks(spec.isWorldBoss);
       playCelebrationFanfare(spec.isWorldBoss);
@@ -8077,7 +8080,7 @@ function finishShiftWin() {
         sub: `“${spec.defeatQuip}”`,
         meta: `${spec.name} signed off your copy · ${avgAcc}% · ${wpm} WPM`,
         emblemHtml: renderBossEmblemSvg(spec.worldNum, spec.stageNum, { size: 58 }),
-        nextNodeId: (spec.isWorldBoss && !speedTierObj && nextFloor) ? nextFloor.id : null,
+        nextNodeId: (spec.isWorldBoss && isFloorAdvancement && nextFloor) ? nextFloor.id : null,
       };
     } else if (partialStarEarned) {
       pendingTransition = null;
@@ -8095,9 +8098,9 @@ function finishShiftWin() {
       sound(240, 0.18, 'triangle', 180, 0.15);
     }
     $('btn-again').textContent = passedBoss
-      ? (spec.isWorldBoss && !speedTierObj && nextFloor
+      ? (spec.isWorldBoss && isFloorAdvancement && nextFloor
           ? `🛗 Take Lift to Floor ${nextFloor.num} (Space)`
-          : spec.isWorldBoss && !speedTierObj
+          : spec.isWorldBoss && isFloorAdvancement
             ? '★ Visit Floor 6 Desks (Space)'
             : `Enter ${nextRoomName} (Space)`)
       : (speedTierObj

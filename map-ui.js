@@ -280,30 +280,32 @@ export function getWorldProgress(worldId, getSkill, progress) {
   const mixedDisp = signBatches.length + (hasCoreOffice ? 2 : 1);
   const readDisp = signBatches.length + (hasCoreOffice ? 3 : 2);
   const cornerDisp = signBatches.length + (hasCoreOffice ? 4 : 3);
+  // Progressive Floor Sign-Off speed floor: Floor 1 starts untimed (Studio), Floor 2 = 20 WPM, Floors 3-4 = 40 WPM, Floor 5 = 60 WPM!
+  const floorBaseSpeedTier = w.num <= 1 ? 0 : (w.num === 2 ? 1 : (w.num <= 4 ? 2 : 3));
   if (!bossDefeated) {
     // Check Sign Batches in strict order (11 -> 12 -> 1)
     if (readiness.ready) {
       let prevSignCleared = true;
       for (const b of signBatches) {
         if (prevSignCleared && b.ready && !miniCleared.includes(b.num)) {
-          nextBoss = { ...getBossSpec(w.num, b.num), worldId: w.id, roomSigns: b.signs, displayNum: b.displayNum };
+          nextBoss = { ...getBossSpec(w.num, b.num), worldId: w.id, roomSigns: b.signs, displayNum: b.displayNum, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
           break;
         }
         if (!miniCleared.includes(b.num)) { prevSignCleared = false; break; }
       }
       if (!nextBoss && allSignBatchesCleared) {
-        if (hasCoreOffice && coreDone && !miniCleared.includes(21)) nextBoss = { ...getBossSpec(w.num, 21), worldId: w.id, displayNum: coreDisp };
-        else if (stage2Done && (!hasCoreOffice || miniCleared.includes(21)) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id, displayNum: mixedDisp };
+        if (hasCoreOffice && coreDone && !miniCleared.includes(21)) nextBoss = { ...getBossSpec(w.num, 21), worldId: w.id, displayNum: coreDisp, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
+        else if (stage2Done && (!hasCoreOffice || miniCleared.includes(21)) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id, displayNum: mixedDisp, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
       }
     }
     // Cold-Read Office (3) is pen-locked: never let a stale writing-channel reiterate block The Proofreader Sign-Off once 100% is hit!
     if (!nextBoss && allSignBatchesCleared && stage3Done && miniCleared.includes(2) && !miniCleared.includes(3)) {
-      nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id, displayNum: readDisp };
+      nextBoss = { ...getBossSpec(w.num, 3), worldId: w.id, displayNum: readDisp, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
     }
     // Corner Office (4) opens as soon as all prior offices (1..readDisp) are signed off —
     // anchored on miniCleared so existing saves are never locked out when construct targets evolve!
     if (!nextBoss && allSignBatchesCleared && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3)) {
-      nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id, displayNum: cornerDisp };
+      nextBoss = { ...getBossSpec(w.num, 4), worldId: w.id, displayNum: cornerDisp, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
     }
   }
   const priorOfficesCleared = allSignBatchesCleared && (!hasCoreOffice || miniCleared.includes(21)) && miniCleared.includes(2) && miniCleared.includes(3);
