@@ -243,8 +243,8 @@ const BASE_SIGN_SPECS = [
     strokes: [smoothPath([[0.42, 0.98], [0.38, 0.10], [0.22, -0.68], [-0.14, -1.04], [-0.56, -1.10]])],
   },
   {
-    id: 'Q', word: 'Q', tokens: ['Q'], pos: 'through', tier: 3, briefPrompt: 'QUITE',
-    skeletonHint: 'Deep U-loop THROUGH the line (QU)', brief: 'Used for QU ("quite / question")',
+    id: 'Q', word: 'Q', tokens: ['Q'], pos: 'through', tier: 3, briefPrompt: 'QUESTION',
+    skeletonHint: 'Deep U-loop THROUGH the line (QU)', brief: 'Brief: "question" (QUITE = Q+T, QUIET = Q+I+T)',
     dirHint: 'Drop down through the line, loop right & rise back up', verified: true, source: 'Butler / Teeline Gold',
     strokes: [smoothPath([[-0.22, 0.68], [-0.36, -0.15], [-0.22, -0.92], [0.16, -0.82], [0.42, -0.05], [0.46, 0.68]])],
   },
@@ -310,8 +310,8 @@ const BASE_SIGN_SPECS = [
     strokes: [polyPath([[0.34, 0.74], [-0.30, 0.36], [0.36, 0.02]])],
   },
   {
-    id: 'V', word: 'V', tokens: ['V'], pos: 'on', tier: 4, briefPrompt: 'VERY',
-    skeletonHint: 'Upright sharp V on the line (larger than I)', brief: 'Brief: "very / have"',
+    id: 'V', word: 'V', tokens: ['V'], pos: 'on', tier: 4, briefPrompt: 'HAVE',
+    skeletonHint: 'Upright sharp V on the line (larger than I)', brief: 'Brief: "have"',
     dirHint: 'Steep down-right to sharp point, then straight up-right', verified: true, source: 'Butler / Teeline Gold',
     strokes: [polyPath([[-0.38, 0.82], [0.0, 0.02], [0.38, 0.82]])],
   },
@@ -1275,10 +1275,68 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     entries.push(entry);
   }
 
+  // Map every single-letter Gold Brief word (e.g. CAN -> C, TO -> T, DO/DAY -> D, POLICE/PAGE -> P)
+  // back to its canonical single-letter sign so the lexicon NEVER contradicts the brief with a spelled-out form (like C+N)!
+  const briefWordToSign = Object.create(null);
+  for (const s of signs) {
+    if (!s.briefPrompt) continue;
+    for (const part of s.briefPrompt.split('/').map(x => x.trim().toUpperCase())) {
+      if (part && part !== s.id && !briefWordToSign[part]) {
+        briefWordToSign[part] = s;
+      }
+    }
+  }
+
   // 3. Frequency-ranked UK English lexicon (lazy stroke synthesis, #15, #16, #30, #31)
   function registerComposedRow(row) {
-    const [word, tokens, pos, note, empRank, verifyCode = 0, specialHint = null, domain = null] = row;
+    const [word, rawTokens, rawPos, note, empRank, verifyCode = 0, rawSpecialHint = null, domain = null] = row;
     if (byId[word]) return;
+    const briefSign = briefWordToSign[word] || null;
+    if (briefSign) {
+      const frequencyRank = freqRankMap[word] ?? (curatedFrequencyOrder.length + (empRank ?? nextFallbackRank++));
+      const entry = {
+        id: word,
+        kind: 'word',
+        word,
+        tokens: [briefSign.id],
+        pos: briefSign.pos,
+        tier: briefSign.tier,
+        frequencyRank,
+        familyRoot: briefSign.id,
+        skeletonHint: `${briefSign.id} (Single-letter Teeline brief for ${word})`,
+        verified: true,
+        source: 'Teeline Gold (Single-Letter Brief)',
+        featureTag: 'special',
+        domain,
+        specialHint: `Single-letter brief: ${word} = ${briefSign.id}`,
+        briefPrompt: null,
+        brief: `Teeline brief: "${word.toLowerCase()}" is written simply as ${briefSign.id}`,
+        dirHint: briefSign.dirHint,
+        strokes: briefSign.strokes,
+        reqs: [briefSign.id],
+        disjoined: false,
+        disjoinOrder: null,
+        tdPair: null,
+        orderedStrokes: false,
+        mustRise: !!briefSign.mustRise,
+        mustRiseFirst: false,
+        anyDir: !!briefSign.anyDir,
+        disjoinHighT: false,
+        disjoinLowD: false,
+        tokenCount: 1,
+        complexity: 2,
+        label: word,
+        rule: `${briefSign.id} (Single-letter Teeline brief for ${word})`,
+        equivKey: briefSign.equivKey,
+      };
+      byId[entry.id] = entry;
+      words.push(entry);
+      entries.push(entry);
+      return;
+    }
+    const tokens = rawTokens;
+    const pos = rawPos;
+    const specialHint = rawSpecialHint;
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
     const disjoinIdx = tokens.indexOf('/');
@@ -1486,8 +1544,8 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
         const ea = byId[a], eb = byId[b];
         const ta = ea?.tier ?? 1;
         const tb = eb?.tier ?? 1;
-        const la = ea?.tokenCount ?? 3;
-        const lb = eb?.tokenCount ?? 3;
+        const la = Math.max(2, ea?.tokenCount ?? 3);
+        const lb = Math.max(2, eb?.tokenCount ?? 3);
         const va = ea?.verified ? 0 : 1;
         const vb = eb?.verified ? 0 : 1;
         const ra = ea?.frequencyRank ?? 9999;
