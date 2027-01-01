@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Teeline Press</title>
 <meta name="description" content="Catch breaking news quotes in authentic UK Teeline shorthand before they hit the deadline bell">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--background); color: var(--foreground); font-family: ui-monospace, "JetBrainsMono Nerd Font", monospace; user-select: none; -webkit-user-select: none; }
-  canvas { display: block; touch-action: none; }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--background); color: var(--foreground); font-family: ui-monospace, "JetBrainsMono Nerd Font", monospace; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; touch-action: none; -webkit-touch-callout: none; }
 
-  #hud { position: fixed; inset: 12px 18px auto 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; font-size: 16px; pointer-events: none; z-index: 10; }
+  #hud { position: fixed; inset: max(12px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) auto max(18px, env(safe-area-inset-left, 0px)); display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; font-size: 16px; pointer-events: none; z-index: 10; }
   .hud-col { display: flex; flex-direction: column; gap: 4px; min-width: 145px; }
   .hud-col.right { align-items: flex-end; text-align: right; }
   .hud-stat { display: flex; align-items: baseline; gap: 8px; }
@@ -689,7 +689,7 @@
   .blot.spent { background: color-mix(in srgb, var(--foreground) 18%, var(--background)); box-shadow: none; transform: scale(0.72); opacity: 0.42; }
 
   #bottom-bar {
-    position: fixed; inset: auto 18px 12px 18px; display: none; flex-direction: column; align-items: center; gap: 6px;
+    position: fixed; inset: auto max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); display: none; flex-direction: column; align-items: center; gap: 6px;
     pointer-events: none; z-index: 10;
   }
   #bottom-bar.show { display: flex; }
@@ -727,13 +727,23 @@
   .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
   .tool-btn:active { transform: translateY(1px); }
 
-  .screen { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--background) 52%, transparent); z-index: 20; }
-  .screen.show { display: grid; }
-  .screen > div { pointer-events: auto; padding: 24px 32px; border-radius: 16px; max-width: 780px; width: min(94vw, 780px); box-sizing: border-box; background: color-mix(in srgb, var(--background) 93%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); backdrop-filter: blur(12px); }
+  .screen { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--background) 52%, transparent); z-index: 20; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+  .screen.show { display: grid; pointer-events: auto; }
+  .screen > div { pointer-events: auto; padding: 24px 32px; border-radius: 16px; max-width: 780px; width: min(94vw, 780px); max-height: calc(100dvh - 28px); overflow-y: auto; touch-action: pan-y; box-sizing: border-box; background: color-mix(in srgb, var(--background) 93%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); backdrop-filter: blur(12px); }
   .screen button, .screen a, .screen select, .screen [data-click], .screen [data-node], .screen [data-room], .screen .fp-svg-room { pointer-events: auto; }
-  .screen h1 { margin: 0 0 6px; font-size: 44px; letter-spacing: 3px; color: var(--accent); }
-  .screen h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1.5px; color: var(--accent); }
+  .screen h1 { margin: 0 0 6px; font-size: clamp(26px, 5vw, 44px); letter-spacing: 3px; color: var(--accent); text-wrap: balance; }
+  .screen h2 { margin: 0 0 10px; font-size: clamp(20px, 3.8vw, 28px); letter-spacing: 1.5px; color: var(--accent); text-wrap: balance; }
   .screen p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
+  .webgl-fallback-actions { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 16px 0 10px; }
+  .webgl-fallback-actions a.primary-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .webgl-fallback-tips { text-align: left; max-width: 520px; margin: 12px auto 0; padding: 10px 14px 10px 28px; border-radius: 10px; font-size: 13px; line-height: 1.5; background: color-mix(in srgb, var(--foreground) 5%, var(--background)); border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent); }
+  .webgl-fallback-tips li { margin: 4px 0; }
+  #webgl-context-banner { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 95; width: min(92vw, 460px); padding: 18px 22px; border-radius: 14px; text-align: center; background: color-mix(in srgb, var(--background) 96%, transparent); border: 1.5px solid var(--yellow); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.58); }
+  #webgl-context-banner.show { display: block; }
+  @media (pointer: coarse) {
+    .tool-btn, .primary-btn, .dict-link, .profile-select { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .screen > div { padding: 18px 18px; }
+  }
   .key { color: var(--accent); font-weight: 700; }
   .dim { color: color-mix(in srgb, var(--foreground) 58%, var(--background)); }
 
@@ -1595,6 +1605,14 @@
   }
   #unlock-banner.show { display: inline-flex; }
 </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 <script src="../three.min.js"></script>
 </head>
 <body>
@@ -1985,7 +2003,7 @@
 <div id="help" class="screen"><div>
   <h1>HOW TO PLAY</h1>
   <table>
-    <tr><td class="key">Mouse Drag</td><td>Draw UK Teeline stroke on the pad</td></tr>
+    <tr><td class="key">Mouse / Touch Drag</td><td>Draw UK Teeline stroke on the pad (mouse, touch, or stylus)</td></tr>
     <tr><td class="key">← → ↑ ↓ / WASD</td><td>Move fountain pen nib</td></tr>
     <tr><td class="key">Hold Space</td><td>Put pen to paper &amp; draw (release to fire!)</td></tr>
     <tr><td class="key">1 – 4</td><td>Pick English word during Read-Back rounds</td></tr>
@@ -2153,16 +2171,128 @@ function random() {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ antialias: true });
-} catch (error) {
-  for (const screen of document.querySelectorAll('.screen, #hud, #bottom-bar')) screen.remove();
-  document.body.insertAdjacentHTML('beforeend', '<div class="screen show"><div><h1>NO 3D</h1><p>This game needs WebGL, and the browser could not start it on this computer.</p><p class="dim"></p></div></div>');
-  document.querySelector('.screen .dim').textContent = error.message;
+function showNo3DScreen({ title, lead, tips = [], detail = '' }) {
+  for (const el of document.querySelectorAll('.screen, #hud, #bottom-bar, #desk-tray, #desk-note, #reading-desk, #transcription-tray, #signoff-desk')) el.remove();
+  const screen = document.createElement('div');
+  screen.className = 'screen show';
+  const card = document.createElement('div');
+  const h1 = document.createElement('h1');
+  h1.textContent = title;
+  const pLead = document.createElement('p');
+  pLead.textContent = lead;
+  card.append(h1, pLead);
+
+  if (tips.length) {
+    const ul = document.createElement('ul');
+    ul.className = 'webgl-fallback-tips';
+    for (const tip of tips) {
+      const li = document.createElement('li');
+      li.textContent = tip;
+      ul.append(li);
+    }
+    card.append(ul);
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'webgl-fallback-actions';
+  const dictLink = document.createElement('a');
+  dictLink.className = 'primary-btn';
+  dictLink.href = './dictionary.html';
+  dictLink.textContent = '📖 Open 2D Shorthand Dictionary →';
+  const retryBtn = document.createElement('button');
+  retryBtn.className = 'tool-btn';
+  retryBtn.type = 'button';
+  retryBtn.textContent = '↻ Retry 3D Desk';
+  retryBtn.addEventListener('click', () => location.reload());
+  actions.append(dictLink, retryBtn);
+  card.append(actions);
+
+  if (detail) {
+    const pDetail = document.createElement('p');
+    pDetail.className = 'dim';
+    pDetail.style.fontSize = '12px';
+    pDetail.textContent = detail;
+    card.append(pDetail);
+  }
+
+  screen.append(card);
+  document.body.append(screen);
   addEventListener('keydown', event => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.code === 'Escape' || event.key.toLowerCase() === 'q') history.back();
+  });
+}
+
+function isWebGLAvailable() {
+  try {
+    if (!window.WebGLRenderingContext && !window.WebGL2RenderingContext) return false;
+    const probe = document.createElement('canvas');
+    const ctx = probe.getContext('webgl2') || probe.getContext('webgl') || probe.getContext('experimental-webgl');
+    if (!ctx) return false;
+    ctx.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Standalone / GitHub Pages fallback: Omarchy Game Vibes provides ../three.min.js offline,
+// while standalone web hosting loads Three.js via ES modules on demand.
+if (typeof globalThis.THREE === 'undefined') {
+  try {
+    let threeMod;
+    try {
+      threeMod = await import('three');
+    } catch {
+      threeMod = await import('https://unpkg.com/three@0.170.0/build/three.module.min.js');
+    }
+    const threeObj = { ...threeMod };
+    try {
+      const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+        import('three/addons/postprocessing/EffectComposer.js'),
+        import('three/addons/postprocessing/RenderPass.js'),
+        import('three/addons/postprocessing/UnrealBloomPass.js'),
+        import('three/addons/postprocessing/OutputPass.js'),
+      ]);
+      Object.assign(threeObj, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass });
+    } catch {
+      // Optional bloom post-processing; game renders cleanly without EffectComposer.
+    }
+    globalThis.THREE = threeObj;
+  } catch (error) {
+    showNo3DScreen({
+      title: '3D ENGINE UNAVAILABLE',
+      lead: 'Teeline Press could not load its 3D rendering library (Three.js) in this browser.',
+      tips: [
+        'Check your internet connection or any script blocker blocking jsdelivr.net / unpkg.com.',
+        'You can still search all 12,000+ UK Teeline outlines and watch animated stroke playback in the 2D Dictionary below.',
+      ],
+      detail: error?.message || String(error),
+    });
+    throw error;
+  }
+}
+
+let renderer;
+try {
+  if (!isWebGLAvailable()) {
+    throw new Error('WebGL context could not be created by this browser.');
+  }
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  } catch {
+    renderer = new THREE.WebGLRenderer({ antialias: false });
+  }
+} catch (error) {
+  showNo3DScreen({
+    title: 'WEBGL REQUIRED',
+    lead: 'The 3D Fleet Street desk needs WebGL, which is unavailable or disabled in this browser.',
+    tips: [
+      'If you opened this link inside the Reddit or Discord mobile app, tap "Open in Browser" (Chrome, Safari, or Firefox).',
+      'On desktop, enable Hardware Acceleration in your browser settings and reload.',
+      'The 2D Interactive Shorthand Dictionary works without WebGL — open it below to explore 12,000+ outlines.',
+    ],
+    detail: error?.message || String(error),
   });
   throw error;
 }
@@ -2172,6 +2302,19 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
+
+const _ctxBanner = document.createElement('div');
+_ctxBanner.id = 'webgl-context-banner';
+_ctxBanner.innerHTML = '<h2>3D Context Paused</h2><p>Your browser paused WebGL graphics (often after switching apps or tabs).</p><div class="webgl-fallback-actions"><button class="primary-btn" type="button" id="btn-webgl-reload">↻ Reload Desk</button><a class="tool-btn" href="./dictionary.html" style="text-decoration:none">📖 2D Dictionary</a></div>';
+document.body.append(_ctxBanner);
+_ctxBanner.querySelector('#btn-webgl-reload')?.addEventListener('click', () => location.reload());
+renderer.domElement.addEventListener('webglcontextlost', event => {
+  event.preventDefault();
+  _ctxBanner.classList.add('show');
+});
+renderer.domElement.addEventListener('webglcontextrestored', () => {
+  _ctxBanner.classList.remove('show');
+});
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(PALETTE.background);
@@ -2260,8 +2403,24 @@ addEventListener('blur', () => _held.clear());
 
 const pointer = new THREE.Vector2(), _clicks = new Set(), _stepClicks = new Set(), _raycaster = new THREE.Raycaster();
 const wasClicked = (button = 0) => (_inStep ? _stepClicks : _clicks).has(button);
-renderer.domElement.addEventListener('pointermove', event => pointer.set(event.clientX / innerWidth * 2 - 1, -(event.clientY / innerHeight) * 2 + 1));
-renderer.domElement.addEventListener('pointerdown', event => { _clicks.add(event.button); _stepClicks.add(event.button); _unlockSound(); });
+function setPointerFromEvent(event) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  const w = rect.width || innerWidth;
+  const h = rect.height || innerHeight;
+  pointer.set(
+    ((event.clientX - rect.left) / w) * 2 - 1,
+    -((event.clientY - rect.top) / h) * 2 + 1,
+  );
+}
+renderer.domElement.addEventListener('pointermove', event => {
+  if (event.isPrimary === false) return;
+  setPointerFromEvent(event);
+});
+renderer.domElement.addEventListener('pointerdown', event => {
+  if (event.isPrimary === false) return;
+  setPointerFromEvent(event);
+  _clicks.add(event.button); _stepClicks.add(event.button); _unlockSound();
+});
 addEventListener('pointerdown', _unlockSound, { passive: true });
 renderer.domElement.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('mousedown', event => { if (event.target.closest('button')) event.preventDefault(); });
@@ -3352,11 +3511,28 @@ function build() {
   }
 
   let activePointerId = null;
+  let activePointerType = 'mouse';
+  const samplePointerToPad = (sampleEvent, append = false) => {
+    setPointerFromEvent(sampleEvent);
+    const hit = pickPlane(PAD_TOP_Y);
+    pointerOnSheet = isPointOnSheet(hit);
+    const nearPad = !!hit && Math.abs(hit.x) <= PAD_W && Math.abs(hit.z - PAD_CENTER_Z) <= PAD_D;
+    if (hit && (pointerOnSheet || (append && nearPad))) {
+      const [cx, cz] = clampToPad(hit.x, hit.z);
+      penTargetPos.set(cx, pointerDown ? PAD_TOP_Y : PAD_TOP_Y + 0.42, cz);
+      if (append) appendStrokePoint(cx, cz);
+    }
+    return hit;
+  };
   const releaseMousePen = (e = null) => {
+    if (e && pointerDown && drawSource === 'mouse' && state === 'playing' && typeof e.clientX === 'number') {
+      samplePointerToPad(e, true);
+    }
     if (activePointerId !== null) {
       try { renderer.domElement.releasePointerCapture(activePointerId); } catch {}
       activePointerId = null;
     }
+    activePointerType = 'mouse';
     if (pointerDown && drawSource === 'mouse') {
       pointerDown = false;
       finishActiveStroke();
@@ -3366,23 +3542,35 @@ function build() {
   };
 
   addEventListener('pointermove', e => {
-    pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    if (pointerDown && activePointerId !== null && e.pointerId !== activePointerId) return;
+    if (!pointerDown && e.isPrimary === false) return;
     pointerMoved = true;
     if (!keyDrawing) drawSource = 'mouse';
-    // Trackpad safety: if OS/palm-rejection dropped pointerup, e.buttons bit 0 is already 0 — release immediately!
-    if (pointerDown && drawSource === 'mouse' && (e.buttons & 1) === 0) {
+    // Trackpad safety: if OS/palm-rejection dropped pointerup on mouse, e.buttons bit 0 is already 0 — release immediately.
+    // Do not apply to touch/pen because some mobile browsers report buttons === 0 during touchmove.
+    if (pointerDown && drawSource === 'mouse' && activePointerType === 'mouse' && (e.buttons & 1) === 0) {
       releaseMousePen(e);
+      return;
     }
     if (state === 'playing') {
-      const hit = pickPlane(PAD_TOP_Y);
-      pointerOnSheet = isPointOnSheet(hit);
+      if (pointerDown && drawSource === 'mouse') {
+        const coalesced = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : null;
+        const samples = coalesced && coalesced.length ? coalesced : [e];
+        for (const s of samples) samplePointerToPad(s, true);
+      } else {
+        samplePointerToPad(e, false);
+      }
+    } else {
+      setPointerFromEvent(e);
     }
   });
   renderer.domElement.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || state !== 'playing') return;
+    if (e.isPrimary === false || state !== 'playing') return;
+    if ((e.pointerType || 'mouse') === 'mouse' && e.button !== 0) return;
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') e.preventDefault();
     // If a previous stroke somehow lingered, close it cleanly first
     if (pointerDown && drawSource === 'mouse') releaseMousePen(e);
-    pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    setPointerFromEvent(e);
     pointerMoved = true;
     const hit = pickPlane(PAD_TOP_Y);
     pointerOnSheet = isPointOnSheet(hit);
@@ -3397,17 +3585,24 @@ function build() {
     }
     pointerDown = true; drawSource = 'mouse';
     activePointerId = e.pointerId;
+    activePointerType = e.pointerType || 'mouse';
     try { renderer.domElement.setPointerCapture(e.pointerId); } catch {}
     const [cx, cz] = clampToPad(hit.x, hit.z);
     penTargetPos.set(cx, PAD_TOP_Y, cz);
     beginStrokeAt(cx, cz);
   });
   addEventListener('pointerup', e => {
-    if (activePointerId !== null && e.pointerId !== activePointerId && (e.buttons & 1) !== 0) return;
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
     releaseMousePen(e);
   });
-  addEventListener('pointercancel', e => releaseMousePen(e));
-  renderer.domElement.addEventListener('lostpointercapture', e => releaseMousePen(e));
+  addEventListener('pointercancel', e => {
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+    releaseMousePen(e);
+  });
+  renderer.domElement.addEventListener('lostpointercapture', e => {
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+    releaseMousePen(e);
+  });
   addEventListener('blur', () => releaseMousePen());
 
   $('btn-intro-go').addEventListener('click', () => { if (state === 'intro') beginPlayingFromIntro(); });

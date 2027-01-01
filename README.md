@@ -1,6 +1,11 @@
 # Teeline Press (`omarchy-teeline-game`)
 
-An interactive 3D UK Teeline shorthand learning game built for **Omarchy Game Vibes**.
+An interactive 3D UK Teeline shorthand learning game built for **Omarchy Game Vibes** (and playable directly in the browser).
+
+## Play Live in Browser
+
+- **3D Game (Fleet Street Desk)**: [layolayo.github.io/omarchy-teeline-game](https://layolayo.github.io/omarchy-teeline-game/) *(works with mouse, trackpad, touch, stylus, or keyboard; requires WebGL)*
+- **2D Shorthand Dictionary (12,000+ outlines, no WebGL required)**: [layolayo.github.io/omarchy-teeline-game/dictionary.html](https://layolayo.github.io/omarchy-teeline-game/dictionary.html)
 
 Learn genuine UK Teeline shorthand through a structured, form-before-speed curriculum—combining stroke-direction feedback, minimal-pair contrast drills, fading word-skeleton previews, 20-rep guide fading, known-only Read-Back waves, and progressive multi-word writing up to full sentences ending with Butler's `/` full stop.
 
@@ -19,7 +24,7 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 - **`scripts/test-engine.mjs`**, **`scripts/build-lexicon.mjs`**, & **`scripts/audit-curriculum.mjs`** — Automated Node.js unit tests, reproducible frequency-ranked lexicon builder, and curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
 
 ## Controls
-- **Mouse / Trackpad**: Click and drag on the reporter's pad to draw strokes.
+- **Mouse / Trackpad / Touch / Stylus**: Click or touch and drag on the reporter's pad to draw strokes.
 - **Keyboard**: Arrow keys to position nib, hold **Space** to draw.
 - **Read-Back Cards**: Click an answer or press **1–4**.
 - **H**: Flash ghost guide hint.
