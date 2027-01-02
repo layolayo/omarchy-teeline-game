@@ -1655,11 +1655,11 @@
 <div id="hud">
   <div class="hud-col">
     <div class="hud-stat">
-      <span id="score">0</span>
+      <span id="score">0 WPM</span>
       <span id="combo-badge" class="badge gold" style="display:none">×1</span>
     </div>
     <div class="hud-stat dim" style="font-size:12px">
-      <span id="wpm-text">0 WPM</span>
+      <span id="wpm-text">— ACC</span>
       <span id="wire-speed-text">DRAFT · UNTIMED</span>
     </div>
   </div>
@@ -1687,7 +1687,7 @@
   </div>
 
   <div class="hud-col right">
-    <span class="dim" style="font-size:14px">BEST <span id="best">—</span></span>
+    <span class="dim" style="font-size:13px">BEST <span id="best">—</span></span>
     <div id="ink-blots" aria-label="Press credibility"></div>
   </div>
 </div>
@@ -9407,7 +9407,9 @@ function update(dt) {
 
     const dwpm = elapsedShift > 2 ? computeReadWpm(capturedWordUnits, elapsedShift) : 0;
     const targetDwpm = activeTierObj.targetWpm || 0;
-    $('wpm-text').textContent = targetDwpm > 0 ? `${dwpm} / ${targetDwpm} DWPM` : `${dwpm} DWPM`;
+    const liveAccRead = capturedCount > 0 ? Math.round(totalAccuracy / capturedCount) : null;
+    $('score').textContent = targetDwpm > 0 ? `${dwpm} / ${targetDwpm} DWPM` : `${dwpm} DWPM`;
+    $('wpm-text').textContent = liveAccRead !== null ? `${liveAccRead}% ACC` : '— ACC';
     const watchLabel = activeBossSpec ? 'PROOF' : (activeTierObj.rank ? activeTierObj.rank.toUpperCase() : 'READ');
     redrawPressClockDial(dwpm, watchLabel, PALETTE.green);
     if (clockHandMesh) {
@@ -9560,7 +9562,9 @@ function update(dt) {
   // Live HUD readouts — always show live WPM vs target WPM on timed star tiers (#50, #52)
   const wpm = elapsedShift > 2 ? Math.round(capturedCount / (elapsedShift / 60)) : 0;
   const targetWpm = isEndlessMode ? 100 : (activeTierObj.targetWpm || 0);
-  $('wpm-text').textContent = targetWpm > 0 ? `${wpm} / ${targetWpm} WPM` : `${wpm} WPM`;
+  const liveAccWrite = capturedCount > 0 ? Math.round(totalAccuracy / capturedCount) : null;
+  $('score').textContent = targetWpm > 0 ? `${wpm} / ${targetWpm} WPM` : `${wpm} WPM`;
+  $('wpm-text').textContent = liveAccWrite !== null ? `${liveAccWrite}% ACC` : '— ACC';
   // Update 3D Brass Pocket Watch live WPM Speedometer dial & sweeping needle!
   const watchLabel = activeBossSpec ? 'SIGN-OFF' : (activeTierObj.rank ? activeTierObj.rank.toUpperCase() : 'DRAFT');
   const watchCol = activeBossSpec ? PALETTE.red : (targetWpm > 0 ? PALETTE.yellow : PALETTE.cyan);
@@ -9837,7 +9841,19 @@ function draw(dt) {
 // =============================================================================
 // THE FRAME, PART TWO
 // =============================================================================
-$('best').textContent = best === null ? '—' : formatScore(best);
+function refreshBestWpmHud() {
+  const bestEl = $('best');
+  if (!bestEl) return;
+  const selId = progress.selectedNodeId;
+  const rNum = activeBossSpec?.stageNum || activeSpeedDesk?.roomNum || activeRoomNum;
+  const officeBest = (selId && rNum) ? (progress.officeSpeedQualified?.[selId]?.[rNum]?.bestWpm || 0) : 0;
+  const unit = deskMode === 'read' ? 'DWPM' : 'WPM';
+  const validBest = (typeof best === 'number' && best > 0 && best <= 300) ? best : 0;
+  if (officeBest > 0) bestEl.textContent = `${officeBest} ${unit}`;
+  else if (validBest > 0) bestEl.textContent = `${validBest} ${unit}`;
+  else bestEl.textContent = '—';
+}
+refreshBestWpmHud();
 
 function show(next) {
   state = next;
@@ -10058,8 +10074,12 @@ function renderOutlineMiniSvg(outlineId) {
 
 function endRound(won, { title, detail, emblemHtml = '', stamp = null } = {}) {
   if (state !== 'playing') return;
-  const isBest = BEST_IS === 'lower' ? won && (best === null || score < best) : score > (best ?? 0);
-  if (isBest) { best = score; saved.set('best', best); $('best').textContent = formatScore(best); }
+  const wordsDoneEnd = Math.max(capturedCount, capturedWordUnits);
+  const finalWpm = wordsDoneEnd > 0 ? computeReadWpm(wordsDoneEnd, Math.max(4.8, elapsedShift)) : 0;
+  const prevValidBest = (typeof best === 'number' && best > 0 && best <= 300) ? best : 0;
+  const isBest = won && finalWpm > 0 && finalWpm > prevValidBest;
+  if (isBest) { best = finalWpm; saved.set('best', best); }
+  refreshBestWpmHud();
   const overEl = $('over');
   if (overEl) overEl.classList.toggle('celebrate', !!won);
   const embEl = $('over-emblem');
@@ -10124,7 +10144,7 @@ function endRound(won, { title, detail, emblemHtml = '', stamp = null } = {}) {
   }
   $('over-title').textContent = title ?? (won ? 'YOU WIN' : 'GAME OVER');
   $('over-detail').textContent = detail ?? `Score ${formatScore(score)}`;
-  $('over-best').textContent = isBest ? 'New best!' : '';
+  $('over-best').textContent = isBest ? `★ New Personal Best: ${finalWpm} ${deskMode === 'read' ? 'DWPM' : 'WPM'}!` : '';
   show(won ? 'won' : 'over');
 }
 
@@ -10195,7 +10215,7 @@ function frame() {
   _clicks.clear();
 
   if (typeof draw === 'function') draw(dt, _accumulator / STEP);
-  $('score').textContent = formatScore(score);
+  refreshBestWpmHud();
   shake = Math.max(0, shake - dt);
   const shakeX = (Math.random() - 0.5) * shake, shakeY = (Math.random() - 0.5) * shake;
   camera.position.x += shakeX;
