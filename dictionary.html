@@ -268,10 +268,13 @@ function drawStrokes(canvas, entry, progress = 1) {
     }
     ctx.stroke();
 
-    // Crisp hollow start ring so small starting loops (FR, ST, STR, S) stay 100% visible inside!
-    ctx.strokeStyle = s === 0 ? '#9ece6a' : '#e0af68';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(sx, sy, 3.4, 0, Math.PI * 2); ctx.stroke();
+    // Crisp high-contrast hollow start ring (transparent centre so small loops stay 100% visible!)
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
+    ctx.lineWidth = 4.0;
+    ctx.beginPath(); ctx.arc(sx, sy, 5.8, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = s === 0 ? '#22c55e' : '#f59e0b';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(sx, sy, 5.8, 0, Math.PI * 2); ctx.stroke();
   }
 }
 
