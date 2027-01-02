@@ -367,6 +367,27 @@ export function gradeAttempt(playerStrokes, outline) {
         posPenalty += 40;
         coaching = coaching || `Check the join angle for ${outline.label} — ${outline.rule}`;
       }
+
+      // Per-half segment guard on 1-stroke joined words: prevents a clean 1st half (e.g. N or C)
+      // from carrying an inverted or sloppy 2nd half (e.g. N+M passing NOW=N+W, or bad SH passing CASH=C+SH).
+      const halfIdx = Math.floor(N / 2);
+      const h1 = compareResampled(singlePN.pts.slice(0, halfIdx), singleTN.pts.slice(0, halfIdx));
+      const h2 = compareResampled(singlePN.pts.slice(halfIdx), singleTN.pts.slice(halfIdx));
+      const worstHalfDir = Math.min(h1.dir, h2.dir);
+      const worstHalfDist = Math.max(h1.dist, h2.dist);
+      if (worstHalfDir < 0.32) {
+        posPenalty += Math.min(40, Math.round((0.38 - worstHalfDir) * 75));
+        coaching = coaching || `Check the second half of ${outline.label} (${outline.rule})!`;
+      } else if (worstHalfDist > 0.34) {
+        posPenalty += Math.min(36, Math.round((worstHalfDist - 0.30) * 90));
+        coaching = coaching || `Shape every letter cleanly in ${outline.label} (${outline.rule})!`;
+      }
+      const b1t = signedBulge(tRes.slice(0, halfIdx)), b1p = signedBulge(pRes.slice(0, halfIdx));
+      const b2t = signedBulge(tRes.slice(halfIdx)), b2p = signedBulge(pRes.slice(halfIdx));
+      if ((Math.abs(b1t) >= 0.13 && b1p * b1t < -0.015) || (Math.abs(b2t) >= 0.13 && b2p * b2t < -0.015)) {
+        posPenalty += 38;
+        coaching = coaching || `Check the curve direction in ${outline.label} (${outline.rule}) — arch (M) vs bowl (W)!`;
+      }
     }
   }
 

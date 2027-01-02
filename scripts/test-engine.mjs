@@ -998,4 +998,21 @@ test('Audit Batch 3: permanent floor unlocks, Floor 5 Gold Briefs, Cold Notes ev
   assert.equal(diagnoseFailure('HAT').failedId, 'HAT');
 });
 
+test('Joined-word per-half curve & tail guard: N+M fails NOW (N+W) and sloppy SH tail fails CASH (C+SH)', () => {
+  assert.equal(gradeAttempt(OUTLINES.NAME.strokes, OUTLINES.NOW).passed, false, 'N+M (NAME) must fail NOW (N+W)');
+  assert.equal(gradeAttempt(OUTLINES.NOW.strokes, OUTLINES.NAME).passed, false, 'N+W (NOW) must fail NAME (N+M)');
+  assert.equal(gradeAttempt(OUTLINES.NOW.strokes, OUTLINES.NOW).passed, true, 'Exact NOW must pass');
+  // Simulate clean C first half + flat/straight sloppy tail instead of S-wave SH on CASH
+  const cashSt = OUTLINES.CASH.strokes[0];
+  const mid = Math.floor(cashSt.length / 2);
+  const endC = cashSt[mid];
+  const sloppyCash = [
+    ...cashSt.slice(0, mid + 1),
+    [endC[0] + 0.4, endC[1] - 0.1],
+    [endC[0] + 0.9, endC[1] - 0.15],
+  ];
+  assert.equal(gradeAttempt([sloppyCash], OUTLINES.CASH).passed, false, 'Clean C + sloppy flat tail must fail CASH (C+SH)');
+  assert.equal(gradeAttempt(OUTLINES.CASH.strokes, OUTLINES.CASH).passed, true, 'Exact CASH must pass');
+});
+
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);
