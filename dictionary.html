@@ -182,7 +182,13 @@
 <main>
   <div class="results-bar">
     <span id="count-label"></span>
-    <span>Click any card to animate stroke direction</span>
+    <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none">
+        <input id="chk-start-pts" type="checkbox" style="accent-color:#22c55e;cursor:pointer">
+        <span>Show start points</span>
+      </label>
+      <span>Click any card to animate stroke direction</span>
+    </span>
   </div>
   <div id="grid" class="grid"></div>
 </main>
@@ -202,6 +208,7 @@ import { CURRICULUM, SIGN_ORDER, getHomographWords, previewRuleOutline } from '.
 
 const beat1Set = new Set(SIGN_ORDER.slice(0, 6));
 let allEntries = CURRICULUM.entries;
+let showStartPoints = false;
 
 function updateSummaryLine() {
   allEntries = CURRICULUM.entries;
@@ -268,13 +275,15 @@ function drawStrokes(canvas, entry, progress = 1) {
     }
     ctx.stroke();
 
-    // Crisp high-contrast hollow start ring (transparent centre so small loops stay 100% visible!)
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
-    ctx.lineWidth = 4.0;
-    ctx.beginPath(); ctx.arc(sx, sy, 5.8, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = s === 0 ? '#22c55e' : '#f59e0b';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(sx, sy, 5.8, 0, Math.PI * 2); ctx.stroke();
+    if (showStartPoints) {
+      // Crisp high-contrast hollow start ring (transparent centre so small loops stay 100% visible!)
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.lineWidth = 4.0;
+      ctx.beginPath(); ctx.arc(sx, sy, 5.8, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = s === 0 ? '#22c55e' : '#f59e0b';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(sx, sy, 5.8, 0, Math.PI * 2); ctx.stroke();
+    }
   }
 }
 
@@ -411,6 +420,11 @@ document.getElementById('filters').addEventListener('click', ev => {
   const f = btn.dataset.filter;
   activeFilter = (activeFilter === f) ? null : f; // Click again to toggle back to clean landing
   document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
+  render();
+});
+
+document.getElementById('chk-start-pts')?.addEventListener('change', e => {
+  showStartPoints = !!e.target.checked;
   render();
 });
 
