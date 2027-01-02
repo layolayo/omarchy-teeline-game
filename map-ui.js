@@ -971,6 +971,14 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     });
   };
 
+  const submapWrap = containerEl.querySelector('.floorplan-wrap');
+  if (submapWrap && insp) {
+    submapWrap.addEventListener('mouseleave', () => {
+      if (pinnedRoomNum !== null) return;
+      insp.innerHTML = defaultGateMsg;
+    });
+  }
+
   containerEl.querySelectorAll('.fp-svg-room').forEach(el => {
     const rNum = Number(el.getAttribute('data-room'));
     const meta = roomMeta.find(m => m.s.num === rNum);
@@ -978,10 +986,6 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
       el.addEventListener('mouseenter', () => {
         if (pinnedRoomNum !== null) return;
         insp.innerHTML = `<strong>${meta.s.roomLabel} · ${meta.s.boss.name}:</strong> ${meta.s.learns} · <em>${meta.replayHint}</em>`;
-      });
-      el.addEventListener('mouseleave', () => {
-        if (pinnedRoomNum !== null) return;
-        insp.innerHTML = defaultGateMsg;
       });
     }
     if (onSelectRoom && el.classList.contains('clickable')) {
