@@ -22,7 +22,11 @@ import { NCTJ_ADVANCED_SPECS } from '../curriculum/nctj-specials.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 const scratchRoot = process.env.TEELINE_CORPORA_DIR
-  || '/home/matthew/.gemini/antigravity-cli/brain/487896f6-e1e4-4ef8-8f6b-965bb30228ae/scratch';
+  || (fs.existsSync(path.join(repoRoot, '.corpora')) ? path.join(repoRoot, '.corpora') : null);
+if (!scratchRoot || !fs.existsSync(scratchRoot)) {
+  console.error('Error: corpora directory not found. Set TEELINE_CORPORA_DIR to a directory containing corpora/ and teeline-online/.');
+  process.exit(1);
+}
 
 const oxfordPath = path.join(scratchRoot, 'corpora/oxford3000.txt');
 const subtlexUkPath = path.join(scratchRoot, 'corpora/subtlex_uk_50k.txt');
@@ -35,18 +39,15 @@ const overrideIds = new Set([...HAND_WORD_SPECS.map(w => w.id), ...NCTJ_ADVANCED
 const REQUIRED_GROUPINGS = [
   ['WE-WILL', ['W', 'L'], 'on', 1, null, null],
   ['IN-THE', ['N', 'TH'], 'on', 1, null, null],
-  ['FROM-THE', ['F', 'TH'], 'on', 1, null, null],
   ['WE-HAVE', ['W', 'V'], 'on', 1, null, null],
   ['I-AM', ['I', 'M'], 'on', 1, null, null],
   ['I-HAVE', ['I', 'V'], 'on', 1, null, null],
   ['I-WILL', ['I', 'L'], 'on', 1, null, null],
   ['HAVE-YOU', ['V', 'U'], 'on', 1, null, null],
   ['DO-YOU', ['D', 'U'], 'on', 1, null, null],
-  ['ON-THE', ['O', 'N', 'TH'], 'on', 1, null, null],
-  ['OF-THE', ['O', 'TH'], 'above', 1, null, null],
   ['AT-THE', ['A', 'TH'], 'on', 1, null, null],
   ['IF-YOU', ['F', 'U'], 'on', 1, null, null],
-];
+].filter(([w]) => !overrideIds.has(w));
 
 const passageWords = new Set();
 for (const p of [...READ_PASSAGES, ...WRITE_PHRASES]) {
@@ -71,9 +72,14 @@ const DOMAIN_SETS = {
     'COUNCIL', 'MAYOR', 'VOTE', 'VOTER', 'BALLOT', 'POLICY', 'STATE', 'CIVIC', 'LOCAL', 'PUBLIC',
     'TAX', 'BUDGET', 'GRANT', 'RATE', 'BILL', 'ACT', 'DEBATE', 'PARTY', 'CABINET', 'SENATE',
     'BOROUGH', 'WARD', 'PARISH', 'COUNTY', 'CITY', 'TOWN', 'VILLAGE', 'PLANNING', 'HOUSING',
-    'ROAD', 'HIGHWAY', 'BRIDGE', 'TRANSIT', 'SCHOOL', 'CLINIC', 'LIBRARY', 'PARK', 'CHARITY',
+    'ROAD', 'HIGHWAY', 'BRIDGE', 'TRANSIT', 'SCHOOL', 'LIBRARY', 'PARK', 'CHARITY',
     'WELFARE', 'PENSION', 'REFORM', 'CHARTER', 'DECREE', 'MANDATE', 'QUORUM', 'POLL', 'CENSUS',
     'CITIZEN', 'RESIDENT', 'MINISTRY', 'EMBASSY', 'TREATY', 'BORDER', 'CUSTOMS', 'ASYLUM', 'VISA',
+  ]),
+  medical: new Set([
+    'HOSPITAL', 'CLINIC', 'PATIENT', 'SURGERY', 'DOCTOR', 'NURSE', 'AMBULANCE', 'SYMPTOM', 'TREATMENT',
+    'VACCINE', 'DIAGNOSIS', 'MEDICAL', 'HEALTH', 'MEDICINE', 'VIRUS', 'DOSE', 'BRAIN', 'HEART', 'BLOOD',
+    'NERVE', 'DISEASE', 'INJURY', 'CANCER', 'ILLNESS', 'FEVER', 'PAIN', 'THERAPY', 'EMERGENCY', 'DRUG',
   ]),
   business: new Set([
     'BANK', 'TRADE', 'MARKET', 'PRICE', 'COST', 'PROFIT', 'LOSS', 'REVENUE', 'INCOME', 'WAGE',
@@ -87,8 +93,8 @@ const DOMAIN_SETS = {
     'SCIENCE', 'ATOM', 'CELL', 'GENE', 'DATA', 'CODE', 'LOGIC', 'MATHS', 'MODEL', 'THEORY',
     'LAB', 'TEST', 'TRIAL', 'PROBE', 'LASER', 'RADAR', 'SOLAR', 'ORBIT', 'PLANET', 'STAR',
     'SPACE', 'ROCKET', 'SIGNAL', 'WAVE', 'FIELD', 'FORCE', 'ENERGY', 'POWER', 'CARBON', 'CLIMATE',
-    'WEATHER', 'STORM', 'FLOOD', 'OCEAN', 'RIVER', 'FOREST', 'SPECIES', 'VIRUS', 'VACCINE', 'DOSE',
-    'BRAIN', 'HEART', 'BLOOD', 'NERVE', 'SPORT', 'MATCH', 'SCORE', 'GOAL', 'TEAM', 'LEAGUE',
+    'WEATHER', 'STORM', 'FLOOD', 'OCEAN', 'RIVER', 'FOREST', 'SPECIES',
+    'SPORT', 'MATCH', 'SCORE', 'GOAL', 'TEAM', 'LEAGUE',
     'COACH', 'RACE', 'TRACK', 'CUP', 'MEDAL', 'FINAL', 'STADIUM', 'CRICKET', 'RUGBY', 'TENNIS',
   ]),
 };
@@ -154,14 +160,7 @@ function toTeelineTokens(word) {
   let prefixTok = null;
   let suffixTok = null;
 
-  // Detect authentic NCTJ prefix/suffix tokens on multi-syllable words (#66)
-  if (s.length >= 6 && s.startsWith('COM')) {
-    prefixTok = 'COM-';
-    s = s.slice(3);
-  } else if (s.length >= 6 && s.startsWith('CON')) {
-    prefixTok = 'CON-';
-    s = s.slice(3);
-  }
+  // Detect authentic NCTJ suffix tokens BEFORE prefixes so COMING -> C+M+-ING (not COM-+N+G) (#66, #74)
   if (s.length >= 5 && s.endsWith('ING')) {
     suffixTok = '-ING';
     s = s.slice(0, -3);
@@ -174,6 +173,13 @@ function toTeelineTokens(word) {
   } else if (s.length >= 5 && s.endsWith('LY') && !s.endsWith('LLY')) {
     suffixTok = '-LY';
     s = s.slice(0, -2);
+  }
+  if (s.length >= 6 && s.startsWith('COM')) {
+    prefixTok = 'COM-';
+    s = s.slice(3);
+  } else if (s.length >= 6 && s.startsWith('CON')) {
+    prefixTok = 'CON-';
+    s = s.slice(3);
   }
 
   // Silent initial letters (including silent-W in WHO/WHOLE/WHOSE/WHOM -> H* so WHOLE never collides with WHILE!)
@@ -273,6 +279,7 @@ const US_TO_UK = {
   canceled: 'cancelled', canceling: 'cancelling',
   gray: 'grey', mom: 'mum', mommy: 'mummy',
 };
+const UK_IZE_ALLOW = /^(size|sized|sizes|sizing|prize|prized|prizes|seize|seized|seizes|seizing|capsize|capsized|capsizes|maize|baize)$/i;
 const US_BLOCK = /(ize|ized|izes|izing|yze|yzed|yzes|yzing|color|center|flavor|honor|labor|favor|neighbor|defense|offense|theater|fiber|modeling|traveled|traveling|canceled|canceling|gasoline|faucet|diaper|sidewalk|airplane|aluminum|donut|checkbook)$/i;
 
 const oxfordSet = new Set(
@@ -305,7 +312,7 @@ const candidateSet = new Set();
 const orderedCandidates = [];
 const addCandidate = (w, rank) => {
   const lower = w.toLowerCase();
-  if (US_BLOCK.test(lower)) return;
+  if (!UK_IZE_ALLOW.test(lower) && US_BLOCK.test(lower)) return;
   const upper = lower.toUpperCase();
   if (validSigns.has(upper) || overrideIds.has(upper) || candidateSet.has(upper)) return;
   candidateSet.add(upper);
@@ -356,7 +363,7 @@ for (const { word } of orderedCandidates) {
 
   const firstRaw = clean[0].replace(/-$/, '').replace(/^-/, '');
   const firstCh = firstRaw[0];
-  const pos = ['P', 'G', 'J', 'Q', 'Z'].includes(firstCh) ? 'through' : (firstCh === 'T' ? 'above' : 'on');
+  const pos = ['P', 'G', 'J', 'Q', 'Z'].includes(firstCh) ? 'through' : ((firstRaw === 'T' || firstRaw === 'TR') ? 'above' : 'on');
 
   const ourFlat = clean.map(t => t.replace(/-/g, '')).join('');
   const sp = specialMap.get(word);

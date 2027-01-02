@@ -889,4 +889,30 @@ test('Floor 6 Specialist Desks: The C Factor, Numbers/Currencies/Proper-Noun Tic
   assert.equal(OUTLINES.MILLION.pos, 'below', 'MILLION (M) sits below the line');
 });
 
+test('Audit Batch 1: equivKey pos isolation, Floor 1 leak guard, R-principle disjoin, TH baseline & UK -ize roots (#74)', () => {
+  assert.equal(isSameTeelineOutline('EVIDENCE', 'HAVE'), false, 'Below-line EVIDENCE must not collide with on-line HAVE');
+  assert.equal(isSameTeelineOutline('MILLION', 'ME'), false, 'Below-line MILLION must not collide with on-line M');
+  const beat1 = CURRICULUM.getUnlockedWords(SIGN_ORDER.slice(0, 6));
+  for (const leak of ['REPORTING', 'READING', 'WRITING', 'HUNDRED', 'THOUSAND', 'THAT-THE']) {
+    assert.equal(beat1.includes(leak), false, `${leak} must not leak into Beat 1`);
+  }
+  assert.equal(OUTLINES.CRIME.disjoined, true, 'CRIME (R-principle 2 strokes) must be marked disjoined');
+  assert.equal(OUTLINES.GROUP.disjoined, true, 'GROUP (R-principle 2 strokes) must be marked disjoined');
+  assert.equal(OUTLINES.THAT.pos, 'on', 'TH-initial THAT must sit on the baseline');
+  assert.equal(OUTLINES.THERE.pos, 'on', 'TH-initial THERE must sit on the baseline');
+  assert.equal(OUTLINES['THAT-THE'].pos, 'on', 'THAT-THE must sit on the baseline');
+  assert.deepEqual(OUTLINES.COMING.tokens, ['C', 'M', '-ING'], 'COMING must tokenise as C+M+-ING');
+  for (const ukWord of ['SIZE', 'PRIZE', 'SEIZE']) {
+    assert.ok(OUTLINES[ukWord]?.strokes?.length, `Valid British -ize root ${ukWord} must exist in lexicon`);
+  }
+  const cfactorWords = CURRICULUM.getDomainWords('cfactor').map(w => w.id);
+  const medicalWords = CURRICULUM.getDomainWords('medical').map(w => w.id);
+  assert.ok(cfactorWords.length >= 20, `Floor 6 cfactor desk should have >= 20 words (got ${cfactorWords.length})`);
+  assert.ok(cfactorWords.includes('COMPANY') && cfactorWords.includes('MILLION'), 'cfactor desk includes C_FACTOR & NUMBERS');
+  assert.ok(medicalWords.length >= 15, `Floor 6 medical desk should have >= 15 words (got ${medicalWords.length})`);
+  assert.ok(medicalWords.includes('HOSPITAL') && medicalWords.includes('PATIENT'), 'medical desk includes HOSPITAL & PATIENT');
+  const skel = CURRICULUM.getSkeletonBreakdown('COMMENT');
+  assert.ok(skel.segments.some(seg => seg.kept), 'buildSkeletonBreakdown must match affix tokens in COMMENT');
+});
+
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

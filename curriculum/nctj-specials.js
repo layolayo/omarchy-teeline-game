@@ -38,7 +38,7 @@ export const NCTJ_ADVANCED_SPECS = [
   ['YESTERDAY',  ['Y', 'D'],      'on',      'NCTJ Special Outline: Y + D',            'special',  'Teeline for Journalists App. 2', null],
   ['TOMORROW',   ['T', 'M'],      'above',   'NCTJ Special Outline: T + M',            'special',  'Teeline Gold / LLTT',           null],
   ['TODAY',      ['T', '/', 'D'], 'above',   'Butler p. 12: high T + step closely DOWN for D (2 strokes)', 'special', 'Butler p. 12 / Teeline Gold', null],
-  ['HOSPITAL',   ['H', 'S', 'P'], 'on',      'NCTJ Special Outline: H + S + P',        'special',  'Teeline Gold Word List p. 71',  'council'],
+  ['HOSPITAL',   ['H', 'S', 'P'], 'on',      'NCTJ Special Outline: H + S + P',        'special',  'Teeline Gold Word List p. 71',  'medical'],
   ['NATIONAL',   ['N', 'L'],      'on',      'NCTJ Special Outline: N + L',            'special',  'Teeline Gold Word List p. 100', 'council'],
   ['SPECIAL',    ['S', 'P', '/', 'SH'], 'through', 'NCTJ Special Outline: S + P through + disjoined SH', 'special', 'Teeline Gold Word List p. 148', null],
   ['EVIDENCE',   ['V'],           'below',   'NCTJ Special Outline: V below the line', 'special',  'Teeline for Journalists App. 2', 'court'],
@@ -108,7 +108,7 @@ export const NCTJ_ADVANCED_SPECS = [
   // Empirical Journalist Top-10 Word Groupings & -ING + UP/DOWN (#63 — Hill & Bowers, Ch. 1 p. 6 & Ch. 3)
   ['OF-THE',       ['O', 'TH'],         'above', 'Top-10 Grouping: of + the (~0.60 s saved at 100 WPM)',       'grouping', 'Teeline Word Groupings p. 6', null],
   ['ON-THE',       ['O', 'N', 'TH'],    'on',    'Top-10 Grouping: on + the (~0.55 s saved at 100 WPM)',       'grouping', 'Teeline Word Groupings p. 6', null],
-  ['THAT-THE',     ['TH', 'T', 'TH'],   'above', 'Top-10 Grouping: that + the (~0.58 s saved at 100 WPM)',     'grouping', 'Teeline Word Groupings p. 6', null],
+  ['THAT-THE',     ['TH', 'T', 'TH'],   'on',    'Top-10 Grouping: that + the (~0.58 s saved at 100 WPM)',     'grouping', 'Teeline Word Groupings p. 6', null],
   ['OVER-THE',     ['O', 'V', 'R', 'TH'], 'on',  'Top-10 Grouping: over + the (~0.62 s saved at 100 WPM)',     'grouping', 'Teeline Word Groupings p. 6', null],
   ['COMING-UP',    ['C', 'M', '-ING', 'U', 'P'], 'on', 'Grouping (-ING + UP): coming up (~0.65 s saved)',      'grouping', 'Teeline Word Groupings Ch. 3', null],
   ['RUNNING-DOWN', ['R', 'N', '-ING', 'D', 'N'], 'on', 'Grouping (-ING + DOWN): running down (~0.70 s saved)', 'grouping', 'Teeline Word Groupings Ch. 3', null],
@@ -119,7 +119,7 @@ export const NCTJ_ADVANCED_SPECS = [
   ['FATAL-ACCIDENT',      ['F', 'T', 'L', 'X'],           'on', 'Teeword "fatalaxe": fatal accident (~1.15 s saved at 100 WPM)',          'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
   ['GOVERNMENT-MINISTER', ['G', 'V', 'M', 'N', 'S', 'TR'], 'through', 'Teeword "govinister": government minister (~1.30 s saved at 100 WPM)', 'grouping', 'Teeline Word Groupings Ch. 5', 'council'],
   ['AS-A-MATTER-OF-FACT', ['A', 'S', 'M', 'TR', 'F', 'C'], 'on', 'Teeword "asmatteract": as a matter of fact (~1.40 s saved at 100 WPM)',   'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
-  ['BOUND-OVER',          ['B', 'N', 'D', 'V', 'R'],      'on', 'Teeword "boverpeace": bound over to keep the peace (~1.45 s saved)',     'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
+  ['BOUND-OVER',          ['B', 'V', 'R', 'P', 'S'],      'on', 'Teeword "boverpeace": bound over to keep the peace (~1.45 s saved)',     'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
 
   // --- Authentic Teeline Suffixes & Prefixes (#13, #66) ---
   ['REPORTING',  ['R', 'P', 'R', '/', 'T', '-ING'], 'on',      'Root REPORT + downward disjoined -ING',     'affix', 'Teeline for Journalists Unit 10', 'council'],

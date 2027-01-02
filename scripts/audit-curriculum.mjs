@@ -20,16 +20,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 const outDir = path.join(repoRoot, 'curriculum');
 
+const noWrite = process.argv.includes('--check') || process.argv.includes('--no-write');
+
 // Hydrate extended 9,000-word shard so the audit validates all 12,000+ outlines (#31)
 await CURRICULUM.loadExtended();
-
-const TIER_LABELS = {
-  1: 'Tier 1 · Continuous Joins',
-  2: 'Tier 2 · Vowel Indicators & Curves',
-  3: 'Tier 3 · Disjoined Rules & Rare Signs',
-  4: 'Tier 4 · Special Outlines & Blends',
-  5: 'Tier 5 · Word Groupings & Phrases',
-};
 
 const errors = [];
 const warnings = [];
@@ -50,6 +44,13 @@ for (const entry of CURRICULUM.entries) {
   if (!Array.isArray(entry.strokes) || entry.strokes.length === 0) {
     errors.push(`No stroke geometry on ${entry.id}`);
   } else {
+    if (entry.kind === 'word' && (entry.strokes.length >= 2) !== !!entry.disjoined) {
+      errors.push(`Stroke count (${entry.strokes.length}) mismatches disjoined=${entry.disjoined} on ${entry.id}`);
+    }
+    if (entry.kind === 'word' && entry.tokens.length === 1 && OUTLINES[entry.tokens[0]]?.kind === 'sign' && entry.pos !== OUTLINES[entry.tokens[0]].pos && entry.equivKey === `SIGN:${entry.tokens[0]}`) {
+      errors.push(`Below/off-line single-token outline ${entry.id} (${entry.pos}) collides in equivKey with sign ${entry.tokens[0]}`);
+    }
+    let minY = Infinity, maxY = -Infinity;
     for (const st of entry.strokes) {
       if (!Array.isArray(st) || st.length < 2) errors.push(`Degenerate stroke on ${entry.id}`);
       for (const [x, y] of st) {
@@ -57,11 +58,25 @@ for (const entry of CURRICULUM.entries) {
           errors.push(`Non-finite coordinate on ${entry.id}`);
           break;
         }
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
       }
+    }
+    if (maxY > 2.05 || minY < -1.45) {
+      errors.push(`Vertical bounds out of range on ${entry.id}: minY=${minY.toFixed(2)}, maxY=${maxY.toFixed(2)}`);
     }
   }
   for (const req of entry.reqs) {
     if (!OUTLINES[req]) errors.push(`Unknown required sign "${req}" on ${entry.id}`);
+  }
+}
+
+// 1b) Floor 1 leak check: no Tier 5 blends/affixes/groupings in Beat 1 unlocked words
+const beat1Unlocked = CURRICULUM.getUnlockedWords(SIGN_ORDER.slice(0, 6));
+for (const id of beat1Unlocked) {
+  const e = OUTLINES[id];
+  if (e.tier >= 5 || e.featureTag === 'blend' || e.featureTag === 'affix' || e.featureTag === 'grouping') {
+    errors.push(`Floor 5/6 outline leaked into Beat 1: ${id} (tier=${e.tier}, featureTag=${e.featureTag})`);
   }
 }
 
@@ -164,7 +179,9 @@ const jsonOut = {
   })),
 };
 
-fs.writeFileSync(path.join(outDir, 'word-tree.json'), JSON.stringify(jsonOut, null, 2) + '\n', 'utf8');
+if (!noWrite) {
+  fs.writeFileSync(path.join(outDir, 'word-tree.json'), JSON.stringify(jsonOut, null, 2) + '\n', 'utf8');
+}
 
 const md = [];
 md.push('# Teeline Press — Cumulative Frequency Word-Tree & Verification Audit');
@@ -215,7 +232,9 @@ for (const [key, list] of homographFamilies) {
 }
 md.push('');
 
-fs.writeFileSync(path.join(outDir, 'word-tree.md'), md.join('\n'), 'utf8');
+if (!noWrite) {
+  fs.writeFileSync(path.join(outDir, 'word-tree.md'), md.join('\n'), 'utf8');
+}
 
 // Console report
 console.log(`Curriculum Audit Report:`);

@@ -4,7 +4,7 @@
 // =============================================================================
 
 import { LEXICON_CORE_PACK } from './curriculum/lexicon-core.js';
-import { NCTJ_ADVANCED_SPECS } from './curriculum/nctj-specials.js';
+import { NCTJ_ADVANCED_SPECS, C_FACTOR_IDS, NUMBERS_AND_TICKS_IDS } from './curriculum/nctj-specials.js';
 
 function unpackLexiconPack(packStr) {
   if (!packStr) return [];
@@ -885,6 +885,10 @@ function hasSteppedDisjoin(cleanTokens) {
   return false;
 }
 
+function isThroughCrossRPrinciple(tokens) {
+  return tokens.length === 2 && !!TEELINE_BLENDS[tokens[0]]?.throughBase && tokens[1] !== '/' && !TEELINE_AFFIXES[tokens[1]];
+}
+
 // =============================================================================
 // AUTHENTIC UK TEELINE WORD COMPOSER (Joins base Teeline letters, blends & affixes
 // following Harry Butler's continuous-join, T-position, descender & disjoined rules!)
@@ -892,7 +896,7 @@ function hasSteppedDisjoin(cleanTokens) {
 function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
   // Authentic UK Teeline R-principle (#70): for CR/BR/GR + consonant (e.g. CRIME = M through C, GROUP = P through G),
   // write Stroke 1 = base letter (C/B/G) and Stroke 2 = following consonant cutting directly THROUGH Stroke 1!
-  if (tokens.length === 2 && TEELINE_BLENDS[tokens[0]]?.throughBase && tokens[1] !== '/' && !TEELINE_AFFIXES[tokens[1]]) {
+  if (isThroughCrossRPrinciple(tokens)) {
     const baseTok = TEELINE_BLENDS[tokens[0]].throughBase;
     const s1 = resamplePolyline(getStrokeForToken(baseTok, signById), 30);
     const s2Raw = resamplePolyline(getStrokeForToken(tokens[1], signById), 30);
@@ -1032,22 +1036,24 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     if (y < minY) minY = y; if (y > maxY) maxY = y;
   }
   const w = Math.max(0.2, maxX - minX), h = Math.max(0.2, maxY - minY);
-  const scale = Math.min(1.0, 2.35 / w, 2.05 / h);
-  const cxMid = (minX + maxX) / 2;
-  const scaledH = h * scale;
-
   // Authentic UK Teeline descender rule: if a non-initial token is a descender (P, G, J, Q, PR, PL, GR),
   // anchor the FIRST token to its true line (T-line or baseline) so the descender plunges cleanly BELOW the baseline!
   const DESCENDER_TOKS = new Set(['P', 'G', 'J', 'Q', 'PR', 'PL', 'GR']);
   const hasTrailingDescender = tokens.slice(1).some(t => DESCENDER_TOKS.has(t));
+  const maxHeightBudget = (pos === 'above' && !hasTrailingDescender) ? 1.38 : 2.05;
+  const scale = Math.min(1.0, 2.35 / w, maxHeightBudget / h);
+  const cxMid = (minX + maxX) / 2;
+  const scaledH = h * scale;
   const fMinY = rawStrokes._firstMinY ?? minY;
 
   let yShift = 0;
   if (pos === 'above') {
     if (hasTrailingDescender) {
       yShift = 1.12 - fMinY * scale;
+      if (maxY * scale + yShift > 1.88) yShift = 1.88 - maxY * scale;
     } else {
       yShift = (0.72 + Math.max(0, 0.50 - scaledH * 0.5)) - minY * scale;
+      if (maxY * scale + yShift > 1.85) yShift = Math.max(0.45 - minY * scale, 1.85 - maxY * scale);
     }
   } else if (pos === 'through') {
     const targetMid = -0.08;
@@ -1119,8 +1125,9 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     if (entry.kind === 'sign') return `SIGN:${entry.id}`;
     const toks = entry.equivTokens || entry.tokens;
     if (toks[0]?.startsWith('SPECIAL:')) return toks[0];
-    // Single-token word whose outline IS a base sign (e.g. SEE = S) shares that sign's equivKey
-    if (toks.length === 1 && byId[toks[0]]?.kind === 'sign') return `SIGN:${toks[0]}`;
+    // Single-token word whose outline IS a base sign in the SAME position (e.g. SEE = S on line) shares that sign's equivKey
+    // Below-the-line outlines (e.g. EVIDENCE = V below, MILLION = M below) must NOT collide with on-line base signs!
+    if (toks.length === 1 && byId[toks[0]]?.kind === 'sign' && entry.pos === byId[toks[0]].pos) return `SIGN:${toks[0]}`;
     // In authentic UK Teeline, T and D share one identical dash when joined continuously after a stroke.
     const norm = toks.map((tok, i) => (i > 0 && toks[i - 1] !== '/' && (tok === 'T' || tok === 'D')) ? 'TD' : tok);
     return `${entry.pos}:${norm.join('+')}`;
@@ -1223,10 +1230,13 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     if (byId[word]) continue;
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
-    const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens);
+    const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens);
     const disjoinIdx = tokens.indexOf('/');
     const disjoinChar = disjoinIdx > 0 && tokens[disjoinIdx - 1] === 'R' ? tokens[disjoinIdx + 1] : null;
-    const tier = Math.max(4, ...reqs.map(r => signTierById[r] || 1));
+    const isAdvancedTier5 = cleanTokens.some(t => !!TEELINE_BLENDS[t] || !!TEELINE_AFFIXES[t])
+      || featureTag === 'blend' || featureTag === 'affix' || featureTag === 'grouping'
+      || domain === 'cfactor' || domain === 'medical';
+    const tier = isAdvancedTier5 ? 5 : Math.max(4, ...reqs.map(r => signTierById[r] || 1));
     const frequencyRank = freqRankMap[word] ?? nextFallbackRank++;
     const entry = {
       id: word,
@@ -1340,7 +1350,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
     const disjoinIdx = tokens.indexOf('/');
-    const hasDisjoin = disjoinIdx !== -1 || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens);
+    const hasDisjoin = disjoinIdx !== -1 || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens);
     const disjoinChar = disjoinIdx !== -1 ? tokens[disjoinIdx + 1] : null;
     const skeletonHint = hasDisjoin && disjoinChar
       ? `${tokens.slice(0, disjoinIdx).join(' + ')} + disjoined ${disjoinChar} (${disjoinChar === 'T' ? 'HIGH' : 'LOW'})`
@@ -1452,12 +1462,14 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     for (const tok of cleanTokens) {
       let matchIdx = -1;
       let matchLen = tok.length;
-      const patterns = [tok];
-      if (tok === 'C') patterns.push('CK', 'K');
-      else if (tok === 'F') patterns.push('PH', 'GH');
-      else if (tok === 'Q') patterns.push('QU');
-      else if (tok === 'G') patterns.push('DG');
-      else if (tok === 'S') patterns.push('SS', 'Z');
+      const baseTok = tok.replace(/^-|-$/g, '');
+      const patterns = [baseTok];
+      if (tok === '-TION') patterns.push('SION');
+      else if (baseTok === 'C') patterns.push('CK', 'K');
+      else if (baseTok === 'F') patterns.push('PH', 'GH');
+      else if (baseTok === 'Q') patterns.push('QU');
+      else if (baseTok === 'G') patterns.push('DG');
+      else if (baseTok === 'S') patterns.push('SS', 'Z');
 
       for (const pat of patterns) {
         const idx = wordUpper.indexOf(pat, cursor);
@@ -1526,11 +1538,23 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
         'OLYMPICS', 'DERBY', 'STRIKER', 'VICTORY', 'DEFEAT', 'TROPHY', 'SQUAD', 'FIXTURE', 'PENALTY',
         'KEEPER', 'WINGER', 'DEFENDER', 'MIDFIELD', 'INNINGS', 'WICKET', 'MARATHON', 'SWIMMING', 'GYM',
       ]);
+      const CFACTOR_SET = new Set([...C_FACTOR_IDS, ...NUMBERS_AND_TICKS_IDS]);
+      const MEDICAL_SET = new Set([
+        'HOSPITAL', 'CLINIC', 'PATIENT', 'SURGERY', 'DOCTOR', 'NURSE', 'AMBULANCE', 'SYMPTOM', 'TREATMENT',
+        'VACCINE', 'DIAGNOSIS', 'MEDICAL', 'HEALTH', 'MEDICINE', 'VIRUS', 'DOSE', 'BRAIN', 'HEART', 'BLOOD',
+        'NERVE', 'DISEASE', 'INJURY', 'CANCER', 'ILLNESS', 'FEVER', 'PAIN', 'THERAPY', 'EMERGENCY', 'DRUG',
+      ]);
+      if (domain === 'cfactor') {
+        return words.filter(w => w.domain === 'cfactor' || CFACTOR_SET.has(w.id)).sort((a, b) => a.frequencyRank - b.frequencyRank);
+      }
+      if (domain === 'medical') {
+        return words.filter(w => w.domain === 'medical' || MEDICAL_SET.has(w.id)).sort((a, b) => a.frequencyRank - b.frequencyRank);
+      }
       if (domain === 'sport') {
         return words.filter(w => w.domain === 'sport' || SPORT_SET.has(w.id)).sort((a, b) => a.frequencyRank - b.frequencyRank);
       }
       if (domain === 'science') {
-        return words.filter(w => w.domain === 'science' && !SPORT_SET.has(w.id)).sort((a, b) => a.frequencyRank - b.frequencyRank);
+        return words.filter(w => w.domain === 'science' && !SPORT_SET.has(w.id) && !MEDICAL_SET.has(w.id)).sort((a, b) => a.frequencyRank - b.frequencyRank);
       }
       return words.filter(w => w.domain === domain).sort((a, b) => a.frequencyRank - b.frequencyRank);
     },
@@ -1640,7 +1664,7 @@ function getHomographWords(id) {
   return fam.length >= 2 ? fam.map(w => w.word) : [];
 }
 
-// Live rule-based Teeline preview for any English word not in the curated dictionary (#12)
+// Live rule-based Teeline preview for any English word not in the curated dictionary (#12, #62, #66)
 function previewRuleOutline(rawWord) {
   const cleanWord = String(rawWord || '').trim().toUpperCase();
   if (!/^[A-Z]{2,18}$/.test(cleanWord)) return null;
@@ -1650,9 +1674,23 @@ function previewRuleOutline(rawWord) {
   else if (s.startsWith('WR')) s = 'R' + s.slice(2);
   else if (s.startsWith('GN')) s = 'N' + s.slice(2);
   else if (s.startsWith('PS')) s = 'S' + s.slice(2);
+  else if (/^WHO(LE|SE|M|EVER|LLY|LESALE)?$/.test(s)) s = 'H' + s.slice(2);
+
+  let finalVowel = null;
+  if (s.length >= 2) {
+    const last1 = s.slice(-1);
+    const last2 = s.slice(-2);
+    if (['A', 'I', 'O', 'U'].includes(last1)) finalVowel = last1;
+    else if (last2 === 'EE') { finalVowel = 'E'; s = s.slice(0, -2); }
+    else if (last2 === 'UE') { finalVowel = 'U'; s = s.slice(0, -2); }
+    else if (last2 === 'IE' || last2 === 'AE') { finalVowel = 'I'; s = s.slice(0, -2); }
+    else if (last2 === 'OE') { finalVowel = 'O'; s = s.slice(0, -2); }
+  }
   if (s.length > 3 && s.endsWith('E') && !/[AEIOU]E$/.test(s)) s = s.slice(0, -1);
 
+  const ghIsF = /^(ENOUGH|TOUGH|ROUGH|COUGH|TROUGH|LAUGH|DRAUGHT|SLOUGH|CHUFF)/.test(cleanWord);
   let i = 0;
+  let lastTokEndIdx = -1;
   while (i < s.length) {
     const rest = s.slice(i);
     let tok = null, step = 1;
@@ -1664,23 +1702,30 @@ function previewRuleOutline(rawWord) {
     else if (rest.startsWith('PH')) { tok = 'F'; step = 2; }
     else if (rest.startsWith('QU')) { tok = 'Q'; step = 2; }
     else if (rest.startsWith('IGH')) { tok = null; step = 3; }
-    else if (rest.startsWith('GH')) { tok = (i === 0 ? 'G' : null); step = 2; }
+    else if (rest.startsWith('GH')) { tok = (i === 0 ? 'G' : (ghIsF ? 'F' : null)); step = 2; }
     else if (rest.startsWith('DG')) { tok = 'G'; step = 2; }
     else if (rest.startsWith('MB') && i + 2 === s.length) { tok = 'M'; step = 2; }
     else {
       const ch = s[i];
-      if ('AEIOU'.includes(ch)) { if (i === 0) tok = ch; }
-      else if (OUTLINES[ch]) tok = ch;
+      if ('AEIOU'.includes(ch)) {
+        if (i === 0 || (finalVowel && i === s.length - 1 && ch === finalVowel)) {
+          tok = ch;
+          if (i === s.length - 1 && ch === finalVowel) finalVowel = null;
+        }
+      } else if (OUTLINES[ch]) tok = ch;
     }
     if (tok) {
       const prev = tokens[tokens.length - 1];
-      if (prev !== tok) {
+      const isAdjacentDouble = prev === tok && i === lastTokEndIdx;
+      if (!isAdjacentDouble) {
         if (prev === 'R' && (tok === 'T' || tok === 'D')) tokens.push('/');
         tokens.push(tok);
       }
+      lastTokEndIdx = i + step;
     }
     i += step;
   }
+  if (finalVowel) tokens.push(finalVowel);
 
   const cleanTokens = tokens.filter(t => t !== '/');
   if (cleanTokens.length === 0) return null;
@@ -1699,7 +1744,7 @@ function previewRuleOutline(rawWord) {
     tokens,
     pos,
     formula,
-    disjoined: tokens.includes('/'),
+    disjoined: tokens.includes('/') || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens),
     verified: false,
     source: 'Rule-generated preview (not in curated lexicon)',
     strokes: composeTeelineStrokes(tokens, pos, OUTLINES),
@@ -2218,21 +2263,21 @@ const SIGN_CONCEPTS = {
   T:  { concept: 'NEW LETTER', why: 'Draw a short dash left-to-right along the top <strong>T-line</strong>. On its own, T also stands for <strong>"to"</strong>.' },
   D:  { concept: 'NEW LETTER', why: 'Same dash as T, but right <strong>on the baseline</strong>. Line height is how you tell T and D apart — D stands for <strong>"do / day"</strong>.' },
   H:  { concept: 'NEW LETTER', why: 'A straight stroke down to the baseline. On its own, H stands for <strong>"he"</strong>.' },
-  P:  { concept: 'NEW LETTER', why: 'A tall stroke straight <strong>through</strong> the baseline — going below the line keeps it separate from H. Stands for <strong>"people / police"</strong>.' },
-  R:  { concept: 'NEW LETTER', why: 'Always drawn <strong>upwards</strong> from bottom-left to top-right. Stands for <strong>"are / our"</strong>.' },
+  P:  { concept: 'NEW LETTER', why: 'A tall stroke straight <strong>through</strong> the baseline — going below the line keeps it separate from H. Stands for <strong>"police / page"</strong> (people is L through).' },
+  R:  { concept: 'NEW LETTER', why: 'Always drawn <strong>upwards</strong> from bottom-left to top-right. Stands for <strong>"are / authority"</strong>.' },
   TH: { concept: 'NEW BLEND', why: 'One sharp <strong>┐</strong> corner (T into H) writes the whole <strong>TH</strong> sound — and stands alone for <strong>"the"</strong>.' },
   C:  { concept: 'NEW LETTER', why: 'An open crescent curve on the baseline (also used for <strong>CK</strong>). Stands for <strong>"can / could"</strong>.' },
   S:  { concept: 'NEW LETTER', why: 'A small closed circle resting on the baseline. Stands for <strong>"is / his / so"</strong>.' },
   M:  { concept: 'NEW LETTER', why: 'A wide single arch like a hill sitting on the baseline. Stands for <strong>"me / may"</strong>.' },
-  N:  { concept: 'NEW LETTER', why: 'A narrow rounded hook that curves up-right and drops straight to the baseline. Stands for <strong>"in / not"</strong>.' },
+  N:  { concept: 'NEW LETTER', why: 'A narrow rounded hook that curves up-right and drops straight to the baseline. Stands for <strong>"in / and"</strong>.' },
   W:  { concept: 'NEW LETTER', why: 'A wide, shallow bowl resting on the baseline — the reverse of M. Stands for <strong>"we"</strong>.' },
   SH: { concept: 'NEW BLEND', why: 'A classic curved longhand <strong>S-wave</strong> resting on the baseline (since the small circle is S).' },
-  L:  { concept: 'NEW LETTER', why: 'A tall downward curve sweeping down-left and curling right on the baseline. Stands for <strong>"letter / local"</strong>.' },
+  L:  { concept: 'NEW LETTER', why: 'A tall downward curve sweeping down-left and curling right on the baseline. Stands for <strong>"letter"</strong> (local is C below the line).' },
   B:  { concept: 'NEW LETTER', why: 'A tall cursive <strong>b-loop</strong> resting on the baseline. Stands for <strong>"be / been"</strong>.' },
-  F:  { concept: 'NEW LETTER', why: 'A tall upward-and-back loop resting on the baseline (also used for <strong>PH / GH</strong>). Stands for <strong>"from / for"</strong>.' },
+  F:  { concept: 'NEW LETTER', why: 'A tall upward-and-back loop resting on the baseline (also used for <strong>PH / GH</strong>). Stands for <strong>"from"</strong> (distinct from "for" = F+R).' },
   G:  { concept: 'NEW LETTER', why: 'A curved arch sweeping down-left <strong>through</strong> the baseline. Stands for <strong>"go"</strong>.' },
   J:  { concept: 'NEW LETTER', why: 'Drops straight <strong>through</strong> the baseline and curves left at the bottom — no dot. Stands for <strong>"just / judge"</strong>.' },
-  Q:  { concept: 'NEW LETTER', why: 'A deep U-loop cutting <strong>through</strong> the baseline — Q already implies the U after it. Stands for <strong>"quite / question"</strong>.' },
+  Q:  { concept: 'NEW LETTER', why: 'A deep U-loop cutting <strong>through</strong> the baseline — Q already implies the U after it. Stands for <strong>"question"</strong> (quite = Q+T).' },
   Z:  { concept: 'NEW LETTER', why: 'A small top loop slashing down-left <strong>through</strong> the baseline.' },
   CH: { concept: 'NEW BLEND', why: 'A small <strong>C-curve</strong> at the top joined straight down into <strong>H</strong> on the baseline.' },
   WH: { concept: 'NEW BLEND', why: 'A shallow <strong>W-bowl</strong> at the top joined straight down into <strong>H</strong> on the baseline.' },
@@ -2241,8 +2286,8 @@ const SIGN_CONCEPTS = {
   I:  { concept: 'VOWEL', why: 'A short sloped acute tick on the baseline (smaller than V). Stands for <strong>"I / eye"</strong>.' },
   O:  { concept: 'VOWEL', why: 'A short shallow bottom curve on the baseline — smaller than W and wider than U.' },
   U:  { concept: 'VOWEL', why: 'A small, very narrow U-cup on the baseline (tighter than O). Stands for <strong>"you"</strong>.' },
-  K:  { concept: 'NEW LETTER', why: 'The sharp right-hand <strong>&lt;</strong> angle of capital K on the baseline. Stands for <strong>"kind / like"</strong>.' },
-  V:  { concept: 'NEW LETTER', why: 'A sharp upright <strong>V</strong> sitting on the baseline — larger and steeper than I. Stands for <strong>"very / have"</strong>.' },
+  K:  { concept: 'NEW LETTER', why: 'The sharp right-hand <strong>&lt;</strong> angle of capital K on the baseline. Stands for <strong>"kind"</strong> (like is K below the line).' },
+  V:  { concept: 'NEW LETTER', why: 'A sharp upright <strong>V</strong> sitting on the baseline — larger and steeper than I. Stands for <strong>"have"</strong> (very = V+R).' },
   X:  { concept: '2-STROKE LETTER', why: 'Drawn in <strong>2 crossing strokes</strong> on the baseline: draw stroke 1, lift your pen, then cross with stroke 2.' },
   Y:  { concept: 'NEW LETTER', why: 'A cursive <strong>Y</strong> without the tail, dipping and dropping back onto the baseline. Stands for <strong>"your / year"</strong>.' },
 };
