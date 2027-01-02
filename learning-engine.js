@@ -782,11 +782,11 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
     }
   }
 
-  // Top up from the World's verified words within the same scope if fewer than count
+  // Top up from the World's words within the same scope (hand-verified first) if fewer than count
   if (chosen.length < count) {
     const fallback = CURRICULUM.words
-      .filter(w => (worldNum === 5 ? (!!w.specialHint || !!w.featureTag) : w.tier === worldNum) && w.verified && matchesScope(w))
-      .sort((a, b) => getSkill(a.id).reps - getSkill(b.id).reps || a.frequencyRank - b.frequencyRank);
+      .filter(w => (worldNum === 5 ? (!!w.specialHint || !!w.featureTag) : w.tier === worldNum) && matchesScope(w))
+      .sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || getSkill(a.id).reps - getSkill(b.id).reps || a.frequencyRank - b.frequencyRank);
     for (const w of fallback) {
       if (chosen.length >= count) break;
       seen.add(w.id);

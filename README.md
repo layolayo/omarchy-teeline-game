@@ -7,7 +7,7 @@ An interactive 3D UK Teeline shorthand learning game built for **Omarchy Game Vi
 ## Play Live in Browser
 
 - **3D Game (Fleet Street Desk)**: [layolayo.github.io/omarchy-teeline-game](https://layolayo.github.io/omarchy-teeline-game/) *(works with mouse, trackpad, touch, stylus, or keyboard; requires WebGL)*
-- **2D Shorthand Dictionary (12,000+ outlines, no WebGL required)**: [layolayo.github.io/omarchy-teeline-game/dictionary.html](https://layolayo.github.io/omarchy-teeline-game/dictionary.html)
+- **2D Shorthand Dictionary (core hand-authored outlines + opt-in auto-previews, no WebGL required)**: [layolayo.github.io/omarchy-teeline-game/dictionary.html](https://layolayo.github.io/omarchy-teeline-game/dictionary.html)
 
 Learn genuine UK Teeline shorthand through a 6-floor Fleet Street newsroom progression—combining stroke-direction & accuracy coaching, FSRS-4.5 dual-channel spaced repetition (writing + cold-reading), distinct join-configuration mastery, 1-minute Speed Runs & timed Blind Sign-Off exams (20 → 100 WPM), and authentic NCTJ journalist conventions.
 
@@ -23,8 +23,8 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 - **`learning-engine.js`** — FSRS-4.5 dual-channel memory model bound to stroke accuracy %, skill-graph error attribution, distinct-shape construct mastery, **24h+ Cold Notes** delayed read-back ring-buffer, **Post-Speed Ink Form-Reset**, and scoped Sign-Off exam builders.
 - **`engine.js`** — Zero-DOM / zero-Three.js UK Teeline stroke recogniser (`gradeAttempt`), progression selectors, **Chief Examiner Confusion Matrix**, **24+ Distinguishing Pairs**, and all sub-game puzzle evaluators.
 - **`sentence-generator.js`** — Procedural British English Fleet Street sentence & passage generator scaled to unlocked signs.
-- **`curriculum.js`**, **`curriculum/nctj-specials.js`**, **`curriculum/lexicon-core.js`**, & **`curriculum/lexicon-extended.js`** — **12,000+ frequency-ranked UK English outlines** (30 base signs + verified blends, affixes, single-letter Gold Briefs, Dawn Johnston distinguishing triplets/quads, Empirical Top-10 Word Groupings, **Teewords** portmanteaus, The C Factor, and Numbers/Currencies/UK Geography/Legal/Medical packs).
-- **`dictionary.html`** — Clean search-first shorthand dictionary with instant lookup, live "Type Any Word" rule-generated outline previews, animated stroke playback, optional start-point rings toggle, homograph links, and per-outline provenance badges.
+- **`curriculum.js`**, **`curriculum/nctj-specials.js`**, **`curriculum/lexicon-core.js`**, & **`curriculum/lexicon-extended.js`** — Hand-authored core UK Teeline syllabus (30 base signs + curated words, blends, affixes, single-letter Gold Briefs, Dawn Johnston distinguishing triplets/quads, Empirical Top-10 Word Groupings, **Teewords**, The C Factor, and Numbers/Currencies/UK Geography/Legal/Medical packs), backed by an experimental 12,000-word SUBTLEX-UK auto-composed lexicon (explicitly marked **unverified** and hidden by default in the dictionary while under active audit against Marie Cartwright's *Teeline Gold for Journalists*).
+- **`dictionary.html`** — Clean search-first shorthand dictionary showing hand-authored core outlines by default (with an opt-in toggle for unverified auto-previews), animated stroke playback, optional start-point rings toggle, homograph links, and honest provenance badges.
 - **`scripts/test-engine.mjs`**, **`scripts/build-lexicon.mjs`**, & **`scripts/audit-curriculum.mjs`** — **39 automated Node.js unit tests**, reproducible frequency-ranked lexicon builder, and curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
 
 ## Screenshots
@@ -44,7 +44,8 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 - **R**: Clear current ink.
 
 ## References & Attribution
-Our curriculum and outline verification pipeline cross-check against and credit the following UK Teeline resources:
+Our curriculum and outline audit cross-check against and credit the following UK Teeline resources:
+- **Marie Cartwright, *Teeline Gold for Journalists*** — Primary modern NCTJ course textbook used as our ground-truth reference for ongoing outline verification, anti-clockwise/inside-curve `S` rules, and authentic joining theory.
 - **Harry Butler, *Teeline*** & ***Teeline Gold* (NCTJ)** — Foundational UK Teeline alphabet, disjoined T/D rules (p. 12), and upward `/` full-stop convention (p. 19).
 - **Dawn Johnston, *Teeline for Journalists*** — Blends, affixes, numbers/currencies (Unit 20), and distinguishing outlines (App. 3).
 - **George Hill, *Handbook for Teeline Teachers*** — Cold Notes delayed transcription & post-speed form recovery (Ch. 13), Chief Examiner Confusion Matrix & punctuation-in-context (Ch. 17).

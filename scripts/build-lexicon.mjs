@@ -153,10 +153,13 @@ const BLEND_SET = new Set(['STR', 'PR', 'PL', 'TR', 'DR', 'ST', 'CR', 'CL', 'BR'
 
 // Words where GH is sounded as /f/ (Teeline Fast p. 1 Rule 4; Teeline Gold Word List p. 33)
 const GH_F_RE = /^(ENOUGH|TOUGH|ROUGH|COUGH|TROUGH|LAUGH|DRAUGHT|SLOUGH|CHUFF)/;
+// Common hard-G words before E/I/Y (so soft-G -> J rule handles RANGE, CHANGE, LARGE, CHARGE, AGE, STAGE, etc.)
+const HARD_G_RE = /^(GET|GIV|GIRL|GIFT|GEAR|GEESE|BEGIN|FORGET|FORGIV|TARGET|TIGER|FINGER|ANGER|HUNGER|LONGER|STRONGER|EAGER|TRIGGER|BIGGER|DIGGER|DAGGER|STAGGER)/;
 
-// Morphological UK Teeline converter (supports blends & affixes!)
+// Morphological UK Teeline converter (supports EX-, soft C/G, mid-word blends & affixes)
 function toTeelineTokens(word) {
-  let s = word.toUpperCase();
+  const origUpper = word.toUpperCase();
+  let s = origUpper;
   let prefixTok = null;
   let suffixTok = null;
 
@@ -182,14 +185,16 @@ function toTeelineTokens(word) {
     s = s.slice(3);
   }
 
-  // Silent initial letters (including silent-W in WHO/WHOLE/WHOSE/WHOM -> H* so WHOLE never collides with WHILE!)
+  // Silent initial letters + EX- -> X (Teeline Gold: EXPLAIN -> X+PL+N, EXCELLENT -> X+S+L+N+T, never E+X!)
   if (s.startsWith('KN')) s = 'N' + s.slice(2);
   else if (s.startsWith('WR')) s = 'R' + s.slice(2);
   else if (s.startsWith('GN')) s = 'N' + s.slice(2);
   else if (s.startsWith('PS')) s = 'S' + s.slice(2);
+  else if (!prefixTok && s.startsWith('EX') && s.length >= 4) s = 'X' + s.slice(2);
   else if (/^WHO(LE|SE|M|EVER|LLY|LESALE)?$/.test(s)) s = 'H' + s.slice(2);
 
   // Detect final sounded vowel BEFORE stripping silent trailing E (Teeline Fast p. 1 Rule 6: SEE, TWO, HELLO, IDEA, AGO)
+  const hadFinalE = s.length > 3 && s.endsWith('E') && !/[AEIOU]E$/.test(s);
   let finalVowel = null;
   if (!suffixTok && s.length >= 2) {
     const last1 = s.slice(-1);
@@ -210,9 +215,10 @@ function toTeelineTokens(word) {
       s = s.slice(0, -2);
     }
   }
-  if (s.length > 3 && s.endsWith('E') && !/[AEIOU]E$/.test(s)) s = s.slice(0, -1);
+  if (hadFinalE) s = s.slice(0, -1);
 
-  const ghIsF = GH_F_RE.test(word.toUpperCase());
+  const ghIsF = GH_F_RE.test(origUpper);
+  const isHardG = HARD_G_RE.test(origUpper);
   const tokens = [];
   if (prefixTok) tokens.push(prefixTok);
 
@@ -221,8 +227,11 @@ function toTeelineTokens(word) {
   while (i < s.length) {
     const rest = s.slice(i);
     let tok = null, step = 1;
-    if (i === 0 && rest.startsWith('STR')) { tok = 'STR'; step = 3; }
-    else if (i === 0 && BLEND_SET.has(rest.slice(0, 2))) { tok = rest.slice(0, 2); step = 2; }
+    // Match blends anywhere in the word (e.g. EXPLAINED -> X+PL+N+D, MURDER -> M+R+DR, not just i === 0!)
+    if (rest.startsWith('STR')) { tok = 'STR'; step = 3; }
+    else if (BLEND_SET.has(rest.slice(0, 2))) { tok = rest.slice(0, 2); step = 2; }
+    else if (rest.startsWith('DER') && i > 0) { tok = 'DR'; step = 3; }
+    else if (rest.startsWith('TER') && i > 0) { tok = 'TR'; step = 3; }
     else if (rest.startsWith('TH')) { tok = 'TH'; step = 2; }
     else if (rest.startsWith('SH')) { tok = 'SH'; step = 2; }
     else if (rest.startsWith('CH')) { tok = 'CH'; step = 2; }
@@ -232,16 +241,26 @@ function toTeelineTokens(word) {
     else if (rest.startsWith('QU')) { tok = 'Q'; step = 2; }
     else if (rest.startsWith('IGH')) { tok = null; step = 3; }
     else if (rest.startsWith('GH')) { tok = (i === 0 ? 'G' : (ghIsF ? 'F' : null)); step = 2; }
-    else if (rest.startsWith('DG')) { tok = 'G'; step = 2; }
+    else if (rest.startsWith('DG')) { tok = 'J'; step = 2; }
     else if (rest.startsWith('MB') && i + 2 === s.length) { tok = 'M'; step = 2; }
     else {
       const ch = s[i];
+      const nextInS = s[i + 1] || (hadFinalE && i === s.length - 1 ? 'E' : '');
       if ('AEIOU'.includes(ch)) {
         // Keep initial vowel OR final sounded vowel (when we haven't already stripped a vowel pair)
         if ((i === 0 && !prefixTok) || (finalVowel && i === s.length - 1 && ch === finalVowel)) {
           tok = ch;
           if (i === s.length - 1 && ch === finalVowel) finalVowel = null;
         }
+      } else if (ch === 'C' && /[EIY]/.test(nextInS)) {
+        // Soft C (/s/) before E/I/Y -> S (e.g. EXCELLENT, CITY, CENTRE, PLACE)
+        tok = 'S';
+      } else if (ch === 'G' && !isHardG && /[EIY]/.test(nextInS)) {
+        // Soft G (/dʒ/) before E/I/Y -> J (e.g. RANGE, CHANGE, LARGE, CHARGE, AGE)
+        tok = 'J';
+      } else if (ch === 'K' && i > 0 && s[i - 1] === 'N') {
+        // -NK uses cleaner C join (e.g. BANK -> B+N+C, THINK -> TH+N+C)
+        tok = 'C';
       } else if (validSigns.has(ch)) {
         tok = ch;
       }

@@ -183,9 +183,9 @@ const BASE_SIGN_SPECS = [
   },
   {
     id: 'S', word: 'S', tokens: ['S'], pos: 'on', tier: 2, briefPrompt: 'IS / SO',
-    skeletonHint: 'Small closed circle on the line', brief: 'Brief: "is / his / so"',
-    anyDir: true, dirHint: 'Small tidy circle sitting on the line', verified: true, source: 'Butler / Teeline Gold',
-    strokes: [circlePath(0, 0.28, 0.28, 0.28, Math.PI, Math.PI * 2)],
+    skeletonHint: 'Small anti-clockwise circle on the line', brief: 'Brief: "is / his / so"',
+    anyDir: true, dirHint: 'Anti-clockwise small circle (anti-clockwise on straight strokes, inside curves)', verified: true, source: 'Butler / Teeline Gold',
+    strokes: [circlePath(0, 0.28, 0.28, 0.28, Math.PI, -Math.PI * 2)],
   },
   {
     id: 'M', word: 'M', tokens: ['M'], pos: 'on', tier: 2, briefPrompt: 'ME',
@@ -1003,7 +1003,19 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     let firstTokMinY = Infinity, firstTokMaxY = -Infinity;
     for (let ti = 0; ti < grp.length; ti++) {
       const tok = grp[ti];
-      const base = getStrokeForToken(tok, signById);
+      let base = getStrokeForToken(tok, signById);
+      // Authentic Teeline S-circle rule (Marie Cartwright, Teeline Gold for Journalists):
+      // Anti-clockwise on straight strokes; tucked INSIDE curved strokes (e.g. under M arch, inside W bowl / C crescent).
+      if (tok === 'S') {
+        const adj = grp[ti - 1] || grp[ti + 1] || null;
+        if (adj === 'M') {
+          base = circlePath(0, 0.26, 0.25, 0.25, Math.PI / 2, Math.PI * 2); // clockwise under M's arch
+        } else if (adj === 'W') {
+          base = circlePath(0, 0.26, 0.25, 0.25, -Math.PI / 2, -Math.PI * 2); // anti-clockwise inside W's bowl
+        } else {
+          base = circlePath(0, 0.26, 0.25, 0.25, Math.PI, -Math.PI * 2); // anti-clockwise on straight strokes & inside C/L
+        }
+      }
       const sampled = resamplePolyline(base, 14);
       const sx0 = sampled[0][0] * letterScale, sy0 = sampled[0][1] * letterScale;
       for (let i = 0; i < sampled.length; i++) {
@@ -1360,11 +1372,11 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     const tier = (hasBlend || hasAffix) ? 5 : Math.max(...reqs.map(r => signTierById[r] || 1));
     const frequencyRank = freqRankMap[word] ?? (curatedFrequencyOrder.length + (empRank ?? nextFallbackRank++));
     const source = verifyCode === 1
-      ? 'teeline.online (curated outline)'
+      ? 'Auto-composed (unverified — matches teeline.online skeleton)'
       : verifyCode === 2
-        ? 'teeline.online (disemvowel rule)'
+        ? 'Auto-composed (unverified — disemvowel rule)'
         : verifyCode === 3
-          ? 'Teeline blend/affix rule'
+          ? 'Auto-composed (unverified — blend/affix rule)'
           : inferComposedSource(note);
     const entry = {
       id: word,
@@ -1376,7 +1388,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
       frequencyRank,
       familyRoot: null,
       skeletonHint,
-      verified: verifyCode === 1 || verifyCode === 2 || verifyCode === 3,
+      verified: false, // Only hand-checked textbook specs (BASE_SIGN_SPECS, HAND_WORD_SPECS, NCTJ_ADVANCED_SPECS) are verified!
       source,
       featureTag: hasAffix ? 'affix' : (hasBlend ? 'blend' : null),
       domain,
@@ -1674,6 +1686,7 @@ function previewRuleOutline(rawWord) {
   else if (s.startsWith('WR')) s = 'R' + s.slice(2);
   else if (s.startsWith('GN')) s = 'N' + s.slice(2);
   else if (s.startsWith('PS')) s = 'S' + s.slice(2);
+  else if (s.startsWith('EX') && s.length >= 4) s = 'X' + s.slice(2);
   else if (/^WHO(LE|SE|M|EVER|LLY|LESALE)?$/.test(s)) s = 'H' + s.slice(2);
 
   let finalVowel = null;
@@ -1689,12 +1702,16 @@ function previewRuleOutline(rawWord) {
   if (s.length > 3 && s.endsWith('E') && !/[AEIOU]E$/.test(s)) s = s.slice(0, -1);
 
   const ghIsF = /^(ENOUGH|TOUGH|ROUGH|COUGH|TROUGH|LAUGH|DRAUGHT|SLOUGH|CHUFF)/.test(cleanWord);
+  const isHardGWord = /^(GET|GIV|GIRL|GIFT|GEAR|GEESE|BEGIN|FORGET|FORGIV|TARGET|TIGER|FINGER|ANGER|HUNGER|LONGER|STRONGER|EAGER|TRIGGER|BIGGER|DIGGER|DAGGER|STAGGER)/.test(cleanWord);
+  const BLENDS = new Set(['STR', 'PR', 'PL', 'TR', 'DR', 'ST', 'CR', 'CL', 'BR', 'BL', 'FR', 'FL', 'GR', 'GL']);
   let i = 0;
   let lastTokEndIdx = -1;
   while (i < s.length) {
     const rest = s.slice(i);
     let tok = null, step = 1;
-    if (rest.startsWith('TH')) { tok = 'TH'; step = 2; }
+    if (rest.startsWith('STR')) { tok = 'STR'; step = 3; }
+    else if (BLENDS.has(rest.slice(0, 2))) { tok = rest.slice(0, 2); step = 2; }
+    else if (rest.startsWith('TH')) { tok = 'TH'; step = 2; }
     else if (rest.startsWith('SH')) { tok = 'SH'; step = 2; }
     else if (rest.startsWith('CH')) { tok = 'CH'; step = 2; }
     else if (rest.startsWith('WH')) { tok = 'WH'; step = 2; }
@@ -1703,15 +1720,23 @@ function previewRuleOutline(rawWord) {
     else if (rest.startsWith('QU')) { tok = 'Q'; step = 2; }
     else if (rest.startsWith('IGH')) { tok = null; step = 3; }
     else if (rest.startsWith('GH')) { tok = (i === 0 ? 'G' : (ghIsF ? 'F' : null)); step = 2; }
-    else if (rest.startsWith('DG')) { tok = 'G'; step = 2; }
+    else if (rest.startsWith('DG')) { tok = 'J'; step = 2; }
     else if (rest.startsWith('MB') && i + 2 === s.length) { tok = 'M'; step = 2; }
+    else if (rest.startsWith('NK')) { tok = 'N'; step = 1; }
     else {
       const ch = s[i];
+      const nextRaw = cleanWord[i + 1] || s[i + 1] || '';
       if ('AEIOU'.includes(ch)) {
         if (i === 0 || (finalVowel && i === s.length - 1 && ch === finalVowel)) {
           tok = ch;
           if (i === s.length - 1 && ch === finalVowel) finalVowel = null;
         }
+      } else if (ch === 'C' && /[EIY]/.test(s[i + 1] || '')) {
+        tok = 'S';
+      } else if (ch === 'G' && !isHardGWord && /[EIY]/.test(nextRaw)) {
+        tok = 'J';
+      } else if (ch === 'K' && i > 0 && s[i - 1] === 'N') {
+        tok = 'C';
       } else if (OUTLINES[ch]) tok = ch;
     }
     if (tok) {
@@ -2267,7 +2292,7 @@ const SIGN_CONCEPTS = {
   R:  { concept: 'NEW LETTER', why: 'Always drawn <strong>upwards</strong> from bottom-left to top-right. Stands for <strong>"are / authority"</strong>.' },
   TH: { concept: 'NEW BLEND', why: 'One sharp <strong>┐</strong> corner (T into H) writes the whole <strong>TH</strong> sound — and stands alone for <strong>"the"</strong>.' },
   C:  { concept: 'NEW LETTER', why: 'An open crescent curve on the baseline (also used for <strong>CK</strong>). Stands for <strong>"can / could"</strong>.' },
-  S:  { concept: 'NEW LETTER', why: 'A small closed circle resting on the baseline. Stands for <strong>"is / his / so"</strong>.' },
+  S:  { concept: 'NEW LETTER', why: 'A small closed circle drawn <strong>anti-clockwise</strong> on straight strokes and <strong>inside curves</strong> (C, M, W, L, G). Stands for <strong>"is / his / so"</strong>.' },
   M:  { concept: 'NEW LETTER', why: 'A wide single arch like a hill sitting on the baseline. Stands for <strong>"me / may"</strong>.' },
   N:  { concept: 'NEW LETTER', why: 'A narrow rounded hook that curves up-right and drops straight to the baseline. Stands for <strong>"in / and"</strong>.' },
   W:  { concept: 'NEW LETTER', why: 'A wide, shallow bowl resting on the baseline — the reverse of M. Stands for <strong>"we"</strong>.' },

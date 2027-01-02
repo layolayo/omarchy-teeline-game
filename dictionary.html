@@ -216,18 +216,25 @@
   <div class="filters" id="filters">
     <button class="f-btn" id="btn-filter-signs" data-filter="sign">Base Signs (30)</button>
     <button class="f-btn" data-filter="beat1">Beat 1</button>
-    <button class="f-btn" data-filter="verified">Verified</button>
+    <button class="f-btn" data-filter="verified">Core Hand-Authored</button>
     <button class="f-btn" data-filter="special">NCTJ Short-Forms</button>
     <button class="f-btn" data-filter="disjoined">Disjoined</button>
-    <button class="f-btn" data-filter="pending">Pending</button>
+    <button class="f-btn" data-filter="pending">Unverified Previews</button>
   </div>
   <p class="hero-hint">Enter a word above — or pick a category to browse. Click any outline to replay its stroke.</p>
+  <p class="hero-hint" style="margin-top:6px;padding:7px 12px;border-radius:8px;background:rgba(224,175,104,0.1);border:1px solid rgba(224,175,104,0.28);color:#e0af68;font-size:12px">
+    <strong>Curriculum Audit Notice:</strong> Core outlines are actively being audited against Marie Cartwright’s <em>Teeline Gold for Journalists</em>. Auto-composed lexicon entries are unverified previews and hidden by default.
+  </p>
 </section>
 
 <main>
   <div class="results-bar">
     <span id="count-label"></span>
     <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none">
+        <input id="chk-unverified" type="checkbox" style="accent-color:#e0af68;cursor:pointer">
+        <span>Show unverified auto-previews</span>
+      </label>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none">
         <input id="chk-start-pts" type="checkbox" style="accent-color:#22c55e;cursor:pointer">
         <span>Show start points</span>
@@ -273,12 +280,14 @@ import { CURRICULUM, SIGN_ORDER, getHomographWords, previewRuleOutline } from '.
 const beat1Set = new Set(SIGN_ORDER.slice(0, 6));
 let allEntries = CURRICULUM.entries;
 let showStartPoints = false;
+let showUnverified = false;
 
 function updateSummaryLine() {
   allEntries = CURRICULUM.entries;
   const verifiedCount = allEntries.filter(e => e.verified).length;
+  const unverifiedCount = allEntries.length - verifiedCount;
   document.getElementById('summary-line').textContent =
-    `${allEntries.length.toLocaleString()} frequency-ranked outlines (${CURRICULUM.signs.length} signs · ${CURRICULUM.words.length.toLocaleString()} words) · ${verifiedCount.toLocaleString()} verified`;
+    `${verifiedCount.toLocaleString()} hand-authored core outlines (${CURRICULUM.signs.length} signs) · ${unverifiedCount.toLocaleString()} unverified auto-previews (${showUnverified ? 'shown' : 'hidden by default'})`;
   const signBtn = document.getElementById('btn-filter-signs');
   if (signBtn) signBtn.textContent = `Base Signs (${CURRICULUM.signs.length})`;
 }
@@ -391,7 +400,7 @@ function openDetailModal(e, isPreview = false) {
     ${e.kind === 'sign' ? '<span class="pill sign">SIGN</span>' : ''}
     ${isPreview
       ? '<span class="pill pend">RULE PREVIEW (UNVERIFIED)</span>'
-      : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ VERIFIED' : 'PENDING'}</span>`}
+      : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ CORE OUTLINE' : 'AUTO-PREVIEW (UNVERIFIED)'}</span>`}
     ${e.disjoined ? '<span class="pill disj">2-STROKE DISJOIN</span>' : ''}
   `;
   const lines = [];
@@ -421,6 +430,7 @@ document.getElementById('dm-slow')?.addEventListener('click', () => { if (active
 addEventListener('keydown', ev => { if (ev.key === 'Escape' && detailModal.classList.contains('open')) closeDetailModal(); });
 
 function matchesEntry(e) {
+  if (!showUnverified && activeFilter !== 'pending' && !e.verified) return false;
   if (activeFilter === 'sign' && e.kind !== 'sign') return false;
   if (activeFilter === 'verified' && !e.verified) return false;
   if (activeFilter === 'pending' && e.verified) return false;
@@ -454,7 +464,7 @@ function buildCardElement(e, isPreview = false) {
       ${e.kind === 'sign' ? '<span class="pill sign">SIGN</span>' : ''}
       ${isPreview
         ? '<span class="pill pend">RULE PREVIEW (UNVERIFIED)</span>'
-        : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ VERIFIED' : 'PENDING'}</span>`}
+        : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ CORE OUTLINE' : 'AUTO-PREVIEW (UNVERIFIED)'}</span>`}
       ${e.disjoined ? '<span class="pill disj">2-STROKE</span>' : ''}
     </div>
     <div class="card-src">${e.source}</div>
@@ -540,6 +550,12 @@ document.getElementById('filters').addEventListener('click', ev => {
   const f = btn.dataset.filter;
   activeFilter = (activeFilter === f) ? null : f; // Click again to toggle back to clean landing
   document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
+  render();
+});
+
+document.getElementById('chk-unverified')?.addEventListener('change', e => {
+  showUnverified = !!e.target.checked;
+  updateSummaryLine();
   render();
 });
 
