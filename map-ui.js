@@ -297,7 +297,7 @@ export function getWorldProgress(worldId, getSkill, progress) {
       }
       if (!nextBoss && allSignBatchesCleared) {
         if (hasCoreOffice && coreDone && !miniCleared.includes(21)) nextBoss = { ...getBossSpec(w.num, 21), worldId: w.id, displayNum: coreDisp, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
-        else if (stage2Done && (!hasCoreOffice || miniCleared.includes(21)) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id, displayNum: mixedDisp, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
+        else if ((hasCoreOffice ? (miniCleared.includes(21) && doneMixedConstructs >= mixedConstructs.length) : stage2Done) && !miniCleared.includes(2)) nextBoss = { ...getBossSpec(w.num, 2), worldId: w.id, displayNum: mixedDisp, speedTierId: floorBaseSpeedTier, isInitialSignOff: true };
       }
     }
     // Cold-Read Office (3) is pen-locked: never let a stale writing-channel reiterate block The Proofreader Sign-Off once 100% is hit!
@@ -385,7 +385,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
       learns: w.num === 5 ? 'All 30 Teeline signs mastered' : `Base signs: ${b.signs.join(', ')}`,
       passReq: `Master ${titleTxt} (${wp.reqSignReps}/${wp.reqSignReps} ★), then pass ${mbSign.name} (${mbSign.hp} blind) to open Office ${disp + 1}`,
       boss: mbSign,
-      bossReady: prevDone && b.ready && !wp.miniCleared.includes(b.num),
+      bossReady: prevDone && b.ready && wp.readiness.ready && !wp.miniCleared.includes(b.num),
       bossDefeated: wp.miniCleared.includes(b.num),
       status: bDone ? 'done' : (prevDone ? 'active' : 'locked'),
       required: true,
@@ -424,7 +424,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
         constructIds: wp.coreConstructs.map(c => c.id),
         passReq: `Prove ${coreWordsTarget} core join words across ${wp.coreConstructs.length} groups, then pass ${mb21.name} (${mb21.hp} blind) to open Office ${dMixed}`,
         boss: mb21,
-        bossReady: step1Done && wp.doneCoreConstructs >= wp.coreConstructs.length && !wp.miniCleared.includes(21),
+        bossReady: step1Done && wp.doneCoreConstructs >= wp.coreConstructs.length && wp.readiness.ready && !wp.miniCleared.includes(21),
         bossDefeated: wp.miniCleared.includes(21),
         status: coreDone ? 'done' : (step1Done ? 'active' : 'locked'),
         required: true,
@@ -442,7 +442,7 @@ export function getWorldSubMap(worldId, getSkill, progress) {
         constructIds: wp.mixedConstructs.map(c => c.id),
         passReq: `Prove ${mixedWordsTarget} mixed words across ${wp.mixedConstructs.length} groups, then pass ${mb2.name} (${mb2.hp} blind) to open Office ${disp}`,
         boss: mb2,
-        bossReady: coreDone && wp.doneConstructs >= wp.neededConstructs && !wp.miniCleared.includes(2),
+        bossReady: coreDone && wp.doneMixedConstructs >= wp.mixedConstructs.length && wp.readiness.ready && !wp.miniCleared.includes(2),
         bossDefeated: wp.miniCleared.includes(2),
         status: step2Done ? 'done' : (coreDone ? 'active' : 'locked'),
         required: true,
@@ -545,10 +545,14 @@ export function getNextRoomSpeedTier(worldId, roomNum, isRoomDone, progress) {
   return Math.min(5, stars + 1);
 }
 
-// Speed tiers unlock sequentially (0..5), with Floor Medal = lowest star cleared across all 4 rooms (#43, #52)
+// Permanent floor pass check: once a Floor's Corner Office Boss is defeated, Speed Tiers, Lift doors & Floor 6 never re-lock!
+function hasFloorPassed(worldId, getSkill, progress) {
+  return !!progress?.blindExams?.[worldId]?.passed || getWorldProgress(worldId, getSkill, progress).isComplete;
+}
+
+// Speed tiers unlock sequentially (0..5), with Floor Medal = lowest star cleared across both capstones (#43, #52)
 export function getMaxUnlockedSpeedTier(worldId, getSkill, progress) {
-  const wp = getWorldProgress(worldId, getSkill, progress);
-  if (!wp.isComplete) return 0;
+  if (!hasFloorPassed(worldId, getSkill, progress)) return 0;
   const earnedMedal = progress?.worldMedals?.[worldId] || 0;
   return Math.min(5, earnedMedal + 1);
 }
@@ -587,10 +591,13 @@ export function recordSubLevelSpeedClear(progress, worldId, speedTierId, subLeve
     clearedCount: clearedAtHighest.length,
     totalCapstones: FLOOR_MEDAL_ROOMS.length,
     allCleared: highestAllCleared >= highestCredited && highestCredited > 0,
+    earnedMedalTier: highestAllCleared,
     newWorldMedal,
     highestCredited,
   };
 }
+
+let _bossClipSeq = 0;
 
 // =============================================================================
 // EVOLVING PER-FLOOR BOSS & MINI-BOSS SVG EMBLEMS (#47)
@@ -720,10 +727,11 @@ export function renderBossEmblemSvg(worldNum = 1, stageNum = 4, { lowHp = false,
     ? `<path class="boss-sweat" d="M29 9c1.5 2.5 1.5 4 0 4s-1.5-1.5 0-4z" fill="#38bdf8"/><path class="boss-sweat" d="M7 11c1.2 2 1.2 3.3 0 3.3s-1.2-1.3 0-3.3z" fill="#38bdf8"/>`
     : '';
 
+  const clipId = `bp-${worldNum}-${stageNum}-${++_bossClipSeq}`;
   return `<svg class="boss-emblem-svg${lowHp ? ' sweating' : ''}" width="${size}" height="${size}" viewBox="0 0 36 36" aria-hidden="true">
-    <defs><clipPath id="bp-${worldNum}-${stageNum}"><circle cx="18" cy="18" r="15.2"/></clipPath></defs>
+    <defs><clipPath id="${clipId}"><circle cx="18" cy="18" r="15.2"/></clipPath></defs>
     <circle cx="18" cy="18" r="16" fill="${c.fill}" stroke="${c.rim}" stroke-width="1.8" />
-    <g clip-path="url(#bp-${worldNum}-${stageNum})">${portrait}</g>
+    <g clip-path="url(#${clipId})">${portrait}</g>
     ${sweat}
   </svg>`;
 }
@@ -768,9 +776,10 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     const qualEntry = progress?.officeSpeedQualified?.[worldId]?.[s.num] || null;
     const qualTier = (isDone && qualEntry?.tierId > subStars) ? Math.min(5, qualEntry.tierId) : 0;
     const qualTierObj = qualTier > 0 ? (roomTiers[qualTier] || roomTiers[1]) : null;
+    const unit = s.num === 3 ? 'DWPM' : 'WPM';
     const replayHint = isDone
       ? (qualTierObj
-          ? `Office completed at ${qualEntry.bestWpm} WPM! Click to face ${s.boss.name} at ${qualTierObj.label} (${qualTierObj.minAcc}%+ accuracy) to solidify your ${qualTierObj.short} star.`
+          ? `Office completed at ${qualEntry.bestWpm} ${unit}! Click to face ${s.boss.name} at ${qualTierObj.label} (${qualTierObj.minAcc}%+ accuracy) to solidify your ${qualTierObj.short} star.`
           : (subStars >= 5 ? `5-Star Gold! Click for a 1-min Speed Run at ${roomTiers[5].label}.` : `Click for a 1-min Speed Run to qualify for ${s.boss.name} at ${nextRoomTier.label} (${nextRoomTier.minAcc}%+ accuracy)`))
       : s.passReq;
     return { s, idx, r: roomRects[idx], isLocked, isDone, subStars, nextRoomSpeed, nextRoomTier, qualTier, qualTierObj, replayHint };
@@ -860,8 +869,8 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
       <path d="M86 120 L104 120 A18 18 0 0 1 86 138" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
     </g>`;
 
-  // Right Exit Door -> Next Floor Lift Shaft (Opens once Corner Office is signed off!)
-  const liftOpen = wp.isComplete;
+  // Right Exit Door -> Next Floor Lift Shaft (Stays permanently open once Corner Office is signed off!)
+  const liftOpen = wp.bossDefeated || wp.isComplete;
   const liftCol = liftOpen ? '#34d399' : '#64748b';
   const liftSvg = `
     <g class="fp-lift">
@@ -925,19 +934,26 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
 
   const showRoomChoiceBar = (meta) => {
     if (!insp || !meta) return;
+    if (pinnedRoomNum === meta.s.num) {
+      pinnedRoomNum = null;
+      insp.innerHTML = defaultGateMsg;
+      return;
+    }
     pinnedRoomNum = meta.s.num;
     const roomTiers = getSpeedTiersForRoom(meta.s.num);
+    const unit = meta.s.num === 3 ? 'DWPM' : 'WPM';
     const qualEntry = progress?.officeSpeedQualified?.[worldId]?.[meta.s.num] || null;
-    const bestWpmNote = qualEntry?.bestWpm ? ` · Best: ${qualEntry.bestWpm} WPM` : '';
+    const bestWpmNote = qualEntry?.bestWpm ? ` · Best: ${qualEntry.bestWpm} ${unit}` : '';
     const bossTierId = meta.qualTier > 0 ? meta.qualTier : (meta.subStars > 0 ? meta.subStars : 0);
-    const bossTierLabel = bossTierId > 0 ? (roomTiers[bossTierId]?.short || '20 WPM') : 'Studio';
+    const bossTierLabel = bossTierId > 0 ? (roomTiers[bossTierId]?.short || `20 ${unit}`) : 'Studio';
     const nextRunLabel = meta.subStars < 5 ? `Target ${meta.nextRoomTier.short}` : '5★ Gold';
     insp.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
         <span><strong>${meta.s.roomLabel}</strong> (${meta.subStars > 0 ? '★'.repeat(meta.subStars) : 'Signed Off'}${bestWpmNote})</span>
-        <span style="display:flex;gap:6px;flex-wrap:wrap">
+        <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           <button type="button" class="tool-btn fp-pick-desk" style="padding:5px 10px;font-size:11px;font-weight:800">⏱ 1-Min Speed Run (${nextRunLabel})</button>
           <button type="button" class="primary-btn fp-pick-boss" style="padding:5px 11px;font-size:11px;font-weight:900">★ ${meta.s.boss.name} (${bossTierLabel})</button>
+          <button type="button" class="tool-btn fp-pick-close" title="Dismiss" aria-label="Dismiss room selector" style="padding:4px 8px;font-size:11px;font-weight:800">✕</button>
         </span>
       </div>`;
     insp.querySelector('.fp-pick-desk')?.addEventListener('click', (e) => {
@@ -947,6 +963,11 @@ export function renderWorldSubMap(containerEl, worldId, { getSkill, progress, on
     insp.querySelector('.fp-pick-boss')?.addEventListener('click', (e) => {
       e.stopPropagation();
       if (onSelectRoom) onSelectRoom(meta.s.num, 0, bossTierId, true);
+    });
+    insp.querySelector('.fp-pick-close')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pinnedRoomNum = null;
+      insp.innerHTML = defaultGateMsg;
     });
   };
 
@@ -990,7 +1011,7 @@ export function isNodeUnlocked(node, getSkill, progress) {
     const parent = WORLD_NODES.find(w => w.id === node.parentId);
     if (parent) {
       if (node.requiresParentComplete) {
-        if (!parent.isComplete(getSkill, progress)) return false;
+        if (!hasFloorPassed(parent.id, getSkill, progress)) return false;
       } else if (!parent.isUnlocked(getSkill, progress)) {
         return false;
       }
@@ -1072,7 +1093,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
     const { wp, steps } = getWorldSubMap(w.id, getSkill, progress);
     const doneOffices = steps.filter(s => s.status === 'done').length;
     const totalOffices = steps.length;
-    const earnedStars = progress.worldMedals?.[w.id] || 0;
+    const earnedStars = progress?.worldMedals?.[w.id] || 0;
     const liftBadge = complete ? '✓' : unlocked ? `F${w.num}` : '🔒';
 
     // Subtle floor divider slab
@@ -1142,7 +1163,7 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
   const selBadge = isSideQuest ? sel.badge : `FLOOR ${sel.num} OF 5`;
   const selTitle = isSideQuest ? sel.name : sel.name;
   const selLocked = !isNodeUnlocked(sel, getSkill, progress);
-  const bestStars = !isSideQuest ? (progress.worldMedals?.[sel.id] || 0) : 0;
+  const bestStars = !isSideQuest ? (progress?.worldMedals?.[sel.id] || 0) : 0;
   const bestTier = SPEED_TIERS[bestStars] || SPEED_TIERS[0];
   const starMeter = (!isSideQuest && !selLocked)
     ? `<div class="speed-tier-bar" aria-label="Floor Reporter Rank">
@@ -1150,12 +1171,12 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       </div>`
     : '';
 
-  const floor6Unlocked = WORLD_NODES[4].isComplete(getSkill, progress);
+  const floor6Unlocked = hasFloorPassed('w5', getSkill, progress);
   const doneBeats = Array.isArray(progress?.completedBeats) ? progress.completedBeats : [];
   const beatsStrip = floor6Unlocked
     ? `
     <div class="beats-strip" role="group" aria-label="Floor 6 Specialist Desks">
-      <span class="beats-lbl">FLOOR 6 · SPECIALIST DESKS (${doneBeats.length}/5):</span>
+      <span class="beats-lbl">FLOOR 6 · SPECIALIST DESKS (${doneBeats.length}/${SPECIALIST_BEATS.length}):</span>
       ${SPECIALIST_BEATS.map(b =>
         `<button type="button" class="beat-pill${selectedNodeId === b.id ? ' active' : ''}" data-node="${b.id}">${b.shortName}${doneBeats.includes(b.id) ? ' ✓' : ''}</button>`
       ).join('')}
@@ -1175,15 +1196,6 @@ export function renderInkTrailMap(containerEl, { progress, getSkill, selectedNod
       ${selLocked ? '<span class="badge warn">LOCKED · PASS PREVIOUS FLOOR SIGN-OFF</span>' : starMeter}
     </div>
   `;
-
-  containerEl.querySelectorAll('[data-speed]').forEach(btn => {
-    btn.addEventListener('click', ev => {
-      ev.stopPropagation();
-      if (btn.disabled) return;
-      const tid = Number(btn.getAttribute('data-speed'));
-      if (tid <= maxUnlockedSpeed && onSelectSpeedTier) onSelectSpeedTier(tid);
-    });
-  });
 
   containerEl.querySelectorAll('[data-node]').forEach(el => {
     const nid = el.getAttribute('data-node');

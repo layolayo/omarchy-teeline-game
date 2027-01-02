@@ -185,13 +185,17 @@ export function buildSkillGraph() {
 }
 
 let _cachedGraph = null;
+let _cachedGraphLen = -1;
 export function getSkillGraph() {
-  if (!_cachedGraph) _cachedGraph = buildSkillGraph();
+  if (!_cachedGraph || _cachedGraphLen !== CURRICULUM.words.length) {
+    _cachedGraph = buildSkillGraph();
+    _cachedGraphLen = CURRICULUM.words.length;
+  }
   return _cachedGraph;
 }
 
 // Identify the weakest prerequisite sign when a learner fails an outline
-export function diagnoseFailure(id, { getMemory, getSkill }) {
+export function diagnoseFailure(id, { getMemory, getSkill } = {}) {
   const graph = getSkillGraph();
   const node = graph.get(id);
   if (!node || node.prerequisites.length === 0) {
@@ -326,7 +330,9 @@ export function selectSubGameForItem(id, {
     if (allowed.includes('stop_press') && reps >= sg.guards.stopPressMinReps) return { modality, act, subGame: 'stop_press' };
     if (allowed.includes('double_take')) return { modality, act, subGame: 'double_take' };
   }
-  return { modality, act, subGame: reps >= PROGRESSION_MATRIX.categories.sign.blindAtRep ? 'blind_write' : 'guided_stroke' };
+  const cat = getOutlineCategory(id);
+  const blindAt = PROGRESSION_MATRIX.categories[cat]?.blindAtRep ?? PROGRESSION_MATRIX.categories.sign.blindAtRep;
+  return { modality, act, subGame: reps >= blindAt ? 'blind_write' : 'guided_stroke' };
 }
 
 // =============================================================================
@@ -735,9 +741,9 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
     return true;
   };
 
-  // Pull words from each scoped construct group
+  // Pull words round-robin across each scoped construct group so no final group is ever starved (#76)
   const perGroup = Math.max(3, Math.ceil(count / Math.max(1, specs.length)));
-  for (const spec of specs) {
+  const groupPicks = specs.map(spec => {
     const pool = CURRICULUM.words
       .filter(w => spec.match(w) && matchesScope(w))
       .sort((a, b) => {
@@ -745,7 +751,6 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
         const ra = getSkill(a.id).reps;
         const rb = getSkill(b.id).reps;
         if (preferPractised) {
-          // Mini-bosses: favour words the player has practised (reps >= 1) first, then shortest/most frequent!
           const pa = ra >= 1 ? 0 : 1;
           const pb = rb >= 1 ? 0 : 1;
           if (pa !== pb) return pa - pb;
@@ -761,20 +766,20 @@ export function buildBlindMasteryQueue(worldNum, getSkill, count = BLIND_EXAM_LE
       const practised = pool.filter(w => getSkill(w.id).reps >= 1);
       const transfer = pool.filter(w => getSkill(w.id).reps === 0);
       const pTarget = Math.min(practised.length, Math.max(1, Math.ceil(perGroup * 0.72)));
-      const picks = [...practised.slice(0, pTarget), ...transfer.slice(0, Math.max(0, perGroup - pTarget))];
-      for (const w of picks) {
-        if (chosen.length >= count) break;
-        seen.add(w.id);
-        chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
-      }
-    } else {
-      for (const w of pool.slice(0, perGroup)) {
-        if (chosen.length >= count) break;
-        seen.add(w.id);
-        chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
-      }
+      return { spec, picks: [...practised.slice(0, pTarget), ...transfer.slice(0, Math.max(0, perGroup - pTarget))] };
     }
-    if (chosen.length >= count) break;
+    return { spec, picks: pool.slice(0, perGroup) };
+  });
+
+  const maxDepth = Math.max(0, ...groupPicks.map(g => g.picks.length));
+  for (let d = 0; d < maxDepth && chosen.length < count; d++) {
+    for (const { spec, picks } of groupPicks) {
+      if (chosen.length >= count) break;
+      const w = picks[d];
+      if (!w || seen.has(w.id)) continue;
+      seen.add(w.id);
+      chosen.push({ id: w.id, constructId: spec.id, constructName: spec.name });
+    }
   }
 
   // Top up from the World's verified words within the same scope if fewer than count
@@ -826,8 +831,8 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     const out = [];
     const shuffledSigns = shuffleNoRepeat(resolved.map(id => ({ id }))).map(x => x.id);
 
-    // 1) Direct letter recall: ~50% of the Sign-Off
-    const letterCap = Math.max(shuffledSigns.length * 2, Math.ceil(count * 0.50));
+    // 1) Direct letter recall: ~50% of the Sign-Off (capped so Gold Briefs & contrasts are never sliced off!)
+    const letterCap = Math.min(shuffledSigns.length * 2, Math.ceil(count * 0.55));
     for (let i = 0; i < Math.min(letterCap, count); i++) {
       const sid = shuffledSigns[i % shuffledSigns.length];
       out.push({ id: sid, kind: 'write', aspect: 'letter', briefPrompt: sid, blindBoss: true });
@@ -945,7 +950,7 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     }
     const singleNeed = count - items.length;
     if (singleNeed > 0) {
-      const readWords = buildBlindMasteryQueue(worldNum, getSkill, singleNeed);
+      const readWords = buildBlindMasteryQueue(worldNum, getSkill, singleNeed, { preferPractised: true });
       for (const w of readWords) {
         items.push({ id: w.id, kind: 'read', aspect: 'word', blindBoss: true, wordCount: 1 });
       }
@@ -991,7 +996,12 @@ export function recordWrittenColdNote(progress, { id, text, outlines, kind = 'pa
   };
   if (existingIdx >= 0) progress.coldNotes.splice(existingIdx, 1);
   progress.coldNotes.push(rec);
-  while (progress.coldNotes.length > COLD_NOTES_MAX_ITEMS) progress.coldNotes.shift();
+  while (progress.coldNotes.length > COLD_NOTES_MAX_ITEMS) {
+    // Evict already-transcribed notes before unread due notes (#76)
+    const doneIdx = progress.coldNotes.findIndex(n => (Number(n.lastReadAt) || 0) >= (Number(n.writtenAt) || 0));
+    if (doneIdx >= 0) progress.coldNotes.splice(doneIdx, 1);
+    else progress.coldNotes.shift();
+  }
   return true;
 }
 
@@ -1020,7 +1030,7 @@ export function markColdNoteTranscribed(progress, id, nowMs = Date.now()) {
   if (!Array.isArray(progress?.coldNotes) || !id) return false;
   const entry = progress.coldNotes.find(n => n.id === id);
   if (!entry) return false;
-  entry.lastReadAt = nowMs;
+  entry.lastReadAt = Math.max(nowMs, (Number(entry.writtenAt) || 0) + 1);
   return true;
 }
 

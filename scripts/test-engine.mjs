@@ -445,7 +445,7 @@ test('Learning Engine FSRS memory, skill-graph error attribution, blind gating, 
 test('5-star WPM ladder (20/40/60/80/100) unlocks sequentially and supports auto skip-ahead credit (#43, #49, #52)', () => {
   const prog = { unlockedCount: 6, worldMedals: {}, subLevelMedals: {}, readStats: { pairs: 8 }, writePhraseStats: { pairs: 3 }, reiterate: {}, miniBosses: { w1: [11, 1, 21, 2, 3] }, blindExams: { w1: { passed: true, bestAcc: 91 } } };
   const incomplete = makeSkillMap({ T: 4, D: 4, H: 4 });
-  assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, prog), 0, 'Incomplete Floor 1 must stay in Studio only');
+  assert.equal(getMaxUnlockedSpeedTier('w1', incomplete, { ...prog, blindExams: {} }), 0, 'Incomplete Floor 1 must stay in Studio only');
 
   const passedMap = { T: 9, D: 9, H: 9, P: 9, R: 9, TH: 9 };
   for (const g of getConstructGroupsForWorld(1, makeSkillMap({}))) {
@@ -964,6 +964,38 @@ test('Audit Batch 2: 3-stroke grading, inter-stroke position, cross-sign scale/p
       }
     }
   }
+});
+
+test('Audit Batch 3: permanent floor unlocks, Floor 5 Gold Briefs, Cold Notes eviction & round-robin mastery (#76)', () => {
+  const zeroSkill = () => ({ reps: 0, tries: 0, streak: 0 });
+  // 1) Completed floor never re-locks Speed Tiers or Floor 6 on a later reiterate lapse
+  const passedProg = {
+    unlockedCount: 30,
+    blindExams: { w1: { passed: true, bestAcc: 92 }, w5: { passed: true, bestAcc: 90 } },
+    reiterate: { R: 2 },
+    worldMedals: {},
+  };
+  assert.equal(getMaxUnlockedSpeedTier('w1', zeroSkill, passedProg), 1, 'Speed Tier 1 must stay unlocked after w1 Boss pass despite active reiterate');
+  assert.equal(getMaxUnlockedSpeedTier('w5', zeroSkill, passedProg), 1, 'Floor 5 Speed Tier must stay unlocked after w5 Boss pass');
+
+  // 2) Floor 5 Office 1 Sign-Off includes Gold Briefs (not 100% plain letters)
+  const f5q = buildBossEncounterQueue(5, 1, zeroSkill);
+  assert.ok(f5q.items.some(it => it.aspect === 'brief'), 'Floor 5 Office 1 Sign-Off must include Gold Briefs');
+
+  // 3) Cold Notes ring-buffer evicts already-transcribed entries before unread due entries
+  const cnProg = { coldNotes: [] };
+  const t0 = 1_000_000_000;
+  recordWrittenColdNote(cnProg, { id: 'UNREAD_OLD', text: 'Red hat', outlines: ['RED', 'HAT'] }, t0);
+  recordWrittenColdNote(cnProg, { id: 'READ_DONE', text: 'Top tip', outlines: ['TOP', 'TIP'] }, t0 + 1000);
+  markColdNoteTranscribed(cnProg, 'READ_DONE', t0 + 2000);
+  for (let i = 0; i < COLD_NOTES_MAX_ITEMS - 1; i++) {
+    recordWrittenColdNote(cnProg, { id: `FILL_${i}`, text: `Word ${i}`, outlines: ['HAT'] }, t0 + 3000 + i * 10);
+  }
+  assert.ok(cnProg.coldNotes.some(n => n.id === 'UNREAD_OLD'), 'Unread oldest Cold Note must survive eviction while transcribed notes exist');
+  assert.equal(cnProg.coldNotes.some(n => n.id === 'READ_DONE'), false, 'Transcribed Cold Note should be evicted first');
+
+  // 4) diagnoseFailure works safely with default 2nd arg
+  assert.equal(diagnoseFailure('HAT').failedId, 'HAT');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);
