@@ -282,8 +282,9 @@ test('Below-the-line position (#69), NCTJ specials (#64), and lexicon generator 
   assert.deepEqual(OUTLINES.OFFICE.tokens, ['O', 'F', 'S']);
   assert.deepEqual(OUTLINES.BECAUSE.tokens, ['B', 'C', 'S']);
   assert.deepEqual(OUTLINES.GOVERNMENT.tokens, ['G', 'V', '-MENT']);
-  assert.deepEqual(OUTLINES.SUBJECT.tokens, ['S', 'B', 'J']);
-  assert.deepEqual(OUTLINES.DEFENDANT.tokens, ['D', 'F', 'N', 'T']);
+  assert.deepEqual(OUTLINES.SUBJECT.tokens, ['S', 'J']);
+  assert.equal(OUTLINES.SUBJECT.pos, 'through');
+  assert.deepEqual(OUTLINES.DEFENDANT.tokens, ['D', 'F', 'N', 'D', 'N', 'T']);
   assert.deepEqual(OUTLINES.SPECIAL.tokens, ['S', 'P', '/', 'SH']);
   assert.equal(OUTLINES.SPECIAL.pos, 'through');
 

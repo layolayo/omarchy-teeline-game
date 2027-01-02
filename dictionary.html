@@ -400,7 +400,7 @@ function openDetailModal(e, isPreview = false) {
     ${e.kind === 'sign' ? '<span class="pill sign">SIGN</span>' : ''}
     ${isPreview
       ? '<span class="pill pend">RULE PREVIEW (UNVERIFIED)</span>'
-      : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ CORE OUTLINE' : 'AUTO-PREVIEW (UNVERIFIED)'}</span>`}
+      : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? (/plate-verified/i.test(e.source || '') ? '✓ PLATE-VERIFIED' : '✓ CORE OUTLINE') : 'AUTO-PREVIEW (UNVERIFIED)'}</span>`}
     ${e.disjoined ? '<span class="pill disj">2-STROKE DISJOIN</span>' : ''}
   `;
   const lines = [];
