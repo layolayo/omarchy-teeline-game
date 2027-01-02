@@ -3712,25 +3712,76 @@ function build() {
   $('btn-demo').addEventListener('click', () => { if (state === 'playing') triggerDemo(); });
   $('btn-clear').addEventListener('click', () => { if (state === 'playing') clearPlayerInk(true); });
   $('btn-tip-close').addEventListener('click', () => dismissTip());
-  $('btn-tip-collapse')?.addEventListener('click', e => {
-    e.stopPropagation();
-    const panel = $('director-panel');
-    if (!panel) return;
-    const isCollapsed = panel.classList.toggle('collapsed');
-    $('btn-tip-collapse').textContent = isCollapsed ? '+' : '−';
-  });
-  // Draggable Lesson Director box (mouse + touch) so mobile & desktop users can move it clear of the writing pad (#73)
+  // Draggable & persistent Lesson Director box (mouse + touch) so mobile & desktop users can move it clear of the writing pad (#73)
   (() => {
     const panel = $('director-panel');
     const head = $('director-head');
+    const collapseBtn = $('btn-tip-collapse');
     if (!panel || !head) return;
+    const DIRECTOR_UI_KEY = 'teeline_director_ui_v1';
     let dragId = null, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    const saveDirectorUi = () => {
+      try {
+        const data = { collapsed: panel.classList.contains('collapsed') };
+        if (panel.classList.contains('user-moved')) {
+          const l = parseFloat(panel.style.left);
+          const t = parseFloat(panel.style.top);
+          if (Number.isFinite(l) && Number.isFinite(t)) {
+            data.left = Math.round(l);
+            data.top = Math.round(t);
+          }
+        }
+        localStorage.setItem(DIRECTOR_UI_KEY, JSON.stringify(data));
+      } catch {}
+    };
+
     const clampPos = (left, top) => {
       const rect = panel.getBoundingClientRect();
-      const maxL = Math.max(8, innerWidth - rect.width - 8);
-      const maxT = Math.max(8, innerHeight - rect.height - 8);
+      const w = rect.width || panel.offsetWidth || 300;
+      const h = rect.height || panel.offsetHeight || 160;
+      const maxL = Math.max(8, innerWidth - w - 8);
+      const maxT = Math.max(8, innerHeight - h - 8);
       return [Math.max(8, Math.min(maxL, left)), Math.max(8, Math.min(maxT, top))];
     };
+
+    const clampPanelInView = () => {
+      if (!panel.classList.contains('user-moved')) return;
+      const curL = parseFloat(panel.style.left);
+      const curT = parseFloat(panel.style.top);
+      if (!Number.isFinite(curL) || !Number.isFinite(curT)) return;
+      const [l, t] = clampPos(curL, curT);
+      panel.style.left = `${l}px`;
+      panel.style.top = `${t}px`;
+    };
+    panel._clampPos = clampPanelInView;
+
+    // Restore saved position and collapsed state across reloads
+    try {
+      const saved = JSON.parse(localStorage.getItem(DIRECTOR_UI_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (saved.collapsed) {
+          panel.classList.add('collapsed');
+          if (collapseBtn) collapseBtn.textContent = '+';
+        }
+        if (Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+          panel.classList.add('user-moved');
+          panel.style.left = `${saved.left}px`;
+          panel.style.top = `${saved.top}px`;
+          panel.style.right = 'auto';
+          panel.style.bottom = 'auto';
+        }
+      }
+    } catch {}
+
+    collapseBtn?.addEventListener('click', e => {
+      e.stopPropagation();
+      const isCollapsed = panel.classList.toggle('collapsed');
+      collapseBtn.textContent = isCollapsed ? '+' : '−';
+      clampPanelInView();
+      saveDirectorUi();
+    });
+
     head.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
       const rect = panel.getBoundingClientRect();
@@ -3758,16 +3809,12 @@ function build() {
       try { head.releasePointerCapture(dragId); } catch {}
       dragId = null;
       panel.classList.remove('dragging');
+      saveDirectorUi();
     };
     head.addEventListener('pointerup', endDrag);
     head.addEventListener('pointercancel', endDrag);
-    addEventListener('resize', () => {
-      if (!panel.classList.contains('user-moved')) return;
-      const rect = panel.getBoundingClientRect();
-      const [l, t] = clampPos(rect.left, rect.top);
-      panel.style.left = `${l}px`;
-      panel.style.top = `${t}px`;
-    });
+    addEventListener('resize', clampPanelInView);
+    addEventListener('orientationchange', () => setTimeout(clampPanelInView, 60));
   })();
   $('word-ability-btn')?.addEventListener('click', () => openWordbookModal());
   $('btn-wb-close')?.addEventListener('click', () => closeWordbookModal());
@@ -6591,6 +6638,7 @@ function showMechanicTip(tipKey, { badge, badgeClass = '', title, body, sub, dem
   $('tip-demo-caption').textContent = caption;
   if (demo) drawDirectorDemo(0);
   $('director-panel').classList.add('show');
+  $('director-panel')._clampPos?.();
   sound(580, 0.08, 'triangle', 740, 0.09);
   return true;
 }
