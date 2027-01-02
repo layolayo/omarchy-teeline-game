@@ -59,7 +59,10 @@ import {
   buildCutAndPastePuzzle,
   evaluateCutAndPaste,
   buildRedPenPuzzle,
+  buildPunctuationRedPenPuzzle,
   evaluateRedPenPick,
+  CHIEF_EXAMINER_CONFUSIONS,
+  DISTINGUISHING_PAIRS,
   buildBluePencilPuzzle,
   shouldTriggerBluePencil,
   getDoubleTakeTwin,
@@ -810,6 +813,43 @@ test('Cold Notes 24h+ ring-buffer and Post-Speed Ink Form-Reset selector (#65)',
   assert.equal(shakyTarget.id, 'PART', 'Form Reset must target lowest-accuracy outline from sprint');
   assert.equal(shakyTarget.avgAcc, 72);
   assert.equal(shakyTarget.targetAcc, 85);
+});
+
+test('Chief Examiner Confusion Matrix, Dawn Johnston distinguishing triplets & Punctuation Red Pen (#68)', () => {
+  assert.ok(CHIEF_EXAMINER_CONFUSIONS.length >= 7, 'All 7 Chief Examiner confusion hotspots seeded');
+  assert.ok(DISTINGUISHING_PAIRS.length >= 20, 'Expanded Dawn Johnston distinguishing pairs seeded');
+  // Every distinguishing triplet/quad must have distinct outline equivKeys!
+  const triplets = [
+    ['FORM', 'FIRM', 'FARM'],
+    ['WATER', 'WEATHER', 'WHETHER'],
+    ['COUNTY', 'COUNTRY', 'CENTURY'],
+    ['ACCEPT', 'EXCEPT', 'EXPECT', 'EXCEED', 'EXACT'],
+    ['COME', 'CAME'],
+    ['BECOME', 'BECAME'],
+    ['CASE', 'CAUSE', 'COST'],
+    ['TRIAL', 'TRAIL'],
+    ['LOSE', 'LOOSE'],
+    ['LATER', 'LATTER'],
+    ['PRINCIPAL', 'PRINCIPLE'],
+    ['STATIONARY', 'STATIONERY'],
+  ];
+  for (const grp of triplets) {
+    const keys = new Set(grp.map(w => OUTLINES[w]?.equivKey));
+    assert.equal(keys.size, grp.length, `Distinguishing set ${grp.join('/')} must have unique equivKeys`);
+    for (const w of grp) {
+      const r = gradeAttempt(OUTLINES[w].strokes, OUTLINES[w]);
+      assert.equal(r.passed, true, `Distinguishing outline ${w} must pass exact-trace grading`);
+    }
+  }
+  // Punctuation-in-Context Red Pen puzzle builds & evaluates cleanly
+  const puz = buildPunctuationRedPenPuzzle({ rng: () => 0 });
+  assert.equal(puz.variant, 'punctuation');
+  assert.equal(puz.items.length, 4);
+  const wrongEval = evaluateRedPenPick(puz, 0, 0);
+  assert.equal(wrongEval.isCorrect, false);
+  const rightEval = evaluateRedPenPick(puz, puz.faultIdx, 0);
+  assert.equal(rightEval.isCorrect, true);
+  assert.ok(rightEval.ruleNote.includes('/'));
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

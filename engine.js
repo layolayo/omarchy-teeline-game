@@ -727,10 +727,86 @@ export function buildRedPenPuzzle(card, { outlines = OUTLINES, minimalPairs = MI
   }));
 
   return {
+    variant: 'blunder',
     text: card.passage.text,
     faultIdx,
     faultId: targetId,
     ruleNote,
+    items,
+  };
+}
+
+// Punctuation-in-Context Red Pen Puzzles (#68 — Handbook for Teeline Teachers, Ch. 17 pp. 98-99)
+export const PUNCTUATION_RED_PEN_PUZZLES = [
+  {
+    id: 'RP_PUNCT_COURT',
+    rawText: 'The court heard the plea the judge set bail',
+    fixedText: 'The court heard the plea / The judge set bail.',
+    words: ['The court', 'heard the plea', 'the judge', 'set bail'],
+    correctSlotIdx: 1,
+    ruleNote: 'Insert Teeline / full stop after "plea" to separate the two independent clauses!',
+  },
+  {
+    id: 'RP_PUNCT_ROAD',
+    rawText: 'Police closed the road traffic moved west',
+    fixedText: 'Police closed the road / Traffic moved west.',
+    words: ['Police', 'closed the road', 'traffic', 'moved west'],
+    correctSlotIdx: 1,
+    ruleNote: 'Insert Teeline / full stop after "road" — without it, "road traffic" misreads as one noun phrase!',
+  },
+  {
+    id: 'RP_PUNCT_COUNCIL',
+    rawText: 'The council cut the rate local press asked why',
+    fixedText: 'The council cut the rate / Local press asked why.',
+    words: ['The council', 'cut the rate', 'local press', 'asked why'],
+    correctSlotIdx: 1,
+    ruleNote: 'Insert Teeline / full stop after "rate" before the new subject "local press".',
+  },
+  {
+    id: 'RP_PUNCT_REPORT',
+    rawText: 'She filed the report the paper ran it first',
+    fixedText: 'She filed the report / The paper ran it first.',
+    words: ['She filed', 'the report', 'the paper', 'ran it first'],
+    correctSlotIdx: 1,
+    ruleNote: 'Insert Teeline / full stop after "report" to prevent run-on copy.',
+  },
+  {
+    id: 'RP_PUNCT_BRIEF',
+    rawText: 'He read the brief we heard the news',
+    fixedText: 'He read the brief / We heard the news.',
+    words: ['He read', 'the brief', 'we heard', 'the news'],
+    correctSlotIdx: 1,
+    ruleNote: 'Insert Teeline / full stop after "brief" before starting the second clause "we heard".',
+  },
+  {
+    id: 'RP_PUNCT_OFFICE',
+    rawText: 'The press called the office no one heard them',
+    fixedText: 'The press called the office / No one heard them.',
+    words: ['The press', 'called the office', 'no one', 'heard them'],
+    correctSlotIdx: 1,
+    ruleNote: 'Insert Teeline / full stop after "office" to keep Fleet Street copy crisp and unambiguous.',
+  },
+];
+
+export function buildPunctuationRedPenPuzzle({ rng = Math.random } = {}) {
+  const p = PUNCTUATION_RED_PEN_PUZZLES[Math.floor(rng() * PUNCTUATION_RED_PEN_PUZZLES.length)];
+  const items = p.words.map((chunk, idx) => ({
+    id: `${p.id}_SLOT_${idx}`,
+    label: `After “${chunk}” /`,
+    chunk,
+    strokes: OUTLINES['/']?.strokes || [[[-0.5, -0.7], [0.5, 0.7]]],
+    correctStrokes: OUTLINES['/']?.strokes || [[[-0.5, -0.7], [0.5, 0.7]]],
+    isFault: idx === p.correctSlotIdx,
+    isPunctuationSlot: true,
+  }));
+  return {
+    variant: 'punctuation',
+    id: p.id,
+    text: p.rawText,
+    fixedText: p.fixedText,
+    faultIdx: p.correctSlotIdx,
+    faultId: '/',
+    ruleNote: p.ruleNote,
     items,
   };
 }
@@ -754,14 +830,42 @@ export function evaluateRedPenPick(puzzle, pickedIdx, missCount = 0) {
 // =============================================================================
 // WRITING CONVEYOR TWISTS: SUB'S BLUE PENCIL & DOUBLE-TAKE DUELS (#61)
 // =============================================================================
+// Chief Examiner Confusion Matrix (#68 — Handbook for Teeline Teachers, George Hill, Ch. 17 pp. 96-97)
+export const CHIEF_EXAMINER_CONFUSIONS = [
+  { id: 'EX_I_IF_YOU',     set: ['I', 'IF', 'YOU'],       tip: 'Chief Examiner hotspot: I (small tick) vs IF (F-stroke) vs YOU (narrow U cup)' },
+  { id: 'EX_AS_IS_US',     set: ['AS', 'IS', 'US'],       tip: 'Chief Examiner hotspot: AS (A+S) vs IS (S brief) vs US (U+S)' },
+  { id: 'EX_THIS_THESE',   set: ['THIS', 'THESE', 'THOSE'], tip: 'Chief Examiner hotspot: distinguish THIS / THESE / THOSE by medial vowel indicator' },
+  { id: 'EX_IN_AN_ON',     set: ['IN', 'AN', 'ON'],       tip: 'Chief Examiner hotspot: IN (N brief) vs AN (A+N) vs ON (O+N)' },
+  { id: 'EX_ON_WITH_YOUR', set: ['ON', 'WITH', 'YOUR'],   tip: 'Chief Examiner hotspot: keep ON (O+N), WITH (W), and YOUR (Y+R) distinct' },
+  { id: 'EX_SHALL_SHOULD', set: ['SHALL', 'SHOULD'],      tip: 'Chief Examiner hotspot: SHALL (SH) vs SHOULD (SH+D)' },
+  { id: 'EX_FROM_FOR',     set: ['FROM', 'FOR'],          tip: 'Chief Examiner hotspot: FROM (F) vs FOR (F+R)' },
+];
+
 export const DISTINGUISHING_PAIRS = [
-  { id: 'ACCEPT_EXCEPT', pair: ['ACCEPT', 'EXCEPT'], tip: 'ACCEPT keeps initial A (A+C+P+T); EXCEPT uses X (X+P+T)' },
-  { id: 'ADAPT_ADOPT',   pair: ['ADAPT', 'ADOPT'],   tip: 'ADAPT inserts A indicator; ADOPT inserts O indicator' },
-  { id: 'AFFECT_EFFECT', pair: ['AFFECT', 'EFFECT'], tip: 'AFFECT starts with A; EFFECT starts with E' },
-  { id: 'FORM_FROM',     pair: ['FORM', 'FROM'],     tip: 'FORM keeps R (F+R+M); FROM drops R (F+M)' },
-  { id: 'COUNCIL_COUNSEL', pair: ['COUNCIL', 'COUNSEL'], tip: 'COUNCIL is brief C+N; COUNSEL writes C+N+S+L in full' },
-  { id: 'QUIET_QUITE',   pair: ['QUIET', 'QUITE'],   tip: 'QUIET inserts I indicator (Q+I+T); QUITE is Q+T' },
+  { id: 'ACCEPT_EXCEPT',     pair: ['ACCEPT', 'EXCEPT'],       tip: 'ACCEPT keeps initial A (A+C+P+T); EXCEPT uses X (X+C+P+T)' },
+  { id: 'EXPECT_EXCEPT',     pair: ['EXPECT', 'EXCEPT'],       tip: 'EXPECT is X+P+C+T; EXCEPT is X+C+P+T' },
+  { id: 'EXCEED_EXACT',      pair: ['EXCEED', 'EXACT'],        tip: 'EXCEED is X+C+D; EXACT keeps A (X+A+C+T)' },
+  { id: 'ADAPT_ADOPT',       pair: ['ADAPT', 'ADOPT'],         tip: 'ADAPT inserts A indicator; ADOPT inserts O indicator' },
+  { id: 'AFFECT_EFFECT',     pair: ['AFFECT', 'EFFECT'],       tip: 'AFFECT starts with A; EFFECT starts with E' },
+  { id: 'FORM_FROM',         pair: ['FORM', 'FROM'],           tip: 'FORM keeps R (F+R+M); FROM is single F' },
+  { id: 'FIRM_FARM',         pair: ['FIRM', 'FARM'],           tip: 'FIRM keeps I (F+I+R+M); FARM keeps A (F+A+R+M)' },
+  { id: 'WATER_WEATHER',     pair: ['WATER', 'WEATHER'],       tip: 'WATER is W+T+R; WEATHER is W+TH+R; WHETHER is WH+TH+R' },
+  { id: 'WEATHER_WHETHER',   pair: ['WEATHER', 'WHETHER'],     tip: 'WEATHER starts with W (W+TH+R); WHETHER uses WH (WH+TH+R)' },
+  { id: 'COUNTY_COUNTRY',    pair: ['COUNTY', 'COUNTRY'],      tip: 'COUNTY is C+N+T+Y; COUNTRY uses TR blend (C+N+TR)' },
+  { id: 'COUNTRY_CENTURY',   pair: ['COUNTRY', 'CENTURY'],     tip: 'COUNTRY is C+N+TR; CENTURY starts with S (S+N+T+R+Y)' },
+  { id: 'COME_CAME',         pair: ['COME', 'CAME'],           tip: 'COME is C+M; CAME inserts A indicator (C+A+M)' },
+  { id: 'BECOME_BECAME',     pair: ['BECOME', 'BECAME'],       tip: 'BECOME is B+C+M; BECAME inserts A indicator (B+C+A+M)' },
+  { id: 'CASE_CAUSE',        pair: ['CASE', 'CAUSE'],          tip: 'CASE keeps A (C+A+S); CAUSE is C+S; COST is C+S+T' },
+  { id: 'TRIAL_TRAIL',       pair: ['TRIAL', 'TRAIL'],         tip: 'TRIAL is TR+L; TRAIL inserts A indicator (TR+A+L)' },
+  { id: 'LOSE_LOOSE',        pair: ['LOSE', 'LOOSE'],          tip: 'LOSE is L+S; LOOSE inserts O indicator (L+O+S)' },
+  { id: 'LATER_LATTER',      pair: ['LATER', 'LATTER'],        tip: 'LATER is L+T+R; LATTER inserts A indicator (L+A+T+R)' },
+  { id: 'PRINCIPAL_PRINCIPLE', pair: ['PRINCIPAL', 'PRINCIPLE'], tip: 'PRINCIPAL keeps final L (PR+N+S+P+L); PRINCIPLE drops L' },
+  { id: 'STATIONARY_STATIONERY', pair: ['STATIONARY', 'STATIONERY'], tip: 'STATIONERY inserts E before R+Y' },
+  { id: 'COUNCIL_COUNSEL',   pair: ['COUNCIL', 'COUNSEL'],     tip: 'COUNCIL is brief C+N; COUNSEL writes C+N+S+L in full' },
+  { id: 'QUIET_QUITE',       pair: ['QUIET', 'QUITE'],         tip: 'QUIET inserts I indicator (Q+I+T); QUITE is Q+T' },
   { id: 'PERSONAL_PERSONNEL', pair: ['PERSONAL', 'PERSONNEL'], tip: 'PERSONNEL adds E indicator before L' },
+  { id: 'SHALL_SHOULD',      pair: ['SHALL', 'SHOULD'],        tip: 'Chief Examiner hotspot: SHALL (SH) vs SHOULD (SH+D)' },
+  { id: 'FROM_FOR',          pair: ['FROM', 'FOR'],            tip: 'Chief Examiner hotspot: FROM (F) vs FOR (F+R)' },
 ];
 
 export function buildBluePencilPuzzle(id, { getSkeletonBreakdownFn = (w) => CURRICULUM.getSkeletonBreakdown(w) } = {}) {

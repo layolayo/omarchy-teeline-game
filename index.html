@@ -2118,6 +2118,7 @@ import {
   buildCutAndPastePuzzle,
   evaluateCutAndPaste,
   buildRedPenPuzzle,
+  buildPunctuationRedPenPuzzle,
   evaluateRedPenPick,
   buildBluePencilPuzzle,
   shouldTriggerBluePencil,
@@ -4906,7 +4907,9 @@ function renderRedPenBoard() {
   const trEl = $('rp-transcript');
   const grid = $('rp-grid');
   if (!trEl || !grid || !redPenState) return;
-  trEl.textContent = `“${redPenState.text}”`;
+  trEl.textContent = redPenState.variant === 'punctuation'
+    ? `✎ INSERT / FULL STOP: “${redPenState.text}”`
+    : `“${redPenState.text}”`;
   grid.innerHTML = '';
   redPenState.items.forEach((item, idx) => {
     const btn = document.createElement('button');
@@ -5356,7 +5359,9 @@ function renderReadChoices(card) {
     wrap.innerHTML = '';
     if (remWrap) remWrap.classList.remove('show');
     if (cpWrap) cpWrap.classList.remove('show');
-    const puzzle = buildRedPenPuzzle(card, { rng: random });
+    const rpFloorNum = WORLD_NODES.find(w => w.id === progress.selectedNodeId)?.num || 1;
+    const usePunct = rpFloorNum >= 3 && random() < 0.38;
+    const puzzle = usePunct ? buildPunctuationRedPenPuzzle({ rng: random }) : buildRedPenPuzzle(card, { rng: random });
     if (puzzle) {
       redPenState = puzzle;
       rpWrap.classList.add('show');
