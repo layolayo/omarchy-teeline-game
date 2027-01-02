@@ -105,6 +105,21 @@ export const NCTJ_ADVANCED_SPECS = [
   ['HE-IS',      ['H', 'S'],      'on',      'NCTJ Word Grouping: he + is',            'grouping', 'Teeline Gold / LLTT', null],
   ['WE-ARE',     ['W', 'R'],      'on',      'NCTJ Word Grouping: we + are',           'grouping', 'Teeline Gold / LLTT', null],
   ['YOU-ARE',    ['U', 'R'],      'on',      'NCTJ Word Grouping: you + are',          'grouping', 'Teeline Gold / LLTT', null],
+  // Empirical Journalist Top-10 Word Groupings & -ING + UP/DOWN (#63 — Hill & Bowers, Ch. 1 p. 6 & Ch. 3)
+  ['OF-THE',       ['O', 'TH'],         'above', 'Top-10 Grouping: of + the (~0.60 s saved at 100 WPM)',       'grouping', 'Teeline Word Groupings p. 6', null],
+  ['ON-THE',       ['O', 'N', 'TH'],    'on',    'Top-10 Grouping: on + the (~0.55 s saved at 100 WPM)',       'grouping', 'Teeline Word Groupings p. 6', null],
+  ['THAT-THE',     ['TH', 'T', 'TH'],   'above', 'Top-10 Grouping: that + the (~0.58 s saved at 100 WPM)',     'grouping', 'Teeline Word Groupings p. 6', null],
+  ['OVER-THE',     ['O', 'V', 'R', 'TH'], 'on',  'Top-10 Grouping: over + the (~0.62 s saved at 100 WPM)',     'grouping', 'Teeline Word Groupings p. 6', null],
+  ['COMING-UP',    ['C', 'M', '-ING', 'U', 'P'], 'on', 'Grouping (-ING + UP): coming up (~0.65 s saved)',      'grouping', 'Teeline Word Groupings Ch. 3', null],
+  ['RUNNING-DOWN', ['R', 'N', '-ING', 'D', 'N'], 'on', 'Grouping (-ING + DOWN): running down (~0.70 s saved)', 'grouping', 'Teeline Word Groupings Ch. 3', null],
+  ['GOING-UP',     ['G', '-ING', 'U', 'P'], 'through', 'Grouping (-ING + UP): going up (~0.62 s saved)',       'grouping', 'Teeline Word Groupings Ch. 3', 'business'],
+  // "Teewords" Mnemonic Portmanteau Speed Deck (#63 — Teeline Word Groupings, Ch. 5 pp. 19-28)
+  ['LAW-AND-ORDER',       ['L', 'D', 'R'],                'on', 'Teeword "lawder": law and order (~1.10 s saved at 100 WPM)',             'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
+  ['MAJORITY-VERDICT',    ['M', 'J', 'V', 'R', 'D'],      'on', 'Teeword "majverd": majority verdict (~1.25 s saved at 100 WPM)',         'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
+  ['FATAL-ACCIDENT',      ['F', 'T', 'L', 'X'],           'on', 'Teeword "fatalaxe": fatal accident (~1.15 s saved at 100 WPM)',          'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
+  ['GOVERNMENT-MINISTER', ['G', 'V', 'M', 'N', 'S', 'TR'], 'through', 'Teeword "govinister": government minister (~1.30 s saved at 100 WPM)', 'grouping', 'Teeline Word Groupings Ch. 5', 'council'],
+  ['AS-A-MATTER-OF-FACT', ['A', 'S', 'M', 'TR', 'F', 'C'], 'on', 'Teeword "asmatteract": as a matter of fact (~1.40 s saved at 100 WPM)',   'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
+  ['BOUND-OVER',          ['B', 'N', 'D', 'V', 'R'],      'on', 'Teeword "boverpeace": bound over to keep the peace (~1.45 s saved)',     'grouping', 'Teeline Word Groupings Ch. 5', 'court'],
 
   // --- Authentic Teeline Suffixes & Prefixes (#13, #66) ---
   ['REPORTING',  ['R', 'P', 'R', '/', 'T', '-ING'], 'on',      'Root REPORT + downward disjoined -ING',     'affix', 'Teeline for Journalists Unit 10', 'council'],
@@ -147,3 +162,40 @@ export const NCTJ_ADVANCED_SPECS = [
   ['GLASS',      ['GL', 'S'],           'through', 'GL (G through line into upward L) + S circle',          'blend', 'Teeline Gold Word List p. 63',    'science'],
   ['GLOBAL',     ['GL', 'B', 'L'],      'through', 'GL (G through line into upward L) + B + L',             'blend', 'Teeline Gold Word List p. 64',    'business'],
 ];
+
+// Empirical Journalist Top-10 Word Groupings & Time-Saved Coaching Metadata (#63 — Hill & Bowers, Ch. 1 p. 6)
+export const TOP10_WORD_GROUPINGS = [
+  { id: 'OF-THE',   phrase: 'of the',   savedSec: 0.60 },
+  { id: 'IN-THE',   phrase: 'in the',   savedSec: 0.56 },
+  { id: 'ON-THE',   phrase: 'on the',   savedSec: 0.55 },
+  { id: 'FROM-THE', phrase: 'from the', savedSec: 0.64 },
+  { id: 'FOR-THE',  phrase: 'for the',  savedSec: 0.58 },
+  { id: 'TO-THE',   phrase: 'to the',   savedSec: 0.52 },
+  { id: 'WITH-THE', phrase: 'with the', savedSec: 0.60 },
+  { id: 'THAT-THE', phrase: 'that the', savedSec: 0.58 },
+  { id: 'AT-THE',   phrase: 'at the',   savedSec: 0.54 },
+  { id: 'OVER-THE', phrase: 'over the', savedSec: 0.62 },
+];
+
+// "Teewords" Mnemonic Portmanteau Speed Deck (#63 — Teeline Word Groupings, Ch. 5 pp. 19-28)
+export const TEEWORDS_DECK = [
+  { id: 'LAW-AND-ORDER',       mnemonic: 'lawder',      phrase: 'law and order',                 savedSec: 1.10 },
+  { id: 'MAJORITY-VERDICT',    mnemonic: 'majverd',     phrase: 'majority verdict',              savedSec: 1.25 },
+  { id: 'FATAL-ACCIDENT',      mnemonic: 'fatalaxe',    phrase: 'fatal accident',                savedSec: 1.15 },
+  { id: 'GOVERNMENT-MINISTER', mnemonic: 'govinister',  phrase: 'government minister',           savedSec: 1.30 },
+  { id: 'AS-A-MATTER-OF-FACT', mnemonic: 'asmatteract', phrase: 'as a matter of fact',           savedSec: 1.40 },
+  { id: 'BOUND-OVER',          mnemonic: 'boverpeace',  phrase: 'bound over to keep the peace',  savedSec: 1.45 },
+];
+
+const _groupingMetaMap = new Map([
+  ...TOP10_WORD_GROUPINGS.map(g => [g.id, { kind: 'top10', ...g }]),
+  ...TEEWORDS_DECK.map(t => [t.id, { kind: 'teeword', ...t }]),
+]);
+
+export function getGroupingCoachingNote(id) {
+  const m = _groupingMetaMap.get(id);
+  if (!m) return null;
+  return m.kind === 'teeword'
+    ? `⚡ TEEWORD "${m.mnemonic}" = ${m.phrase} (~${m.savedSec.toFixed(2)}s saved at 100 WPM)`
+    : `⚡ TOP-10 GROUPING "${m.phrase}" (~${m.savedSec.toFixed(2)}s saved at 100 WPM)`;
+}

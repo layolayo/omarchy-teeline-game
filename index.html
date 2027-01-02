@@ -2129,6 +2129,9 @@ import {
 } from './engine.js';
 import { generateDynamicPassages } from './sentence-generator.js';
 import {
+  getGroupingCoachingNote,
+} from './curriculum/nctj-specials.js';
+import {
   WORLD_NODES,
   SIDE_QUESTS,
   SPECIALIST_BEATS,
@@ -6035,7 +6038,8 @@ function updateActivePromptHUD() {
         $('dn-title').textContent = skel ? `${o.label} → ${skel.formula}` : `${o.label} · ${posTxt}`;
         const sibs = CURRICULUM.isWord(card.id) ? getHomographWords(card.id).filter(w => w !== card.id) : [];
         const extra = sibs.length > 0 ? ` · also ${sibs.slice(0, 3).join(' · ')}` : (briefTxt ? ` · Teeline Brief: ${o.label} = "${briefTxt.toLowerCase()}"` : '');
-        $('dn-rule').textContent = `${o.rule || o.brief || ''}${extra}`;
+        const grpNote = getGroupingCoachingNote(card.id);
+        $('dn-rule').textContent = grpNote ? `${grpNote} · ${o.rule || ''}` : `${o.rule || o.brief || ''}${extra}`;
         $('dn-dir').textContent = o.dirHint || '';
       }
     } else {

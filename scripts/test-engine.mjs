@@ -6,6 +6,7 @@
 
 import assert from 'node:assert/strict';
 import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE, isSameTeelineOutline, getHomographWords, SIGN_ORDER } from '../curriculum.js';
+import { TOP10_WORD_GROUPINGS, TEEWORDS_DECK, getGroupingCoachingNote } from '../curriculum/nctj-specials.js';
 import { generateDynamicPassages } from '../sentence-generator.js';
 import {
   WORLD_NODES,
@@ -850,6 +851,25 @@ test('Chief Examiner Confusion Matrix, Dawn Johnston distinguishing triplets & P
   const rightEval = evaluateRedPenPick(puz, puz.faultIdx, 0);
   assert.equal(rightEval.isCorrect, true);
   assert.ok(rightEval.ruleNote.includes('/'));
+});
+
+test('Teewords portmanteau speed deck & Empirical Top-10 Word Groupings (#63)', () => {
+  assert.equal(TOP10_WORD_GROUPINGS.length, 10, 'All 10 empirical journalist word groupings exported');
+  for (const g of TOP10_WORD_GROUPINGS) {
+    assert.ok(OUTLINES[g.id]?.strokes?.length, `Top-10 grouping ${g.id} must exist with strokes`);
+    assert.equal(gradeAttempt(OUTLINES[g.id].strokes, OUTLINES[g.id]).passed, true, `Top-10 grouping ${g.id} must pass exact-trace grading`);
+    assert.ok(getGroupingCoachingNote(g.id).includes('saved at 100 WPM'), `Top-10 grouping ${g.id} must expose time-saved coaching note`);
+  }
+  for (const ingId of ['COMING-UP', 'RUNNING-DOWN', 'GOING-UP']) {
+    assert.ok(OUTLINES[ingId]?.strokes?.length, `-ING + UP/DOWN grouping ${ingId} must exist`);
+    assert.equal(gradeAttempt(OUTLINES[ingId].strokes, OUTLINES[ingId]).passed, true, `${ingId} must pass exact-trace grading`);
+  }
+  assert.equal(TEEWORDS_DECK.length, 6, 'All 6 Teewords mnemonics exported');
+  for (const tw of TEEWORDS_DECK) {
+    assert.ok(OUTLINES[tw.id]?.strokes?.length, `Teeword ${tw.id} (${tw.mnemonic}) must exist with strokes`);
+    assert.equal(gradeAttempt(OUTLINES[tw.id].strokes, OUTLINES[tw.id]).passed, true, `Teeword ${tw.id} must pass exact-trace grading`);
+    assert.ok(getGroupingCoachingNote(tw.id).includes(tw.mnemonic), `Teeword ${tw.id} must show mnemonic "${tw.mnemonic}"`);
+  }
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);
