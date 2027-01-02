@@ -967,3 +967,81 @@ export function buildBossEncounterQueue(worldNum, stageNum, getSkill, worldSigns
     .map(x => ({ ...x, kind: 'write', aspect: 'word', briefPrompt: x.id, blindBoss: true }));
   return { spec, items: shuffleNoRepeat([...words, ...briefs, ...contrasts].slice(0, count)) };
 }
+
+// =============================================================================
+// COLD NOTES DELAYED READ-BACK & POST-SPEED INK FORM-RESET (#65)
+// Handbook for Teeline Teachers (George Hill, Ch. 13 pp. 77-79)
+// =============================================================================
+export const COLD_NOTES_MIN_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours
+export const COLD_NOTES_MAX_ITEMS = 40;
+
+export function recordWrittenColdNote(progress, { id, text, outlines, kind = 'pair' }, nowMs = Date.now()) {
+  if (!progress || !id || !Array.isArray(outlines) || outlines.length === 0) return false;
+  if (!Array.isArray(progress.coldNotes)) progress.coldNotes = [];
+  const cleanOutlines = outlines.filter(o => o && o !== '/');
+  if (!cleanOutlines.length) return false;
+  const existingIdx = progress.coldNotes.findIndex(n => n.id === id);
+  const rec = {
+    id,
+    text: text || cleanOutlines.join(' '),
+    outlines: cleanOutlines,
+    kind,
+    writtenAt: nowMs,
+    lastReadAt: 0,
+  };
+  if (existingIdx >= 0) progress.coldNotes.splice(existingIdx, 1);
+  progress.coldNotes.push(rec);
+  while (progress.coldNotes.length > COLD_NOTES_MAX_ITEMS) progress.coldNotes.shift();
+  return true;
+}
+
+export function getDueColdNotes(progress, { nowMs = Date.now(), minAgeMs = COLD_NOTES_MIN_AGE_MS, unlockedSigns = null } = {}) {
+  if (!Array.isArray(progress?.coldNotes) || progress.coldNotes.length === 0) return [];
+  const signSet = unlockedSigns ? new Set(unlockedSigns) : null;
+  return progress.coldNotes
+    .filter(n => {
+      if (!n || !n.id || !Array.isArray(n.outlines) || !n.outlines.length) return false;
+      const age = nowMs - (Number(n.writtenAt) || 0);
+      if (age < minAgeMs) return false;
+      if ((Number(n.lastReadAt) || 0) >= (Number(n.writtenAt) || 0)) return false;
+      if (signSet) {
+        return n.outlines.every(oid => {
+          if (CURRICULUM.isSign(oid)) return signSet.has(oid);
+          const reqs = CURRICULUM.getReqs(oid);
+          return reqs.length > 0 && reqs.every(r => signSet.has(r));
+        });
+      }
+      return true;
+    })
+    .sort((a, b) => (a.writtenAt || 0) - (b.writtenAt || 0));
+}
+
+export function markColdNoteTranscribed(progress, id, nowMs = Date.now()) {
+  if (!Array.isArray(progress?.coldNotes) || !id) return false;
+  const entry = progress.coldNotes.find(n => n.id === id);
+  if (!entry) return false;
+  entry.lastReadAt = nowMs;
+  return true;
+}
+
+export function pickPostSprintFormResetTarget(sprintLog = [], { minAccThreshold = 78, targetAcc = 85 } = {}) {
+  if (!Array.isArray(sprintLog) || sprintLog.length === 0) return null;
+  const byId = new Map();
+  for (const item of sprintLog) {
+    if (!item || !item.id || item.id === '/') continue;
+    const acc = Number(item.accuracy);
+    if (!Number.isFinite(acc)) continue;
+    const cur = byId.get(item.id) || { sum: 0, count: 0 };
+    cur.sum += acc;
+    cur.count += 1;
+    byId.set(item.id, cur);
+  }
+  let worst = null;
+  for (const [id, stat] of byId.entries()) {
+    const avgAcc = Math.round(stat.sum / Math.max(1, stat.count));
+    if (avgAcc < minAccThreshold && (!worst || avgAcc < worst.avgAcc)) {
+      worst = { id, avgAcc, attempts: stat.count, targetAcc };
+    }
+  }
+  return worst;
+}

@@ -33,6 +33,12 @@ import {
   buildBlindMasteryQueue,
   buildBossEncounterQueue,
   getBossSpec,
+  recordWrittenColdNote,
+  getDueColdNotes,
+  markColdNoteTranscribed,
+  pickPostSprintFormResetTarget,
+  COLD_NOTES_MIN_AGE_MS,
+  COLD_NOTES_MAX_ITEMS,
 } from '../learning-engine.js';
 import {
   gradeAttempt,
@@ -773,6 +779,37 @@ test('Accuracy % binding drives FSRS rating, stability scaling, near-miss retent
   const a = { ...crisp, stability: 10, lastTurn: 10, reps: 4, avgAcc: 95 };
   const b = { ...crisp, stability: 10, lastTurn: 10, reps: 4, avgAcc: 69 };
   assert.ok(computeRetentionUrgency(b, 20) < computeRetentionUrgency(a, 20), 'Shaky-form outline (69% avg) must have higher retention urgency (lower effective R) than crisp 95% outline');
+});
+
+test('Cold Notes 24h+ ring-buffer and Post-Speed Ink Form-Reset selector (#65)', () => {
+  const prog = { coldNotes: [] };
+  const t0 = 1_700_000_000_000;
+  for (let i = 0; i < COLD_NOTES_MAX_ITEMS + 5; i++) {
+    recordWrittenColdNote(prog, { id: `P_${i}`, text: `Red hat ${i}`, outlines: ['RED', 'HAT'], kind: 'pair' }, t0 + i * 1000);
+  }
+  assert.equal(prog.coldNotes.length, COLD_NOTES_MAX_ITEMS, 'Cold Notes ring-buffer must cap at 40 items');
+  assert.equal(getDueColdNotes(prog, { nowMs: t0 + 12 * 3600 * 1000 }).length, 0, 'Notes < 24h old must not surface as Cold Notes');
+  const due = getDueColdNotes(prog, { nowMs: t0 + COLD_NOTES_MIN_AGE_MS + 100_000, unlockedSigns: ['T', 'D', 'H', 'P', 'R', 'TH'] });
+  assert.ok(due.length > 0, '24h+ Cold Notes must surface once aged');
+  assert.equal(due[0].id, 'P_5', 'Oldest retained note in ring-buffer surfaces first');
+  markColdNoteTranscribed(prog, 'P_5', t0 + COLD_NOTES_MIN_AGE_MS + 200_000);
+  const dueAfter = getDueColdNotes(prog, { nowMs: t0 + COLD_NOTES_MIN_AGE_MS + 200_000 });
+  assert.ok(!dueAfter.some(n => n.id === 'P_5'), 'Transcribed Cold Note must not immediately re-surface');
+
+  const cleanTarget = pickPostSprintFormResetTarget([
+    { id: 'HAT', accuracy: 91 },
+    { id: 'RED', accuracy: 84 },
+  ]);
+  assert.equal(cleanTarget, null, 'No Form Reset needed when all sprint outlines >= 78%');
+  const shakyTarget = pickPostSprintFormResetTarget([
+    { id: 'HAT', accuracy: 92 },
+    { id: 'PART', accuracy: 70 },
+    { id: 'PART', accuracy: 74 },
+    { id: 'RED', accuracy: 76 },
+  ]);
+  assert.equal(shakyTarget.id, 'PART', 'Form Reset must target lowest-accuracy outline from sprint');
+  assert.equal(shakyTarget.avgAcc, 72);
+  assert.equal(shakyTarget.targetAcc, 85);
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

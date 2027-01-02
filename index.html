@@ -2163,6 +2163,10 @@ import {
   getConstructGroupsForWorld,
   WORLD_CONSTRUCT_SPECS,
   BLIND_EXAM_MIN_ACC,
+  recordWrittenColdNote,
+  getDueColdNotes,
+  markColdNoteTranscribed,
+  pickPostSprintFormResetTarget,
 } from './learning-engine.js';
 
 // =============================================================================
@@ -2629,6 +2633,7 @@ let progress = {
   seenTips: [],
   reiterate: {},
   officeSpeedQualified: {},
+  coldNotes: [],
   readStats: { singles: 0, pairs: 0, statements: 0, sentences: 0 },
   writePhraseStats: { pairs: 0, clauses: 0, sentences: 0 },
 };
@@ -2805,6 +2810,7 @@ function loadProgress() {
     progress.seenTips = Array.isArray(st.seenTips) ? st.seenTips : [];
     progress.reiterate = (st.reiterate && typeof st.reiterate === 'object') ? st.reiterate : {};
     progress.officeSpeedQualified = (st.officeSpeedQualified && typeof st.officeSpeedQualified === 'object') ? st.officeSpeedQualified : {};
+    progress.coldNotes = Array.isArray(st.coldNotes) ? st.coldNotes : [];
     progress.readStats = {
       singles: Number(st.readStats?.singles) || 0,
       pairs: Number(st.readStats?.pairs) || 0,
@@ -2887,6 +2893,8 @@ let activeSideQuest = null;
 let activeBossSpec = null;
 let activeSpeedDesk = null;
 let pendingSpeedDeskRetry = null;
+let activeFormReset = null; // Post-Speed Ink Form-Reset 1-card untimed recovery (#65)
+let sprintAccLog = [];      // Per-stroke accuracy log during timed runs (#65)
 let overAltAction = null;
 function setOverAltButton(label, handler) {
   const btn = $('btn-over-alt');
@@ -4775,6 +4783,7 @@ function handleCutPasteSubmit() {
       if (card.passage.kind === 'pair') progress.readStats.pairs++;
       else if (card.passage.kind === 'statement') progress.readStats.statements++;
       else progress.readStats.sentences++;
+      if (card.coldNoteId) markColdNoteTranscribed(progress, card.coldNoteId);
       saveProgress();
     }
     clearReiterateIfClean(card);
@@ -4954,6 +4963,7 @@ function handleRedPenPick(pickedIdx) {
       if (card.passage.kind === 'pair') progress.readStats.pairs++;
       else if (card.passage.kind === 'statement') progress.readStats.statements++;
       else progress.readStats.sentences++;
+      if (card.coldNoteId) markColdNoteTranscribed(progress, card.coldNoteId);
       saveProgress();
     }
     clearReiterateIfClean(card);
@@ -5459,6 +5469,7 @@ function handleTypedSubmit() {
       else if (card.passage.kind === 'pair') progress.readStats.pairs++;
       else if (card.passage.kind === 'statement') progress.readStats.statements++;
       else progress.readStats.sentences++;
+      if (card.coldNoteId) markColdNoteTranscribed(progress, card.coldNoteId);
       saveProgress();
     }
     clearReiterateIfClean(card);
@@ -7216,6 +7227,28 @@ function pickReadCardFromPool(excludeId = null) {
     if (failedOutline) { rememberRead(failedOutline); return makeReadCard(failedOutline); }
   }
 
+  // COLD NOTES (#65): Surface genuine 24h+ delayed read-back of passages the player wrote yesterday+!
+  if (!activeBossSpec) {
+    const dueCold = getDueColdNotes(progress, { unlockedSigns: signs }).filter(n => !recentSet.has(n.id));
+    if (dueCold.length > 0 && random() < 0.45) {
+      const note = dueCold[0];
+      const coldPassage = {
+        id: note.id,
+        kind: note.kind || (note.outlines.length >= 4 ? 'sentence' : note.outlines.length === 3 ? 'statement' : 'pair'),
+        outlines: note.outlines,
+        text: note.text,
+        reqs: [...new Set(note.outlines.flatMap(o => CURRICULUM.isSign(o) ? [o] : CURRICULUM.getReqs(o)))],
+        distractors: allPassages.filter(p => p.text.toLowerCase() !== note.text.toLowerCase()).slice(0, 3).map(p => p.text),
+      };
+      const card = makePassageReadCard(coldPassage);
+      card.coldNote = true;
+      card.coldNoteId = note.id;
+      card.coldAgeHours = Math.max(24, Math.floor((Date.now() - note.writtenAt) / 3600000));
+      rememberRead(note.id);
+      return card;
+    }
+  }
+
   // Sliding window (#39): sort by READ-channel reps & lastTurn (not write reps!) so every passage rotates freshly!
   // In Cold-Read Office (3), serve 82% passages and prioritise the Floor's target fluency kind so players see rich variety!
   const selWorldNode = WORLD_NODES.find(w => w.id === progress.selectedNodeId) || null;
@@ -7959,9 +7992,15 @@ function advanceReadCard() {
   }
   const pageLbl = $('notebook-page-label');
   if (pageLbl) {
-    pageLbl.textContent = activeBossSpec
-      ? `PROOFREADER SIGN-OFF · ${activeBossSpec.name.toUpperCase()}`
-      : 'REPORTER’S NOTEBOOK · COLD-READ DESK';
+    if (activeReadCard?.coldNote) {
+      pageLbl.textContent = `❄ COLD NOTES · WRITTEN ${activeReadCard.coldAgeHours || 24}H+ AGO`;
+      pageLbl.style.color = '#0369a1';
+    } else {
+      pageLbl.textContent = activeBossSpec
+        ? `PROOFREADER SIGN-OFF · ${activeBossSpec.name.toUpperCase()}`
+        : 'REPORTER’S NOTEBOOK · COLD-READ DESK';
+      pageLbl.style.color = '';
+    }
   }
   $('reading-desk').classList.add('show');
   renderReadHistoryStrip();
@@ -8069,6 +8108,7 @@ function handleReadChoice(choiceIdx) {
       else if (card.passage.kind === 'pair') progress.readStats.pairs++;
       else if (card.passage.kind === 'statement') progress.readStats.statements++;
       else progress.readStats.sentences++;
+      if (card.coldNoteId) markColdNoteTranscribed(progress, card.coldNoteId);
       saveProgress();
     }
     clearReiterateIfClean(card);
@@ -8214,6 +8254,7 @@ function resetOfficeForRetry(spec) {
 
 function shouldFinishCurrentShift() {
   if (isEndlessMode) return false;
+  if (activeFormReset) return capturedCount >= 1;
   if (activeSpeedDesk) return elapsedShift >= (activeSpeedDesk.durationSec || 60);
   if (activeBossSpec && activeBossSpec.speedTierId > 0) return elapsedShift >= 60;
   if (activeBossSpec || activeSideQuest) return capturedCount >= totalEditionCards;
@@ -8237,6 +8278,21 @@ function finishShiftWin() {
   let medalBanner = '';
   const selNode = getMapNodeById(progress.selectedNodeId);
   const isWorldNode = WORLD_NODES.some(w => w.id === selNode.id);
+
+  // Post-Speed Ink Form-Reset completion (#65): 1 untimed clean 85%+ recovery outline!
+  if (activeFormReset) {
+    const target = activeFormReset;
+    activeFormReset = null;
+    fireCelebrationSparks(false);
+    playCelebrationFanfare(false);
+    $('btn-again').textContent = 'Back to Floor Map (Space)';
+    endRound(true, {
+      title: `✓ FORM RE-ANCHORED · ${target.id}`,
+      detail: `Clean slow ink at ${avgAcc}% (up from ${target.avgAcc}% during your speed sprint) — muscle memory locked back in!`,
+      stamp: { text: '✓ INK FORM RESET', cls: 'pass' },
+    });
+    return;
+  }
 
   // Per-Speed-Tier 1-Minute Office Speed Run completion (#72): real WPM = words completed in 60 seconds!
   // Reaching a speed tier qualifies you for that tier's Sign-Off Mini-Boss (you must beat the boss at >= that WPM to certify the star!).
@@ -8272,12 +8328,22 @@ function finishShiftWin() {
       fireCelebrationSparks(true);
       playCelebrationFanfare(true);
       $('btn-again').textContent = `★ Challenge ${boss.name} (${qualifiedTier.short} · Space)`;
-      setOverAltButton('⏱ Run 1-Min Speed Run Again', () => {
-        activeBossSpec = null;
-        activeSpeedDesk = { ...sd, durationSec: 60 };
-        activeRoomNum = sd.roomNum;
-        startRound();
-      });
+      const formResetCand = (realWpm >= 60 || qualifiedTierId >= 3) ? pickPostSprintFormResetTarget(sprintAccLog) : null;
+      if (formResetCand) {
+        setOverAltButton(`✎ Form Reset: ${formResetCand.id} (${formResetCand.avgAcc}% → 85%+)`, () => {
+          activeBossSpec = null;
+          activeSpeedDesk = null;
+          activeFormReset = formResetCand;
+          startRound();
+        });
+      } else {
+        setOverAltButton('⏱ Run 1-Min Speed Run Again', () => {
+          activeBossSpec = null;
+          activeSpeedDesk = { ...sd, durationSec: 60 };
+          activeRoomNum = sd.roomNum;
+          startRound();
+        });
+      }
       endRound(true, {
         title: `⏱ ${realWpm} ${wpmUnit} · OFFICE COMPLETE AT ${qualifiedTier.label}!`,
         detail: `${wordsDone} words in 1:00 at ${avgAcc}% accuracy — office speed locked in! Now beat ${boss.name} at ${qualifiedTier.targetWpm}+ ${wpmUnit} (${qualifiedTier.minAcc}%+ accuracy) to solidify your ${qualifiedTier.short} star.`,
@@ -8611,8 +8677,12 @@ function finishActiveStroke() {
   }
 
   const result = gradeAttempt(playerStrokes, outline);
-  flashAccuracyStamp(result.accuracy, result.passed);
-  if (result.passed) {
+  if (activeSpeedDesk || (activeBossSpec && activeBossSpec.speedTierId > 0)) {
+    sprintAccLog.push({ id: card.id, accuracy: result.accuracy });
+  }
+  const effectivePass = activeFormReset ? (result.passed && result.accuracy >= (activeFormReset.targetAcc || 85)) : result.passed;
+  flashAccuracyStamp(result.accuracy, effectivePass);
+  if (effectivePass) {
     // Multi-word writing progression (#9): recognise every completed word clearly before advancing to the next!
     if (card.writePhrase && card.stepIdx + 1 < card.writePhrase.outlines.length) {
       if (!card.hadMiss && card.id !== '/') {
@@ -8676,12 +8746,13 @@ function finishActiveStroke() {
       return;
     }
 
-    // Record completed multi-word phrase/clause/sentence milestone (#9)
+    // Record completed multi-word phrase/clause/sentence milestone (#9) & Cold Notes 24h+ buffer (#65)
     if (card.writePhrase) {
       const ws = progress.writePhraseStats || (progress.writePhraseStats = { pairs: 0, clauses: 0, sentences: 0 });
       if (card.writePhrase.kind === 'sentence') ws.sentences++;
       else if (card.writePhrase.kind === 'clause') ws.clauses++;
       else ws.pairs++;
+      recordWrittenColdNote(progress, card.writePhrase);
       saveProgress();
     }
     // CAPTURED QUOTE! Launch glowing ink bolt into the 3D block on the conveyor!
@@ -9058,6 +9129,7 @@ function reset() {
   activeReadCard = null;
   readHistory = [];
   readRecentIds = [];
+  sprintAccLog = [];
   bluePencilState = null;
   bluePencilSeen = new Set();
   $('blue-pencil-bar').classList.remove('show');
@@ -9071,8 +9143,21 @@ function reset() {
   readModeOnly = !!st.readOnly || activeRoomNum === 3 || activeBossSpec?.stageNum === 3;
   upcomingQueue = [];
   totalEditionCards = st.shiftGoal;
-  // If a Stage Sign-Off (1-3) or Floor Corner Office Sign-Off (4) is active (#45, #46), build its scaled queue!
-  if (activeBossSpec) {
+  // Post-Speed Ink Form-Reset (#65): 1 untimed slow guided outline requiring 85%+ clean ink!
+  if (activeFormReset) {
+    totalEditionCards = 1;
+    upcomingQueue = [{
+      id: activeFormReset.id,
+      repsSnapshot: 0,
+      guided: true,
+      intuition: false,
+      urgent: false,
+      briefIntro: false,
+      blindBoss: false,
+      mode: 'write',
+      phraseTag: `✎ FORM RESET (${activeFormReset.targetAcc || 85}%+ CLEAN INK)`,
+    }];
+  } else if (activeBossSpec) {
     const bossWorld = WORLD_NODES.find(w => w.id === activeBossSpec.worldId);
     const isSpeedBoss = activeBossSpec.speedTierId > 0;
     const rawItems = [];
@@ -9910,6 +9995,10 @@ function beginPlayingFromIntro() {
 
 function startRound() {
   setOverAltButton(null, null);
+  if (activeFormReset) {
+    beginPlayingFromIntro();
+    return;
+  }
   if (pendingSpeedDeskRetry) {
     activeSpeedDesk = pendingSpeedDeskRetry;
     pendingSpeedDeskRetry = null;
