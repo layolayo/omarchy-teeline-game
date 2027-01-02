@@ -153,6 +153,51 @@
   }
   .sources-foot a { color: var(--accent); text-decoration: none; }
   .sources-foot a:hover { text-decoration: underline; }
+
+  #detail-modal {
+    position: fixed; inset: 0; z-index: 60; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: rgba(6, 10, 18, 0.78); backdrop-filter: blur(8px);
+  }
+  #detail-modal.open { display: flex; }
+  .dm-card {
+    width: min(600px, 95vw); max-height: 92vh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 18px 20px 20px; border-radius: 16px;
+    background: color-mix(in srgb, var(--background) 96%, #000000);
+    border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  .dm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .dm-word { font-size: 28px; font-weight: 900; letter-spacing: 0.8px; color: var(--foreground); line-height: 1.1; }
+  .dm-formula { font-size: 14px; font-weight: 800; color: var(--yellow); margin-top: 3px; }
+  .dm-close {
+    cursor: pointer; font: inherit; font-size: 18px; font-weight: 900; line-height: 1;
+    width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+    color: var(--foreground); background: color-mix(in srgb, var(--foreground) 8%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+  }
+  .dm-close:hover { border-color: var(--accent); color: var(--accent); }
+  #dm-canvas {
+    width: 100%; height: auto; aspect-ratio: 560 / 250; border-radius: 12px; display: block;
+    background: color-mix(in srgb, var(--background) 78%, #000000);
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+    cursor: pointer;
+  }
+  .dm-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dm-btn {
+    cursor: pointer; font: inherit; font-size: 12px; font-weight: 800;
+    padding: 7px 14px; border-radius: 8px;
+    color: var(--foreground); background: color-mix(in srgb, var(--accent) 16%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+  .dm-btn:hover { background: color-mix(in srgb, var(--accent) 28%, var(--background)); }
+  .dm-btn.sec {
+    background: color-mix(in srgb, var(--foreground) 7%, var(--background));
+    border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+  }
+  .dm-notes { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.45; color: color-mix(in srgb, var(--foreground) 84%, var(--background)); }
+  .dm-rule { font-weight: 700; color: var(--foreground); }
 </style>
 </head>
 <body>
@@ -192,6 +237,25 @@
   </div>
   <div id="grid" class="grid"></div>
 </main>
+
+<div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="dm-word">
+  <div class="dm-card">
+    <div class="dm-head">
+      <div>
+        <div id="dm-word" class="dm-word">WORD</div>
+        <div id="dm-formula" class="dm-formula">FORMULA</div>
+      </div>
+      <button id="dm-close" class="dm-close" type="button" title="Close (Esc)">×</button>
+    </div>
+    <canvas id="dm-canvas" width="560" height="250" title="Click to replay stroke"></canvas>
+    <div class="dm-actions">
+      <button id="dm-replay" class="dm-btn" type="button">▶ Replay Stroke</button>
+      <button id="dm-slow" class="dm-btn sec" type="button">🐢 Slow Replay</button>
+    </div>
+    <div id="dm-meta" class="card-meta"></div>
+    <div id="dm-notes" class="dm-notes"></div>
+  </div>
+</div>
 
 <footer class="sources-foot">
   <strong>Sources &amp; Attribution:</strong>
@@ -287,9 +351,10 @@ function drawStrokes(canvas, entry, progress = 1) {
   }
 }
 
-function animateCard(canvas, entry) {
+function animateCard(canvas, entry, slow = false) {
   const start = performance.now();
-  const dur = entry.strokes.length > 1 ? 820 : 560;
+  const baseDur = entry.strokes.length > 1 ? 820 : 560;
+  const dur = slow ? baseDur * 2.1 : baseDur;
   function frame(now) {
     const t = Math.min(1, (now - start) / dur);
     drawStrokes(canvas, entry, t);
@@ -297,6 +362,51 @@ function animateCard(canvas, entry) {
   }
   requestAnimationFrame(frame);
 }
+
+let activeModalEntry = null;
+const detailModal = document.getElementById('detail-modal');
+const dmCanvas = document.getElementById('dm-canvas');
+
+function openDetailModal(e, isPreview = false) {
+  activeModalEntry = e;
+  const skel = isPreview ? null : CURRICULUM.getSkeletonBreakdown(e.id);
+  const formula = isPreview ? e.formula : (skel ? skel.formula : e.pos.toUpperCase());
+  const homs = (!isPreview && e.kind === 'word') ? getHomographWords(e.id).filter(w => w !== e.word) : [];
+  const posLabel = e.pos === 'above' ? 'ABOVE LINE' : e.pos === 'through' ? 'THROUGH LINE' : e.pos === 'below' ? 'BELOW LINE' : 'ON BASELINE';
+
+  document.getElementById('dm-word').textContent = e.word;
+  document.getElementById('dm-formula').textContent = `${formula} · ${posLabel}`;
+  document.getElementById('dm-meta').innerHTML = `
+    ${e.kind === 'sign' ? '<span class="pill sign">SIGN</span>' : ''}
+    ${isPreview
+      ? '<span class="pill pend">RULE PREVIEW (UNVERIFIED)</span>'
+      : `<span class="pill ${e.verified ? 'ver' : 'pend'}">${e.verified ? '✓ VERIFIED' : 'PENDING'}</span>`}
+    ${e.disjoined ? '<span class="pill disj">2-STROKE DISJOIN</span>' : ''}
+  `;
+  const lines = [];
+  if (e.rule || e.skeletonHint) lines.push(`<div class="dm-rule">${e.rule || e.skeletonHint}</div>`);
+  if (e.dirHint) lines.push(`<div><strong>Stroke direction:</strong> ${e.dirHint}</div>`);
+  if (e.specialHint) lines.push(`<div class="card-special"><strong>NCTJ short-form:</strong> ${e.specialHint}</div>`);
+  if (e.briefPrompt) lines.push(`<div class="card-special"><strong>Gold Brief:</strong> "${e.briefPrompt}"</div>`);
+  if (homs.length) lines.push(`<div class="card-hom"><strong>Same outline (${homs.length}):</strong> ${homs.slice(0, 12).join(', ')}</div>`);
+  if (e.source) lines.push(`<div class="card-src">Source: ${e.source}</div>`);
+  document.getElementById('dm-notes').innerHTML = lines.join('');
+
+  detailModal.classList.add('open');
+  animateCard(dmCanvas, e, false);
+}
+
+function closeDetailModal() {
+  detailModal.classList.remove('open');
+  activeModalEntry = null;
+}
+
+document.getElementById('dm-close')?.addEventListener('click', closeDetailModal);
+detailModal?.addEventListener('click', ev => { if (ev.target === detailModal) closeDetailModal(); });
+dmCanvas?.addEventListener('click', () => { if (activeModalEntry) animateCard(dmCanvas, activeModalEntry, false); });
+document.getElementById('dm-replay')?.addEventListener('click', () => { if (activeModalEntry) animateCard(dmCanvas, activeModalEntry, false); });
+document.getElementById('dm-slow')?.addEventListener('click', () => { if (activeModalEntry) animateCard(dmCanvas, activeModalEntry, true); });
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && detailModal.classList.contains('open')) closeDetailModal(); });
 
 function matchesEntry(e) {
   if (activeFilter === 'sign' && e.kind !== 'sign') return false;
@@ -344,7 +454,7 @@ function buildCardElement(e, isPreview = false) {
 
   const cv = card.querySelector('canvas');
   drawStrokes(cv, e, 1);
-  card.addEventListener('click', () => animateCard(cv, e));
+  card.addEventListener('click', () => openDetailModal(e, isPreview));
   return card;
 }
 
@@ -426,6 +536,7 @@ document.getElementById('filters').addEventListener('click', ev => {
 document.getElementById('chk-start-pts')?.addEventListener('change', e => {
   showStartPoints = !!e.target.checked;
   render();
+  if (activeModalEntry && detailModal.classList.contains('open')) drawStrokes(dmCanvas, activeModalEntry, 1);
 });
 
 render();
