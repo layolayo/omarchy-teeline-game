@@ -161,6 +161,63 @@ export const NCTJ_ADVANCED_SPECS = [
   ['GROUP',      ['GR', 'P'],           'through', 'R-principle: P written through G',                      'blend', 'Teeline Gold Word List p. 65',    'business'],
   ['GLASS',      ['GL', 'S'],           'through', 'GL (G through line into upward L) + S circle',          'blend', 'Teeline Gold Word List p. 63',    'science'],
   ['GLOBAL',     ['GL', 'B', 'L'],      'through', 'GL (G through line into upward L) + B + L',             'blend', 'Teeline Gold Word List p. 64',    'business'],
+
+  // --- "The C Factor" Speed Beat (#67 — Teeline Fast, Ann Dix, Ch. 6 p. 44: CM, CN, CNV, -NCE) ---
+  ['COMMON',     ['COM-', 'N'],            'on', 'C Factor (CM blend + N): common',                 'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['COMMENT',    ['COM-', '-MENT'],        'on', 'C Factor (CM blend + -MENT): comment',            'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['CONCERN',    ['CON-', 'S', 'R', 'N'],  'on', 'C Factor (CON- + SRN): concern',                  'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['CONVENTION', ['CON-', 'V', 'N', '-TION'], 'on', 'C Factor (CNV + -TION): convention',           'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['CONVENIENT', ['CON-', 'V', 'N', 'T'],  'on', 'C Factor (CNV + NT): convenient',                 'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['CONVINCE',   ['CON-', 'V', 'N', 'S'],  'on', 'C Factor (CNV + NS): convince',                   'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['CHANCE',     ['CH', 'N', 'S'],         'on', 'C Factor (-NCE ending = NS): chance',             'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['FINANCE',    ['F', 'N', 'N', 'S'],     'on', 'C Factor (-NCE ending = NS): finance',            'special', 'Teeline Fast Ch. 6 p. 44', 'business'],
+  ['INSURANCE',  ['N', 'SH', 'R', 'N', 'S'], 'on', 'C Factor (-NCE ending = NS): insurance',        'special', 'Teeline Fast Ch. 6 p. 44', 'business'],
+  ['INFLUENCE',  ['N', 'FL', 'N', 'S'],    'on', 'C Factor (-NCE ending = NS): influence',          'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
+  ['BALANCE',    ['B', 'L', 'N', 'S'],     'on', 'C Factor (-NCE ending = NS): balance',            'special', 'Teeline Fast Ch. 6 p. 44', 'business'],
+
+  // --- Numbers, Currencies & Proper-Noun Ticks (#67 — Teeline for Journalists Unit 20; Teeline Fast Ch. 9) ---
+  ['HUNDRED',    ['DR'],                   'below',   'Number Scale: DR underneath figure = hundred', 'special', 'Teeline for Journalists Unit 20', 'cfactor'],
+  ['THOUSAND',   ['T'],                    'above',   'Number Scale: T above figure = thousand',      'special', 'Teeline for Journalists Unit 20', 'cfactor'],
+  ['MILLION',    ['M'],                    'below',   'Number Scale: M underneath figure = million',  'special', 'Teeline for Journalists Unit 20', 'business'],
+  ['BILLION',    ['B'],                    'on',      'Number Scale: B beside figure = billion',      'special', 'Teeline for Journalists Unit 20', 'business'],
+  ['POUNDS',     ['P', 'N', 'D', 'S'],     'through', 'Currency: dot after figure (£) or P+N+D+S',   'special', 'Teeline for Journalists Unit 20', 'business'],
+  ['DOLLARS',    ['D', 'L', 'R', 'S'],     'below',   'Currency: DS below figure ($) or D+L+R+S',    'special', 'Teeline for Journalists Unit 20', 'business'],
+  ['PERCENT',    ['PR', 'S', 'N', 'T'],    'through', 'Figures: PR + S + N + T (per cent)',           'special', 'Teeline Fast Ch. 9 p. 59',        'business'],
+  ['ENGLAND',    ['E', 'N', 'G'],          'on',      'Proper Noun: E + N + G (with proper-noun ticks)', 'special', 'Teeline Gold Word List App. 1', 'council'],
+  ['SCOTLAND',   ['S', 'C', 'T', 'L'],     'on',      'Proper Noun: S + C + T + L',                   'special', 'Teeline Gold Word List App. 1',   'council'],
+  ['WALES',      ['W', 'L', 'S'],          'on',      'Proper Noun: W + L + S',                       'special', 'Teeline Gold Word List App. 1',   'council'],
+  ['IRELAND',    ['I', 'R', 'L', 'N', 'D'],'on',      'Proper Noun: I + R + L + N + D',               'special', 'Teeline Gold Word List App. 1',   'council'],
+  ['BRITAIN',    ['BR', 'T', 'N'],         'on',      'Proper Noun: BR blend + T + N',                'special', 'Teeline Gold Word List App. 1',   'council'],
+  ['LONDON',     ['L', 'N', 'D', 'N'],     'on',      'UK City: L + N + D + N',                       'special', 'Teeline Gold Word List App. 2',   'council'],
+  ['KING',       ['K', 'N', 'G'],          'on',      'Proper Noun: K + N + G',                       'special', 'Teeline Fast Ch. 9 p. 59',        'council'],
+  ['QUEEN',      ['Q', 'N'],               'through', 'Proper Noun: Q + N',                           'special', 'Teeline Fast Ch. 9 p. 59',        'council'],
+
+  // --- Specialist Geography, Legal & Medical Packs (#67 — Teeline Gold Word List App. 1-4) ---
+  ['MANCHESTER', ['M', 'N', 'CH', 'S', 'TR'], 'on',   'UK City: M + N + CH + S + TR',                 'special', 'Teeline Gold Word List App. 2',   'council'],
+  ['BIRMINGHAM', ['B', 'R', 'M', 'N', 'G', 'M'], 'on','UK City: B + R + M + N + G + M',               'special', 'Teeline Gold Word List App. 2',   'council'],
+  ['EDINBURGH',  ['E', 'D', 'N', 'BR'],    'on',      'UK City: E + D + N + BR',                      'special', 'Teeline Gold Word List App. 2',   'council'],
+  ['CARDIFF',    ['C', 'R', 'D', 'F'],     'on',      'UK City: C + R + D + F',                       'special', 'Teeline Gold Word List App. 2',   'council'],
+  ['BELFAST',    ['B', 'L', 'F', 'ST'],    'on',      'UK City: B + L + F + ST',                      'special', 'Teeline Gold Word List App. 2',   'council'],
+  ['GLASGOW',    ['GL', 'S', 'G'],         'through', 'UK City: GL + S + G',                          'special', 'Teeline Gold Word List App. 2',   'council'],
+  ['SOLICITOR',  ['S', 'L', 'S', 'TR'],    'on',      'Court/Legal: S + L + S + TR',                  'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['BARRISTER',  ['B', 'R', 'S', 'TR'],    'on',      'Court/Legal: B + R + S + TR',                  'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['PROSECUTION',['PR', 'S', 'C', '-TION'],'through', 'Court/Legal: PR + S + C + -TION',              'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['CUSTODY',    ['C', 'S', 'T', 'D'],     'on',      'Court/Legal: C + S + T + D',                   'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['APPEAL',     ['A', 'PL'],              'through', 'Court/Legal: A + PL blend',                    'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['WITNESS',    ['W', 'T', 'N', 'S'],     'on',      'Court/Legal: W + T + N + S',                   'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['SENTENCE',   ['S', 'N', 'T', 'N', 'S'],'on',      'Court/Legal: S + N + T + N + S',               'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['INQUEST',    ['N', 'Q', 'ST'],         'on',      'Court/Legal: N + Q + ST',                      'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['CORONER',    ['C', 'R', 'N', 'R'],     'on',      'Court/Legal: C + R + N + R',                   'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['TRIBUNAL',   ['TR', 'B', 'N', 'L'],    'above',   'Court/Legal: TR + B + N + L',                  'special', 'Teeline Gold Word List App. 3',   'court'],
+  ['PATIENT',    ['P', 'SH', 'N', 'T'],    'through', 'Medical: P + SH + N + T',                      'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['SURGERY',    ['S', 'R', 'G', 'R', 'Y'],'on',      'Medical: S + R + G + R + Y',                   'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['DOCTOR',     ['D', 'C', 'TR'],         'on',      'Medical: D + C + TR',                          'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['NURSE',      ['N', 'R', 'S'],          'on',      'Medical: N + R + S',                           'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['AMBULANCE',  ['A', 'M', 'BL', 'N', 'S'],'on',     'Medical: A + M + BL + N + S',                  'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['SYMPTOM',    ['S', 'M', 'P', 'T', 'M'],'on',      'Medical: S + M + P + T + M',                   'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['TREATMENT',  ['TR', 'T', '-MENT'],     'above',   'Medical: TR + T + -MENT',                      'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['VACCINE',    ['V', 'C', 'S', 'N'],     'on',      'Medical: V + C + S + N',                       'special', 'Teeline Gold Word List App. 4',   'medical'],
+  ['DIAGNOSIS',  ['D', 'G', 'N', 'S', 'S'],'on',      'Medical: D + G + N + S + S',                   'special', 'Teeline Gold Word List App. 4',   'medical'],
 ];
 
 // Empirical Journalist Top-10 Word Groupings & Time-Saved Coaching Metadata (#63 — Hill & Bowers, Ch. 1 p. 6)
@@ -199,3 +256,6 @@ export function getGroupingCoachingNote(id) {
     ? `⚡ TEEWORD "${m.mnemonic}" = ${m.phrase} (~${m.savedSec.toFixed(2)}s saved at 100 WPM)`
     : `⚡ TOP-10 GROUPING "${m.phrase}" (~${m.savedSec.toFixed(2)}s saved at 100 WPM)`;
 }
+
+export const C_FACTOR_IDS = ['COMMON', 'COMMENT', 'COMPANY', 'CONCERN', 'CONVENTION', 'CONVENIENT', 'CONVINCE', 'CHANCE', 'FINANCE', 'INSURANCE', 'INFLUENCE', 'BALANCE'];
+export const NUMBERS_AND_TICKS_IDS = ['HUNDRED', 'THOUSAND', 'MILLION', 'BILLION', 'POUNDS', 'DOLLARS', 'PERCENT', 'ENGLAND', 'SCOTLAND', 'WALES', 'IRELAND', 'BRITAIN', 'LONDON', 'KING', 'QUEEN'];

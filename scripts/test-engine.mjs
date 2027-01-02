@@ -6,7 +6,7 @@
 
 import assert from 'node:assert/strict';
 import { OUTLINES, CURRICULUM, FULL_STOP_OUTLINE, isSameTeelineOutline, getHomographWords, SIGN_ORDER } from '../curriculum.js';
-import { TOP10_WORD_GROUPINGS, TEEWORDS_DECK, getGroupingCoachingNote } from '../curriculum/nctj-specials.js';
+import { TOP10_WORD_GROUPINGS, TEEWORDS_DECK, getGroupingCoachingNote, C_FACTOR_IDS, NUMBERS_AND_TICKS_IDS } from '../curriculum/nctj-specials.js';
 import { generateDynamicPassages } from '../sentence-generator.js';
 import {
   WORLD_NODES,
@@ -870,6 +870,23 @@ test('Teewords portmanteau speed deck & Empirical Top-10 Word Groupings (#63)', 
     assert.equal(gradeAttempt(OUTLINES[tw.id].strokes, OUTLINES[tw.id]).passed, true, `Teeword ${tw.id} must pass exact-trace grading`);
     assert.ok(getGroupingCoachingNote(tw.id).includes(tw.mnemonic), `Teeword ${tw.id} must show mnemonic "${tw.mnemonic}"`);
   }
+});
+
+test('Floor 6 Specialist Desks: The C Factor, Numbers/Currencies/Proper-Noun Ticks & Geography/Legal/Medical packs (#67)', () => {
+  const mustExist = [
+    ...C_FACTOR_IDS,
+    ...NUMBERS_AND_TICKS_IDS,
+    'MANCHESTER', 'EDINBURGH', 'CARDIFF', 'BELFAST', 'GLASGOW',
+    'SOLICITOR', 'BARRISTER', 'PROSECUTION', 'INQUEST', 'CORONER', 'TRIBUNAL',
+    'PATIENT', 'SURGERY', 'DOCTOR', 'NURSE', 'AMBULANCE', 'TREATMENT', 'VACCINE', 'DIAGNOSIS',
+  ];
+  for (const id of mustExist) {
+    assert.ok(OUTLINES[id]?.strokes?.length, `Specialist outline ${id} must exist with strokes`);
+    assert.equal(gradeAttempt(OUTLINES[id].strokes, OUTLINES[id]).passed, true, `Specialist outline ${id} must pass exact-trace grading`);
+  }
+  assert.equal(OUTLINES.HUNDRED.pos, 'below', 'HUNDRED (DR) sits below the line');
+  assert.equal(OUTLINES.THOUSAND.pos, 'above', 'THOUSAND (T) sits above the line');
+  assert.equal(OUTLINES.MILLION.pos, 'below', 'MILLION (M) sits below the line');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);
