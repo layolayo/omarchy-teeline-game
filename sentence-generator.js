@@ -14,7 +14,7 @@ const ADJ_THINGS = [
   { id: 'THIRD',  txt: 'third',  tags: ['report', 'paper', 'story', 'plan', 'part', 'door', 'hour'] },
   { id: 'HOT',    txt: 'hot',    tags: ['tea', 'story', 'pie', 'pot', 'air', 'tip'] },
   { id: 'RIGHT',  txt: 'right',  tags: ['route', 'door', 'idea', 'date', 'part', 'road', 'path', 'paper'] },
-  { id: 'TIGHT',  txt: 'tight',  tags: ['rope', 'hat', 'tie', 'date', 'rate'] },
+  { id: 'TIGHT',  txt: 'tight',  tags: ['hat', 'tie', 'date', 'rate'] },
   { id: 'DEEP',   txt: 'deep',   tags: ['road', 'area', 'heat', 'idea', 'heart'] },
   { id: 'POOR',   txt: 'poor',   tags: ['area', 'air', 'road', 'rate', 'report', 'paper'] },
   { id: 'TIRED',  txt: 'tired',  tags: ['head', 'heart', 'hero'] },
@@ -45,44 +45,43 @@ const NOUNS = [
   { id: 'PATH',    txt: 'path',    tag: 'path',    kinds: ['route'] },
   { id: 'ROAD',    txt: 'road',    tag: 'road',    kinds: ['route'] },
   { id: 'ROUTE',   txt: 'route',   tag: 'route',   kinds: ['route'] },
-  { id: 'PORT',    txt: 'port',    tag: 'port',    kinds: ['venue'] },
+  { id: 'PORT',    txt: 'port',    tag: 'port',    kinds: ['venue_at'] },
   { id: 'PART',    txt: 'part',    tag: 'part',    kinds: ['abstract'] },
   { id: 'DOOR',    txt: 'door',    tag: 'door',    kinds: ['physical'] },
   { id: 'IDEA',    txt: 'idea',    tag: 'idea',    kinds: ['abstract', 'spoken'] },
-  { id: 'AREA',    txt: 'area',    tag: 'area',    kinds: ['venue'] },
-  { id: 'AIR',     txt: 'air',     tag: 'air',     kinds: ['abstract'] },
-  { id: 'HAIR',    txt: 'hair',    tag: 'hair',    kinds: ['physical'] },
-  { id: 'HEAD',    txt: 'head',    tag: 'head',    kinds: ['physical'] },
-  { id: 'HEART',   txt: 'heart',   tag: 'heart',   kinds: ['abstract'] },
-  { id: 'HEAT',    txt: 'heat',    tag: 'heat',    kinds: ['abstract'] },
+  { id: 'AREA',    txt: 'area',    tag: 'area',    kinds: ['venue_in'] },
+  { id: 'AIR',     txt: 'air',     tag: 'air',     kinds: ['abstract', 'mass'] },
+  { id: 'HAIR',    txt: 'hair',    tag: 'hair',    kinds: ['body'] },
+  { id: 'HEAD',    txt: 'head',    tag: 'head',    kinds: ['body'] },
+  { id: 'HEART',   txt: 'heart',   tag: 'heart',   kinds: ['body'] },
+  { id: 'HEAT',    txt: 'heat',    tag: 'heat',    kinds: ['mass'] },
   { id: 'DATE',    txt: 'date',    tag: 'date',    kinds: ['abstract'] },
   { id: 'TAPE',    txt: 'tape',    tag: 'tape',    kinds: ['physical', 'spoken'] },
   { id: 'TIE',     txt: 'tie',     tag: 'tie',     kinds: ['physical'] },
   { id: 'PIE',     txt: 'pie',     tag: 'pie',     kinds: ['physical'] },
   { id: 'POT',     txt: 'pot',     tag: 'pot',     kinds: ['physical'] },
-  { id: 'ROPE',    txt: 'rope',    tag: 'rope',    kinds: ['physical'] },
   { id: 'TIP',     txt: 'tip',     tag: 'tip',     kinds: ['spoken', 'read_doc'] },
   { id: 'RATE',    txt: 'rate',    tag: 'rate',    kinds: ['abstract'] },
-  { id: 'TOUR',    txt: 'tour',    tag: 'tour',    kinds: ['route', 'abstract'] },
-  { id: 'PAIR',    txt: 'pair',    tag: 'pair',    kinds: ['physical'] },
-  { id: 'HOUR',    txt: 'hour',    tag: 'hour',    kinds: ['abstract'] },
+  { id: 'TOUR',    txt: 'tour',    tag: 'tour',    kinds: ['abstract'] },
+  { id: 'PAIR',    txt: 'pair',    tag: 'pair',    kinds: ['countable'] },
+  { id: 'HOUR',    txt: 'hour',    tag: 'hour',    kinds: ['time'] },
   { id: 'HERO',    txt: 'hero',    tag: 'hero',    kinds: ['person'] },
   { id: 'DAUGHTER',txt: 'daughter',tag: 'daughter',kinds: ['person'] },
-  { id: 'NEWS',    txt: 'news',    tag: 'news',    kinds: ['read_doc', 'spoken'] },
+  { id: 'NEWS',    txt: 'news',    tag: 'news',    kinds: ['read_doc', 'spoken', 'mass'] },
   { id: 'STORY',   txt: 'story',   tag: 'story',   kinds: ['read_doc', 'spoken', 'write_doc'] },
   { id: 'PRESS',   txt: 'press',   tag: 'press',   kinds: ['org'] },
   { id: 'COUNCIL', txt: 'council', tag: 'council', kinds: ['org'] },
   { id: 'POLICE',  txt: 'police',  tag: 'police',  kinds: ['org'] },
-  { id: 'COURT',   txt: 'court',   tag: 'court',   kinds: ['venue', 'org'] },
-  { id: 'CITY',    txt: 'city',    tag: 'city',    kinds: ['venue'] },
+  { id: 'COURT',   txt: 'court',   tag: 'court',   kinds: ['venue_in', 'venue_at', 'org'] },
+  { id: 'CITY',    txt: 'city',    tag: 'city',    kinds: ['venue_in'] },
   { id: 'STREET',  txt: 'street',  tag: 'street',  kinds: ['route'] },
   { id: 'CAR',     txt: 'car',     tag: 'car',     kinds: ['physical'] },
-  { id: 'TRUTH',   txt: 'truth',   tag: 'truth',   kinds: ['spoken', 'truth'] },
+  { id: 'TRUTH',   txt: 'truth',   tag: 'truth',   kinds: ['spoken', 'truth', 'mass'] },
   { id: 'PLAN',    txt: 'plan',    tag: 'plan',    kinds: ['spoken', 'abstract', 'write_doc'] },
-  { id: 'OFFICE',  txt: 'office',  tag: 'office',  kinds: ['venue'] },
+  { id: 'OFFICE',  txt: 'office',  tag: 'office',  kinds: ['venue_in', 'venue_at'] },
   { id: 'BOOK',    txt: 'book',    tag: 'book',    kinds: ['read_doc', 'physical', 'write_doc'] },
-  { id: 'WORK',    txt: 'work',    tag: 'work',    kinds: ['abstract'] },
-  { id: 'TEA',     txt: 'tea',     tag: 'tea',     kinds: ['physical'] },
+  { id: 'WORK',    txt: 'work',    tag: 'work',    kinds: ['abstract', 'mass'] },
+  { id: 'TEA',     txt: 'tea',     tag: 'tea',     kinds: ['physical', 'mass'] },
   { id: 'CLASS',   txt: 'class',   tag: 'class',   kinds: ['org'] },
 ];
 
@@ -109,7 +108,7 @@ const VERBS_IMP = [
   { id: 'TAKE',  txt: 'take',  kinds: ['physical', 'route'] },
   { id: 'START', txt: 'start', kinds: ['abstract'] },
   { id: 'KEEP',  txt: 'keep',  kinds: ['read_doc', 'physical'] },
-  { id: 'SEE',   txt: 'see',   kinds: ['org', 'venue', 'read_doc'] },
+  { id: 'SEE',   txt: 'see',   kinds: ['org', 'venue_in', 'venue_at', 'read_doc'] },
 ];
 
 const VERBS_PAST = [
@@ -118,19 +117,18 @@ const VERBS_PAST = [
   { id: 'WROTE', txt: 'wrote', kinds: ['write_doc'] },
   { id: 'HEARD', txt: 'heard', kinds: ['spoken'] },
   { id: 'PAID',  txt: 'paid',  kinds: ['person'] },
-  { id: 'HIRED', txt: 'hired', kinds: ['person'] },
   { id: 'FOUND', txt: 'found', kinds: ['truth', 'physical', 'read_doc'] },
   { id: 'TOLD',  txt: 'told',  kinds: ['org'] },
-  { id: 'MADE',  txt: 'made',  kinds: ['abstract'] },
-  { id: 'LEFT',  txt: 'left',  kinds: ['venue', 'physical'] },
+  { id: 'MADE',  txt: 'made',  kinds: ['write_doc'] },
+  { id: 'LEFT',  txt: 'left',  kinds: ['venue_in', 'venue_at', 'physical'] },
 ];
 
 const PREPS = [
-  { id: 'IN-THE',   txt: 'in the',   kinds: ['venue'] },
-  { id: 'AT-THE',   txt: 'at the',   kinds: ['venue'] },
+  { id: 'IN-THE',   txt: 'in the',   kinds: ['venue_in'] },
+  { id: 'AT-THE',   txt: 'at the',   kinds: ['venue_at'] },
   { id: 'ON-THE',   txt: 'on the',   kinds: ['route'] },
-  { id: 'TO-THE',   txt: 'to the',   kinds: ['venue', 'route'] },
-  { id: 'FROM-THE', txt: 'from the', kinds: ['venue', 'route', 'org'] },
+  { id: 'TO-THE',   txt: 'to the',   kinds: ['venue_in', 'venue_at', 'route'] },
+  { id: 'FROM-THE', txt: 'from the', kinds: ['venue_in', 'venue_at', 'route', 'org'] },
 ];
 
 function nounMatchesKinds(noun, kinds) {
@@ -169,19 +167,33 @@ function mulberry32(seed) {
   };
 }
 
-function pickDistractors(targetText, candidateTexts, rng) {
+function isSameOutlineSequence(aOutlines, bOutlines) {
+  if (!Array.isArray(aOutlines) || !Array.isArray(bOutlines) || aOutlines.length !== bOutlines.length) return false;
+  for (let i = 0; i < aOutlines.length; i++) {
+    const a = aOutlines[i], b = bOutlines[i];
+    if (a === b) continue;
+    const ka = OUTLINES[a]?.equivKey, kb = OUTLINES[b]?.equivKey;
+    if (!ka || !kb || ka !== kb) return false;
+  }
+  return true;
+}
+
+function pickDistractors(targetItem, candidateItems, rng) {
   const out = [];
-  const seen = new Set([targetText.toLowerCase()]);
-  const shuffled = [...candidateTexts];
+  const seenText = new Set([targetItem.text.toLowerCase()]);
+  const pickedItems = [targetItem];
+  const shuffled = [...candidateItems];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   for (const c of shuffled) {
-    const k = c.toLowerCase();
-    if (seen.has(k)) continue;
-    seen.add(k);
-    out.push(c);
+    const k = c.text.toLowerCase();
+    if (seenText.has(k)) continue;
+    if (pickedItems.some(p => isSameOutlineSequence(p.outlines, c.outlines))) continue;
+    seenText.add(k);
+    pickedItems.push(c);
+    out.push(c.text);
     if (out.length >= 3) break;
   }
   return out;
@@ -223,42 +235,42 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
     arr.push(item);
   };
 
-  // 1) 2-WORD PAIRS (Adj + Noun, Possessive + Noun, Verb + Noun)
+  // 1) 2-WORD PAIRS (Adj + Noun, Possessive + Noun, Verb + Mass Noun)
   for (const a of adjs) {
     for (const n of nouns) {
       if (!a.tags.includes(n.tag)) continue;
       const outlines = [a.id, n.id];
       const text = capFirst(`${a.txt} ${n.txt}`);
-      pushUnique(pairs, { id: `GEN_P_${a.id}_${n.id}`, kind: 'pair', outlines, text, reqs: uniqueReqs(outlines) });
+      pushUnique(pairs, { id: `GEN_P_${a.id}_${n.id}`, kind: 'pair', outlines, text });
     }
   }
   if (hasHER) {
-    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'physical', 'abstract', 'person']))) {
+    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'physical', 'body', 'abstract', 'person']))) {
       const outlines = ['HER', n.id];
-      pushUnique(pairs, { id: `GEN_P_HER_${n.id}`, kind: 'pair', outlines, text: capFirst(`her ${n.txt}`), reqs: uniqueReqs(outlines) });
+      pushUnique(pairs, { id: `GEN_P_HER_${n.id}`, kind: 'pair', outlines, text: capFirst(`her ${n.txt}`) });
     }
   }
   if (hasOUR) {
-    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'route', 'venue', 'abstract', 'person']))) {
+    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'route', 'venue_in', 'venue_at', 'abstract', 'person']))) {
       const outlines = ['OUR', n.id];
-      pushUnique(pairs, { id: `GEN_P_OUR_${n.id}`, kind: 'pair', outlines, text: capFirst(`our ${n.txt}`), reqs: uniqueReqs(outlines) });
+      pushUnique(pairs, { id: `GEN_P_OUR_${n.id}`, kind: 'pair', outlines, text: capFirst(`our ${n.txt}`) });
     }
   }
   if (hasTHEIR) {
-    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'abstract', 'venue']))) {
+    for (const n of nouns.filter(x => nounMatchesKinds(x, ['read_doc', 'abstract', 'venue_in', 'venue_at']))) {
       const outlines = ['THEIR', n.id];
-      pushUnique(pairs, { id: `GEN_P_THEIR_${n.id}`, kind: 'pair', outlines, text: capFirst(`their ${n.txt}`), reqs: uniqueReqs(outlines) });
+      pushUnique(pairs, { id: `GEN_P_THEIR_${n.id}`, kind: 'pair', outlines, text: capFirst(`their ${n.txt}`) });
     }
   }
   for (const v of vImp) {
     for (const n of nouns) {
-      if (!nounMatchesKinds(n, v.kinds)) continue;
+      if (!nounMatchesKinds(n, v.kinds) || !nounMatchesKinds(n, ['mass', 'org'])) continue;
       const outlines = [v.id, n.id];
-      pushUnique(pairs, { id: `GEN_P_${v.id}_${n.id}`, kind: 'pair', outlines, text: capFirst(`${v.txt} ${n.txt}`), reqs: uniqueReqs(outlines) });
+      pushUnique(pairs, { id: `GEN_P_${v.id}_${n.id}`, kind: 'pair', outlines, text: capFirst(`${v.txt} ${n.txt}`) });
     }
   }
 
-  // 2) 3-WORD STATEMENTS / CLAUSES (Possessive + Adj + Noun, Verb + Possessive/the + Noun, He + VerbPast + Noun, Prep + Adj + Place)
+  // 2) 3-WORD STATEMENTS / CLAUSES (Possessive + Adj + Noun, Verb + Possessive/the + Noun, He + VerbPast + Mass Noun, Prep + Adj + Place)
   const possList = [
     ...(hasHER ? [{ id: 'HER', txt: 'her' }] : []),
     ...(hasOUR ? [{ id: 'OUR', txt: 'our' }] : []),
@@ -269,7 +281,7 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
         if (!a.tags.includes(n.tag)) continue;
         const outlines = [pos.id, a.id, n.id];
         const text = capFirst(`${pos.txt} ${a.txt} ${n.txt}`);
-        pushUnique(statements, { id: `GEN_S_${pos.id}_${a.id}_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+        pushUnique(statements, { id: `GEN_S_${pos.id}_${a.id}_${n.id}`, kind: 'statement', outlines, text });
       }
     }
     for (const v of vImp) {
@@ -277,7 +289,7 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
         if (!nounMatchesKinds(n, v.kinds)) continue;
         const outlines = [v.id, pos.id, n.id];
         const text = capFirst(`${v.txt} ${pos.txt} ${n.txt}`);
-        pushUnique(statements, { id: `GEN_S_${v.id}_${pos.id}_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+        pushUnique(statements, { id: `GEN_S_${v.id}_${pos.id}_${n.id}`, kind: 'statement', outlines, text });
       }
     }
   }
@@ -285,10 +297,10 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
     for (const v of vPast) {
       for (const n of nouns) {
         if (!nounMatchesKinds(n, v.kinds)) continue;
-        if (v.id === 'HAD' && !['tea', 'pie', 'news', 'work', 'paper', 'truth', 'heat', 'time'].includes(n.tag)) continue;
+        if (!nounMatchesKinds(n, ['mass'])) continue;
         const outlines = ['H', v.id, n.id];
         const text = capFirst(`he ${v.txt} ${n.txt}`);
-        pushUnique(statements, { id: `GEN_S_H_${v.id}_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+        pushUnique(statements, { id: `GEN_S_H_${v.id}_${n.id}`, kind: 'statement', outlines, text });
       }
     }
   }
@@ -298,7 +310,7 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
         if (!nounMatchesKinds(n, v.kinds)) continue;
         const outlines = [v.id, 'TH', n.id];
         const text = capFirst(`${v.txt} the ${n.txt}`);
-        pushUnique(statements, { id: `GEN_S_${v.id}_TH_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+        pushUnique(statements, { id: `GEN_S_${v.id}_TH_${n.id}`, kind: 'statement', outlines, text });
       }
     }
   }
@@ -308,7 +320,7 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
         if (!nounMatchesKinds(n, p.kinds) || !a.tags.includes(n.tag)) continue;
         const outlines = [p.id, a.id, n.id];
         const text = capFirst(`${p.txt} ${a.txt} ${n.txt}`);
-        pushUnique(statements, { id: `GEN_S_${p.id}_${a.id}_${n.id}`, kind: 'statement', outlines, text, reqs: uniqueReqs(outlines) });
+        pushUnique(statements, { id: `GEN_S_${p.id}_${a.id}_${n.id}`, kind: 'statement', outlines, text });
       }
     }
   }
@@ -322,7 +334,7 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
           if (!nounMatchesKinds(n, v.kinds) || !a.tags.includes(n.tag)) continue;
           const outlines = ['H', v.id, 'TH', a.id, n.id];
           const text = capFirst(`he ${v.txt} the ${a.txt} ${n.txt}.`);
-          pushUnique(sentences, { id: `GEN_F_H_${v.id}_${a.id}_${n.id}`, kind: 'sentence', fullStop: true, outlines, text, reqs: uniqueReqs(outlines) });
+          pushUnique(sentences, { id: `GEN_F_H_${v.id}_${a.id}_${n.id}`, kind: 'sentence', fullStop: true, outlines, text });
         }
       }
     }
@@ -333,12 +345,13 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
       for (const v of vPast) {
         for (const n of nouns) {
           if (!nounMatchesKinds(n, v.kinds) || n.id === r.id) continue;
-          const matchingAdj = adjs.find(a => a.tags.includes(n.tag) && a.id !== r.id && a.id !== n.id);
+          const adjMatches = adjs.filter(a => a.tags.includes(n.tag) && a.id !== r.id && a.id !== n.id);
+          const matchingAdj = adjMatches.length ? adjMatches[Math.floor(rng() * adjMatches.length)] : null;
           const outlines = matchingAdj ? ['TH', r.id, v.id, 'TH', matchingAdj.id, n.id] : ['TH', r.id, v.id, 'TH', n.id];
           const text = matchingAdj
             ? capFirst(`the ${r.txt} ${v.txt} the ${matchingAdj.txt} ${n.txt}.`)
             : capFirst(`the ${r.txt} ${v.txt} the ${n.txt}.`);
-          pushUnique(sentences, { id: `GEN_F_${r.id}_${v.id}_${n.id}`, kind: 'sentence', fullStop: true, outlines, text, reqs: uniqueReqs(outlines) });
+          pushUnique(sentences, { id: `GEN_F_${r.id}_${v.id}_${n.id}`, kind: 'sentence', fullStop: true, outlines, text });
         }
       }
     }
@@ -353,12 +366,13 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
       for (const v of vImp) {
         for (const n of nouns) {
           if (!nounMatchesKinds(n, v.kinds)) continue;
-          const matchingAdj = adjs.find(a => a.tags.includes(n.tag));
+          const adjMatches = adjs.filter(a => a.tags.includes(n.tag));
+          const matchingAdj = adjMatches.length ? adjMatches[Math.floor(rng() * adjMatches.length)] : null;
           const outlines = matchingAdj ? [pro.id, v.id, 'TH', matchingAdj.id, n.id] : [pro.id, v.id, 'TH', n.id];
           const text = matchingAdj
             ? capFirst(`${pro.txt} ${v.txt} the ${matchingAdj.txt} ${n.txt}.`)
             : capFirst(`${pro.txt} ${v.txt} the ${n.txt}.`);
-          pushUnique(sentences, { id: `GEN_F_${pro.id}_${v.id}_${n.id}`, kind: 'sentence', fullStop: true, outlines, text, reqs: uniqueReqs(outlines) });
+          pushUnique(sentences, { id: `GEN_F_${pro.id}_${v.id}_${n.id}`, kind: 'sentence', fullStop: true, outlines, text });
         }
       }
     }
@@ -370,19 +384,29 @@ export function generateDynamicPassages(unlockedSigns = [], { maxPerKind = 28, s
       const j = Math.floor(rng() * (i + 1));
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
-    return copy.slice(0, limit);
+    return copy.slice(0, limit).map(item => ({ ...item, reqs: uniqueReqs(item.outlines) }));
   };
 
   const sampledPairs = sampleCap(pairs, maxPerKind);
   const sampledStatements = sampleCap(statements, maxPerKind);
   const sampledSentences = sampleCap(sentences, maxPerKind);
+  const allSampled = [...sampledPairs, ...sampledStatements, ...sampledSentences];
 
   const attachDistractors = list => {
-    const texts = list.map(x => x.text);
-    return list.map(item => ({
-      ...item,
-      distractors: pickDistractors(item.text, texts, rng),
-    }));
+    return list.map(item => {
+      let distractors = pickDistractors(item, list, rng);
+      if (distractors.length < 3 && allSampled.length > list.length) {
+        const extra = pickDistractors(item, allSampled, rng);
+        const seen = new Set([item.text.toLowerCase(), ...distractors.map(d => d.toLowerCase())]);
+        for (const e of extra) {
+          if (seen.has(e.toLowerCase())) continue;
+          seen.add(e.toLowerCase());
+          distractors.push(e);
+          if (distractors.length >= 3) break;
+        }
+      }
+      return { ...item, distractors };
+    }).filter(item => item.distractors.length >= 1);
   };
 
   const readPassages = [

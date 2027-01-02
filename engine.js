@@ -32,6 +32,9 @@ export const REITERATE_SIGN_STREAK = PROGRESSION_MATRIX.remediation.blindRecover
 // STROKE MATH & UK TEELINE RECOGNISER
 // =============================================================================
 export function normalizePts(pts) {
+  if (!Array.isArray(pts) || pts.length === 0) {
+    return { pts: [], minX: 0, maxX: 0, minY: 0, maxY: 0, cx: 0, cy: 0, span: 0.55 };
+  }
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, cx = 0, cy = 0;
   for (const [x, y] of pts) {
     if (x < minX) minX = x; if (x > maxX) maxX = x;
@@ -44,6 +47,9 @@ export function normalizePts(pts) {
 }
 
 export function compareResampled(pNorm, tNorm) {
+  if (!Array.isArray(pNorm) || !Array.isArray(tNorm) || pNorm.length === 0 || pNorm.length !== tNorm.length) {
+    return { dist: 2, dir: -1 };
+  }
   const n = pNorm.length;
   let distSum = 0, dirSum = 0, dirCount = 0;
   for (let i = 0; i < n; i++) {
@@ -73,7 +79,17 @@ export function compareClosedLoop(pNorm, tNorm) {
 }
 
 export function gradeAttempt(playerStrokes, outline) {
-  const targetStrokes = outline.strokes;
+  const targetStrokes = outline?.strokes;
+  if (!Array.isArray(targetStrokes) || targetStrokes.length === 0
+      || !Array.isArray(playerStrokes) || playerStrokes.length < targetStrokes.length
+      || playerStrokes.some(s => !Array.isArray(s) || s.length < 2)) {
+    return {
+      accuracy: 0,
+      passed: false,
+      gold: false,
+      coaching: `Draw all ${targetStrokes?.length || 1} stroke${(targetStrokes?.length || 1) === 1 ? '' : 's'} clearly!`,
+    };
+  }
   const N = 40;
   const allP = playerStrokes.flat();
   let minY = Infinity, maxY = -Infinity, sumY = 0;
@@ -81,36 +97,104 @@ export function gradeAttempt(playerStrokes, outline) {
   const midY = sumY / Math.max(1, allP.length);
 
   let bestMetrics = null, reversedBetter = false;
+  let singlePN = null, singleTN = null;
+  let multiPNorms = null, multiTNorms = null, bestPerm = null;
+
   if (targetStrokes.length === 1) {
-    const pN = normalizePts(resamplePolyline(playerStrokes[0], N));
-    const tN = normalizePts(resamplePolyline(targetStrokes[0], N));
+    singlePN = normalizePts(resamplePolyline(playerStrokes[0], N));
+    singleTN = normalizePts(resamplePolyline(targetStrokes[0], N));
     if (outline.anyDir) {
-      bestMetrics = compareClosedLoop(pN.pts, tN.pts);
+      bestMetrics = compareClosedLoop(singlePN.pts, singleTN.pts);
     } else {
-      const fwd = compareResampled(pN.pts, tN.pts);
-      const rev = compareResampled([...pN.pts].reverse(), tN.pts);
+      const fwd = compareResampled(singlePN.pts, singleTN.pts);
+      const rev = compareResampled([...singlePN.pts].reverse(), singleTN.pts);
       bestMetrics = fwd;
       if (rev.dist < fwd.dist * 0.62 && rev.dir > fwd.dir + 0.35) reversedBetter = true;
     }
   } else {
-    const perms = outline.orderedStrokes ? [[0, 1]] : [[0, 1], [1, 0]];
-    let bestCombined = -Infinity;
-    for (const [i0, i1] of perms) {
-      const p0 = normalizePts(resamplePolyline(playerStrokes[0], N)).pts;
-      const p1 = normalizePts(resamplePolyline(playerStrokes[1], N)).pts;
-      const t0 = normalizePts(resamplePolyline(targetStrokes[i0], N)).pts;
-      const t1 = normalizePts(resamplePolyline(targetStrokes[i1], N)).pts;
-      const m0f = compareResampled(p0, t0), m0r = compareResampled([...p0].reverse(), t0);
-      const m1f = compareResampled(p1, t1), m1r = compareResampled([...p1].reverse(), t1);
-      const m0 = outline.orderedStrokes ? m0f : (m0f.dist <= m0r.dist ? m0f : m0r);
-      const m1 = outline.orderedStrokes ? m1f : (m1f.dist <= m1r.dist ? m1f : m1r);
-      const dist = (m0.dist + m1.dist) / 2, dir = (m0.dir + m1.dir) / 2;
+    const k = targetStrokes.length;
+    const identity = Array.from({ length: k }, (_, i) => i);
+    let perms = [identity];
+    if (!outline.orderedStrokes) {
+      if (k === 2) perms = [[0, 1], [1, 0]];
+      else if (k === 3) perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    }
+    multiPNorms = identity.map(j => normalizePts(resamplePolyline(playerStrokes[j], N)));
+    multiTNorms = identity.map(j => normalizePts(resamplePolyline(targetStrokes[j], N)));
+    let bestCombined = -Infinity, worstDist = 0, worstDir = 1;
+    for (const perm of perms) {
+      let distSum = 0, dirSum = 0, curWorstDist = 0, curWorstDir = 1;
+      for (let j = 0; j < k; j++) {
+        const pPts = multiPNorms[j].pts;
+        const tPts = multiTNorms[perm[j]].pts;
+        const mf = compareResampled(pPts, tPts);
+        const mr = compareResampled([...pPts].reverse(), tPts);
+        const m = outline.orderedStrokes ? mf : (mf.dist <= mr.dist ? mf : mr);
+        distSum += m.dist;
+        dirSum += m.dir;
+        if (m.dist > curWorstDist) curWorstDist = m.dist;
+        if (m.dir < curWorstDir) curWorstDir = m.dir;
+      }
+      const dist = distSum / k, dir = dirSum / k;
       const val = (1 - dist) * 0.7 + dir * 0.3;
-      if (val > bestCombined) { bestCombined = val; bestMetrics = { dist, dir }; }
+      if (val > bestCombined) {
+        bestCombined = val;
+        bestMetrics = { dist, dir };
+        bestPerm = perm;
+        worstDist = curWorstDist;
+        worstDir = curWorstDir;
+      }
+    }
+    if (worstDist > 0.42 || worstDir < 0.15) {
+      bestMetrics.dist = Math.max(bestMetrics.dist, worstDist * 0.85);
+      bestMetrics.dir = Math.min(bestMetrics.dir, worstDir);
     }
   }
 
   let coaching = '', posPenalty = 0;
+
+  // Inter-stroke relative-position check for multi-stroke outlines (prevents wildly detached 2nd/3rd strokes passing)
+  if (multiPNorms && multiTNorms && bestPerm && !outline.tdPair) {
+    const allT = targetStrokes.flat();
+    let pMinX = Infinity, pMaxX = -Infinity, tMinX = Infinity, tMaxX = -Infinity, tMinY2 = Infinity, tMaxY2 = -Infinity;
+    for (const [x] of allP) { if (x < pMinX) pMinX = x; if (x > pMaxX) pMaxX = x; }
+    for (const [x, y] of allT) { if (x < tMinX) tMinX = x; if (x > tMaxX) tMaxX = x; if (y < tMinY2) tMinY2 = y; if (y > tMaxY2) tMaxY2 = y; }
+    const pSpan = Math.max(0.85, pMaxX - pMinX, maxY - minY);
+    const refSpan = Math.max(0.85, multiPNorms[0].span, multiTNorms[bestPerm[0]].span);
+    const tSpan = Math.max(0.85, tMaxX - tMinX, tMaxY2 - tMinY2);
+    const normSpan = Math.max(0.85, Math.min(pSpan, Math.max(tSpan, refSpan) * 1.35));
+    let maxOffsetErr = 0;
+    for (let j = 1; j < multiPNorms.length; j++) {
+      const pdx = (multiPNorms[j].cx - multiPNorms[0].cx) / normSpan;
+      const pdy = (multiPNorms[j].cy - multiPNorms[0].cy) / normSpan;
+      const tdx = (multiTNorms[bestPerm[j]].cx - multiTNorms[bestPerm[0]].cx) / tSpan;
+      const tdy = (multiTNorms[bestPerm[j]].cy - multiTNorms[bestPerm[0]].cy) / tSpan;
+      const err = Math.hypot(pdx - tdx, pdy - tdy);
+      if (err > maxOffsetErr) maxOffsetErr = err;
+    }
+    if (maxOffsetErr > 0.72) {
+      posPenalty += Math.min(44, Math.round((maxOffsetErr - 0.55) * 55));
+      coaching = coaching || 'Keep disjoined strokes positioned close together in their proper places!';
+    }
+  }
+
+  // Scale & aspect guard for single-stroke base signs (separates wide W/M from small vowel indicators O/U/A/I/V)
+  if (singlePN && singleTN && !CURRICULUM.isWord(outline.id)) {
+    const scaleRatio = singlePN.span / Math.max(0.25, singleTN.span);
+    if (scaleRatio < 0.50 || scaleRatio > 1.95) {
+      posPenalty += 38;
+      coaching = coaching || `Watch the size of ${outline.label} — vowels are compact, consonants are fuller!`;
+    }
+    const pW = Math.max(0.12, singlePN.maxX - singlePN.minX);
+    const pH = Math.max(0.12, singlePN.maxY - singlePN.minY);
+    const tW = Math.max(0.12, singleTN.maxX - singleTN.minX);
+    const tH = Math.max(0.12, singleTN.maxY - singleTN.minY);
+    const aspectDiff = Math.abs(Math.log((pW / pH) / (tW / tH)));
+    if (aspectDiff > 0.72) {
+      posPenalty += 36;
+      coaching = coaching || `Check the width-to-height proportions of ${outline.label}!`;
+    }
+  }
 
   if (outline.mustRise || outline.mustRiseFirst) {
     const s0 = playerStrokes[0];
@@ -126,12 +210,12 @@ export function gradeAttempt(playerStrokes, outline) {
     }
   }
 
-  if ((outline.disjoinHighT || outline.label === 'RIGHT' || outline.label === 'PART' || outline.label === 'COURT') && playerStrokes.length === 2 && targetStrokes.length === 2) {
+  if ((outline.disjoinHighT || outline.label === 'RIGHT' || outline.label === 'PART' || outline.label === 'COURT') && playerStrokes.length >= 2 && targetStrokes.length >= 2) {
     const s2MidY = playerStrokes[1].reduce((a, p) => a + p[1], 0) / playerStrokes[1].length;
     const t2MidY = targetStrokes[1].reduce((a, p) => a + p[1], 0) / targetStrokes[1].length;
     const minY = Math.min(0.72, t2MidY - 0.32);
     if (s2MidY < minY) { posPenalty += 38; coaching = coaching || 'Put the disjoined T HIGH after R!'; }
-  } else if ((outline.disjoinLowD || outline.label === 'RED') && playerStrokes.length === 2 && targetStrokes.length === 2) {
+  } else if ((outline.disjoinLowD || outline.label === 'RED') && playerStrokes.length >= 2 && targetStrokes.length >= 2) {
     const s2MidY = playerStrokes[1].reduce((a, p) => a + p[1], 0) / playerStrokes[1].length;
     const t2MidY = targetStrokes[1].reduce((a, p) => a + p[1], 0) / targetStrokes[1].length;
     const maxY = Math.max(0.85, t2MidY + 0.32);
@@ -161,7 +245,9 @@ export function gradeAttempt(playerStrokes, outline) {
     }
   }
 
-  const targetMinY = Math.min(...targetStrokes.flat().map(p => p[1]));
+  const allTargetPts = targetStrokes.flat();
+  const targetMinY = Math.min(...allTargetPts.map(p => p[1]));
+  const targetMidY = allTargetPts.reduce((a, p) => a + p[1], 0) / Math.max(1, allTargetPts.length);
   if (outline.pos === 'above') {
     if (targetMinY < -0.15) {
       // Words starting ABOVE the line with a trailing descender (e.g. TOP, TAP, TIP, TAPE, TRIP):
@@ -179,8 +265,13 @@ export function gradeAttempt(playerStrokes, outline) {
     else if (midY > -0.14) { posPenalty += 32; coaching = coaching || `Keep ${outline.label} tucked BELOW the baseline!`; }
   } else if (outline.pos === 'on') {
     if (outline.label === 'D' && midY > 0.62) { posPenalty += 42; coaching = coaching || 'Write D ON the baseline (above is T)!'; }
-    else if (outline.label === 'H' && minY < -0.38) { posPenalty += 40; coaching = coaching || 'Stop H ON the baseline (through is P)!'; }
-    else if (midY > 1.25 || maxY < -0.15) { posPenalty += 28; coaching = coaching || `Rest ${outline.label} on the baseline!`; }
+    else if (targetMinY >= -0.15 && minY < -0.38) {
+      posPenalty += 40;
+      coaching = coaching || (outline.label === 'H' ? 'Stop H ON the baseline (through is P)!' : `Keep ${outline.label} ON the baseline (do not cut through below)!`);
+    }
+    else if (midY > Math.max(0.75, targetMidY + 0.52) || maxY < -0.15) {
+      posPenalty += 38; coaching = coaching || `Rest ${outline.label} on the baseline!`;
+    }
   }
 
   if (outline.anyDir) {
@@ -542,12 +633,11 @@ export function computeReadCardTimeLimit(wordCount, targetWpm) {
 // THE REMINGTON DESK — TYPEWRITER COLD-TRANSCRIBE GRADER (#54)
 // Unlocks naturally as you climb the Floors (Floor 2+ / ★★ Column+ / toggleable)
 // =============================================================================
-export function shouldUseRemingtonMode({ worldNum = 1, speedTierId = 0, isProofreader = false, userToggle = null } = {}) {
+export function shouldUseRemingtonMode({ worldNum = 1, speedTierId = 0, userToggle = null } = {}) {
   if (userToggle === 'type') return true;
   if (userToggle === 'cards') return false;
   if (Number(speedTierId) >= 2) return true;
   if (Number(worldNum) >= 2) return true;
-  if (isProofreader && Number(worldNum) >= 2) return true;
   return false;
 }
 
@@ -579,6 +669,9 @@ export function evaluateTypedTranscription(card, rawInput, { getFamilyFn = null,
       got: gotWords[i] || '',
       ok: gotWords[i] === ew,
     }));
+    for (let i = expWords.length; i < gotWords.length; i++) {
+      wordResults.push({ expected: '', got: gotWords[i], ok: false });
+    }
     const isCorrect = gotNorm === targetNorm || (gotWords.length === expWords.length && wordResults.every(w => w.ok));
     return {
       valid: true,
@@ -748,19 +841,19 @@ export const PUNCTUATION_RED_PEN_PUZZLES = [
   },
   {
     id: 'RP_PUNCT_ROAD',
-    rawText: 'Police closed the road traffic moved west',
-    fixedText: 'Police closed the road / Traffic moved west.',
-    words: ['Police', 'closed the road', 'traffic', 'moved west'],
-    correctSlotIdx: 1,
+    rawText: 'Police closed the road traffic moved west quickly',
+    fixedText: 'Police closed the road / Traffic moved west quickly.',
+    words: ['Police closed the road', 'traffic', 'moved west', 'quickly'],
+    correctSlotIdx: 0,
     ruleNote: 'Insert Teeline / full stop after "road" — without it, "road traffic" misreads as one noun phrase!',
   },
   {
     id: 'RP_PUNCT_COUNCIL',
-    rawText: 'The council cut the rate local press asked why',
-    fixedText: 'The council cut the rate / Local press asked why.',
-    words: ['The council', 'cut the rate', 'local press', 'asked why'],
-    correctSlotIdx: 1,
-    ruleNote: 'Insert Teeline / full stop after "rate" before the new subject "local press".',
+    rawText: 'The local council cut the rate press asked why',
+    fixedText: 'The local council cut the rate / Press asked why.',
+    words: ['The local', 'council', 'cut the rate', 'press asked why'],
+    correctSlotIdx: 2,
+    ruleNote: 'Insert Teeline / full stop after "rate" before the new subject "press".',
   },
   {
     id: 'RP_PUNCT_REPORT',
@@ -772,18 +865,18 @@ export const PUNCTUATION_RED_PEN_PUZZLES = [
   },
   {
     id: 'RP_PUNCT_BRIEF',
-    rawText: 'He read the brief we heard the news',
-    fixedText: 'He read the brief / We heard the news.',
-    words: ['He read', 'the brief', 'we heard', 'the news'],
-    correctSlotIdx: 1,
+    rawText: 'He read the brief we heard the local news',
+    fixedText: 'He read the brief / We heard the local news.',
+    words: ['He read the brief', 'we heard', 'the local', 'news'],
+    correctSlotIdx: 0,
     ruleNote: 'Insert Teeline / full stop after "brief" before starting the second clause "we heard".',
   },
   {
     id: 'RP_PUNCT_OFFICE',
-    rawText: 'The press called the office no one heard them',
-    fixedText: 'The press called the office / No one heard them.',
-    words: ['The press', 'called the office', 'no one', 'heard them'],
-    correctSlotIdx: 1,
+    rawText: 'The local press called the office no one answered',
+    fixedText: 'The local press called the office / No one answered.',
+    words: ['The local', 'press called', 'the office', 'no one answered'],
+    correctSlotIdx: 2,
     ruleNote: 'Insert Teeline / full stop after "office" to keep Fleet Street copy crisp and unambiguous.',
   },
 ];

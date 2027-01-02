@@ -43,6 +43,7 @@ import {
 } from '../learning-engine.js';
 import {
   gradeAttempt,
+  PUNCTUATION_RED_PEN_PUZZLES,
   computeTargetReps,
   computeReadyWords,
   computeActiveWordPool,
@@ -913,6 +914,56 @@ test('Audit Batch 1: equivKey pos isolation, Floor 1 leak guard, R-principle dis
   assert.ok(medicalWords.includes('HOSPITAL') && medicalWords.includes('PATIENT'), 'medical desk includes HOSPITAL & PATIENT');
   const skel = CURRICULUM.getSkeletonBreakdown('COMMENT');
   assert.ok(skel.segments.some(seg => seg.kept), 'buildSkeletonBreakdown must match affix tokens in COMMENT');
+});
+
+test('Audit Batch 2: 3-stroke grading, inter-stroke position, cross-sign scale/pos guards & homograph-safe sentences (#75)', () => {
+  // 1) 3-stroke outline REPORTING must reject a garbage 3rd stroke
+  const rep = OUTLINES.REPORTING;
+  assert.equal(rep.strokes.length, 3, 'REPORTING has 3 strokes');
+  const bad3 = [rep.strokes[0], rep.strokes[1], [[-1.5, 1.5], [1.5, 1.5]]];
+  assert.equal(gradeAttempt(bad3, rep).passed, false, 'Garbage 3rd stroke must fail REPORTING');
+  assert.equal(gradeAttempt(rep.strokes, rep).passed, true, 'Exact 3-stroke REPORTING must pass');
+
+  // 2) Inter-stroke relative-position check: shifting stroke 2 by +4.0 fails
+  const nation = OUTLINES.NATION;
+  const shifted = [nation.strokes[0], nation.strokes[1].map(([x, y]) => [x + 4.0, y])];
+  assert.equal(gradeAttempt(shifted, nation).passed, false, 'Detached 2nd stroke on NATION must fail');
+
+  // 3) Cross-sign minimal pairs & deep descender / high-S rejections
+  assert.equal(gradeAttempt(OUTLINES.W.strokes, OUTLINES.O).passed, false, 'Wide W must not pass small O');
+  assert.equal(gradeAttempt(OUTLINES.M.strokes, OUTLINES.A).passed, false, 'Wide M must not pass small A');
+  assert.equal(gradeAttempt(OUTLINES.O.strokes, OUTLINES.U).passed, false, 'Shallow O must not pass narrow U');
+  assert.equal(gradeAttempt(OUTLINES.Q.strokes, OUTLINES.V).passed, false, 'Through-line Q must not pass on-line V');
+  const highS = OUTLINES.S.strokes.map(st => st.map(([x, y]) => [x, y + 0.85]));
+  assert.equal(gradeAttempt(highS, OUTLINES.S).passed, false, 'S drawn high above baseline must fail');
+
+  // 4) Empty / truncated strokes never throw NaN or TypeError
+  assert.equal(gradeAttempt([], OUTLINES.T).passed, false);
+  assert.equal(gradeAttempt([[]], OUTLINES.T).passed, false);
+  assert.equal(gradeAttempt([OUTLINES.RIGHT.strokes[0]], OUTLINES.RIGHT).passed, false);
+
+  // 5) Punctuation Red Pen varies correctSlotIdx across 0, 1, 2
+  const slotSet = new Set(PUNCTUATION_RED_PEN_PUZZLES.map(p => p.correctSlotIdx));
+  assert.ok(slotSet.has(0) && slotSet.has(1) && slotSet.has(2), 'Punctuation Red Pen must vary correctSlotIdx across 0, 1, 2');
+
+  // 6) Extra trailing typed words are flagged in wordResults
+  const typedRes = evaluateTypedTranscription({ passage: { text: 'The red hat.', outlines: ['TH', 'RED', 'HAT'] } }, 'The red hat extra');
+  assert.equal(typedRes.isCorrect, false);
+  assert.ok(typedRes.wordResults.some(w => !w.ok && w.got === 'EXTRA'), 'Extra trailing word must appear as ok:false');
+
+  // 7) Sentence generator never emits homograph-identical distractors
+  const dyn = generateDynamicPassages(SIGN_ORDER.slice(0, 6), { maxPerKind: 40, seed: 42 });
+  const byText = new Map(dyn.readPassages.map(p => [p.text, p]));
+  for (const p of dyn.readPassages) {
+    assert.ok(p.distractors.length >= 1, `Passage ${p.id} must have >= 1 distractor`);
+    for (const d of p.distractors) {
+      const other = byText.get(d);
+      if (other && other.outlines.length === p.outlines.length) {
+        const allSame = p.outlines.every((oid, i) => oid === other.outlines[i] || isSameTeelineOutline(oid, other.outlines[i]));
+        assert.equal(allSame, false, `Homograph-identical distractor "${d}" for "${p.text}"`);
+      }
+    }
+  }
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);
