@@ -1023,4 +1023,21 @@ test('Joined-word per-half curve & tail guard: N+M fails NOW (N+W) and sloppy SH
   assert.equal(gradeAttempt(OUTLINES.CAST.strokes, OUTLINES.CAST).passed, true, 'Exact CAST must pass');
 });
 
+test('Phase 1 Teeline Gold plate-verified rules: ARGUE, RANGE, BANK, MURDER, EXCELLENT, EXPLAINED & -NCE', () => {
+  for (const id of ['ARGUE', 'RANGE', 'BANK', 'MURDER', 'EXCELLENT', 'EXPLAINED', 'CHANCE', 'BALANCE']) {
+    const o = OUTLINES[id];
+    assert.ok(o && o.verified && o.strokes?.length, `${id} must exist as a verified Teeline Gold outline`);
+    assert.equal(gradeAttempt(o.strokes, o).passed, true, `${id} must pass exact-trace grading`);
+  }
+  assert.deepEqual(OUTLINES.ARGUE.tokens, ['AR', 'G']);
+  assert.deepEqual(OUTLINES.RANGE.tokens, ['R', '-ANG']);
+  assert.deepEqual(OUTLINES.BANK.tokens, ['B', '-ANK']);
+  assert.deepEqual(OUTLINES.MURDER.tokens, ['MR', 'DR']);
+  assert.deepEqual(OUTLINES.EXCELLENT.tokens, ['LX', 'N', 'T']);
+  assert.deepEqual(OUTLINES.EXPLAINED.tokens, ['PLX', 'N', 'D']);
+  assert.equal(OUTLINES.EXCELLENT.strokes.length, 2, 'EXCELLENT uses X-through blend (2 strokes)');
+  assert.equal(OUTLINES.EXPLAINED.strokes.length, 2, 'EXPLAINED uses X-through blend (2 strokes)');
+  assert.equal(OUTLINES.ARGUE.strokes.length, 2, 'ARGUE uses AR R-principle through-cross (2 strokes)');
+});
+
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

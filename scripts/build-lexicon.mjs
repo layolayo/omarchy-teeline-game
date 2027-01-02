@@ -149,7 +149,7 @@ function disemvowelWord(word) {
   return (start + wordNoVowelsOrDoubles + end).toUpperCase();
 }
 
-const BLEND_SET = new Set(['STR', 'PR', 'PL', 'TR', 'DR', 'ST', 'CR', 'CL', 'BR', 'BL', 'FR', 'FL', 'GR', 'GL']);
+const BLEND_SET = new Set(['STR', 'PR', 'PL', 'TR', 'DR', 'ST', 'CR', 'CL', 'BR', 'BL', 'FR', 'FL', 'GR', 'GL', 'MR', 'WR', 'LR', 'RN']);
 
 // Words where GH is sounded as /f/ (Teeline Fast p. 1 Rule 4; Teeline Gold Word List p. 33)
 const GH_F_RE = /^(ENOUGH|TOUGH|ROUGH|COUGH|TROUGH|LAUGH|DRAUGHT|SLOUGH|CHUFF)/;
@@ -163,9 +163,39 @@ function toTeelineTokens(word) {
   let prefixTok = null;
   let suffixTok = null;
 
-  // Detect authentic NCTJ suffix tokens BEFORE prefixes so COMING -> C+M+-ING (not COM-+N+G) (#66, #74)
+  // Detect authentic NCTJ Teeline Gold suffix tokens BEFORE prefixes (Units 10–16)
   if (s.length >= 5 && s.endsWith('ING')) {
     suffixTok = '-ING';
+    s = s.slice(0, -3);
+  } else if (s.length >= 5 && (s.endsWith('ANGE') || s.endsWith('ANG'))) {
+    suffixTok = '-ANG';
+    s = s.slice(0, s.endsWith('ANGE') ? -4 : -3);
+  } else if (s.length >= 5 && (s.endsWith('ONGE') || s.endsWith('ONG'))) {
+    suffixTok = '-ONG';
+    s = s.slice(0, s.endsWith('ONGE') ? -4 : -3);
+  } else if (s.length >= 5 && (s.endsWith('UNGE') || s.endsWith('UNG'))) {
+    suffixTok = '-UNG';
+    s = s.slice(0, s.endsWith('UNGE') ? -4 : -3);
+  } else if (s.length >= 5 && (s.endsWith('ENGE') || s.endsWith('ENG'))) {
+    suffixTok = '-ENG';
+    s = s.slice(0, s.endsWith('ENGE') ? -4 : -3);
+  } else if (s.length >= 4 && s.endsWith('ANK')) {
+    suffixTok = '-ANK';
+    s = s.slice(0, -3);
+  } else if (s.length >= 4 && s.endsWith('INK')) {
+    suffixTok = '-INK';
+    s = s.slice(0, -3);
+  } else if (s.length >= 4 && s.endsWith('ONK')) {
+    suffixTok = '-ONK';
+    s = s.slice(0, -3);
+  } else if (s.length >= 4 && s.endsWith('UNK')) {
+    suffixTok = '-UNK';
+    s = s.slice(0, -3);
+  } else if (s.length >= 5 && s.endsWith('NCE')) {
+    suffixTok = '-NCE';
+    s = s.slice(0, -3);
+  } else if (s.length >= 5 && s.endsWith('NCH')) {
+    suffixTok = '-NCH';
     s = s.slice(0, -3);
   } else if (s.length >= 5 && (s.endsWith('TION') || s.endsWith('SION'))) {
     suffixTok = '-TION';

@@ -169,11 +169,19 @@ export const NCTJ_ADVANCED_SPECS = [
   ['CONVENTION', ['CON-', 'V', 'N', '-TION'], 'on', 'C Factor (CNV + -TION): convention',           'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
   ['CONVENIENT', ['CON-', 'V', 'N', 'T'],  'on', 'C Factor (CNV + NT): convenient',                 'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
   ['CONVINCE',   ['CON-', 'V', 'N', 'S'],  'on', 'C Factor (CNV + NS): convince',                   'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
-  ['CHANCE',     ['CH', 'N', 'S'],         'on', 'C Factor (-NCE ending = NS): chance',             'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
-  ['FINANCE',    ['F', 'N', 'N', 'S'],     'on', 'C Factor (-NCE ending = NS): finance',            'special', 'Teeline Fast Ch. 6 p. 44', 'business'],
-  ['INSURANCE',  ['N', 'SH', 'R', 'N', 'S'], 'on', 'C Factor (-NCE ending = NS): insurance',        'special', 'Teeline Fast Ch. 6 p. 44', 'business'],
-  ['INFLUENCE',  ['N', 'FL', 'N', 'S'],    'on', 'C Factor (-NCE ending = NS): influence',          'special', 'Teeline Fast Ch. 6 p. 44', 'cfactor'],
-  ['BALANCE',    ['B', 'L', 'N', 'S'],     'on', 'C Factor (-NCE ending = NS): balance',            'special', 'Teeline Fast Ch. 6 p. 44', 'business'],
+  ['CHANCE',     ['CH', '-NCE'],           'on', 'Unit 12 (-NCE = disjoined C): chance',            'affix', 'Teeline Gold / Johnston Unit 12', 'cfactor'],
+  ['FINANCE',    ['F', 'N', '-NCE'],       'on', 'Unit 12 (-NCE = disjoined C): finance',           'affix', 'Teeline Gold / Johnston Unit 12', 'business'],
+  ['INSURANCE',  ['N', 'SH', 'R', '-NCE'], 'on', 'Unit 12 (-NCE = disjoined C): insurance',         'affix', 'Teeline Gold / Johnston Unit 12', 'business'],
+  ['INFLUENCE',  ['N', 'FL', '-NCE'],      'on', 'Unit 12 (-NCE = disjoined C): influence',         'affix', 'Teeline Gold / Johnston Unit 12', 'cfactor'],
+  ['BALANCE',    ['B', 'L', '-NCE'],       'on', 'Unit 12 (-NCE = disjoined C): balance',           'affix', 'Teeline Gold / Johnston Unit 12', 'business'],
+
+  // --- Plate-Verified Teeline Gold Rules Showcase (Units 10, 11, 17, 19, 21, 30) ---
+  ['ARGUE',      ['AR', 'G'],              'on',      'Unit 30 R-Principle (AR): G written through full A',       'blend', 'Teeline Gold / Johnston Unit 30 p. 177', null],
+  ['RANGE',      ['R', '-ANG'],            'on',      'Unit 10 Vowel Ending: R + disjoined A (-ANG/-ANGE)',     'affix', 'Teeline Gold / Johnston Unit 10 p. 62',  null],
+  ['BANK',       ['B', '-ANK'],            'on',      'Unit 11 Extended Ending: B + disjoined A+C (-ANK)',      'affix', 'Teeline Gold / Johnston Unit 11 p. 67',  'business'],
+  ['MURDER',     ['MR', 'DR'],             'on',      'Units 17 & 19 Double Blends: MR (double M) + DR',        'blend', 'Teeline Gold / Johnston Units 17 & 19',  'court'],
+  ['EXCELLENT',  ['LX', 'N', 'T'],         'on',      'Unit 21 X Blend: backslash of X through L (LX) + N + T', 'blend', 'Teeline Gold / Johnston Unit 21 p. 126', null],
+  ['EXPLAINED',  ['PLX', 'N', 'D'],        'through', 'Units 21 & 25 X Blend: backslash of X through PL + N + D','blend','Teeline Gold / Johnston Units 21 & 25',  null],
 
   // --- Numbers, Currencies & Proper-Noun Ticks (#67 — Teeline for Journalists Unit 20; Teeline Fast Ch. 9) ---
   ['HUNDRED',    ['DR'],                   'below',   'Number Scale: DR underneath figure = hundred', 'special', 'Teeline for Journalists Unit 20', 'cfactor'],

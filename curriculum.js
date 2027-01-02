@@ -823,8 +823,8 @@ const TEELINE_BLENDS = {
   PL:  { reqs: ['P', 'L'], strokes: [smoothPath([[0.0, 0.98], [-0.08, 0.10], [-0.22, -0.62], [0.18, -0.82], [0.68, -0.52]], 34)] },
   TR:  { reqs: ['T', 'R'], strokes: [polyPath([[-1.05, 1.25], [1.05, 1.25]], 34)] },
   DR:  { reqs: ['D', 'R'], strokes: [polyPath([[-1.05, 0.04], [1.05, 0.04]], 34)] },
-  ST:  { reqs: ['S', 'T'], strokes: [joinPaths(circlePath(-0.45, 1.44, 0.22, 0.22, -Math.PI / 2, Math.PI * 2, 20), polyPath([[-0.45, 1.22], [0.70, 1.22]], 18))] },
-  STR: { reqs: ['S', 'T', 'R'], strokes: [joinPaths(circlePath(-0.78, 1.44, 0.22, 0.22, -Math.PI / 2, Math.PI * 2, 20), polyPath([[-0.78, 1.22], [1.05, 1.22]], 22))] },
+  ST:  { reqs: ['S', 'T'], strokes: [joinPaths(circlePath(-0.45, 1.44, 0.22, 0.22, -Math.PI / 2, -Math.PI * 2, 20), polyPath([[-0.45, 1.22], [0.70, 1.22]], 18))] },
+  STR: { reqs: ['S', 'T', 'R'], strokes: [joinPaths(circlePath(-0.78, 1.44, 0.22, 0.22, -Math.PI / 2, -Math.PI * 2, 20), polyPath([[-0.78, 1.22], [1.05, 1.22]], 22))] },
   CR:  { reqs: ['C', 'R'], throughBase: 'C', strokes: [smoothPath([[0.22, 0.76], [-0.24, 0.58], [-0.24, 0.14], [0.22, 0.08], [0.84, 1.18]], 34)] },
   CL:  { reqs: ['C', 'L'], strokes: [joinPaths(smoothPath([[0.32, 1.62], [-0.14, 1.54], [-0.30, 1.26], [0.08, 1.06]], 18), smoothPath([[0.08, 1.06], [-0.34, 0.56], [-0.14, 0.04], [0.46, 0.22]], 20))] },
   BR:  { reqs: ['B', 'R'], throughBase: 'B', strokes: [joinPaths(smoothPath([[0.24, 1.62], [-0.14, 1.04], [-0.32, 0.42], [-0.06, 0.04], [0.34, 0.22], [0.20, 0.58], [-0.14, 0.36]], 24), polyPath([[-0.14, 0.36], [0.84, 1.32]], 14))] },
@@ -834,16 +834,35 @@ const TEELINE_BLENDS = {
   FL:  { reqs: ['F', 'L'], strokes: [smoothPath([[-0.26, 0.04], [0.22, 1.46], [-0.18, 1.48], [-0.32, 0.22], [0.38, 0.18]], 36)] },
   GR:  { reqs: ['G', 'R'], throughBase: 'G', strokes: [smoothPath([[-0.28, 0.50], [0.24, 0.68], [0.22, 0.12], [-0.24, -0.64], [0.76, 0.84]], 34)] },
   GL:  { reqs: ['G', 'L'], strokes: [smoothPath([[-0.28, 0.54], [0.24, 0.70], [0.22, 0.14], [-0.22, -0.68], [0.16, -0.18], [0.72, 0.88]], 36)] },
+  // Double-length & smoothed blends (NCTJ Teeline Gold Units 18–19)
+  MR:  { reqs: ['M', 'R'], strokes: [smoothPath([[-0.98, 0.02], [-0.48, 0.44], [0.0, 0.56], [0.48, 0.44], [0.98, 0.02]], 34)] },
+  WR:  { reqs: ['W', 'R'], strokes: [smoothPath([[-0.98, 0.46], [-0.48, 0.08], [0.0, 0.02], [0.48, 0.08], [0.98, 0.46]], 34)] },
+  LR:  { reqs: ['L', 'R'], strokes: [smoothPath([[0.18, 1.28], [-0.08, 0.54], [-0.22, -0.34], [-0.14, -0.94], [0.24, -0.82]], 34)] },
+  RN:  { reqs: ['R', 'N'], strokes: [smoothPath([[-0.45, 0.02], [-0.04, 0.92], [0.30, 0.54], [0.34, 0.02]], 28)] },
+  // R-Principle AR / OR / UR (Unit 30: write following consonant THROUGH full vowel)
+  AR:  { reqs: ['A', 'R'], throughBase: 'A', strokes: [polyPath([[-0.42, 0.02], [0.0, 0.78], [0.42, 0.02]], 24)] },
+  OR:  { reqs: ['O', 'R'], throughBase: 'O', strokes: [smoothPath([[-0.42, 0.48], [-0.18, 0.06], [0.18, 0.06], [0.42, 0.48]], 24)] },
+  UR:  { reqs: ['U', 'R'], throughBase: 'U', strokes: [smoothPath([[-0.28, 0.62], [-0.22, 0.06], [0.22, 0.06], [0.28, 0.62]], 24)] },
+  // X Blends (Unit 21: write downward backslash \ of X THROUGH base letter)
+  LX:  { reqs: ['X', 'L'], xThrough: 'L', strokes: [smoothPath([[0.18, 1.24], [-0.18, 0.52], [-0.16, 0.04], [0.36, 0.16]], 26)] },
+  PLX: { reqs: ['X', 'P', 'L'], xThrough: 'PL', strokes: [smoothPath([[0.0, 0.98], [-0.08, 0.10], [-0.22, -0.62], [0.18, -0.82], [0.68, -0.52]], 32)] },
+  PX:  { reqs: ['X', 'P'], xThrough: 'P', strokes: [polyPath([[0.0, 1.18], [0.0, -0.82]], 24)] },
+  XC:  { reqs: ['X', 'C'], xThrough: 'C', strokes: [smoothPath([[0.28, 0.68], [-0.22, 0.52], [-0.22, 0.10], [0.28, 0.04]], 24)] },
 };
 
-// Authoritative UK Teeline Affixes (#13, #66 — verified against Teeline for Journalists Units 10, 15, 16, 22 & Teeline Gold Word List):
-// -ING  = downward disjoined I-indicator (Unit 10 p. 60)
-// -TION = disjoined N in the T-position (Unit 16 p. 97)
-// -MENT = small disjoined M arch in the T-position (Unit 15 p. 92)
-// -LY   = joined L stroke (Teeline Gold Word List pp. 15–16)
-// COM-  = joined widened CM blend (Unit 22 p. 130); CON- = disjoined C prefix
+// Authoritative NCTJ Teeline Gold Affixes & Vowel-Indicator Endings (Units 10–16, 22):
 const TEELINE_AFFIXES = {
   '-ING':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: [],         strokes: [polyPath([[0.12, 0.38], [-0.08, 0.0]], 12)] },
+  '-ANG':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['A'],      strokes: [polyPath([[0.0, 0.42], [0.26, 0.0]], 14)] },
+  '-ONG':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['O'],      strokes: [smoothPath([[-0.22, 0.24], [0.0, 0.02], [0.22, 0.24]], 16)] },
+  '-UNG':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['U'],      strokes: [smoothPath([[-0.16, 0.32], [-0.12, 0.02], [0.12, 0.02], [0.16, 0.32]], 16)] },
+  '-ENG':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['E'],      strokes: [polyPath([[0.0, 0.34], [0.0, 0.02], [0.28, 0.02]], 16)] },
+  '-ANK':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['A', 'C'], strokes: [joinPaths(polyPath([[0.0, 0.40], [0.22, 0.06]], 12), smoothPath([[0.48, 0.34], [0.24, 0.22], [0.26, 0.02], [0.52, 0.02]], 14))] },
+  '-INK':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['I', 'C'], strokes: [joinPaths(polyPath([[0.10, 0.36], [-0.06, 0.04]], 12), smoothPath([[0.22, 0.32], [0.0, 0.20], [0.02, 0.02], [0.28, 0.02]], 14))] },
+  '-ONK':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['O', 'C'], strokes: [joinPaths(smoothPath([[-0.22, 0.22], [0.0, 0.02], [0.18, 0.18]], 12), smoothPath([[0.44, 0.30], [0.20, 0.18], [0.22, 0.02], [0.46, 0.02]], 14))] },
+  '-UNK':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['U', 'C'], strokes: [joinPaths(smoothPath([[-0.16, 0.30], [-0.10, 0.02], [0.12, 0.02], [0.16, 0.26]], 12), smoothPath([[0.42, 0.30], [0.18, 0.18], [0.20, 0.02], [0.44, 0.02]], 14))] },
+  '-NCE':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['C'],      strokes: [smoothPath([[0.22, 0.42], [-0.12, 0.28], [-0.10, 0.04], [0.24, 0.02]], 18)] },
+  '-NCH':  { kind: 'suffix', disjoin: true,  tPos: false, reqs: ['CH'],     strokes: [joinPaths(smoothPath([[0.22, 0.68], [-0.08, 0.56], [-0.06, 0.38], [0.16, 0.38]], 12), polyPath([[0.16, 0.38], [0.16, 0.0]], 10))] },
   '-TION': { kind: 'suffix', disjoin: true,  tPos: true,  reqs: ['N'],      strokes: [smoothPath([[-0.22, 0.44], [0.0, 0.62], [0.16, 0.44], [0.18, 0.02]], 20)] },
   '-MENT': { kind: 'suffix', disjoin: true,  tPos: true,  reqs: ['M'],      strokes: [smoothPath([[-0.38, 0.02], [-0.18, 0.26], [0.0, 0.32], [0.18, 0.26], [0.38, 0.02]], 22)] },
   '-LY':   { kind: 'suffix', disjoin: false, tPos: false, reqs: ['L'],      strokes: [smoothPath([[0.18, 0.85], [-0.14, 0.36], [0.28, 0.08]], 20)] },
@@ -889,12 +908,29 @@ function isThroughCrossRPrinciple(tokens) {
   return tokens.length === 2 && !!TEELINE_BLENDS[tokens[0]]?.throughBase && tokens[1] !== '/' && !TEELINE_AFFIXES[tokens[1]];
 }
 
+function isXThroughBlend(tokens) {
+  return tokens.length >= 1 && !!TEELINE_BLENDS[tokens[0]]?.xThrough;
+}
+
 // =============================================================================
 // AUTHENTIC UK TEELINE WORD COMPOSER (Joins base Teeline letters, blends & affixes
 // following Harry Butler's continuous-join, T-position, descender & disjoined rules!)
 // =============================================================================
 function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
-  // Authentic UK Teeline R-principle (#70): for CR/BR/GR + consonant (e.g. CRIME = M through C, GROUP = P through G),
+  // Authentic UK Teeline X-blend (Unit 21): write main outline starting with base (L/PL/P/C) + remaining tokens,
+  // then Stroke 2 = downward backslash (\) of X cutting directly THROUGH the first letter!
+  if (isXThroughBlend(tokens)) {
+    const baseTok = TEELINE_BLENDS[tokens[0]].xThrough;
+    const mainStrokes = composeTeelineStrokes([baseTok, ...tokens.slice(1)], pos, signById);
+    const s1 = mainStrokes[0];
+    const focusN = Math.max(6, Math.min(s1.length, Math.floor(s1.length / Math.max(1, tokens.length))));
+    const focusPts = s1.slice(0, focusN);
+    const mid = focusPts.reduce((a, p) => [a[0] + p[0] / focusPts.length, a[1] + p[1] / focusPts.length], [0, 0]);
+    const xSlash = polyPath([[mid[0] - 0.34, mid[1] + 0.36], [mid[0] + 0.34, mid[1] - 0.36]], 18);
+    return [...mainStrokes, xSlash];
+  }
+
+  // Authentic UK Teeline R-principle (#70 & Unit 30): for CR/BR/GR/AR/OR/UR + consonant (e.g. CRIME, GROUP, ARGUE),
   // write Stroke 1 = base letter (C/B/G) and Stroke 2 = following consonant cutting directly THROUGH Stroke 1!
   if (isThroughCrossRPrinciple(tokens)) {
     const baseTok = TEELINE_BLENDS[tokens[0]].throughBase;
@@ -1002,10 +1038,12 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     const letterScale = mode === 'prefix' || mode === 'suffix' ? 0.72 : (grp.length >= 4 ? 0.62 : grp.length === 3 ? 0.72 : 0.84);
     let firstTokMinY = Infinity, firstTokMaxY = -Infinity;
     const VOWEL_TOKS = new Set(['A', 'E', 'I', 'O', 'U']);
+    const UPWARD_L_PREV = new Set(['G', 'P', 'J', 'H', 'M', 'N']);
+    const NOCURL_L_NEXT = new Set(['C', 'G', 'M', 'N']);
     for (let ti = 0; ti < grp.length; ti++) {
       const tok = grp[ti];
       let base = getStrokeForToken(tok, signById);
-      // Authentic Teeline Gold joining geometry (NCTJ Teeline Gold Course Book & Word List):
+      // Authentic Teeline Gold joining geometry (NCTJ Teeline Gold Course Book Units 4 & 13):
       // 1) S-circle: anti-clockwise on straight strokes; tucked INSIDE curved strokes (M arch, W bowl, C/L/G).
       if (tok === 'S') {
         const adj = grp[ti - 1] || grp[ti + 1] || null;
@@ -1016,9 +1054,18 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
         } else {
           base = circlePath(0, 0.26, 0.25, 0.25, Math.PI, -Math.PI * 2); // anti-clockwise on straight strokes & inside C/L/G
         }
-      } else if (tok === 'L' && ti > 0) {
-        // 2) Upward L after joined strokes (e.g. CALL, SCHOOL, NATIONAL, PEOPLE, LOCAL, SPECIAL)
-        base = smoothPath([[0.0, 0.0], [0.20, 0.32], [0.42, 0.76], [0.54, 1.16]], 24);
+      } else if (tok === 'L') {
+        // 2) Exact 3 forms of L (Unit 13 pp. 79-82):
+        //    - Upward L ONLY after G, P, J, H, M, N (never at start of word)
+        //    - Downward L without bottom curl before C, G, M, N
+        //    - Standard downward L with bottom curl everywhere else
+        const prevTok = ti > 0 ? grp[ti - 1] : null;
+        const nextTok = ti + 1 < grp.length ? grp[ti + 1] : null;
+        if (prevTok && UPWARD_L_PREV.has(prevTok)) {
+          base = smoothPath([[0.0, 0.0], [0.20, 0.32], [0.42, 0.76], [0.54, 1.16]], 24);
+        } else if (nextTok && NOCURL_L_NEXT.has(nextTok)) {
+          base = smoothPath([[0.18, 1.18], [-0.08, 0.62], [-0.14, 0.02]], 24);
+        }
       }
       // 3) Compact vowel indicators when joined inside multi-letter outlines (never full-size alphabet letters)
       const tokScale = (grp.length >= 2 && VOWEL_TOKS.has(tok)) ? letterScale * 0.56 : letterScale;
@@ -1248,7 +1295,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     if (byId[word]) continue;
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
-    const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens);
+    const hasDisjoin = tokens.includes('/') || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens) || isXThroughBlend(tokens);
     const disjoinIdx = tokens.indexOf('/');
     const disjoinChar = disjoinIdx > 0 && tokens[disjoinIdx - 1] === 'R' ? tokens[disjoinIdx + 1] : null;
     const isAdvancedTier5 = cleanTokens.some(t => !!TEELINE_BLENDS[t] || !!TEELINE_AFFIXES[t])
@@ -1368,7 +1415,7 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
     const disjoinIdx = tokens.indexOf('/');
-    const hasDisjoin = disjoinIdx !== -1 || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens);
+    const hasDisjoin = disjoinIdx !== -1 || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens) || isXThroughBlend(tokens);
     const disjoinChar = disjoinIdx !== -1 ? tokens[disjoinIdx + 1] : null;
     const skeletonHint = hasDisjoin && disjoinChar
       ? `${tokens.slice(0, disjoinIdx).join(' + ')} + disjoined ${disjoinChar} (${disjoinChar === 'T' ? 'HIGH' : 'LOW'})`
