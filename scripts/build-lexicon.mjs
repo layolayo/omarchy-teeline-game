@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // =============================================================================
 // TEELINE PRESS — 12,000-WORD MORPHOLOGICAL & SHARDED UK LEXICON BUILDER (#30, #31)
-// Combines Oxford 3000 + hermitdave/FrequencyWords (en_50k.txt) + cracklib-small,
+// Combines Oxford 3000 + SUBTLEX-UK (BBC 201M-word British English corpus) + cracklib-small,
 // applies authentic UK Teeline blends & affixes, tags Newsroom Beat domains,
 // cross-checks against gonzo-engineering/teeline-online (MIT Licence), and emits:
-//   - curriculum/lexicon-core.js     (top 3,000 everyday words, instant boot)
+//   - curriculum/lexicon-core.js     (top 3,000 everyday UK words, instant boot)
 //   - curriculum/lexicon-extended.js (words 3,001..12,000, compact lazy-loaded)
 // =============================================================================
 
@@ -25,7 +25,8 @@ const scratchRoot = process.env.TEELINE_CORPORA_DIR
   || '/home/matthew/.gemini/antigravity-cli/brain/487896f6-e1e4-4ef8-8f6b-965bb30228ae/scratch';
 
 const oxfordPath = path.join(scratchRoot, 'corpora/oxford3000.txt');
-const freqPath = path.join(scratchRoot, 'corpora/en_50k.txt');
+const subtlexUkPath = path.join(scratchRoot, 'corpora/subtlex_uk_50k.txt');
+const freqPath = fs.existsSync(subtlexUkPath) ? subtlexUkPath : path.join(scratchRoot, 'corpora/en_50k.txt');
 const teelineDir = path.join(scratchRoot, 'teeline-online');
 
 const validSigns = new Set(BASE_SIGN_SPECS.map(s => s.id));

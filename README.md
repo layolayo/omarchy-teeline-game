@@ -41,7 +41,7 @@ Our curriculum and outline verification pipeline cross-check against and credit 
 - **I. C. Hill & Bowers, *Teeline Word Groupings*** — Empirical Top-10 journalist word groupings (Ch. 1 & 3) and Teewords portmanteaus (Ch. 5).
 - **Ann Dix, *Teeline Fast*** — The C Factor (`CM`, `CN`, `CNV`, `-NCE`) and figure/proper-noun conventions.
 - **[teeline.online](https://teeline.online)** / **[gonzo-engineering/teeline-online](https://github.com/gonzo-engineering/teeline-online)** (MIT Licence) — Open-source Teeline reference used to cross-check core outlines and disemvowelling rules.
-- **[Oxford 3000](https://github.com/sapbmw/The-Oxford-3000)** & **[hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords)** — Empirical English frequency corpora normalised to British English.
+- **SUBTLEX-UK** (van Heuven et al., 2014, University of Nottingham — 201.3M words of BBC broadcasts) & **[Oxford 3000](https://github.com/sapbmw/The-Oxford-3000)** — Native British English empirical frequency corpora ranking all 12,000+ words by real-world UK usage.
 - **[Let's Love Teeline Together](https://www.letsloveteelinetogether.com)** — NCTJ shorthand theory, distinguishing outlines, and official UK word groupings.
 
 ## Roadmap
