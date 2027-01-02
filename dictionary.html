@@ -268,8 +268,10 @@ function drawStrokes(canvas, entry, progress = 1) {
     }
     ctx.stroke();
 
-    ctx.fillStyle = s === 0 ? '#9ece6a' : '#e0af68';
-    ctx.beginPath(); ctx.arc(sx, sy, 3.6, 0, Math.PI * 2); ctx.fill();
+    // Crisp hollow start ring so small starting loops (FR, ST, STR, S) stay 100% visible inside!
+    ctx.strokeStyle = s === 0 ? '#9ece6a' : '#e0af68';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(sx, sy, 3.4, 0, Math.PI * 2); ctx.stroke();
   }
 }
 
