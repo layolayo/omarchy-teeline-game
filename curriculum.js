@@ -1001,11 +1001,12 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
     const pts = [];
     const letterScale = mode === 'prefix' || mode === 'suffix' ? 0.72 : (grp.length >= 4 ? 0.62 : grp.length === 3 ? 0.72 : 0.84);
     let firstTokMinY = Infinity, firstTokMaxY = -Infinity;
+    const VOWEL_TOKS = new Set(['A', 'E', 'I', 'O', 'U']);
     for (let ti = 0; ti < grp.length; ti++) {
       const tok = grp[ti];
       let base = getStrokeForToken(tok, signById);
-      // Authentic Teeline S-circle rule (Marie Cartwright, Teeline Gold for Journalists):
-      // Anti-clockwise on straight strokes; tucked INSIDE curved strokes (e.g. under M arch, inside W bowl / C crescent).
+      // Authentic Teeline Gold joining geometry (NCTJ Teeline Gold Course Book & Word List):
+      // 1) S-circle: anti-clockwise on straight strokes; tucked INSIDE curved strokes (M arch, W bowl, C/L/G).
       if (tok === 'S') {
         const adj = grp[ti - 1] || grp[ti + 1] || null;
         if (adj === 'M') {
@@ -1013,15 +1014,20 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
         } else if (adj === 'W') {
           base = circlePath(0, 0.26, 0.25, 0.25, -Math.PI / 2, -Math.PI * 2); // anti-clockwise inside W's bowl
         } else {
-          base = circlePath(0, 0.26, 0.25, 0.25, Math.PI, -Math.PI * 2); // anti-clockwise on straight strokes & inside C/L
+          base = circlePath(0, 0.26, 0.25, 0.25, Math.PI, -Math.PI * 2); // anti-clockwise on straight strokes & inside C/L/G
         }
+      } else if (tok === 'L' && ti > 0) {
+        // 2) Upward L after joined strokes (e.g. CALL, SCHOOL, NATIONAL, PEOPLE, LOCAL, SPECIAL)
+        base = smoothPath([[0.0, 0.0], [0.20, 0.32], [0.42, 0.76], [0.54, 1.16]], 24);
       }
+      // 3) Compact vowel indicators when joined inside multi-letter outlines (never full-size alphabet letters)
+      const tokScale = (grp.length >= 2 && VOWEL_TOKS.has(tok)) ? letterScale * 0.56 : letterScale;
       const sampled = resamplePolyline(base, 14);
-      const sx0 = sampled[0][0] * letterScale, sy0 = sampled[0][1] * letterScale;
+      const sx0 = sampled[0][0] * tokScale, sy0 = sampled[0][1] * tokScale;
       for (let i = 0; i < sampled.length; i++) {
         if (pts.length > 0 && i === 0) continue;
-        const px = cx + sampled[i][0] * letterScale - sx0;
-        const py = cy + sampled[i][1] * letterScale - sy0;
+        const px = cx + sampled[i][0] * tokScale - sx0;
+        const py = cy + sampled[i][1] * tokScale - sy0;
         pts.push([px, py]);
         if (gi === 0 && ti === 0) {
           if (py < firstTokMinY) firstTokMinY = py;
@@ -1052,7 +1058,7 @@ function composeTeelineStrokes(tokens, pos = 'on', signById = null) {
   // anchor the FIRST token to its true line (T-line or baseline) so the descender plunges cleanly BELOW the baseline!
   const DESCENDER_TOKS = new Set(['P', 'G', 'J', 'Q', 'PR', 'PL', 'GR']);
   const hasTrailingDescender = tokens.slice(1).some(t => DESCENDER_TOKS.has(t));
-  const maxHeightBudget = (pos === 'above' && !hasTrailingDescender) ? 1.38 : 2.05;
+  const maxHeightBudget = pos === 'below' ? 0.88 : ((pos === 'above' && !hasTrailingDescender) ? 1.38 : 2.05);
   const scale = Math.min(1.0, 2.35 / w, maxHeightBudget / h);
   const cxMid = (minX + maxX) / 2;
   const scaledH = h * scale;
