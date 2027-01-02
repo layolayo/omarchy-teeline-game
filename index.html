@@ -2002,7 +2002,7 @@
   <div id="intro-submap"></div>
   <p id="intro-meta" class="dim" style="font-size:13px; margin:10px 0 16px"></p>
   <div class="title-actions">
-    <button id="btn-intro-go" class="primary-btn" type="button">Begin Shift (Space)</button>
+    <button id="btn-intro-go" class="primary-btn" type="button">Enter Office (Space)</button>
     <button id="btn-intro-speed-desk" class="tool-btn" type="button" style="display:none">⚡ Practise Desk at Speed</button>
     <button id="btn-intro-map" class="tool-btn" type="button">Building Map (W)</button>
   </div>
@@ -9936,11 +9936,11 @@ function openModuleLauncher() {
     }
     $('btn-intro-go').textContent = activeBossSpec
       ? `★ Prove Yourself to ${activeBossSpec.name}${speedLabel} (${activeBossSpec.hp} Quotes · Space)`
-      : (activeRoomNum === 3 ? 'Open Cold-Read Notebook (Space)' : 'Begin Shift (Space)');
+      : (activeRoomNum === 3 ? 'Open Cold-Read Notebook (Space)' : 'Enter Office (Space)');
   } else {
     submapEl.style.display = 'none';
     submapEl.innerHTML = '';
-    $('btn-intro-go').textContent = node.id === 'sq_readback' ? 'Open Cold-Read Notebook (Space)' : 'Begin Shift (Space)';
+    $('btn-intro-go').textContent = node.id === 'sq_readback' ? 'Open Cold-Read Notebook (Space)' : 'Enter Office (Space)';
   }
   const paceLine = isEndlessMode
     ? 'Endless 100 WPM Press Wire'
