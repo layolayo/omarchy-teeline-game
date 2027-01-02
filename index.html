@@ -670,13 +670,26 @@
   }
   #btn-tip-collapse:hover, #btn-tip-close:hover { color: var(--accent); border-color: var(--accent); }
   @media (max-width: 768px) {
+    /* Hide the wide left desktop shelf on narrow phones so it never blocks the writing pad */
+    #desk-tray { display: none !important; }
+    /* Keep accuracy stamp cleanly inside the right edge of narrow phone screens */
+    #accuracy-flash { left: auto; right: 12px; top: 36%; transform: rotate(7deg) scale(0.86); }
+    #player-strikes {
+      right: auto; left: 50%; top: auto; bottom: 56px; transform: translateX(-50%);
+      flex-direction: row; padding: 6px 12px; gap: 10px;
+    }
+    #player-strikes .ps-slots { flex-direction: row; gap: 7px; }
+    #player-strikes .ps-slot { width: 34px; height: 34px; font-size: 20px; border-radius: 8px; }
+    #player-strikes .ps-title br { display: none; }
+    #player-strikes .ps-title { white-space: nowrap; }
+    /* Compact Director strip at the bottom (below the pad, clear of top progress slip) and still draggable anywhere */
     #director-panel:not(.user-moved) {
-      left: 8px; right: 8px; width: auto; top: 106px; bottom: auto;
+      left: 8px; right: 8px; width: auto; top: auto; bottom: 58px;
       max-height: 24vh; padding: 8px 11px 10px; gap: 5px;
     }
     #director-panel:not(.user-moved) #tip-title { font-size: 14px; }
     #director-panel:not(.user-moved) #tip-demo-wrap { padding: 4px; }
-    #director-panel:not(.user-moved) #tip-canvas { max-height: 68px; width: auto; margin: 0 auto; }
+    #director-panel:not(.user-moved) #tip-canvas { max-height: 64px; width: auto; margin: 0 auto; }
     #director-panel:not(.user-moved) #tip-body { font-size: 11.5px; line-height: 1.3; }
     #director-panel:not(.user-moved) #tip-sub { display: none; }
   }
