@@ -51,7 +51,7 @@ export const WORLD_NODES = [
     signs: SIGN_ORDER.slice(6, 13),
     stageIdx: 0,
     x: 222, y: 92,
-    isUnlocked: (getSkill, progress) => getWorldProgress('w1', getSkill, progress).isComplete,
+    isUnlocked: (getSkill, progress) => !!progress?.blindExams?.w1?.passed || (progress?.miniBosses?.w2?.length > 0) || getWorldProgress('w1', getSkill, progress).isComplete,
     isComplete: (getSkill, progress) => getWorldProgress('w2', getSkill, progress).isComplete,
   },
   {
@@ -63,7 +63,7 @@ export const WORLD_NODES = [
     signs: SIGN_ORDER.slice(13, 21),
     stageIdx: 0,
     x: 372, y: 162,
-    isUnlocked: (getSkill, progress) => getWorldProgress('w2', getSkill, progress).isComplete,
+    isUnlocked: (getSkill, progress) => !!progress?.blindExams?.w2?.passed || (progress?.miniBosses?.w3?.length > 0) || getWorldProgress('w2', getSkill, progress).isComplete,
     isComplete: (getSkill, progress) => getWorldProgress('w3', getSkill, progress).isComplete,
   },
   {
@@ -75,7 +75,7 @@ export const WORLD_NODES = [
     signs: SIGN_ORDER.slice(21, 30),
     stageIdx: 0,
     x: 516, y: 94,
-    isUnlocked: (getSkill, progress) => getWorldProgress('w3', getSkill, progress).isComplete,
+    isUnlocked: (getSkill, progress) => !!progress?.blindExams?.w3?.passed || (progress?.miniBosses?.w4?.length > 0) || getWorldProgress('w3', getSkill, progress).isComplete,
     isComplete: (getSkill, progress) => getWorldProgress('w4', getSkill, progress).isComplete,
   },
   {
@@ -87,7 +87,7 @@ export const WORLD_NODES = [
     signs: SIGN_ORDER,
     stageIdx: 0,
     x: 642, y: 156,
-    isUnlocked: (getSkill, progress) => getWorldProgress('w4', getSkill, progress).isComplete,
+    isUnlocked: (getSkill, progress) => !!progress?.blindExams?.w4?.passed || (progress?.miniBosses?.w5?.length > 0) || getWorldProgress('w4', getSkill, progress).isComplete,
     isComplete: (getSkill, progress) => getWorldProgress('w5', getSkill, progress).isComplete,
   },
 ];
