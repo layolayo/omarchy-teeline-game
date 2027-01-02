@@ -639,7 +639,7 @@
     position: fixed; right: 16px; bottom: 82px; width: clamp(238px, 23vw, 304px);
     max-height: calc(100vh - 280px); overflow-y: auto;
     display: none; flex-direction: column; gap: 8px;
-    padding: 13px 14px 14px; border-radius: 14px;
+    padding: 11px 14px 14px; border-radius: 14px;
     background: color-mix(in srgb, var(--background) 88%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
     box-shadow: 0 12px 30px rgba(0,0,0,0.38), inset 0 1px 0 color-mix(in srgb, var(--foreground) 12%, transparent);
@@ -647,16 +647,39 @@
     pointer-events: auto; z-index: 14; text-align: left;
   }
   #director-panel.show { display: flex; }
-  #director-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  #tip-badge { font-size: 10px; }
-  #btn-tip-close {
+  #director-panel.collapsed {
+    width: auto !important; min-width: 170px; max-width: 240px; padding: 8px 10px; gap: 0;
+  }
+  #director-panel.collapsed > :not(#director-head) { display: none !important; }
+  #director-panel.dragging { user-select: none; box-shadow: 0 18px 42px rgba(0,0,0,0.55); border-color: var(--accent); }
+  #director-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    cursor: grab; touch-action: none;
+  }
+  #director-panel.dragging #director-head { cursor: grabbing; }
+  .dir-head-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .dir-grip { font-size: 12px; opacity: 0.55; letter-spacing: -1px; pointer-events: none; }
+  .dir-head-btns { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  #tip-badge { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #btn-tip-collapse, #btn-tip-close {
     cursor: pointer; font: inherit; font-size: 14px; font-weight: 800; line-height: 1;
-    width: 24px; height: 24px; border-radius: 6px; padding: 0;
+    width: 26px; height: 26px; border-radius: 6px; padding: 0;
     color: color-mix(in srgb, var(--foreground) 72%, var(--background));
     background: color-mix(in srgb, var(--foreground) 8%, var(--background));
     border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
   }
-  #btn-tip-close:hover { color: var(--accent); border-color: var(--accent); }
+  #btn-tip-collapse:hover, #btn-tip-close:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 768px) {
+    #director-panel:not(.user-moved) {
+      left: 8px; right: 8px; width: auto; top: 106px; bottom: auto;
+      max-height: 24vh; padding: 8px 11px 10px; gap: 5px;
+    }
+    #director-panel:not(.user-moved) #tip-title { font-size: 14px; }
+    #director-panel:not(.user-moved) #tip-demo-wrap { padding: 4px; }
+    #director-panel:not(.user-moved) #tip-canvas { max-height: 68px; width: auto; margin: 0 auto; }
+    #director-panel:not(.user-moved) #tip-body { font-size: 11.5px; line-height: 1.3; }
+    #director-panel:not(.user-moved) #tip-sub { display: none; }
+  }
   #tip-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.6px; color: var(--accent); line-height: 1.2; }
   #tip-demo-wrap {
     margin: 2px 0; padding: 6px; border-radius: 10px;
@@ -1815,9 +1838,15 @@
 </aside>
 
 <aside id="director-panel" aria-label="Lesson Director">
-  <div id="director-head">
-    <span id="tip-badge" class="badge">DIRECTOR</span>
-    <button id="btn-tip-close" type="button" title="Hide Director (I)">×</button>
+  <div id="director-head" title="Drag to move Director box">
+    <div class="dir-head-left">
+      <span class="dir-grip" aria-hidden="true">⋮⋮</span>
+      <span id="tip-badge" class="badge">DIRECTOR</span>
+    </div>
+    <div class="dir-head-btns">
+      <button id="btn-tip-collapse" type="button" title="Collapse / expand Director">−</button>
+      <button id="btn-tip-close" type="button" title="Hide Director (I)">×</button>
+    </div>
   </div>
   <h2 id="tip-title">MEET "T"</h2>
   <div id="tip-demo-wrap">
@@ -3658,6 +3687,63 @@ function build() {
   $('btn-demo').addEventListener('click', () => { if (state === 'playing') triggerDemo(); });
   $('btn-clear').addEventListener('click', () => { if (state === 'playing') clearPlayerInk(true); });
   $('btn-tip-close').addEventListener('click', () => dismissTip());
+  $('btn-tip-collapse')?.addEventListener('click', e => {
+    e.stopPropagation();
+    const panel = $('director-panel');
+    if (!panel) return;
+    const isCollapsed = panel.classList.toggle('collapsed');
+    $('btn-tip-collapse').textContent = isCollapsed ? '+' : '−';
+  });
+  // Draggable Lesson Director box (mouse + touch) so mobile & desktop users can move it clear of the writing pad (#73)
+  (() => {
+    const panel = $('director-panel');
+    const head = $('director-head');
+    if (!panel || !head) return;
+    let dragId = null, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+    const clampPos = (left, top) => {
+      const rect = panel.getBoundingClientRect();
+      const maxL = Math.max(8, innerWidth - rect.width - 8);
+      const maxT = Math.max(8, innerHeight - rect.height - 8);
+      return [Math.max(8, Math.min(maxL, left)), Math.max(8, Math.min(maxT, top))];
+    };
+    head.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const rect = panel.getBoundingClientRect();
+      dragId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      panel.classList.add('dragging', 'user-moved');
+      panel.style.left = `${rect.left}px`;
+      panel.style.top = `${rect.top}px`;
+      panel.style.right = 'auto';
+      panel.style.bottom = 'auto';
+      try { head.setPointerCapture(e.pointerId); } catch {}
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', e => {
+      if (dragId === null || e.pointerId !== dragId) return;
+      const [l, t] = clampPos(origLeft + (e.clientX - startX), origTop + (e.clientY - startY));
+      panel.style.left = `${l}px`;
+      panel.style.top = `${t}px`;
+    });
+    const endDrag = e => {
+      if (dragId === null || (e && e.pointerId !== dragId)) return;
+      try { head.releasePointerCapture(dragId); } catch {}
+      dragId = null;
+      panel.classList.remove('dragging');
+    };
+    head.addEventListener('pointerup', endDrag);
+    head.addEventListener('pointercancel', endDrag);
+    addEventListener('resize', () => {
+      if (!panel.classList.contains('user-moved')) return;
+      const rect = panel.getBoundingClientRect();
+      const [l, t] = clampPos(rect.left, rect.top);
+      panel.style.left = `${l}px`;
+      panel.style.top = `${t}px`;
+    });
+  })();
   $('word-ability-btn')?.addEventListener('click', () => openWordbookModal());
   $('btn-wb-close')?.addEventListener('click', () => closeWordbookModal());
   $('wordbook-modal')?.addEventListener('click', e => { if (e.target.id === 'wordbook-modal') closeWordbookModal(); });
@@ -3756,8 +3842,14 @@ function build() {
 }
 
 function resized() {
-  // Fit BOTH the top Brass Wire Conveyor/Bell AND the taller Shorthand Pad & Desk Props cleanly!
-  fitCamera(13.4, 11.4, { tilt: 0.96, target: [0, 0.25, -0.15], margin: 0.92 });
+  // On portrait phones (aspect < 0.85), zoom closer onto the writing pad so finger-drawing has generous room!
+  const aspect = innerWidth / Math.max(1, innerHeight);
+  if (aspect < 0.85) {
+    fitCamera(8.8, 10.6, { tilt: 1.08, target: [0, 0.2, 0.65], margin: 0.94 });
+  } else {
+    // Fit BOTH the top Brass Wire Conveyor/Bell AND the taller Shorthand Pad & Desk Props cleanly!
+    fitCamera(13.4, 11.4, { tilt: 0.96, target: [0, 0.25, -0.15], margin: 0.92 });
+  }
 }
 
 // =============================================================================
