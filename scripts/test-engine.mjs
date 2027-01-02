@@ -1013,6 +1013,14 @@ test('Joined-word per-half curve & tail guard: N+M fails NOW (N+W) and sloppy SH
   ];
   assert.equal(gradeAttempt([sloppyCash], OUTLINES.CASH).passed, false, 'Clean C + sloppy flat tail must fail CASH (C+SH)');
   assert.equal(gradeAttempt(OUTLINES.CASH.strokes, OUTLINES.CASH).passed, true, 'Exact CASH must pass');
+
+  // 3-part word (CAST = C+S+T): clean C+S + wrong downward tail instead of horizontal T must fail
+  const castSt = OUTLINES.CAST.strokes[0];
+  const cut3 = Math.floor(castSt.length * 0.68);
+  const pCut = castSt[cut3];
+  const badCast = [...castSt.slice(0, cut3 + 1), [pCut[0] - 0.1, pCut[1] - 0.6], [pCut[0] - 0.2, pCut[1] - 1.1]];
+  assert.equal(gradeAttempt([badCast], OUTLINES.CAST).passed, false, '3-part CAST with wrong 3rd segment must fail');
+  assert.equal(gradeAttempt(OUTLINES.CAST.strokes, OUTLINES.CAST).passed, true, 'Exact CAST must pass');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

@@ -368,23 +368,34 @@ export function gradeAttempt(playerStrokes, outline) {
         coaching = coaching || `Check the join angle for ${outline.label} — ${outline.rule}`;
       }
 
-      // Per-half segment guard on 1-stroke joined words: prevents a clean 1st half (e.g. N or C)
-      // from carrying an inverted or sloppy 2nd half (e.g. N+M passing NOW=N+W, or bad SH passing CASH=C+SH).
-      const halfIdx = Math.floor(N / 2);
-      const h1 = compareResampled(singlePN.pts.slice(0, halfIdx), singleTN.pts.slice(0, halfIdx));
-      const h2 = compareResampled(singlePN.pts.slice(halfIdx), singleTN.pts.slice(halfIdx));
-      const worstHalfDir = Math.min(h1.dir, h2.dir);
-      const worstHalfDist = Math.max(h1.dist, h2.dist);
-      if (worstHalfDir < 0.32) {
-        posPenalty += Math.min(40, Math.round((0.38 - worstHalfDir) * 75));
-        coaching = coaching || `Check the second half of ${outline.label} (${outline.rule})!`;
-      } else if (worstHalfDist > 0.34) {
-        posPenalty += Math.min(36, Math.round((worstHalfDist - 0.30) * 90));
+      // Per-segment guard on 1-stroke joined words (2, 3, or 4 segments matching tokenCount):
+      // prevents clean earlier letters from carrying an inverted or sloppy letter in 2-, 3-, or 4-part words.
+      const tokCount = CURRICULUM.getTokenCount(outline.id);
+      const segCount = Math.min(4, Math.max(2, tokCount));
+      let worstSegDir = 1, worstSegDist = 0, worstSegIdx = 0, invertedSeg = false;
+      for (let s = 0; s < segCount; s++) {
+        const i0 = Math.floor((s * N) / segCount);
+        const i1 = s === segCount - 1 ? N : Math.floor(((s + 1) * N) / segCount);
+        const pSeg = singlePN.pts.slice(i0, i1);
+        const tSeg = singleTN.pts.slice(i0, i1);
+        const sm = compareResampled(pSeg, tSeg);
+        if (sm.dir < worstSegDir) { worstSegDir = sm.dir; worstSegIdx = s; }
+        if (sm.dist > worstSegDist) worstSegDist = sm.dist;
+        const bt = signedBulge(tRes.slice(i0, i1));
+        const bp = signedBulge(pRes.slice(i0, i1));
+        if (Math.abs(bt) >= 0.13 && bp * bt < -0.015) invertedSeg = true;
+      }
+      const dirFloor = segCount >= 3 ? 0.26 : 0.32;
+      const distCeil = segCount >= 3 ? 0.38 : 0.34;
+      if (worstSegDir < dirFloor) {
+        posPenalty += Math.min(40, Math.round((dirFloor + 0.06 - worstSegDir) * 75));
+        const partLabel = worstSegIdx === 0 ? 'opening' : (worstSegIdx === segCount - 1 ? 'ending' : 'middle');
+        coaching = coaching || `Check the ${partLabel} of ${outline.label} (${outline.rule})!`;
+      } else if (worstSegDist > distCeil) {
+        posPenalty += Math.min(36, Math.round((worstSegDist - (distCeil - 0.04)) * 90));
         coaching = coaching || `Shape every letter cleanly in ${outline.label} (${outline.rule})!`;
       }
-      const b1t = signedBulge(tRes.slice(0, halfIdx)), b1p = signedBulge(pRes.slice(0, halfIdx));
-      const b2t = signedBulge(tRes.slice(halfIdx)), b2p = signedBulge(pRes.slice(halfIdx));
-      if ((Math.abs(b1t) >= 0.13 && b1p * b1t < -0.015) || (Math.abs(b2t) >= 0.13 && b2p * b2t < -0.015)) {
+      if (invertedSeg) {
         posPenalty += 38;
         coaching = coaching || `Check the curve direction in ${outline.label} (${outline.rule}) — arch (M) vs bowl (W)!`;
       }
