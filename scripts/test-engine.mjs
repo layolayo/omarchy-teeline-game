@@ -275,8 +275,8 @@ test('Below-the-line position (#69), NCTJ specials (#64), and lexicon generator 
   assert.equal(gradeAttempt(OUTLINES.EVIDENCE.strokes, OUTLINES.EVIDENCE).passed, true);
   assert.equal(gradeAttempt(OUTLINES.V.strokes, OUTLINES.EVIDENCE).passed, false, 'On-line V must fail when below-line EVIDENCE is requested');
 
-  // #64: Verified collision fixes
-  assert.deepEqual(OUTLINES['FOR-THE'].tokens, ['F', 'R', 'TH']);
+  // #64: Verified collision fixes (plate-verified against Teeline Word Groupings & Teeline Gold Word List)
+  assert.deepEqual(OUTLINES['FOR-THE'].tokens, ['FR', 'TH']);
   assert.deepEqual(OUTLINES['FROM-THE'].tokens, ['F', 'TH']);
   assert.deepEqual(OUTLINES.SCHOOL.tokens, ['S', 'C', 'L']);
   assert.deepEqual(OUTLINES.OFFICE.tokens, ['O', 'F', 'S']);
@@ -288,13 +288,13 @@ test('Below-the-line position (#69), NCTJ specials (#64), and lexicon generator 
   assert.deepEqual(OUTLINES.SPECIAL.tokens, ['S', 'P', '/', 'SH']);
   assert.equal(OUTLINES.SPECIAL.pos, 'through');
 
-  // #62: Lexicon generator fixes & hygiene
+  // #62: Lexicon generator fixes & hygiene (updated to Phase 3 plate-verified Teeline Gold outlines)
   assert.deepEqual(OUTLINES.PAPER.tokens, ['P', 'P', 'R']);
   assert.deepEqual(OUTLINES.BABY.tokens, ['B', 'B', 'Y']);
   assert.deepEqual(OUTLINES.SEE.tokens, ['S', 'E']);
-  assert.deepEqual(OUTLINES.IDEA.tokens, ['I', 'D', 'A']);
+  assert.deepEqual(OUTLINES.IDEA.tokens, ['I', 'D', '/', 'A']);
   assert.deepEqual(OUTLINES.AGO.tokens, ['A', 'G', 'O']);
-  assert.deepEqual(OUTLINES.ENOUGH.tokens, ['E', 'N', 'F']);
+  assert.deepEqual(OUTLINES.ENOUGH.tokens, ['N', 'F']);
   assert.deepEqual(OUTLINES.WHOLE.tokens, ['H', 'L']);
   assert.equal(OUTLINES.MOMMY, undefined, 'US spelling MOMMY maps to British MUMMY');
 });
@@ -999,10 +999,11 @@ test('Audit Batch 3: permanent floor unlocks, Floor 5 Gold Briefs, Cold Notes ev
   assert.equal(diagnoseFailure('HAT').failedId, 'HAT');
 });
 
-test('Joined-word per-half curve & tail guard: N+M fails NOW (N+W) and sloppy SH tail fails CASH (C+SH)', () => {
-  assert.equal(gradeAttempt(OUTLINES.NAME.strokes, OUTLINES.NOW).passed, false, 'N+M (NAME) must fail NOW (N+W)');
-  assert.equal(gradeAttempt(OUTLINES.NOW.strokes, OUTLINES.NAME).passed, false, 'N+W (NOW) must fail NAME (N+M)');
-  assert.equal(gradeAttempt(OUTLINES.NOW.strokes, OUTLINES.NOW).passed, true, 'Exact NOW must pass');
+test('Joined-word per-half curve & tail guard: N+M fails NEW (N+W) and sloppy SH tail fails CASH (C+SH)', () => {
+  assert.equal(gradeAttempt(OUTLINES.NAME.strokes, OUTLINES.NEW).passed, false, 'N+M (NAME) must fail NEW (N+W)');
+  assert.equal(gradeAttempt(OUTLINES.NEW.strokes, OUTLINES.NAME).passed, false, 'N+W (NEW) must fail NAME (N+M)');
+  assert.equal(gradeAttempt(OUTLINES.NEW.strokes, OUTLINES.NEW).passed, true, 'Exact NEW must pass');
+  assert.equal(gradeAttempt(OUTLINES.NOW.strokes, OUTLINES.NOW).passed, true, 'Exact NOW (O+W) must pass');
   // Simulate clean C first half + flat/straight sloppy tail instead of S-wave SH on CASH
   const cashSt = OUTLINES.CASH.strokes[0];
   const mid = Math.floor(cashSt.length / 2);
@@ -1039,6 +1040,25 @@ test('Phase 1 Teeline Gold plate-verified rules: ARGUE, RANGE, BANK, MURDER, EXC
   assert.equal(OUTLINES.EXCELLENT.strokes.length, 2, 'EXCELLENT uses X-through blend (2 strokes)');
   assert.equal(OUTLINES.EXPLAINED.strokes.length, 2, 'EXPLAINED uses X-through blend (2 strokes)');
   assert.equal(OUTLINES.ARGUE.strokes.length, 2, 'ARGUE uses AR R-principle through-cross (2 strokes)');
+});
+
+test('Phase 3 plate-verified everyday UK words & Teeline Word Groupings', () => {
+  const sample = [
+    'AFTER', 'ALL', 'ALSO', 'ALWAYS', 'AM', 'AT', 'EVERY', 'EVERYTHING', 'HAVING', 'HIS',
+    'IT', 'LONG', 'MIGHT', 'MORE', 'MUCH', 'NOTHING', 'NOW', 'OF', 'PROBABLY', 'SECOND',
+    'SOMETHING', 'THIS', 'THOSE', 'THESE', 'THEY', 'THROUGH', 'UNDER', 'WERE', 'WHICH',
+    'WITH', 'WORLD', 'YOUR', 'FOR-THE', 'WITH-THE', 'OVER-THE', 'AS-A-MATTER-OF-FACT',
+  ];
+  for (const id of sample) {
+    const o = OUTLINES[id];
+    assert.ok(o && o.verified && String(o.source).includes('plate-verified'), `${id} must be plate-verified`);
+    assert.equal(gradeAttempt(o.strokes, o).passed, true, `Plate-verified ${id} must pass exact-trace grading`);
+  }
+  assert.equal(OUTLINES.THIS.pos, 'above');
+  assert.equal(OUTLINES.THOSE.pos, 'on');
+  assert.deepEqual(OUTLINES.THESE.tokens, ['TH', 'E', 'S']);
+  assert.equal(OUTLINES.WHICH.pos, 'above');
+  assert.equal(OUTLINES.WITH.pos, 'above');
 });
 
 console.log(`\nENGINE UNIT TESTS: ${passed}/${passed} PASSED`);

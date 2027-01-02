@@ -5,6 +5,7 @@
 
 import { LEXICON_CORE_PACK } from './curriculum/lexicon-core.js';
 import { NCTJ_ADVANCED_SPECS, C_FACTOR_IDS, NUMBERS_AND_TICKS_IDS } from './curriculum/nctj-specials.js';
+import { TEELINE_GOLD_VERIFIED_COMMON } from './curriculum/teeline-gold-verified.js';
 
 function unpackLexiconPack(packStr) {
   if (!packStr) return [];
@@ -1409,28 +1410,33 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
       entries.push(entry);
       return;
     }
-    const tokens = rawTokens;
-    const pos = rawPos;
-    const specialHint = rawSpecialHint;
+    const pv = TEELINE_GOLD_VERIFIED_COMMON[word];
+    const tokens = pv ? pv[0] : rawTokens;
+    const pos = pv ? pv[1] : rawPos;
+    const specialHint = pv ? null : rawSpecialHint;
     const cleanTokens = tokens.filter(t => t !== '/');
     const reqs = expandTokenReqs(tokens);
     const disjoinIdx = tokens.indexOf('/');
     const hasDisjoin = disjoinIdx !== -1 || tokens.some(t => TEELINE_AFFIXES[t]?.disjoin) || hasSteppedDisjoin(cleanTokens) || isThroughCrossRPrinciple(tokens) || isXThroughBlend(tokens);
     const disjoinChar = disjoinIdx !== -1 ? tokens[disjoinIdx + 1] : null;
-    const skeletonHint = hasDisjoin && disjoinChar
-      ? `${tokens.slice(0, disjoinIdx).join(' + ')} + disjoined ${disjoinChar} (${disjoinChar === 'T' ? 'HIGH' : 'LOW'})`
-      : `${cleanTokens.join(' + ')} (${pos === 'above' ? 'starts above line' : pos === 'through' ? 'cuts through line' : 'on baseline'})`;
+    const skeletonHint = pv
+      ? pv[3]
+      : (hasDisjoin && disjoinChar
+        ? `${tokens.slice(0, disjoinIdx).join(' + ')} + disjoined ${disjoinChar} (${disjoinChar === 'T' ? 'HIGH' : 'LOW'})`
+        : `${cleanTokens.join(' + ')} (${pos === 'above' ? 'starts above line' : pos === 'through' ? 'cuts through line' : 'on baseline'})`);
     const hasBlend = cleanTokens.some(t => !!TEELINE_BLENDS[t]);
     const hasAffix = cleanTokens.some(t => !!TEELINE_AFFIXES[t]);
     const tier = (hasBlend || hasAffix) ? 5 : Math.max(...reqs.map(r => signTierById[r] || 1));
     const frequencyRank = freqRankMap[word] ?? (curatedFrequencyOrder.length + (empRank ?? nextFallbackRank++));
-    const source = verifyCode === 1
-      ? 'Auto-composed (unverified — matches teeline.online skeleton)'
-      : verifyCode === 2
-        ? 'Auto-composed (unverified — disemvowel rule)'
-        : verifyCode === 3
-          ? 'Auto-composed (unverified — blend/affix rule)'
-          : inferComposedSource(note);
+    const source = pv
+      ? `Teeline Gold Word List p. ${pv[2]} · plate-verified`
+      : (verifyCode === 1
+        ? 'Auto-composed (unverified — matches teeline.online skeleton)'
+        : verifyCode === 2
+          ? 'Auto-composed (unverified — disemvowel rule)'
+          : verifyCode === 3
+            ? 'Auto-composed (unverified — blend/affix rule)'
+            : inferComposedSource(note));
     const entry = {
       id: word,
       kind: 'word',
@@ -1441,13 +1447,13 @@ function buildCurriculumEngine(baseSignSpecs, handWordSpecs, composedWordSpecs, 
       frequencyRank,
       familyRoot: null,
       skeletonHint,
-      verified: false, // Only hand-checked textbook specs (BASE_SIGN_SPECS, HAND_WORD_SPECS, NCTJ_ADVANCED_SPECS) are verified!
+      verified: !!pv, // Hand-checked textbook specs & Phase 3 plate-verified everyday words are verified!
       source,
       featureTag: hasAffix ? 'affix' : (hasBlend ? 'blend' : null),
       domain,
       specialHint,
       briefPrompt: null,
-      brief: note,
+      brief: pv ? pv[3] : note,
       dirHint: hasDisjoin
         ? `Draw ${cleanTokens.join(' + ')} (lift pen for disjoined stroke)`
         : `Join ${cleanTokens.join(' → ')} in one continuous stroke`,
