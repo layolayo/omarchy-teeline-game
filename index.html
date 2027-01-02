@@ -26,7 +26,7 @@
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(52, 211, 153, 0.48);
   }
   #read-win-star {
-    display: none; position: absolute; right: 14px; bottom: 8px; z-index: 25;
+    display: none; position: fixed; right: max(18px, calc(50% - 370px)); bottom: 34vh; z-index: 55;
     width: 98px; height: 98px; align-items: center; justify-content: center;
     pointer-events: none; will-change: transform, opacity;
   }
@@ -675,8 +675,8 @@
     /* Keep accuracy stamp cleanly inside the right edge of narrow phone screens */
     #accuracy-flash { left: auto; right: 12px; top: 36%; transform: rotate(7deg) scale(0.86); }
     #player-strikes {
-      right: auto; left: 50%; top: auto; bottom: 56px; transform: translateX(-50%);
-      flex-direction: row; padding: 6px 12px; gap: 10px;
+      right: 10px; left: auto; top: 62px; bottom: auto; transform: none;
+      flex-direction: row; padding: 5px 10px; gap: 8px;
     }
     #player-strikes .ps-slots { flex-direction: row; gap: 7px; }
     #player-strikes .ps-slot { width: 34px; height: 34px; font-size: 20px; border-radius: 8px; }
@@ -1881,22 +1881,22 @@
     </div>
     <canvas id="read-notebook-canvas" width="760" height="210"></canvas>
   </div>
-  <div id="read-win-star" aria-hidden="true">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        <linearGradient id="rw-star-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fef08a"/>
-          <stop offset="55%" stop-color="#f59e0b"/>
-          <stop offset="100%" stop-color="#d97706"/>
-        </linearGradient>
-      </defs>
-      <polygon points="50,6 63,34 94,38 71,59 77,90 50,74 23,90 29,59 6,38 37,34"
-        fill="url(#rw-star-grad)" stroke="#451a03" stroke-width="5.5" stroke-linejoin="round"/>
-      <polygon points="50,18 58,36 78,39 63,52 67,72 50,62 33,72 37,52 22,39 42,36"
-        fill="rgba(255,255,255,0.28)"/>
-    </svg>
-  </div>
 </section>
+<div id="read-win-star" aria-hidden="true">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="rw-star-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+    </defs>
+    <polygon points="50,6 63,34 94,38 71,59 77,90 50,74 23,90 29,59 6,38 37,34"
+      fill="url(#rw-star-grad)" stroke="#451a03" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="50,18 58,36 78,39 63,52 67,72 50,62 33,72 37,52 22,39 42,36"
+      fill="rgba(255,255,255,0.28)"/>
+  </svg>
+</div>
 
 <!-- SPACIOUS TYPEWRITER TRANSCRIPTION TRAY (Lower half of screen during Reading Desk) -->
 <section id="transcription-tray" aria-label="Transcription choices">
@@ -2438,6 +2438,13 @@ let _inStep = false;
 const isHeld = action => [..._held.values()].some(key => ACTIONS[action].includes(key));
 const wasPressed = action => ACTIONS[action].some(key => (_inStep ? _stepPressed : _pressed).has(key));
 addEventListener('keydown', event => {
+  if ($('wordbook-modal')?.classList.contains('open')) {
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      closeWordbookModal();
+    }
+    return;
+  }
   if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') && event.code !== 'Escape') {
     return;
   }
@@ -2738,6 +2745,8 @@ function makeEmptyProgress() {
     selectedSpeedTier: 0,
     worldMedals: {},
     subLevelMedals: {},
+    officeSpeedQualified: {},
+    coldNotes: [],
     miniBosses: {},
     blindExams: {},
     completedBeats: [],
@@ -2759,9 +2768,14 @@ function makeEmptyProgress() {
 function renderProfileSelector() {
   const sel = $('profile-select');
   if (!sel) return;
-  sel.innerHTML = profilesList
-    .map(p => `<option value="${p.id}"${p.id === activeProfileId ? ' selected' : ''}>${p.name}</option>`)
-    .join('');
+  sel.innerHTML = '';
+  for (const p of profilesList) {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = p.name;
+    if (p.id === activeProfileId) opt.selected = true;
+    sel.appendChild(opt);
+  }
 }
 function switchProfile(nextId) {
   if (!profilesList.some(p => p.id === nextId)) return;
@@ -2773,6 +2787,7 @@ function switchProfile(nextId) {
   reiterateRemaining = new Map();
   loadProgress();
   renderProfileSelector();
+  refreshBestWpmHud();
   renderStageGrid();
 }
 function createNewProfile() {
@@ -4807,6 +4822,51 @@ function popCutPasteSlot() {
   }
 }
 
+// Shared Reading Boss strike handler: deducts a strike on EVERY wrong attempt, records missed outlines,
+// and preserves activeBossSpec when failing a Speed Boss so Space retries directly (#77).
+let pendingShiftWin = false;
+function scheduleShiftWin(delayMs = 280) {
+  readAdvanceTimer = setTimeout(() => {
+    readAdvanceTimer = 0;
+    if (state === 'playing') finishShiftWin();
+    else if (state === 'paused') pendingShiftWin = true;
+  }, delayMs);
+}
+
+function handleReadBossStrike(card) {
+  if (!activeBossSpec) return false;
+  const missedId = card?.passage?.outlines?.find(oid => oid !== '/' && OUTLINES[oid]) || card?.id;
+  if (missedId && !bossMissedItems.includes(missedId)) bossMissedItems.push(missedId);
+  inkBlots = Math.max(0, inkBlots - 1);
+  updateEditionBar();
+  const sd = $('signoff-desk');
+  if (sd) { sd.classList.add('hurt'); setTimeout(() => sd.classList.remove('hurt'), 360); }
+  if (inkBlots <= 0) {
+    for (const b of wireBlocks) disposeWireBlock(b);
+    wireBlocks = [];
+    setActiveBlock(null);
+    activeReadCard = null;
+    const specFail = activeBossSpec;
+    const bossName = specFail.name;
+    const livesMax = specFail.lives || 3;
+    const isSpeedBossFail = specFail.speedTierId > 0;
+    activeBossSpec = isSpeedBossFail ? specFail : null;
+    pendingTransition = null;
+    saveProgress();
+    const diagList = [...reiterateIds].slice(0, 4).join(', ');
+    sound(220, 0.22, 'triangle', 165, 0.14);
+    $('btn-again').textContent = isSpeedBossFail ? `Retry ${bossName} (Space)` : 'Practise & Retry (Space)';
+    endRound(false, {
+      title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
+      detail: `Hit all ${livesMax} ✕ strikes — Learning Engine logged ${diagList || card.id} for desk review!`,
+      emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
+      stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
+    });
+    return true;
+  }
+  return false;
+}
+
 function handleCutPasteSubmit() {
   const card = getActiveCard();
   if (state !== 'playing' || !card || !card.passage || readSubMode !== 'cutpaste' || !cutPasteState || readAdvanceTimer) return;
@@ -4850,7 +4910,7 @@ function handleCutPasteSubmit() {
     updateEditionBar();
 
     if (shouldFinishCurrentShift()) {
-      readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; finishShiftWin(); }, 280);
+      scheduleShiftWin(280);
       return;
     }
     readAdvanceTimer = setTimeout(() => {
@@ -4864,47 +4924,9 @@ function handleCutPasteSubmit() {
       card.hadMiss = true;
       applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
-      if (activeBossSpec) {
-        inkBlots = Math.max(0, inkBlots - 1);
-        updateEditionBar();
-        const pCard = $('sd-prompt-card');
-        const sd = $('signoff-desk');
-        const hEl = $('sd-hearts');
-        if (pCard && deskMode === 'write') {
-          pCard.classList.remove('deal', 'bounce-up');
-          void pCard.offsetWidth;
-          pCard.classList.add('drop-down');
-          setTimeout(() => {
-            if (state === 'playing' && activeBossSpec && activeBlock) {
-              pCard.classList.remove('drop-down');
-              void pCard.offsetWidth;
-              pCard.classList.add('deal');
-            }
-          }, 380);
-        }
-        if (sd) { sd.classList.add('hurt'); setTimeout(() => sd.classList.remove('hurt'), 360); }
-        if (hEl) { hEl.classList.remove('hurt'); void hEl.offsetWidth; hEl.classList.add('hurt'); }
-        if (inkBlots <= 0) {
-          activeReadCard = null;
-          const specFail = activeBossSpec;
-          activeBossSpec = null;
-          pendingTransition = null;
-          saveProgress();
-          const diagList = [...reiterateIds].slice(0, 4).join(', ');
-          sound(220, 0.22, 'triangle', 165, 0.14);
-          $('btn-again').textContent = 'Practise & Retry (Space)';
-          endRound(false, {
-            title: `✎ NOT QUITE READY FOR ${specFail.name.toUpperCase()}`,
-            detail: `Hit all ${specFail.lives || 3} ✕ strikes — Learning Engine logged ${diagList || card.id} for desk review!`,
-            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
-            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
-          });
-          return;
-        }
-      } else {
-        queueRetrySoon(card.id, true, card.passage || null);
-      }
+      if (!activeBossSpec) queueRetrySoon(card.id, true, card.passage || null);
     }
+    if (handleReadBossStrike(card)) return;
     card.missCount = (card.missCount || 0) + 1;
     shake = 0.14;
     playReadMiss();
@@ -5032,7 +5054,7 @@ function handleRedPenPick(pickedIdx) {
     updateEditionBar();
 
     if (shouldFinishCurrentShift()) {
-      readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; finishShiftWin(); }, 650);
+      scheduleShiftWin(650);
       return;
     }
     readAdvanceTimer = setTimeout(() => {
@@ -5047,47 +5069,9 @@ function handleRedPenPick(pickedIdx) {
       card.hadMiss = true;
       applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
-      if (activeBossSpec) {
-        inkBlots = Math.max(0, inkBlots - 1);
-        updateEditionBar();
-        const pCard = $('sd-prompt-card');
-        const sd = $('signoff-desk');
-        const hEl = $('sd-hearts');
-        if (pCard && deskMode === 'write') {
-          pCard.classList.remove('deal', 'bounce-up');
-          void pCard.offsetWidth;
-          pCard.classList.add('drop-down');
-          setTimeout(() => {
-            if (state === 'playing' && activeBossSpec && activeBlock) {
-              pCard.classList.remove('drop-down');
-              void pCard.offsetWidth;
-              pCard.classList.add('deal');
-            }
-          }, 380);
-        }
-        if (sd) { sd.classList.add('hurt'); setTimeout(() => sd.classList.remove('hurt'), 360); }
-        if (hEl) { hEl.classList.remove('hurt'); void hEl.offsetWidth; hEl.classList.add('hurt'); }
-        if (inkBlots <= 0) {
-          activeReadCard = null;
-          const specFail = activeBossSpec;
-          activeBossSpec = null;
-          pendingTransition = null;
-          saveProgress();
-          const diagList = [...reiterateIds].slice(0, 4).join(', ');
-          sound(220, 0.22, 'triangle', 165, 0.14);
-          $('btn-again').textContent = 'Practise & Retry (Space)';
-          endRound(false, {
-            title: `✎ NOT QUITE READY FOR ${specFail.name.toUpperCase()}`,
-            detail: `Hit all ${specFail.lives || 3} ✕ strikes — Learning Engine logged ${diagList || card.id} for desk review!`,
-            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
-            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
-          });
-          return;
-        }
-      } else {
-        queueRetrySoon(card.id, true, card.passage || null);
-      }
+      if (!activeBossSpec) queueRetrySoon(card.id, true, card.passage || null);
     }
+    if (handleReadBossStrike(card)) return;
     card.missCount = (card.missCount || 0) + 1;
     shake = 0.14;
     playReadMiss();
@@ -5166,7 +5150,8 @@ function selectTraySide(side, idx) {
         if (combo > bestCombo) bestCombo = combo;
         capturedCount++;
         capturedWordUnits += trayMatchState.totalPairs;
-        totalAccuracy += 100;
+        const trayAcc = Math.max(40, 100 - (trayMatchState.missCount || 0) * 20);
+        totalAccuracy += trayAcc;
         score += Math.round(220 * Math.min(5, 1 + Math.floor(combo / 3)));
         if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
         progress.readStats.singles += trayMatchState.totalPairs;
@@ -5176,12 +5161,13 @@ function selectTraySide(side, idx) {
         setFeedback(`✓ TYPESETTER’S TRAY CLEARED!`, 'ok', 2.0);
         updateEditionBar();
         if (shouldFinishCurrentShift()) {
-          readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; finishShiftWin(); }, 280);
+          scheduleShiftWin(280);
         } else {
           readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; if (state === 'playing') advanceReadCard(); }, 300);
         }
       }
     } else {
+      trayMatchState.missCount = (trayMatchState.missCount || 0) + 1;
       playReadMiss();
       const lBtn = $('tm-left').children[trayMatchState.selLeft];
       const rBtn = $('tm-right').children[trayMatchState.selRight];
@@ -5228,7 +5214,8 @@ function handleClozePick(idx) {
     if (combo > bestCombo) bestCombo = combo;
     capturedCount++;
     capturedWordUnits += 1;
-    totalAccuracy += 100;
+    const clozeAcc = Math.max(40, 100 - (clozeState.missCount || 0) * 20);
+    totalAccuracy += clozeAcc;
     score += Math.round(190 * Math.min(5, 1 + Math.floor(combo / 3)));
     if (!progress.readStats) progress.readStats = { singles: 0, pairs: 0, statements: 0, sentences: 0 };
     progress.readStats.singles++;
@@ -5239,12 +5226,13 @@ function handleClozePick(idx) {
     setFeedback(`✓ CONTEXT RESOLVED: "${picked}" (${clozeState.options.join(' · ')})`, 'ok', 2.2);
     updateEditionBar();
     if (shouldFinishCurrentShift()) {
-      readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; finishShiftWin(); }, 340);
+      scheduleShiftWin(340);
     } else {
       readAdvanceTimer = setTimeout(() => { readAdvanceTimer = 0; if (state === 'playing') advanceReadCard(); }, 340);
     }
   } else {
     combo = 0;
+    clozeState.missCount = (clozeState.missCount || 0) + 1;
     btn.classList.add('wrong');
     btn.disabled = true;
     playReadMiss();
@@ -5364,22 +5352,22 @@ function renderReadChoices(card) {
 
   if (tmWrap) tmWrap.classList.remove('show');
   if (clWrap) clWrap.classList.remove('show');
-  // Modes that render their own multi-outline canvases (Typesetter's Tray & Proofreader's Red Pen)
-  // hide the single-outline notebook above and centre cleanly on the desk — zero mixed screens!
-  const selfContainedVisual = (readSubMode === 'tray' && !isPassage) || (readSubMode === 'redpen' && isPassage);
-  $('reading-desk').classList.toggle('show', !selfContainedVisual);
-  if (tray) tray.classList.toggle('tray-centred', selfContainedVisual);
+  // Keep #reading-desk visible by default; only hide it if a self-contained visual puzzle (Tray / Red Pen) actually builds (#77)
+  $('reading-desk').classList.add('show');
+  if (tray) tray.classList.remove('tray-centred');
 
   if (readSubMode === 'tray' && !isPassage && !activeBossSpec && tmWrap) {
     const signs = getUnlockedSigns();
     const trayPool = [...signs, ...getReadyWords(signs)].filter(id => canServeRead(id, { writeReps: getSkill(id).reps }));
     const trayPuz = buildTypesetterTray(trayPool, { rng: random });
     if (trayPuz) {
+      $('reading-desk').classList.remove('show');
+      if (tray) tray.classList.add('tray-centred');
       wrap.classList.remove('show'); wrap.innerHTML = '';
       if (remWrap) remWrap.classList.remove('show');
       if (cpWrap) cpWrap.classList.remove('show');
       if (rpWrap) rpWrap.classList.remove('show');
-      trayMatchState = { ...trayPuz, selLeft: null, selRight: null };
+      trayMatchState = { ...trayPuz, selLeft: null, selRight: null, missCount: 0 };
       tmWrap.classList.add('show');
       renderTrayMatchBoard();
       return;
@@ -5395,7 +5383,7 @@ function renderReadChoices(card) {
       if (remWrap) remWrap.classList.remove('show');
       if (cpWrap) cpWrap.classList.remove('show');
       if (rpWrap) rpWrap.classList.remove('show');
-      clozeState = clPuz;
+      clozeState = { ...clPuz, missCount: 0 };
       activeReadCard = { ...activeReadCard, id: clPuz.target, passage: null };
       renderReadingNotebook(1);
       clWrap.classList.add('show');
@@ -5413,6 +5401,8 @@ function renderReadChoices(card) {
     const usePunct = rpFloorNum >= 3 && random() < 0.38;
     const puzzle = usePunct ? buildPunctuationRedPenPuzzle({ rng: random }) : buildRedPenPuzzle(card, { rng: random });
     if (puzzle) {
+      $('reading-desk').classList.remove('show');
+      if (tray) tray.classList.add('tray-centred');
       redPenState = puzzle;
       rpWrap.classList.add('show');
       renderRedPenBoard();
@@ -5452,6 +5442,7 @@ function renderReadChoices(card) {
   }
 
   if (remWrap) remWrap.classList.remove('show');
+  readSubMode = 'cards';
   const maxLen = Math.max(...card.choices.map(c => String(isPassage ? c : (OUTLINES[c]?.label || c)).length));
   wrap.classList.remove('passage', 'layout-single', 'layout-phrase', 'layout-sentence', 'layout-stack');
   wrap.classList.add('show');
@@ -5543,10 +5534,7 @@ function handleTypedSubmit() {
     updateEditionBar();
 
     if (shouldFinishCurrentShift()) {
-      readAdvanceTimer = setTimeout(() => {
-        readAdvanceTimer = 0;
-        finishShiftWin();
-      }, 280);
+      scheduleShiftWin(280);
       return;
     }
     readAdvanceTimer = setTimeout(() => {
@@ -5567,47 +5555,9 @@ function handleTypedSubmit() {
       card.hadMiss = true;
       applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
-      if (activeBossSpec) {
-        inkBlots = Math.max(0, inkBlots - 1);
-        updateEditionBar();
-        const pCard = $('sd-prompt-card');
-        const sd = $('signoff-desk');
-        const hEl = $('sd-hearts');
-        if (pCard && deskMode === 'write') {
-          pCard.classList.remove('deal', 'bounce-up');
-          void pCard.offsetWidth;
-          pCard.classList.add('drop-down');
-          setTimeout(() => {
-            if (state === 'playing' && activeBossSpec && activeBlock) {
-              pCard.classList.remove('drop-down');
-              void pCard.offsetWidth;
-              pCard.classList.add('deal');
-            }
-          }, 380);
-        }
-        if (sd) { sd.classList.add('hurt'); setTimeout(() => sd.classList.remove('hurt'), 360); }
-        if (hEl) { hEl.classList.remove('hurt'); void hEl.offsetWidth; hEl.classList.add('hurt'); }
-        if (inkBlots <= 0) {
-          activeReadCard = null;
-          const specFail = activeBossSpec;
-          activeBossSpec = null;
-          pendingTransition = null;
-          saveProgress();
-          const diagList = [...reiterateIds].slice(0, 4).join(', ');
-          sound(220, 0.22, 'triangle', 165, 0.14);
-          $('btn-again').textContent = 'Practise & Retry (Space)';
-          endRound(false, {
-            title: `✎ NOT QUITE READY FOR ${specFail.name.toUpperCase()}`,
-            detail: `Hit all ${specFail.lives || 3} ✕ strikes — Learning Engine logged ${diagList || card.id} for desk review!`,
-            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
-            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
-          });
-          return;
-        }
-      } else {
-        queueRetrySoon(card.id, true, card.passage || null);
-      }
+      if (!activeBossSpec) queueRetrySoon(card.id, true, card.passage || null);
     }
+    if (handleReadBossStrike(card)) return;
     card.missCount = (card.missCount || 0) + 1;
     shake = 0.14;
     playReadMiss();
@@ -8069,7 +8019,7 @@ function advanceReadCard() {
 
 function triggerDemo() {
   if (deskMode === 'read' && activeReadCard) {
-    const step = computeReadHintStep(activeReadCard, readHintLevel);
+    const step = activeBossSpec ? { allowed: false } : computeReadHintStep(activeReadCard, readHintLevel);
     if (!step.allowed) {
       sound(220, 0.08, 'triangle', 180, 0.08);
       setFeedback('No hints during Blind Proofreader Sign-Off!', 'warn', 2.0);
@@ -8182,10 +8132,7 @@ function handleReadChoice(choiceIdx) {
     updateEditionBar();
 
     if (shouldFinishCurrentShift()) {
-      readAdvanceTimer = setTimeout(() => {
-        readAdvanceTimer = 0;
-        finishShiftWin();
-      }, 280);
+      scheduleShiftWin(280);
       return;
     }
 
@@ -8211,52 +8158,9 @@ function handleReadChoice(choiceIdx) {
       card.hadMiss = true;
       applyLetterScoreDelta(card, -PROGRESSION_MATRIX.remediation.missRepPenalty, evalRes.accuracyScore ?? 0);
       markForReiterate(card);
-      if (activeBossSpec) {
-        inkBlots = Math.max(0, inkBlots - 1);
-        updateEditionBar();
-        const pCard = $('sd-prompt-card');
-        const sd = $('signoff-desk');
-        const hEl = $('sd-hearts');
-        if (pCard && deskMode === 'write') {
-          pCard.classList.remove('deal', 'bounce-up');
-          void pCard.offsetWidth;
-          pCard.classList.add('drop-down');
-          setTimeout(() => {
-            if (state === 'playing' && activeBossSpec && activeBlock) {
-              pCard.classList.remove('drop-down');
-              void pCard.offsetWidth;
-              pCard.classList.add('deal');
-            }
-          }, 380);
-        }
-        if (sd) { sd.classList.add('hurt'); setTimeout(() => sd.classList.remove('hurt'), 360); }
-        if (hEl) { hEl.classList.remove('hurt'); void hEl.offsetWidth; hEl.classList.add('hurt'); }
-        if (inkBlots <= 0) {
-          for (const b of wireBlocks) disposeWireBlock(b);
-          wireBlocks = [];
-          setActiveBlock(null);
-          activeReadCard = null;
-          const specFail = activeBossSpec;
-          const bossName = specFail.name;
-          const livesMax = specFail.lives || 3;
-          activeBossSpec = null;
-          pendingTransition = null;
-          saveProgress();
-          const diagList = [...reiterateIds].slice(0, 4).join(', ');
-          sound(220, 0.22, 'triangle', 165, 0.14);
-          $('btn-again').textContent = 'Practise & Retry (Space)';
-          endRound(false, {
-            title: `✎ NOT QUITE READY FOR ${bossName.toUpperCase()}`,
-            detail: `Hit all ${livesMax} ✕ strikes — Learning Engine logged ${diagList || card.id} so you can sharpen up on the desk!`,
-            emblemHtml: renderBossEmblemSvg(specFail.worldNum, specFail.stageNum, { size: 56 }),
-            stamp: { text: '✎ BACK TO THE DESK', cls: 'retry' },
-          });
-          return;
-        }
-      } else {
-        queueRetrySoon(card.id, true, card.passage || null);
-      }
+      if (!activeBossSpec) queueRetrySoon(card.id, true, card.passage || null);
     }
+    if (handleReadBossStrike(card)) return;
     card.missCount = (card.missCount || 0) + 1;
     if (!isEndlessMode && card.missCount >= 2) maybeShowFirstTimeTip(card, true);
     shake = 0.14;
@@ -8601,10 +8505,10 @@ function finishShiftWin() {
   if (SPECIALIST_BEATS.some(b => b.id === selNode.id)) {
     if (!Array.isArray(progress.completedBeats)) progress.completedBeats = [];
     if (!progress.completedBeats.includes(selNode.id)) progress.completedBeats.push(selNode.id);
-    medalBanner = ` · ${selNode.shortName} Desk Certified (${progress.completedBeats.length}/5)!`;
+    medalBanner = ` · ${selNode.shortName} Desk Certified (${progress.completedBeats.length}/${SPECIALIST_BEATS.length})!`;
   }
 
-  // Award per-sub-level speed clears; all 4 sub-levels at a speed earn the World Medal & unlock next speed (#29, #43)
+  // Award per-sub-level speed clears; both capstones at a speed earn the Floor Medal & unlock next speed (#29, #43)
   const maxSpeed = isWorldNode ? getMaxUnlockedSpeedTier(selNode.id, getSkill, progress) : 0;
   const tierObj = SPEED_TIERS[Math.min(progress.selectedSpeedTier, maxSpeed)] || SPEED_TIERS[0];
   if (isWorldNode && tierObj.stars > 0) {
@@ -8612,8 +8516,9 @@ function finishShiftWin() {
       const targetSub = getNextSubLevelForSpeed(selNode.id, tierObj.id, progress);
       const res = recordSubLevelSpeedClear(progress, selNode.id, tierObj.id, targetSub, { achievedWpm: wpm, avgAcc });
       const creditedObj = SPEED_TIERS[res.highestCredited] || tierObj;
-      medalBanner = res.allCleared
-        ? ` · ${creditedObj.label} FLOOR MEDAL EARNED (2/2 Capstones)!`
+      const medalObj = SPEED_TIERS[res.earnedMedalTier || res.highestCredited] || creditedObj;
+      medalBanner = (res.allCleared || res.newWorldMedal)
+        ? ` · ${medalObj.label} FLOOR MEDAL EARNED (2/2 Capstones)!`
         : ` · ${targetSub === 3 ? 'Cold-Read Desk' : 'Corner Office'} cleared at ${creditedObj.label} (${res.clearedCount}/2 Capstones)`;
     } else {
       medalBanner = ` · Need ${tierObj.minAcc}%+ accuracy for ${tierObj.label}`;
@@ -8773,6 +8678,7 @@ function finishActiveStroke() {
       stampCompletedOutline(playerStrokes, result.gold ? goldInkMat : inkMat);
       clearPlayerInk(true);
       const doneWordLabel = card.id === '/' ? '/ STOP' : (CURRICULUM.getBriefPrompt(card.id) || outline.label);
+      if (card.id !== '/') capturedWordUnits += 1;
       card.stepIdx++;
       card.id = card.writePhrase.outlines[card.stepIdx];
       card.repsSnapshot = card.id === '/' ? 0 : getSkill(card.id).reps;
@@ -9239,7 +9145,9 @@ function reset() {
       totalEditionCards = items.length;
       upcomingQueue = items.map(item => {
         if (item.kind === 'read') {
-          return item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
+          const rc = item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
+          rc.blindBoss = true;
+          return rc;
         }
         const aspectTag = item.aspect === 'brief' ? '★ BRIEF SIGN-OFF'
           : item.aspect === 'word' ? '★ JOIN SIGN-OFF'
@@ -9273,7 +9181,9 @@ function reset() {
       totalEditionCards = 140;
       upcomingQueue = slice.map(item => {
         if (item.kind === 'read') {
-          return item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
+          const rc = item.passage ? makePassageReadCard(item.passage) : makeReadCard(item.id);
+          rc.blindBoss = true;
+          return rc;
         }
         return {
           id: item.id,
@@ -9331,10 +9241,8 @@ function reset() {
 
   const nextDesk = resolveDeskMode({ readModeOnly, roomNum: activeBossSpec?.stageNum || activeRoomNum });
   setDeskMode(nextDesk);
+  refreshBestWpmHud();
 
-  if (activeSpeedDesk || (activeBossSpec && activeBossSpec.speedTierId > 0)) {
-    playSpeedClockCue(60);
-  }
   if (deskMode === 'read') {
     advanceReadCard();
     $('combo-badge').style.display = 'none';
@@ -9607,8 +9515,8 @@ function update(dt) {
     if (flashGhostTimer === 0) rebuildGhostGuide();
   }
 
-  // Live HUD readouts — always show live WPM vs target WPM on timed star tiers (#50, #52)
-  const wpm = elapsedShift > 2 ? Math.round(capturedCount / (elapsedShift / 60)) : 0;
+  // Live HUD readouts — count full word units across multi-word writePhrases (#50, #52, #77)
+  const wpm = elapsedShift > 2 ? Math.round(Math.max(capturedCount, capturedWordUnits) / (elapsedShift / 60)) : 0;
   const targetWpm = isEndlessMode ? 100 : (activeTierObj.targetWpm || 0);
   const liveAccWrite = capturedCount > 0 ? Math.round(totalAccuracy / capturedCount) : null;
   $('score').textContent = targetWpm > 0 ? `${wpm} / ${targetWpm} WPM` : `${wpm} WPM`;
@@ -9672,6 +9580,7 @@ function draw(dt) {
     $('relay-strip').classList.remove('show');
     $('stop-press-pill').classList.remove('show');
     $('dictation-pill').classList.remove('show');
+    $('player-strikes')?.classList.remove('show', 'hurt', 'danger');
   } else if (tipOpen) {
     $('desk-note').className = '';
   }
@@ -9826,10 +9735,12 @@ function draw(dt) {
   penCurrentPos.z = THREE.MathUtils.damp(penCurrentPos.z, penTargetPos.z, 22, dt);
   penGroup.position.copy(penCurrentPos);
 
-  const vx = (penCurrentPos.x - prevX) / Math.max(dt, 0.004);
-  const vz = (penCurrentPos.z - prevZ) / Math.max(dt, 0.004);
-  penGroup.rotation.z = THREE.MathUtils.damp(penGroup.rotation.z, -0.34 - THREE.MathUtils.clamp(vx * 0.03, -0.25, 0.25) + lockWobble, 14, dt);
-  penGroup.rotation.x = THREE.MathUtils.damp(penGroup.rotation.x, 0.32 + THREE.MathUtils.clamp(vz * 0.03, -0.22, 0.22), 14, dt);
+  if (!isReadDesk) {
+    const vx = (penCurrentPos.x - prevX) / Math.max(dt, 0.004);
+    const vz = (penCurrentPos.z - prevZ) / Math.max(dt, 0.004);
+    penGroup.rotation.z = THREE.MathUtils.damp(penGroup.rotation.z, -0.34 - THREE.MathUtils.clamp(vx * 0.03, -0.25, 0.25) + lockWobble, 14, dt);
+    penGroup.rotation.x = THREE.MathUtils.damp(penGroup.rotation.x, 0.32 + THREE.MathUtils.clamp(vz * 0.03, -0.22, 0.22), 14, dt);
+  }
 
   cursorReticle.position.set(penCurrentPos.x, PAD_TOP_Y + 0.012, penCurrentPos.z);
   cursorReticle.material.color.set(penReady ? PALETTE.accent : PALETTE.red);
@@ -9906,11 +9817,27 @@ refreshBestWpmHud();
 function show(next) {
   state = next;
   if (next === 'title') renderStageGrid();
-  if (next === 'playing') updateEditionBar();
-  else {
+  if (next === 'playing') {
+    updateEditionBar();
+    if (pendingShiftWin) {
+      pendingShiftWin = false;
+      finishShiftWin();
+      return;
+    }
+  } else {
+    stopPenScratch();
+    try { window.speechSynthesis?.cancel?.(); } catch {}
+    pointerDown = false;
+    keyDrawing = false;
     const srHud = $('speed-run-hud');
     if (srHud) srHud.classList.remove('show', 'urgent');
+    $('player-strikes')?.classList.remove('show', 'hurt', 'danger');
+    if (next !== 'paused') {
+      if (readAdvanceTimer) { clearTimeout(readAdvanceTimer); readAdvanceTimer = 0; }
+      pendingShiftWin = false;
+    }
   }
+  refreshBestWpmHud();
   for (const id of ['title', 'intro', 'paused', 'over', 'help']) $(id).classList.toggle('show', id === next || (id === 'over' && next === 'won'));
 }
 
@@ -9933,15 +9860,17 @@ function openModuleLauncher() {
   }
   const tierObj = SPEED_TIERS[progress.selectedSpeedTier] || SPEED_TIERS[0];
 
+  activeBossSpec = null;
+  activeSpeedDesk = null;
+  activeRoomNum = null;
+  const speedDeskBtnInit = $('btn-intro-speed-desk');
+  if (speedDeskBtnInit) speedDeskBtnInit.style.display = 'none';
   reset();
   $('intro-badge').textContent = isSide ? node.badge : `FLOOR ${node.num} OF 5`;
   $('intro-badge').className = isSide ? 'badge gold' : 'badge';
   $('intro-title').textContent = node.name.toUpperCase();
   $('intro-sub').textContent = node.sub;
   const submapEl = $('intro-submap');
-  activeBossSpec = null;
-  activeSpeedDesk = null;
-  activeRoomNum = null;
   if (!isSide && WORLD_NODES.some(w => w.id === node.id)) {
     submapEl.style.display = 'block';
     const { wp, steps } = getWorldSubMap(node.id, getSkill, progress);
@@ -10036,6 +9965,9 @@ function beginPlayingFromIntro() {
   _stepClicks.clear();
   reset();
   show('playing');
+  if (activeSpeedDesk || (activeBossSpec && activeBossSpec.speedTierId > 0)) {
+    playSpeedClockCue(60);
+  }
   if (activeBossSpec) {
     const spec = activeBossSpec;
     const speedTag = spec.speedTierId > 0 ? ` · ${(SPEED_TIERS[spec.speedTierId] || SPEED_TIERS[1]).label}` : '';
@@ -10204,7 +10136,14 @@ let _accumulator = 0;
 function frame() {
   const dt = Math.min(_clock.getDelta(), 0.1);
 
-  if (wasPressed('mute')) { _muted = !_muted; saved.set('muted', _muted); }
+  if (wasPressed('mute')) {
+    _muted = !_muted;
+    saved.set('muted', _muted);
+    if (_muted) {
+      stopPenScratch();
+      try { window.speechSynthesis?.cancel?.(); } catch {}
+    }
+  }
   if (state === 'help') {
     if (_pressed.size) show(_helpFrom);
   } else if (wasPressed('help') && state !== 'playing') {
@@ -10263,7 +10202,6 @@ function frame() {
   _clicks.clear();
 
   if (typeof draw === 'function') draw(dt, _accumulator / STEP);
-  refreshBestWpmHud();
   shake = Math.max(0, shake - dt);
   const shakeX = (Math.random() - 0.5) * shake, shakeY = (Math.random() - 0.5) * shake;
   camera.position.x += shakeX;

@@ -214,7 +214,7 @@
     <button id="btn-clear-search" type="button" title="Clear search">×</button>
   </div>
   <div class="filters" id="filters">
-    <button class="f-btn" data-filter="sign">Base Signs (30)</button>
+    <button class="f-btn" id="btn-filter-signs" data-filter="sign">Base Signs (30)</button>
     <button class="f-btn" data-filter="beat1">Beat 1</button>
     <button class="f-btn" data-filter="verified">Verified</button>
     <button class="f-btn" data-filter="special">NCTJ Short-Forms</button>
@@ -279,10 +279,14 @@ function updateSummaryLine() {
   const verifiedCount = allEntries.filter(e => e.verified).length;
   document.getElementById('summary-line').textContent =
     `${allEntries.length.toLocaleString()} frequency-ranked outlines (${CURRICULUM.signs.length} signs · ${CURRICULUM.words.length.toLocaleString()} words) · ${verifiedCount.toLocaleString()} verified`;
+  const signBtn = document.getElementById('btn-filter-signs');
+  if (signBtn) signBtn.textContent = `Base Signs (${CURRICULUM.signs.length})`;
 }
 updateSummaryLine();
 // Lazy-hydrate the full 12,000-word extended lexicon cleanly in the background (#31)
-CURRICULUM.loadExtended().then(() => { updateSummaryLine(); if (searchQuery || activeFilter) render(); });
+CURRICULUM.loadExtended()
+  .then(() => { updateSummaryLine(); if (searchQuery || activeFilter) render(); })
+  .catch(() => {});
 
 let activeFilter = null; // null = clean search-first landing state (#18)
 let searchQuery = '';
@@ -311,17 +315,21 @@ function drawStrokes(canvas, entry, progress = 1) {
 
   const strokes = entry.strokes;
   const allPts = strokes.flat();
-  let minX = Infinity, maxX = -Infinity;
-  for (const [x] of allPts) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const [x, y] of allPts) {
+    if (x < minX) minX = x; if (x > maxX) maxX = x;
+    if (y < minY) minY = y; if (y > maxY) maxY = y;
+  }
   const spanX = Math.max(0.6, maxX - minX);
-  const fitScale = Math.min(scale, (W - 36) / spanX);
+  const aboveY = Math.max(0.5, maxY);
+  const belowY = Math.max(0.3, -minY);
+  const fitScale = Math.min(scale, (W - 36) / spanX, (baseY - 12) / aboveY, (H - baseY - 12) / belowY);
   const midX = (minX + maxX) / 2;
   const toScreen = ([x, y]) => [W / 2 + (x - midX) * fitScale, baseY - y * fitScale];
 
   let budget = Math.max(2, Math.floor(allPts.length * progress));
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.lineWidth = 3.2;
 
   for (let s = 0; s < strokes.length; s++) {
     const st = strokes[s];
@@ -329,6 +337,7 @@ function drawStrokes(canvas, entry, progress = 1) {
     const drawN = Math.min(st.length, budget);
     budget -= drawN;
 
+    ctx.lineWidth = 3.2;
     ctx.strokeStyle = s === 0 ? '#7aa2f7' : '#e0af68';
     ctx.beginPath();
     const [sx, sy] = toScreen(st[0]);
@@ -352,15 +361,17 @@ function drawStrokes(canvas, entry, progress = 1) {
 }
 
 function animateCard(canvas, entry, slow = false) {
+  if (canvas._rafId) cancelAnimationFrame(canvas._rafId);
   const start = performance.now();
   const baseDur = entry.strokes.length > 1 ? 820 : 560;
   const dur = slow ? baseDur * 2.1 : baseDur;
   function frame(now) {
     const t = Math.min(1, (now - start) / dur);
     drawStrokes(canvas, entry, t);
-    if (t < 1) requestAnimationFrame(frame);
+    if (t < 1) canvas._rafId = requestAnimationFrame(frame);
+    else canvas._rafId = 0;
   }
-  requestAnimationFrame(frame);
+  canvas._rafId = requestAnimationFrame(frame);
 }
 
 let activeModalEntry = null;
@@ -397,6 +408,7 @@ function openDetailModal(e, isPreview = false) {
 }
 
 function closeDetailModal() {
+  if (dmCanvas?._rafId) { cancelAnimationFrame(dmCanvas._rafId); dmCanvas._rafId = 0; }
   detailModal.classList.remove('open');
   activeModalEntry = null;
 }
@@ -414,7 +426,7 @@ function matchesEntry(e) {
   if (activeFilter === 'pending' && e.verified) return false;
   if (activeFilter === 'special' && !e.specialHint && !e.briefPrompt) return false;
   if (activeFilter === 'disjoined' && !e.disjoined) return false;
-  if (activeFilter === 'beat1' && !(e.reqs.every(r => beat1Set.has(r)))) return false;
+  if (activeFilter === 'beat1' && !(e.kind === 'sign' ? beat1Set.has(e.id) : (e.reqs.length > 0 && e.reqs.every(r => beat1Set.has(r))))) return false;
 
   if (!searchQuery) return true;
   const q = searchQuery.toLowerCase();
@@ -502,9 +514,7 @@ function render() {
 
   if (matched.length > 120) {
     const more = document.createElement('div');
-    more.className = 'card';
-    more.style.justifyContent = 'center';
-    more.style.alignItems = 'center';
+    more.style.cssText = 'background:var(--panel);border:1px dashed var(--border);border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700';
     more.textContent = `+ ${(matched.length - 120).toLocaleString()} more — refine your search`;
     grid.appendChild(more);
   }
