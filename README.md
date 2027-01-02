@@ -2,6 +2,8 @@
 
 An interactive 3D UK Teeline shorthand learning game built for **Omarchy Game Vibes** (and playable directly in the browser on desktop, tablet, or mobile).
 
+![Teeline Press Gameplay](screenshot.png)
+
 ## Play Live in Browser
 
 - **3D Game (Fleet Street Desk)**: [layolayo.github.io/omarchy-teeline-game](https://layolayo.github.io/omarchy-teeline-game/) *(works with mouse, trackpad, touch, stylus, or keyboard; requires WebGL)*
@@ -23,7 +25,15 @@ omarchy games vibes install https://github.com/layolayo/omarchy-teeline-game
 - **`sentence-generator.js`** — Procedural British English Fleet Street sentence & passage generator scaled to unlocked signs.
 - **`curriculum.js`**, **`curriculum/nctj-specials.js`**, **`curriculum/lexicon-core.js`**, & **`curriculum/lexicon-extended.js`** — **12,000+ frequency-ranked UK English outlines** (30 base signs + verified blends, affixes, single-letter Gold Briefs, Dawn Johnston distinguishing triplets/quads, Empirical Top-10 Word Groupings, **Teewords** portmanteaus, The C Factor, and Numbers/Currencies/UK Geography/Legal/Medical packs).
 - **`dictionary.html`** — Clean search-first shorthand dictionary with instant lookup, live "Type Any Word" rule-generated outline previews, animated stroke playback, optional start-point rings toggle, homograph links, and per-outline provenance badges.
-- **`scripts/test-engine.mjs`**, **`scripts/build-lexicon.mjs`**, & **`scripts/audit-curriculum.mjs`** — **35 automated Node.js unit tests**, reproducible frequency-ranked lexicon builder, and curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
+- **`scripts/test-engine.mjs`**, **`scripts/build-lexicon.mjs`**, & **`scripts/audit-curriculum.mjs`** — **39 automated Node.js unit tests**, reproducible frequency-ranked lexicon builder, and curriculum audit (`curriculum/word-tree.md` & `curriculum/word-tree.json`).
+
+## Screenshots
+
+### 6-Floor Fleet Street Building Map
+![Teeline Press Building Map](screenshot-map.png)
+
+### Cold-Read Desk & Reporter's Notebook
+![Teeline Press Cold-Read Desk](screenshot-coldread.png)
 
 ## Controls
 - **Mouse / Trackpad / Touch / Stylus**: Click or touch and drag on the reporter's pad to draw strokes.
